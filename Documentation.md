@@ -1,1 +1,1 @@
-* Man pages ([webhelp](../docbkx/webhelp/man-pages/index.html), [html](../docbkx/html/man-pages/index.html), [xhtml](wiki/docbkx/xhtml/man-pages/index.xhtml), [epub](docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](docbkx/pdf/OpenDJ-Man-Pages.pdf))
+* Man pages ([webhelp](docbkx/webhelp/man-pages/index.html), [html](docbkx/html/man-pages/index.html), [xhtml](docbkx/xhtml/man-pages/index.xhtml), [epub](docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](docbkx/pdf/OpenDJ-Man-Pages.pdf))
