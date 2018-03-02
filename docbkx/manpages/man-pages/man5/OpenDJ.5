@@ -1,0 +1,156 @@
+'\" t
+.\"     Title: opendj
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: OpenSolaris Support Reference
+.\"    Source: OpenDJ ${docTargetVersion}
+.\"  Language: English
+.\"
+.TH "OPENDJ" "5" "03/02/2018" "OpenDJ ${docTargetVersion}" "OpenSolaris Support Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+OpenDJ \- a high\-performance, highly\-extensible, LDAPv3 compliant directory server
+.SH "DESCRIPTION"
+.PP
+OpenDJ is a high\-performance, highly\-extensible, pure Java directory server\&. The server is fully compliant with the LDAPv3 standard, and passes all of the compliance, interoperability and security tests suites\&. The directory server implements most of the standard and experimental LDAP extensions defined in the IETF as RFCs or Internet\-Drafts, ensuring maximum interoperability with LDAP client applications\&.
+.PP
+OpenDJ software includes a rich set of APIs making the directory server easy to extend\&. The directory server supports a loosely consistent multi\-master replication model that guarantees high availability of data for all operations, searches or updates\&. While theoretically unlimited with regard to the number of masters, the directory server has been stressed under heavy and durable load with four masters\&.
+.PP
+OpenDJ software includes:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A graphical installation tool (\fBQuickSetup\fR) that enables you to have a server configured, and up and running in less than 3 minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A graphical control panel (\fBbin/control\-panel\fR) that displays server status information and enables you to perform basic directory server administration
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A rich set of command\-line utilities to perform all online administrative tasks both interactively and with scripts
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Advanced security and password policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Advanced backup and restore capabilities
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Extensive user documentation
+.RE
+.SH "USAGE"
+.PP
+See the
+Installation Guide
+for instructions on getting started with OpenDJ directory server\&.
+.PP
+To install the directory server from IPS packages perform the following steps:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+As the root user, run the
+\fBconfigure\fR
+command to create an instance of the directory server in a specific location, running as a specific user\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Run the
+\fBsetup\fR
+command as this user to install and configure the directory server instance\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+For additional configuration of the directory server, use the
+\fBcontrol\-panel\fR
+and
+\fBdsconfig\fR
+commands\&.
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2015 ForgeRock AS.
+.br

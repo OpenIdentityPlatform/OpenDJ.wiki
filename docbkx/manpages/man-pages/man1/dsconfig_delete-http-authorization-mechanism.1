@@ -1,0 +1,2598 @@
+'\" t
+.\"     Title: dsconfig delete-http-authorization-mechanism
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-HTT" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-http-authorization-mechanism \- Deletes HTTP Authorization Mechanisms
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-http\-authorization\-mechanism\fR\ 'u
+\fBdsconfig delete\-http\-authorization\-mechanism\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes HTTP Authorization Mechanisms\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-http\-authorization\-mechanism\fR
+command takes the following options:
+.PP
+\fB\-\-mechanism\-name {name}\fR
+.RS 4
+The name of the HTTP Authorization Mechanism\&.
+HTTP Authorization Mechanism properties depend on the HTTP Authorization Mechanism type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following HTTP Authorization Mechanism types:
+.PP
+http\-anonymous\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Anonymous Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP ANONYMOUS AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-basic\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Basic Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP BASIC AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-cts\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Oauth2 Cts Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 CTS AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-file\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Oauth2 File Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 FILE AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-openam\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Oauth2 Openam Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 OPENAM AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-token\-introspection\-authorization\-mechanism
+.RS 4
+Default {name}: HTTP Oauth2 Token Introspection Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 TOKEN INTROSPECTION AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent HTTP Authorization Mechanisms\&.
+HTTP Authorization Mechanism properties depend on the HTTP Authorization Mechanism type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following HTTP Authorization Mechanism types:
+.PP
+http\-anonymous\-authorization\-mechanism
+.RS 4
+Default null: HTTP Anonymous Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP ANONYMOUS AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-basic\-authorization\-mechanism
+.RS 4
+Default null: HTTP Basic Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP BASIC AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-cts\-authorization\-mechanism
+.RS 4
+Default null: HTTP Oauth2 Cts Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 CTS AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-file\-authorization\-mechanism
+.RS 4
+Default null: HTTP Oauth2 File Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 FILE AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-openam\-authorization\-mechanism
+.RS 4
+Default null: HTTP Oauth2 Openam Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 OPENAM AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.PP
+http\-oauth2\-token\-introspection\-authorization\-mechanism
+.RS 4
+Default null: HTTP Oauth2 Token Introspection Authorization Mechanism
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP OAUTH2 TOKEN INTROSPECTION AUTHORIZATION MECHANISM\(rq
+for the properties of this HTTP Authorization Mechanism type\&.
+.RE
+.RE
+.SH "HTTP ANONYMOUS AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-anonymous\-authorization\-mechanism have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Anonymous Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAnonymousAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+user\-dn
+.RS 4
+.PP
+Description
+.RS 4
+The authorization DN which will be used for performing anonymous operations\&.
+.RE
+.PP
+Default Value
+.RS 4
+By default, operations will be performed using an anonymously bound connection\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HTTP BASIC AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-basic\-authorization\-mechanism have the following properties:
+.PP
+alt\-authentication\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether user credentials may be provided using alternative headers to the standard \*(AqAuthorize\*(Aq header\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+alt\-password\-header
+.RS 4
+.PP
+Description
+.RS 4
+Alternate HTTP headers to get the user\*(Aqs password from\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+alt\-username\-header
+.RS 4
+.PP
+Description
+.RS 4
+Alternate HTTP headers to get the user\*(Aqs name from\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+> Specifies the name of the identity mapper used to get the user\*(Aqs entry corresponding to the user\-id provided in the HTTP authentication header\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the HTTP Basic Authorization Mechanism is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Basic Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpBasicAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HTTP OAUTH2 CTS AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-oauth2\-cts\-authorization\-mechanism have the following properties:
+.PP
+access\-token\-cache\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Oauth2 Authorization Mechanism is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+access\-token\-cache\-expiration
+.RS 4
+.PP
+Description
+.RS 4
+Token cache expiration
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.Upper limit is 2147483647 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+authzid\-json\-pointer
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the JSON pointer to the value to use as Authorization ID\&. The JSON pointer is applied to the resolved access token JSON document\&. (example: /uid)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+The base DN of the Core Token Service where access token are stored\&. (example: ou=famrecords,ou=openam\-session,ou=tokens,dc=example,dc=com)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+> Specifies the name of the identity mapper to use in conjunction with the authzid\-json\-pointer to get the user corresponding to the acccess\-token\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the HTTP Oauth2 Authorization Mechanism is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Oauth2 Cts Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpOAuth2CtsAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+required\-scope
+.RS 4
+.PP
+Description
+.RS 4
+Scopes required to grant access to the service\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HTTP OAUTH2 FILE AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-oauth2\-file\-authorization\-mechanism have the following properties:
+.PP
+access\-token\-cache\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Oauth2 Authorization Mechanism is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+access\-token\-cache\-expiration
+.RS 4
+.PP
+Description
+.RS 4
+Token cache expiration
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.Upper limit is 2147483647 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+access\-token\-directory
+.RS 4
+.PP
+Description
+.RS 4
+Directory containing token files\&. File names must be equal to the token strings\&. The file content must a JSON object with the following attributes: \*(Aqscope\*(Aq, \*(AqexpireTime\*(Aq and all the field(s) needed to resolve the authzIdTemplate\&.
+.RE
+.PP
+Default Value
+.RS 4
+oauth2\-demo/
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+authzid\-json\-pointer
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the JSON pointer to the value to use as Authorization ID\&. The JSON pointer is applied to the resolved access token JSON document\&. (example: /uid)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+> Specifies the name of the identity mapper to use in conjunction with the authzid\-json\-pointer to get the user corresponding to the acccess\-token\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the HTTP Oauth2 Authorization Mechanism is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Oauth2 File Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpOAuth2FileAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+required\-scope
+.RS 4
+.PP
+Description
+.RS 4
+Scopes required to grant access to the service\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HTTP OAUTH2 OPENAM AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-oauth2\-openam\-authorization\-mechanism have the following properties:
+.PP
+access\-token\-cache\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Oauth2 Authorization Mechanism is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+access\-token\-cache\-expiration
+.RS 4
+.PP
+Description
+.RS 4
+Token cache expiration
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.Upper limit is 2147483647 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+authzid\-json\-pointer
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the JSON pointer to the value to use as Authorization ID\&. The JSON pointer is applied to the resolved access token JSON document\&. (example: /uid)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+> Specifies the name of the identity mapper to use in conjunction with the authzid\-json\-pointer to get the user corresponding to the acccess\-token\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the HTTP Oauth2 Authorization Mechanism is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Oauth2 Openam Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpOAuth2OpenAmAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this HTTP Oauth2 Openam Authorization Mechanism \&.
+.RE
+.PP
+Default Value
+.RS 4
+By default the system key manager(s) will be used\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent requests to the authorization server\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+required\-scope
+.RS 4
+.PP
+Description
+.RS 4
+Scopes required to grant access to the service\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+token\-info\-url
+.RS 4
+.PP
+Description
+.RS 4
+Defines the OpenAM endpoint URL where the access\-token resolution request should be sent\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used when negotiating SSL connections with the remote authorization server\&.
+.RE
+.PP
+Default Value
+.RS 4
+By default, no trust manager is specified indicating that only certificates signed by the authorities associated with this JVM will be accepted\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when SSL is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only impact subsequent SSL connection negotiations\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HTTP OAUTH2 TOKEN INTROSPECTION AUTHORIZATION MECHANISM"
+.PP
+HTTP Authorization Mechanisms of type http\-oauth2\-token\-introspection\-authorization\-mechanism have the following properties:
+.PP
+access\-token\-cache\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Oauth2 Authorization Mechanism is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+access\-token\-cache\-expiration
+.RS 4
+.PP
+Description
+.RS 4
+Token cache expiration
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.Upper limit is 2147483647 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+authzid\-json\-pointer
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the JSON pointer to the value to use as Authorization ID\&. The JSON pointer is applied to the resolved access token JSON document\&. (example: /uid)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+client\-id
+.RS 4
+.PP
+Description
+.RS 4
+Client\*(Aqs ID to use during the HTTP basic authentication against the authorization server\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+client\-secret
+.RS 4
+.PP
+Description
+.RS 4
+Client\*(Aqs secret to use during the HTTP basic authentication against the authorization server\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Authorization Mechanism is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+> Specifies the name of the identity mapper to use in conjunction with the authzid\-json\-pointer to get the user corresponding to the acccess\-token\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the HTTP Oauth2 Authorization Mechanism is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Oauth2 Token Introspection Authorization Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpOAuth2TokenIntrospectionAuthorizationMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.protocols\&.http\&.authz\&.HttpAuthorizationMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this HTTP Oauth2 Token Introspection Authorization Mechanism \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent requests to the authorization server\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+required\-scope
+.RS 4
+.PP
+Description
+.RS 4
+Scopes required to grant access to the service\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+token\-introspection\-url
+.RS 4
+.PP
+Description
+.RS 4
+Defines the token introspection endpoint URL where the access\-token resolution request should be sent\&. (example: http://example\&.com/introspect)
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used when negotiating SSL connections with the remote authorization server\&.
+.RE
+.PP
+Default Value
+.RS 4
+By default, no trust manager is specified indicating that only certificates signed by the authorities associated with this JVM will be accepted\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when SSL is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only impact subsequent SSL connection negotiations\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

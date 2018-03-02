@@ -1,0 +1,565 @@
+'\" t
+.\"     Title: dsconfig create-identity-mapper
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-IDE" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-identity-mapper \- Creates Identity Mappers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-identity\-mapper\fR\ 'u
+\fBdsconfig create\-identity\-mapper\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Identity Mappers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-identity\-mapper\fR
+command takes the following options:
+.PP
+\fB\-\-mapper\-name {name}\fR
+.RS 4
+The name of the new Identity Mapper\&.
+Identity Mapper properties depend on the Identity Mapper type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Identity Mapper types:
+.PP
+exact\-match\-identity\-mapper
+.RS 4
+Default {name}: Exact Match Identity Mapper
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXACT MATCH IDENTITY MAPPER\(rq
+for the properties of this Identity Mapper type\&.
+.RE
+.PP
+regular\-expression\-identity\-mapper
+.RS 4
+Default {name}: Regular Expression Identity Mapper
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREGULAR EXPRESSION IDENTITY MAPPER\(rq
+for the properties of this Identity Mapper type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Identity Mapper properties depend on the Identity Mapper type, which depends on the
+\fB\-\-mapper\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Identity Mapper which should be created\&. The value for TYPE can be one of: custom | exact\-match | regular\-expression\&.
+Identity Mapper properties depend on the Identity Mapper type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Identity Mapper types:
+.PP
+exact\-match\-identity\-mapper
+.RS 4
+Default {type}: Exact Match Identity Mapper
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXACT MATCH IDENTITY MAPPER\(rq
+for the properties of this Identity Mapper type\&.
+.RE
+.PP
+regular\-expression\-identity\-mapper
+.RS 4
+Default {type}: Regular Expression Identity Mapper
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREGULAR EXPRESSION IDENTITY MAPPER\(rq
+for the properties of this Identity Mapper type\&.
+.RE
+.RE
+.SH "EXACT MATCH IDENTITY MAPPER"
+.PP
+Identity Mappers of type exact\-match\-identity\-mapper have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Identity Mapper is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Exact Match Identity Mapper implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.ExactMatchIdentityMapper
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.IdentityMapper
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Identity Mapper must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+match\-attribute
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute whose value should exactly match the ID string provided to this identity mapper\&. At least one value must be provided\&. All values must refer to the name or OID of an attribute type defined in the directory server schema\&. If multiple attributes or OIDs are provided, at least one of those attributes must contain the provided ID string value in exactly one entry\&. The internal search performed includes a logical OR across all of these values\&.
+.RE
+.PP
+Default Value
+.RS 4
+uid
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+match\-base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of base DNs below which to search for users\&. The base DNs will be used when performing searches to map the provided ID string to a user entry\&. If multiple values are given, searches are performed below all specified base DNs\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server searches below all public naming contexts\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "REGULAR EXPRESSION IDENTITY MAPPER"
+.PP
+Identity Mappers of type regular\-expression\-identity\-mapper have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Identity Mapper is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Regular Expression Identity Mapper implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.RegularExpressionIdentityMapper
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.IdentityMapper
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Identity Mapper must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+match\-attribute
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name or OID of the attribute whose value should match the provided identifier string after it has been processed by the associated regular expression\&. All values must refer to the name or OID of an attribute type defined in the directory server schema\&. If multiple attributes or OIDs are provided, at least one of those attributes must contain the provided ID string value in exactly one entry\&.
+.RE
+.PP
+Default Value
+.RS 4
+uid
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+match\-base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DN(s) that should be used when performing searches to map the provided ID string to a user entry\&. If multiple values are given, searches are performed below all the specified base DNs\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server searches below all public naming contexts\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+match\-pattern
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the regular expression pattern that is used to identify portions of the ID string that will be replaced\&. Any portion of the ID string that matches this pattern is replaced in accordance with the provided replace pattern (or is removed if no replace pattern is specified)\&. If multiple substrings within the given ID string match this pattern, all occurrences are replaced\&. If no part of the given ID string matches this pattern, the ID string is not altered\&. Exactly one match pattern value must be provided, and it must be a valid regular expression as described in the API documentation for the java\&.util\&.regex\&.Pattern class, including support for capturing groups\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid regular expression pattern which is supported by the javax\&.util\&.regex\&.Pattern class (see http://download\&.oracle\&.com/docs/cd/E17409_01/javase/6/docs/api/java/util/regex/Pattern\&.html for documentation about this class for Java SE 6)\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replace\-pattern
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the replacement pattern that should be used for substrings in the ID string that match the provided regular expression pattern\&. If no replacement pattern is provided, then any matching portions of the ID string will be removed (i\&.e\&., replaced with an empty string)\&. The replacement pattern may include a string from a capturing group by using a dollar sign ($) followed by an integer value that indicates which capturing group should be used\&.
+.RE
+.PP
+Default Value
+.RS 4
+The replace pattern will be the empty string\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid replacement string that is allowed by the javax\&.util\&.regex\&.Matcher class\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

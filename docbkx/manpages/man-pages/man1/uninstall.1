@@ -1,0 +1,278 @@
+'\" t
+.\"     Title: uninstall
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "UNINSTALL" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+uninstall \- remove OpenDJ directory server software
+.SH "SYNOPSIS"
+.HP \w'\fBuninstall\fR\ 'u
+\fBuninstall\fR {options}
+.SH "DESCRIPTION"
+.PP
+This utility can be used to uninstall the Directory Server\&.
+.SH "OPTIONS"
+.PP
+The
+\fBuninstall\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-a | \-\-remove\-all\fR
+.RS 4
+Remove all components of the server (this option is not compatible with the rest of remove options)\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-b | \-\-backup\-files\fR
+.RS 4
+Remove backup files\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-c | \-\-configuration\-files\fR
+.RS 4
+Remove configuration files\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-connectTimeout {timeout}\fR
+.RS 4
+Maximum length of time (in milliseconds) that can be taken to establish a connection\&. Use \*(Aq0\*(Aq to specify no time out\&.
+.sp
+Default: 30000
+.RE
+.PP
+\fB\-d | \-\-databases\fR
+.RS 4
+Remove database contents\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-e | \-\-ldif\-files\fR
+.RS 4
+Remove LDIF files\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-f | \-\-forceOnError\fR
+.RS 4
+Specifies whether the uninstall should continue if there is an error updating references to this server in remote server instances or not\&. This option can only be used with the \-\-no\-prompt no prompt option\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-i | \-\-cli\fR
+.RS 4
+Use the command line install\&. If not specified the graphical interface will be launched\&. The rest of the options (excluding help and version) will only be taken into account if this option is specified\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-l | \-\-server\-libraries\fR
+.RS 4
+Remove Server Libraries and Administrative Tools\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-L | \-\-log\-files\fR
+.RS 4
+Remove log files\&.
+.sp
+Default: false
+.RE
+.PP
+LDAP connection options:
+.PP
+\fB\-h | \-\-referencedHostName {host}\fR
+.RS 4
+The name of this host (or IP address) as it is referenced in remote servers for replication\&.
+.sp
+Default: localhost\&.localdomain
+.RE
+.PP
+\fB\-I | \-\-adminUID {adminUID}\fR
+.RS 4
+User ID of the Global Administrator to use to bind to the server\&.
+.sp
+Default: admin
+.RE
+.PP
+\fB\-j | \-\-bindPasswordFile {bindPasswordFile}\fR
+.RS 4
+Bind password file\&.
+.RE
+.PP
+\fB\-K | \-\-keyStorePath {keyStorePath}\fR
+.RS 4
+Certificate key store path\&.
+.RE
+.PP
+\fB\-N | \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-o | \-\-saslOption {name=value}\fR
+.RS 4
+SASL bind options\&.
+.RE
+.PP
+\fB\-P | \-\-trustStorePath {trustStorePath}\fR
+.RS 4
+Certificate trust store path\&.
+.RE
+.PP
+\fB\-T | \-\-trustStorePassword {trustStorePassword}\fR
+.RS 4
+Certificate trust store PIN\&.
+.RE
+.PP
+\fB\-u | \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-U | \-\-trustStorePasswordFile {path}\fR
+.RS 4
+Certificate trust store PIN file\&.
+.RE
+.PP
+\fB\-w | \-\-bindPassword {bindPassword}\fR
+.RS 4
+Password to use to bind to the server\&. Use \-w \- to ensure that the command prompts for the password, rather than entering the password as a command argument\&.
+.RE
+.PP
+\fB\-W | \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-X | \-\-trustAll\fR
+.RS 4
+Trust all server SSL certificates\&.
+.sp
+Default: false
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-n | \-\-no\-prompt\fR
+.RS 4
+Use non\-interactive mode\&. If data in the command is missing, the user is not prompted and the tool will fail\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments\&.
+.RE
+.PP
+\fB\-Q | \-\-quiet\fR
+.RS 4
+Use quiet mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-v | \-\-verbose\fR
+.RS 4
+Use verbose mode\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following command removes OpenDJ directory server without interaction\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fB/path/to/opendj/uninstall \-a \-\-cli \-I admin \-w password \-n\fR
+
+Stopping Directory Server \&.\&.\&.\&.\&. Done\&.
+Deleting Files under the Installation Path \&.\&.\&.\&.\&. Done\&.
+
+The Uninstall Completed Successfully\&.
+To complete the uninstallation, you must delete manually the following files
+and directories:
+/path/to/opendj/lib
+See /var/\&.\&.\&./opends\-uninstall\-3\&.\&.\&.0\&.log for a detailed log of this operation\&.
+
+$ \fBrm \-rf /path/to/opendj\fR
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

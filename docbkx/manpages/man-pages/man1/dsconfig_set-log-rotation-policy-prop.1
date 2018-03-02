@@ -1,0 +1,468 @@
+'\" t
+.\"     Title: dsconfig set-log-rotation-policy-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-LOG\-R" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-log-rotation-policy-prop \- Modifies Log Rotation Policy properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-log\-rotation\-policy\-prop\fR\ 'u
+\fBdsconfig set\-log\-rotation\-policy\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Log Rotation Policy properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-log\-rotation\-policy\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-policy\-name {name}\fR
+.RS 4
+The name of the Log Rotation Policy\&.
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Rotation Policy types:
+.PP
+fixed\-time\-log\-rotation\-policy
+.RS 4
+Default {name}: Fixed Time Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFIXED TIME LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+size\-limit\-log\-rotation\-policy
+.RS 4
+Default {name}: Size Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+time\-limit\-log\-rotation\-policy
+.RS 4
+Default {name}: Time Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTIME LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the
+\fB\-\-policy\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the
+\fB\-\-policy\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the
+\fB\-\-policy\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the
+\fB\-\-policy\-name {name}\fR
+option\&.
+.RE
+.SH "FIXED TIME LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type fixed\-time\-log\-rotation\-policy have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Fixed Time Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.FixedTimeRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-of\-day
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the time of day at which log rotation should occur\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+24 hour time of day in HHmm format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SIZE LIMIT LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type size\-limit\-log\-rotation\-policy have the following properties:
+.PP
+file\-size\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum size that a log file can reach before it is rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Size Limit Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.SizeBasedRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "TIME LIMIT LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type time\-limit\-log\-rotation\-policy have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Time Limit Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TimeLimitRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the time interval between rotations\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

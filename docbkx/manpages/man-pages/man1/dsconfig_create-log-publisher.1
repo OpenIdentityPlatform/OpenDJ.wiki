@@ -1,0 +1,6965 @@
+'\" t
+.\"     Title: dsconfig create-log-publisher
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-LOG" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-log-publisher \- Creates Log Publishers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-log\-publisher\fR\ 'u
+\fBdsconfig create\-log\-publisher\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Log Publishers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-log\-publisher\fR
+command takes the following options:
+.PP
+\fB\-\-publisher\-name {name}\fR
+.RS 4
+The name of the new Log Publisher\&.
+Log Publisher properties depend on the Log Publisher type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Publisher types:
+.PP
+csv\-file\-access\-log\-publisher
+.RS 4
+Default {name}: Csv File Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCSV FILE ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+csv\-file\-http\-access\-log\-publisher
+.RS 4
+Default {name}: Csv File HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCSV FILE HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+external\-access\-log\-publisher
+.RS 4
+Default {name}: External Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+external\-http\-access\-log\-publisher
+.RS 4
+Default {name}: External HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-access\-log\-publisher
+.RS 4
+Default {name}: File Based Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-audit\-log\-publisher
+.RS 4
+Default {name}: File Based Audit Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED AUDIT LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-debug\-log\-publisher
+.RS 4
+Default {name}: File Based Debug Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED DEBUG LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-error\-log\-publisher
+.RS 4
+Default {name}: File Based Error Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED ERROR LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-http\-access\-log\-publisher
+.RS 4
+Default {name}: File Based HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+json\-file\-access\-log\-publisher
+.RS 4
+Default {name}: Json File Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJSON FILE ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+json\-file\-http\-access\-log\-publisher
+.RS 4
+Default {name}: Json File HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJSON FILE HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Log Publisher properties depend on the Log Publisher type, which depends on the
+\fB\-\-publisher\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Log Publisher which should be created\&. The value for TYPE can be one of: csv\-file\-access | csv\-file\-http\-access | custom\-access | custom\-debug | custom\-error | custom\-http\-access | external\-access | external\-http\-access | file\-based\-access | file\-based\-audit | file\-based\-debug | file\-based\-error | file\-based\-http\-access | json\-file\-access | json\-file\-http\-access\&.
+Log Publisher properties depend on the Log Publisher type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Publisher types:
+.PP
+csv\-file\-access\-log\-publisher
+.RS 4
+Default {type}: Csv File Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCSV FILE ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+csv\-file\-http\-access\-log\-publisher
+.RS 4
+Default {type}: Csv File HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCSV FILE HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+external\-access\-log\-publisher
+.RS 4
+Default {type}: External Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+external\-http\-access\-log\-publisher
+.RS 4
+Default {type}: External HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-access\-log\-publisher
+.RS 4
+Default {type}: File Based Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-audit\-log\-publisher
+.RS 4
+Default {type}: File Based Audit Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED AUDIT LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-debug\-log\-publisher
+.RS 4
+Default {type}: File Based Debug Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED DEBUG LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-error\-log\-publisher
+.RS 4
+Default {type}: File Based Error Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED ERROR LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+file\-based\-http\-access\-log\-publisher
+.RS 4
+Default {type}: File Based HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+json\-file\-access\-log\-publisher
+.RS 4
+Default {type}: Json File Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJSON FILE ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.PP
+json\-file\-http\-access\-log\-publisher
+.RS 4
+Default {type}: Json File HTTP Access Log Publisher
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJSON FILE HTTP ACCESS LOG PUBLISHER\(rq
+for the properties of this Log Publisher type\&.
+.RE
+.RE
+.SH "CSV FILE ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type csv\-file\-access\-log\-publisher have the following properties:
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Csv File Access Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-delimiter\-char
+.RS 4
+.PP
+Description
+.RS 4
+The delimiter character to use when writing in CSV format\&.
+.RE
+.PP
+Default Value
+.RS 4
+,
+.RE
+.PP
+Allowed Values
+.RS 4
+The delimiter character to use when writing in CSV format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-eol\-symbols
+.RS 4
+.PP
+Description
+.RS 4
+The string that marks the end of a line\&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the platform specific end of line character sequence\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The string that marks the end of a line\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-quote\-char
+.RS 4
+.PP
+Description
+.RS 4
+The character to append and prepend to a CSV field when writing in CSV format\&.
+.RE
+.PP
+Default Value
+.RS 4
+"
+.RE
+.PP
+Allowed Values
+.RS 4
+The quote character to use when writting in CSV format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filtering\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how filtering criteria should be applied to log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+no\-filtering
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+exclusive
+.RS 4
+Records must not match any of the filtering criteria in order to be logged\&.
+.RE
+.PP
+inclusive
+.RS 4
+Records must match at least one of the filtering criteria in order to be logged\&.
+.RE
+.PP
+no\-filtering
+.RS 4
+No filtering will be performed, and all records will be logged\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the Csv File Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.CsvFileAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the file that contains the private key information\&. This may be an absolute path, or a path that is relative to the OpenDJ instance root\&. Changes to this property will take effect the next time that the key store is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the Csv File Access Log Publisher \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the Csv File Access Log Publisher is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-control\-oids
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether control OIDs will be included in operation log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The directory to use for the log files generated by the Csv File Access Log Publisher\&. The path to the directory is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+logs
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing directory that is readable and writable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the Csv File Access Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the Csv File Access Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+signature\-time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to sign the log file when the tamper\-evident option is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+3s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether internal operations (for example, operations that are initiated by plugins) should be logged along with the operations that are requested by users\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-synchronization\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether access messages that are generated by synchronization operations should be suppressed\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+tamper\-evident
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether the log should be signed in order to detect tampering\&. Every log record will be signed, making it possible to verify that the log has not been tampered with\&. This feature has a significative impact on performance of the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "CSV FILE HTTP ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type csv\-file\-http\-access\-log\-publisher have the following properties:
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Csv File HTTP Access Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-delimiter\-char
+.RS 4
+.PP
+Description
+.RS 4
+The delimiter character to use when writing in CSV format\&.
+.RE
+.PP
+Default Value
+.RS 4
+,
+.RE
+.PP
+Allowed Values
+.RS 4
+The delimiter character to use when writing in CSV format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-eol\-symbols
+.RS 4
+.PP
+Description
+.RS 4
+The string that marks the end of a line\&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the platform specific end of line character sequence\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The string that marks the end of a line\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+csv\-quote\-char
+.RS 4
+.PP
+Description
+.RS 4
+The character to append and prepend to a CSV field when writing in CSV format\&.
+.RE
+.PP
+Default Value
+.RS 4
+"
+.RE
+.PP
+Allowed Values
+.RS 4
+The quote character to use when writing in CSV format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the Csv File HTTP Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.CommonAuditHTTPAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the file that contains the private key information\&. This may be an absolute path, or a path that is relative to the OpenDJ instance root\&. Changes to this property will take effect the next time that the key store is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the Csv File HTTP Access Log Publisher \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the Csv File HTTP Access Log Publisher is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The directory to use for the log files generated by the Csv File HTTP Access Log Publisher\&. The path to the directory is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+logs
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing directory that is readable and writable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the Csv File HTTP Access Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the Csv File HTTP Access Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+signature\-time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to sign the log file when secure option is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+3s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+tamper\-evident
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether the log should be signed in order to detect tampering\&. Every log record will be signed, making it possible to verify that the log has not been tampered with\&. This feature has a significative impact on performance of the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "EXTERNAL ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type external\-access\-log\-publisher have the following properties:
+.PP
+config\-file
+.RS 4
+.PP
+Description
+.RS 4
+The JSON configuration file that defines the External Access Log Publisher\&. The content of the JSON configuration file depends on the type of external audit event handler\&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filtering\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how filtering criteria should be applied to log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+no\-filtering
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+exclusive
+.RS 4
+Records must not match any of the filtering criteria in order to be logged\&.
+.RE
+.PP
+inclusive
+.RS 4
+Records must match at least one of the filtering criteria in order to be logged\&.
+.RE
+.PP
+no\-filtering
+.RS 4
+No filtering will be performed, and all records will be logged\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the External Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.ExternalAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-control\-oids
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether control OIDs will be included in operation log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether internal operations (for example, operations that are initiated by plugins) should be logged along with the operations that are requested by users\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-synchronization\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether access messages that are generated by synchronization operations should be suppressed\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "EXTERNAL HTTP ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type external\-http\-access\-log\-publisher have the following properties:
+.PP
+config\-file
+.RS 4
+.PP
+Description
+.RS 4
+The JSON configuration file that defines the External HTTP Access Log Publisher\&. The content of the JSON configuration file depends on the type of external audit event handler\&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the External HTTP Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.CommonAuditHTTPAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type file\-based\-access\-log\-publisher have the following properties:
+.PP
+append
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to append to existing log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the File Based Access Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file buffer size\&.
+.RE
+.PP
+Default Value
+.RS 4
+64kb
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filtering\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how filtering criteria should be applied to log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+no\-filtering
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+exclusive
+.RS 4
+Records must not match any of the filtering criteria in order to be logged\&.
+.RE
+.PP
+inclusive
+.RS 4
+Records must match at least one of the filtering criteria in order to be logged\&.
+.RE
+.PP
+no\-filtering
+.RS 4
+No filtering will be performed, and all records will be logged\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TextAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-control\-oids
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether control OIDs will be included in operation log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+The file name to use for the log files generated by the File Based Access Log Publisher\&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file\-permissions
+.RS 4
+.PP
+Description
+.RS 4
+The UNIX permissions of the log files created by this File Based Access Log Publisher\&.
+.RE
+.PP
+Default Value
+.RS 4
+640
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid UNIX mode string\&. The mode string must contain three digits between zero and seven\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-format
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how log records should be formatted and written to the access log\&.
+.RE
+.PP
+Default Value
+.RS 4
+multi\-line
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+combined
+.RS 4
+Combine log records for operation requests and responses into a single record\&. This format should be used when log records are to be filtered based on response criteria (e\&.g\&. result code)\&.
+.RE
+.PP
+multi\-line
+.RS 4
+Outputs separate log records for operation requests and responses\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-record\-time\-format
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the format string that is used to generate log record timestamps\&.
+.RE
+.PP
+Default Value
+.RS 4
+dd/MMM/yyyy:HH:mm:ss Z
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid format string that can be used with the java\&.text\&.SimpleDateFormat class\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+The maximum number of log records that can be stored in the asynchronous queue\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the File Based Access Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the File Based Access Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether internal operations (for example, operations that are initiated by plugins) should be logged along with the operations that are requested by users\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-synchronization\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether access messages that are generated by synchronization operations should be suppressed\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to check whether the log files need to be rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+5s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED AUDIT LOG PUBLISHER"
+.PP
+Log Publishers of type file\-based\-audit\-log\-publisher have the following properties:
+.PP
+append
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to append to existing log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the File Based Audit Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file buffer size\&.
+.RE
+.PP
+Default Value
+.RS 4
+64kb
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filtering\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how filtering criteria should be applied to log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+no\-filtering
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+exclusive
+.RS 4
+Records must not match any of the filtering criteria in order to be logged\&.
+.RE
+.PP
+inclusive
+.RS 4
+Records must match at least one of the filtering criteria in order to be logged\&.
+.RE
+.PP
+no\-filtering
+.RS 4
+No filtering will be performed, and all records will be logged\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Audit Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TextAuditLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+The file name to use for the log files generated by the File Based Audit Log Publisher\&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file\-permissions
+.RS 4
+.PP
+Description
+.RS 4
+The UNIX permissions of the log files created by this File Based Audit Log Publisher\&.
+.RE
+.PP
+Default Value
+.RS 4
+640
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid UNIX mode string\&. The mode string must contain three digits between zero and seven\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+The maximum number of log records that can be stored in the asynchronous queue\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the File Based Audit Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the File Based Audit Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether internal operations (for example, operations that are initiated by plugins) should be logged along with the operations that are requested by users\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-synchronization\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether access messages that are generated by synchronization operations should be suppressed\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to check whether the log files need to be rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+5s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED DEBUG LOG PUBLISHER"
+.PP
+Log Publishers of type file\-based\-debug\-log\-publisher have the following properties:
+.PP
+append
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to append to existing log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the File Based Debug Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file buffer size\&.
+.RE
+.PP
+Default Value
+.RS 4
+64kb
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-debug\-exceptions\-only
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether only logs with exception should be logged\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-include\-throwable\-cause
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether to include the cause of exceptions in exception thrown and caught messages logged by default\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-omit\-method\-entry\-arguments
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether to include method arguments in debug messages logged by default\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-omit\-method\-return\-value
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether to include the return value in debug messages logged by default\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-throwable\-stack\-frames
+.RS 4
+.PP
+Description
+.RS 4
+Indicates the number of stack frames to include in the stack trace for method entry and exception thrown messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+2147483647
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&. Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Debug Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TextDebugLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+The file name to use for the log files generated by the File Based Debug Log Publisher \&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file\-permissions
+.RS 4
+.PP
+Description
+.RS 4
+The UNIX permissions of the log files created by this File Based Debug Log Publisher \&.
+.RE
+.PP
+Default Value
+.RS 4
+640
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid UNIX mode string\&. The mode string must contain three digits between zero and seven\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+The maximum number of log records that can be stored in the asynchronous queue\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the File Based Debug Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the File Based Debug Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to check whether the log files need to be rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+5s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED ERROR LOG PUBLISHER"
+.PP
+Log Publishers of type file\-based\-error\-log\-publisher have the following properties:
+.PP
+append
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to append to existing log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the File Based Error Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer will be flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file buffer size\&.
+.RE
+.PP
+Default Value
+.RS 4
+64kb
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-severity
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the default severity levels for the logger\&.
+.RE
+.PP
+Default Value
+.RS 4
+error
+.sp
+warning
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+all
+.RS 4
+Messages of all severity levels are logged\&.
+.RE
+.PP
+debug
+.RS 4
+The error log severity that is used for messages that provide debugging information triggered during processing\&.
+.RE
+.PP
+error
+.RS 4
+The error log severity that is used for messages that provide information about errors which may force the server to shut down or operate in a significantly degraded state\&.
+.RE
+.PP
+info
+.RS 4
+The error log severity that is used for messages that provide information about significant events within the server that are not warnings or errors\&.
+.RE
+.PP
+none
+.RS 4
+No messages of any severity are logged by default\&. This value is intended to be used in conjunction with the override\-severity property to define an error logger that will publish no error message beside the errors of a given category\&.
+.RE
+.PP
+notice
+.RS 4
+The error log severity that is used for the most important informational messages (i\&.e\&., information that should almost always be logged but is not associated with a warning or error condition)\&.
+.RE
+.PP
+warning
+.RS 4
+The error log severity that is used for messages that provide information about warnings triggered during processing\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Error Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TextErrorLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+The file name to use for the log files generated by the File Based Error Log Publisher \&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file\-permissions
+.RS 4
+.PP
+Description
+.RS 4
+The UNIX permissions of the log files created by this File Based Error Log Publisher \&.
+.RE
+.PP
+Default Value
+.RS 4
+640
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid UNIX mode string\&. The mode string must contain three digits between zero and seven\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+override\-severity
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the override severity levels for the logger based on the category of the messages\&. Each override severity level should include the category and the severity levels to log for that category, for example, core=error,info,warning\&. Valid categories are: core, extensions, protocol, config, log, util, schema, plugin, jeb, backend, tools, task, access\-control, admin, sync, version, quicksetup, admin\-tool, dsconfig, user\-defined\&. Valid severities are: all, error, info, warning, notice, debug\&.
+.RE
+.PP
+Default Value
+.RS 4
+All messages with the default severity levels are logged\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A string in the form category=severity1,severity2\&.\&.\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+The maximum number of log records that can be stored in the asynchronous queue\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the File Based Error Log Publisher \&. When multiple policies are used, log files will be cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files will never be cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the File Based Error Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to check whether the log files need to be rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+5s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED HTTP ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type file\-based\-http\-access\-log\-publisher have the following properties:
+.PP
+append
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to append to existing log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+asynchronous
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the File Based HTTP Access Log Publisher will publish records asynchronously\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+auto\-flush
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether to flush the writer after every log record\&. If the asynchronous writes option is used, the writer is flushed after all the log records in the queue are written\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file buffer size\&.
+.RE
+.PP
+Default Value
+.RS 4
+64kb
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based HTTP Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TextHTTPAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+The file name to use for the log files generated by the File Based HTTP Access Log Publisher\&. The path to the file is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file\-permissions
+.RS 4
+.PP
+Description
+.RS 4
+The UNIX permissions of the log files created by this File Based HTTP Access Log Publisher\&.
+.RE
+.PP
+Default Value
+.RS 4
+640
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid UNIX mode string\&. The mode string must contain three digits between zero and seven\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-format
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how log records should be formatted and written to the HTTP access log\&.
+.RE
+.PP
+Default Value
+.RS 4
+cs\-host c\-ip cs\-username x\-datetime cs\-method cs\-uri\-stem cs\-uri\-query cs\-version sc\-status cs(User\-Agent) x\-connection\-id x\-etime x\-transaction\-id
+.RE
+.PP
+Allowed Values
+.RS 4
+A space separated list of fields describing the extended log format to be used for logging HTTP accesses\&. Available values are listed on the W3C working draft http://www\&.w3\&.org/TR/WD\-logfile\&.html and Microsoft website http://www\&.microsoft\&.com/technet/prodtechnol/WindowsServer2003/Library/IIS/676400bc\-8969\-4aa7\-851a\-9319490a9bbb\&.mspx?mfr=true OpenDJ supports the following standard fields: "c\-ip", "c\-port", "cs\-host", "cs\-method", "cs\-uri", "cs\-uri\-stem", "cs\-uri\-query", "cs(User\-Agent)", "cs\-username", "cs\-version", "s\-computername", "s\-ip", "s\-port", "sc\-status"\&. OpenDJ supports the following application specific field extensions: "x\-connection\-id" displays the internal connection ID assigned to the HTTP client connection, "x\-datetime" displays the completion date and time for the logged HTTP request and its ouput is controlled by the "ds\-cfg\-log\-record\-time\-format" property, "x\-etime" displays the total execution time for the logged HTTP request, "x\-transaction\-id" displays the transaction id associated to a request
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-record\-time\-format
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the format string that is used to generate log record timestamps\&.
+.RE
+.PP
+Default Value
+.RS 4
+dd/MMM/yyyy:HH:mm:ss Z
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid format string that can be used with the java\&.text\&.SimpleDateFormat class\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+The maximum number of log records that can be stored in the asynchronous queue\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the File Based HTTP Access Log Publisher \&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the File Based HTTP Access Log Publisher \&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval at which to check whether the log files need to be rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+5s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "JSON FILE ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type json\-file\-access\-log\-publisher have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filtering\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how filtering criteria should be applied to log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+no\-filtering
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+exclusive
+.RS 4
+Records must not match any of the filtering criteria in order to be logged\&.
+.RE
+.PP
+inclusive
+.RS 4
+Records must match at least one of the filtering criteria in order to be logged\&.
+.RE
+.PP
+no\-filtering
+.RS 4
+No filtering will be performed, and all records will be logged\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the Json File Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.JsonFileAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-control\-oids
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether control OIDs will be included in operation log records\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The directory to use for the log files generated by the Json File Access Log Publisher\&. The path to the directory is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+logs
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing directory that is readable and writable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the Json File Access Log Publisher\&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the Json File Access Log Publisher\&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether internal operations (for example, operations that are initiated by plugins) should be logged along with the operations that are requested by users\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+suppress\-synchronization\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether access messages that are generated by synchronization operations should be suppressed\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "JSON FILE HTTP ACCESS LOG PUBLISHER"
+.PP
+Log Publishers of type json\-file\-http\-access\-log\-publisher have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Log Publisher is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the Json File HTTP Access Log Publisher implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.CommonAuditHTTPAccessLogPublisher
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.LogPublisher
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The directory to use for the log files generated by the Json File HTTP Access Log Publisher\&. The path to the directory is relative to the server root\&.
+.RE
+.PP
+Default Value
+.RS 4
+logs
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing directory that is readable and writable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Log Publisher must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+retention\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The retention policy to use for the Json File HTTP Access Log Publisher\&. When multiple policies are used, log files are cleaned when any of the policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No retention policy is used and log files are never cleaned\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Retention Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+The rotation policy to use for the Json File HTTP Access Log Publisher\&. When multiple policies are used, rotation will occur if any policy\*(Aqs conditions are met\&.
+.RE
+.PP
+Default Value
+.RS 4
+No rotation policy is used and log rotation will not occur\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Log Rotation Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

@@ -1,0 +1,524 @@
+'\" t
+.\"     Title: dsconfig get-log-retention-policy-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-LOG\-R" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-log-retention-policy-prop \- Shows Log Retention Policy properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-log\-retention\-policy\-prop\fR\ 'u
+\fBdsconfig get\-log\-retention\-policy\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows Log Retention Policy properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-log\-retention\-policy\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-policy\-name {name}\fR
+.RS 4
+The name of the Log Retention Policy\&.
+Log Retention Policy properties depend on the Log Retention Policy type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Retention Policy types:
+.PP
+file\-count\-log\-retention\-policy
+.RS 4
+Default {name}: File Count Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFILE COUNT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+free\-disk\-space\-log\-retention\-policy
+.RS 4
+Default {name}: Free Disk Space Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFREE DISK SPACE LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+size\-limit\-log\-retention\-policy
+.RS 4
+Default {name}: Size Limit Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.RE
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Log Retention Policy properties depend on the Log Retention Policy type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Retention Policy types:
+.PP
+file\-count\-log\-retention\-policy
+.RS 4
+Default {property}: File Count Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFILE COUNT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+free\-disk\-space\-log\-retention\-policy
+.RS 4
+Default {property}: Free Disk Space Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFREE DISK SPACE LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+size\-limit\-log\-retention\-policy
+.RS 4
+Default {property}: Size Limit Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+Log Retention Policy properties depend on the Log Retention Policy type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Retention Policy types:
+.PP
+file\-count\-log\-retention\-policy
+.RS 4
+Default null: File Count Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFILE COUNT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+free\-disk\-space\-log\-retention\-policy
+.RS 4
+Default null: Free Disk Space Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFREE DISK SPACE LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+size\-limit\-log\-retention\-policy
+.RS 4
+Default null: Size Limit Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Log Retention Policy properties depend on the Log Retention Policy type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Retention Policy types:
+.PP
+file\-count\-log\-retention\-policy
+.RS 4
+Default {unit}: File Count Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFILE COUNT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+free\-disk\-space\-log\-retention\-policy
+.RS 4
+Default {unit}: Free Disk Space Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFREE DISK SPACE LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+size\-limit\-log\-retention\-policy
+.RS 4
+Default {unit}: Size Limit Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Log Retention Policy properties depend on the Log Retention Policy type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Retention Policy types:
+.PP
+file\-count\-log\-retention\-policy
+.RS 4
+Default {unit}: File Count Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFILE COUNT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+free\-disk\-space\-log\-retention\-policy
+.RS 4
+Default {unit}: Free Disk Space Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFREE DISK SPACE LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.PP
+size\-limit\-log\-retention\-policy
+.RS 4
+Default {unit}: Size Limit Log Retention Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG RETENTION POLICY\(rq
+for the properties of this Log Retention Policy type\&.
+.RE
+.RE
+.SH "FILE COUNT LOG RETENTION POLICY"
+.PP
+Log Retention Policies of type file\-count\-log\-retention\-policy have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the File Count Log Retention Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.FileNumberRetentionPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RetentionPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+number\-of\-files
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of archived log files to retain before the oldest ones are cleaned\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FREE DISK SPACE LOG RETENTION POLICY"
+.PP
+Log Retention Policies of type free\-disk\-space\-log\-retention\-policy have the following properties:
+.PP
+free\-disk\-space
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the minimum amount of free disk space that should be available on the file system on which the archived log files are stored\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Free Disk Space Log Retention Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.FreeDiskSpaceRetentionPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RetentionPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SIZE LIMIT LOG RETENTION POLICY"
+.PP
+Log Retention Policies of type size\-limit\-log\-retention\-policy have the following properties:
+.PP
+disk\-space\-used
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum total disk space used by the log files\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Size Limit Log Retention Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.SizeBasedRetentionPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RetentionPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

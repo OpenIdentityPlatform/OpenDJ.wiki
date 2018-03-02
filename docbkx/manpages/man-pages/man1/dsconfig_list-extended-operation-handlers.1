@@ -1,0 +1,996 @@
+'\" t
+.\"     Title: dsconfig list-extended-operation-handlers
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG LIST\-EXTEN" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_list-extended-operation-handlers \- Lists existing Extended Operation Handlers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ list\-extended\-operation\-handlers\fR\ 'u
+\fBdsconfig list\-extended\-operation\-handlers\fR {options}
+.SH "DESCRIPTION"
+.PP
+Lists existing Extended Operation Handlers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig list\-extended\-operation\-handlers\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Extended Operation Handler types:
+.PP
+cancel\-extended\-operation\-handler
+.RS 4
+Default {property}: Cancel Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCANCEL EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-connection\-id\-extended\-operation\-handler
+.RS 4
+Default {property}: Get Connection Id Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET CONNECTION ID EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-symmetric\-key\-extended\-operation\-handler
+.RS 4
+Default {property}: Get Symmetric Key Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET SYMMETRIC KEY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-modify\-extended\-operation\-handler
+.RS 4
+Default {property}: Password Modify Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD MODIFY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-policy\-state\-extended\-operation\-handler
+.RS 4
+Default {property}: Password Policy State Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY STATE EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+start\-tls\-extended\-operation\-handler
+.RS 4
+Default {property}: Start TLS Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTART TLS EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+who\-am\-i\-extended\-operation\-handler
+.RS 4
+Default {property}: Who Am I Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqWHO AM I EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Extended Operation Handler types:
+.PP
+cancel\-extended\-operation\-handler
+.RS 4
+Default {unit}: Cancel Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCANCEL EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-connection\-id\-extended\-operation\-handler
+.RS 4
+Default {unit}: Get Connection Id Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET CONNECTION ID EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-symmetric\-key\-extended\-operation\-handler
+.RS 4
+Default {unit}: Get Symmetric Key Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET SYMMETRIC KEY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-modify\-extended\-operation\-handler
+.RS 4
+Default {unit}: Password Modify Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD MODIFY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-policy\-state\-extended\-operation\-handler
+.RS 4
+Default {unit}: Password Policy State Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY STATE EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+start\-tls\-extended\-operation\-handler
+.RS 4
+Default {unit}: Start TLS Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTART TLS EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+who\-am\-i\-extended\-operation\-handler
+.RS 4
+Default {unit}: Who Am I Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqWHO AM I EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Extended Operation Handler types:
+.PP
+cancel\-extended\-operation\-handler
+.RS 4
+Default {unit}: Cancel Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCANCEL EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-connection\-id\-extended\-operation\-handler
+.RS 4
+Default {unit}: Get Connection Id Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET CONNECTION ID EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+get\-symmetric\-key\-extended\-operation\-handler
+.RS 4
+Default {unit}: Get Symmetric Key Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGET SYMMETRIC KEY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-modify\-extended\-operation\-handler
+.RS 4
+Default {unit}: Password Modify Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD MODIFY EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+password\-policy\-state\-extended\-operation\-handler
+.RS 4
+Default {unit}: Password Policy State Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY STATE EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+start\-tls\-extended\-operation\-handler
+.RS 4
+Default {unit}: Start TLS Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTART TLS EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.PP
+who\-am\-i\-extended\-operation\-handler
+.RS 4
+Default {unit}: Who Am I Extended Operation Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqWHO AM I EXTENDED OPERATION HANDLER\(rq
+for the properties of this Extended Operation Handler type\&.
+.RE
+.RE
+.SH "CANCEL EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type cancel\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Cancel Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.CancelExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "GET CONNECTION ID EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type get\-connection\-id\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Get Connection Id Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.GetConnectionIDExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "GET SYMMETRIC KEY EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type get\-symmetric\-key\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Get Symmetric Key Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.crypto\&.GetSymmetricKeyExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PASSWORD MODIFY EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type password\-modify\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper that should be used in conjunction with the password modify extended operation\&. This property is used to identify a user based on an authorization ID in the \*(Aqu:\*(Aq form\&. Changes to this property take effect immediately\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the Password Modify Extended Operation Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Password Modify Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PasswordModifyExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PASSWORD POLICY STATE EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type password\-policy\-state\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Password Policy State Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PasswordPolicyStateExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "START TLS EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type start\-tls\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Start TLS Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.StartTLSExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "WHO AM I EXTENDED OPERATION HANDLER"
+.PP
+Extended Operation Handlers of type who\-am\-i\-extended\-operation\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Who Am I Extended Operation Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.WhoAmIExtendedOperation
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ExtendedOperationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Extended Operation Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

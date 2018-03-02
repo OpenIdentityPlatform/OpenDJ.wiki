@@ -1,0 +1,1602 @@
+'\" t
+.\"     Title: dsconfig set-global-configuration-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-GLOBAL" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-global-configuration-prop \- Modifies Global Configuration properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-global\-configuration\-prop\fR\ 'u
+\fBdsconfig set\-global\-configuration\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Global Configuration properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-global\-configuration\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Global Configuration properties depend on the Global Configuration type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Global Configuration properties depend on the Global Configuration type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Global Configuration properties depend on the Global Configuration type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Global Configuration properties depend on the Global Configuration type, which depends on the null option\&.
+.RE
+.SH "GLOBAL CONFIGURATION"
+.PP
+Global Configurations of type global have the following properties:
+.PP
+add\-missing\-rdn\-attributes
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should automatically add any attribute values contained in the entry\*(Aqs RDN into that entry when processing an add request\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allow\-attribute\-name\-exceptions
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should allow underscores in attribute names and allow attribute names to begin with numeric digits (both of which are violations of the LDAP standards)\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allowed\-task
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of a Java class that may be invoked in the server\&. Any attempt to invoke a task not included in the list of allowed tasks is rejected\&.
+.RE
+.PP
+Default Value
+.RS 4
+If no values are defined, then the server does not allow any tasks to be invoked\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+bind\-with\-dn\-requires\-password
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should reject any simple bind request that contains a DN but no password\&. Although such bind requests are technically allowed by the LDAPv3 specification (and should be treated as anonymous simple authentication), they may introduce security problems in applications that do not verify that the client actually provided a password\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+check\-schema
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether schema enforcement is active\&. When schema enforcement is activated, the directory server ensures that all operations result in entries are valid according to the defined server schema\&. It is strongly recommended that this option be left enabled to prevent the inadvertent addition of invalid data into the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-password\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the password policy that is in effect for users whose entries do not specify an alternate password policy (either via a real or virtual attribute)\&. In addition, the default password policy will be used for providing default parameters for sub\-entry based password policies when not provided or supported by the sub\-entry itself\&. This property must reference a password policy and no other type of authentication policy\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Password Policy\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+disabled\-privilege
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of a privilege that should not be evaluated by the server\&. If a privilege is disabled, then it is assumed that all clients (including unauthenticated clients) have that privilege\&.
+.RE
+.PP
+Default Value
+.RS 4
+If no values are defined, then the server enforces all privileges\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+backend\-backup
+.RS 4
+Allows the user to request that the server process backup tasks\&.
+.RE
+.PP
+backend\-restore
+.RS 4
+Allows the user to request that the server process restore tasks\&.
+.RE
+.PP
+bypass\-acl
+.RS 4
+Allows the associated user to bypass access control checks performed by the server\&.
+.RE
+.PP
+bypass\-lockdown
+.RS 4
+Allows the associated user to bypass server lockdown mode\&.
+.RE
+.PP
+cancel\-request
+.RS 4
+Allows the user to cancel operations in progress on other client connections\&.
+.RE
+.PP
+changelog\-read
+.RS 4
+The privilege that provides the ability to perform read operations on the changelog
+.RE
+.PP
+config\-read
+.RS 4
+Allows the associated user to read the server configuration\&.
+.RE
+.PP
+config\-write
+.RS 4
+Allows the associated user to update the server configuration\&. The config\-read privilege is also required\&.
+.RE
+.PP
+data\-sync
+.RS 4
+Allows the user to participate in data synchronization\&.
+.RE
+.PP
+disconnect\-client
+.RS 4
+Allows the user to terminate other client connections\&.
+.RE
+.PP
+jmx\-notify
+.RS 4
+Allows the associated user to subscribe to receive JMX notifications\&.
+.RE
+.PP
+jmx\-read
+.RS 4
+Allows the associated user to perform JMX read operations\&.
+.RE
+.PP
+jmx\-write
+.RS 4
+Allows the associated user to perform JMX write operations\&.
+.RE
+.PP
+ldif\-export
+.RS 4
+Allows the user to request that the server process LDIF export tasks\&.
+.RE
+.PP
+ldif\-import
+.RS 4
+Allows the user to request that the server process LDIF import tasks\&.
+.RE
+.PP
+modify\-acl
+.RS 4
+Allows the associated user to modify the server\*(Aqs access control configuration\&.
+.RE
+.PP
+password\-reset
+.RS 4
+Allows the user to reset user passwords\&.
+.RE
+.PP
+privilege\-change
+.RS 4
+Allows the user to make changes to the set of defined root privileges, as well as to grant and revoke privileges for users\&.
+.RE
+.PP
+proxied\-auth
+.RS 4
+Allows the user to use the proxied authorization control, or to perform a bind that specifies an alternate authorization identity\&.
+.RE
+.PP
+server\-lockdown
+.RS 4
+Allows the user to place and bring the server of lockdown mode\&.
+.RE
+.PP
+server\-restart
+.RS 4
+Allows the user to request that the server perform an in\-core restart\&.
+.RE
+.PP
+server\-shutdown
+.RS 4
+Allows the user to request that the server shut down\&.
+.RE
+.PP
+subentry\-write
+.RS 4
+Allows the associated user to perform LDAP subentry write operations\&.
+.RE
+.PP
+unindexed\-search
+.RS 4
+Allows the user to request that the server process a search that cannot be optimized using server indexes\&.
+.RE
+.PP
+update\-schema
+.RS 4
+Allows the user to make changes to the server schema\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+etime\-resolution
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the resolution to use for operation elapsed processing time (etime) measurements\&.
+.RE
+.PP
+Default Value
+.RS 4
+milliseconds
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+milliseconds
+.RS 4
+Use millisecond resolution\&.
+.RE
+.PP
+nanoseconds
+.RS 4
+Use nanosecond resolution\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+idle\-time\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum length of time that a client connection may remain established since its last completed operation\&. A value of "0 seconds" indicates that no idle time limit is enforced\&.
+.RE
+.PP
+Default Value
+.RS 4
+0 seconds
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invalid\-attribute\-syntax\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how the directory server should handle operations whenever an attribute value violates the associated attribute syntax\&.
+.RE
+.PP
+Default Value
+.RS 4
+reject
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+accept
+.RS 4
+The directory server silently accepts attribute values that are invalid according to their associated syntax\&. Matching operations targeting those values may not behave as expected\&.
+.RE
+.PP
+reject
+.RS 4
+The directory server rejects attribute values that are invalid according to their associated syntax\&.
+.RE
+.PP
+warn
+.RS 4
+The directory server accepts attribute values that are invalid according to their associated syntax, but also logs a warning message to the error log\&. Matching operations targeting those values may not behave as expected\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+lookthrough\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of entries that the directory server should "look through" in the course of processing a search request\&. This includes any entry that the server must examine in the course of processing the request, regardless of whether it actually matches the search criteria\&. A value of 0 indicates that no lookthrough limit is enforced\&. Note that this is the default server\-wide limit, but it may be overridden on a per\-user basis using the ds\-rlim\-lookthrough\-limit operational attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-allowed\-client\-connections
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of client connections that may be established at any given time A value of 0 indicates that unlimited client connection is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+0
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-internal\-buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+The threshold capacity beyond which internal cached buffers used for encoding and decoding entries and protocol messages will be trimmed after use\&. Individual buffers may grow very large when encoding and decoding large entries and protocol messages and should be reduced in size when they are no longer needed\&. This setting specifies the threshold at which a buffer is determined to have grown too big and should be trimmed down after use\&.
+.RE
+.PP
+Default Value
+.RS 4
+32 KB
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 512\&.Upper value is 1000000000\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-psearches
+.RS 4
+.PP
+Description
+.RS 4
+Defines the maximum number of concurrent persistent searches that can be performed on directory server The persistent search mechanism provides an active channel through which entries that change, and information about the changes that occur, can be communicated\&. Because each persistent search operation consumes resources, limiting the number of simultaneous persistent searches keeps the performance impact minimal\&. A value of \-1 indicates that there is no limit on the persistent searches\&.
+.RE
+.PP
+Default Value
+.RS 4
+\-1
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&. A value of "\-1" or "unlimited" for no limit\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+notify\-abandoned\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should send a response to any operation that is interrupted via an abandon request\&. The LDAP specification states that abandoned operations should not receive any response, but this may cause problems with client applications that always expect to receive a response to each request\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+proxied\-authorization\-identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper to map authorization ID values (using the "u:" form) provided in the proxied authorization control to the corresponding user entry\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+reject\-unauthenticated\-requests
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should reject any request (other than bind or StartTLS requests) received from a client that has not yet been authenticated, whose last authentication attempt was unsuccessful, or whose last authentication attempt used anonymous authentication\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+return\-bind\-error\-messages
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether responses for failed bind operations should include a message string providing the reason for the authentication failure\&. Note that these messages may include information that could potentially be used by an attacker\&. If this option is disabled, then these messages appears only in the server\*(Aqs access log\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+save\-config\-on\-successful\-startup
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should save a copy of its configuration whenever the startup process completes successfully\&. This ensures that the server provides a "last known good" configuration, which can be used as a reference (or copied into the active config) if the server fails to start with the current "active" configuration\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+server\-error\-result\-code
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the numeric value of the result code when request processing fails due to an internal server error\&.
+.RE
+.PP
+Default Value
+.RS 4
+80
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+single\-structural\-objectclass\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how the directory server should handle operations an entry does not contain a structural object class or contains multiple structural classes\&.
+.RE
+.PP
+Default Value
+.RS 4
+reject
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+accept
+.RS 4
+The directory server silently accepts entries that do not contain exactly one structural object class\&. Certain schema features that depend on the entry\*(Aqs structural class may not behave as expected\&.
+.RE
+.PP
+reject
+.RS 4
+The directory server rejects entries that do not contain exactly one structural object class\&.
+.RE
+.PP
+warn
+.RS 4
+The directory server accepts entries that do not contain exactly one structural object class, but also logs a warning message to the error log\&. Certain schema features that depend on the entry\*(Aqs structural class may not behave as expected\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+size\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of entries that can be returned to the client during a single search operation\&. A value of 0 indicates that no size limit is enforced\&. Note that this is the default server\-wide limit, but it may be overridden on a per\-user basis using the ds\-rlim\-size\-limit operational attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+1000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+smtp\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address (and optional port number) for a mail server that can be used to send email messages via SMTP\&. It may be an IP address or resolvable hostname, optionally followed by a colon and a port number\&.
+.RE
+.PP
+Default Value
+.RS 4
+If no values are defined, then the server cannot send email via SMTP\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A hostname, optionally followed by a ":" followed by a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+subordinate\-base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of base DNs used for singleLevel, wholeSubtree, and subordinateSubtree searches based at the root DSE\&.
+.RE
+.PP
+Default Value
+.RS 4
+The set of all user\-defined suffixes is used\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum length of time that should be spent processing a single search operation\&. A value of 0 seconds indicates that no time limit is enforced\&. Note that this is the default server\-wide time limit, but it may be overridden on a per\-user basis using the ds\-rlim\-time\-limit operational attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+60 seconds
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-transaction\-ids
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the directory server should trust the transaction ids that may be received from requests, either through a LDAP control or through a HTTP header\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+writability\-mode
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the kinds of write operations the directory server can process\&.
+.RE
+.PP
+Default Value
+.RS 4
+enabled
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+disabled
+.RS 4
+The directory server rejects all write operations that are requested of it, regardless of their origin\&.
+.RE
+.PP
+enabled
+.RS 4
+The directory server attempts to process all write operations that are requested of it, regardless of their origin\&.
+.RE
+.PP
+internal\-only
+.RS 4
+The directory server attempts to process write operations requested as internal operations or through synchronization, but rejects any such operations requested from external clients\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

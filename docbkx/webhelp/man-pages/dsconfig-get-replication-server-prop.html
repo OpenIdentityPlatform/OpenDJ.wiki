@@ -1,0 +1,1522 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>dsconfig get-replication-server-prop -  - OpenDJ Man Pages</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.78.1" />
+      <link rel="home" href="index.html" title="OpenDJ Man Pages" />
+      <link rel="up" href="dsconfig-subcommands-ref.html" title="dsconfig Subcommands Reference" />
+      <link rel="prev" href="dsconfig-get-replication-domain-prop.html" title="dsconfig get-replication-domain-prop" />
+      <link rel="next" href="dsconfig-get-root-dn-prop.html" title="dsconfig get-root-dn-prop" />
+      <meta xmlns="" name="Section-title" content="dsconfig get-replication-server-prop" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-370504";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenDJ Man Pages<br />dsconfig Subcommands Reference
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="dsconfig-get-replication-domain-prop.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="dsconfig-subcommands-ref.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="dsconfig-get-root-dn-prop.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="refentry"><a id="dsconfig-get-replication-server-prop"></a><div xmlns="" class="titlepage"></div>
+            <div class="refnamediv">
+               <h2>Name</h2>
+               <p>dsconfig get-replication-server-prop — Shows Replication Server properties</p>
+            </div>
+            <div class="refsynopsisdiv">
+               <h2>Synopsis</h2>
+               <div class="cmdsynopsis">
+                  <p><code class="command">dsconfig get-replication-server-prop</code>   {options} 
+                  </p>
+               </div>
+            </div>
+            <div class="refsect1"><a id="dsconfig-get-replication-server-prop-description"></a><h2>Description</h2>
+               <p>
+                     Shows Replication Server properties.
+                    
+               </p>
+            </div>
+            <div class="refsect1"><a id="dsconfig-get-replication-server-prop-options"></a><h2>Options</h2>
+               <div class="variablelist">
+                  <p>
+                         The <span class="command"><strong>dsconfig get-replication-server-prop</strong></span> command takes the following options:
+                        
+                  </p>
+                  <dl class="variablelist">
+                     <dt><span class="term"><code class="option">--provider-name {name}</code></span></dt>
+                     <dd>
+                        <p>
+                                 The name of the Replication Synchronization Provider.
+                                
+                        </p>
+                        <div class="variablelist">
+                           <p>
+                                 Replication Server properties depend on the Replication Server type, which depends on the {name} you provide.
+                               
+                           </p>
+                           <p>
+                                 By default, OpenDJ directory server supports the following Replication Server types:
+                               
+                           </p>
+                           <dl class="variablelist">
+                              <dt><span class="term">replication-server</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {name}: Replication Server
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: false
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-get-replication-server-prop.html#dsconfig-get-replication-server-prop-replication-server" title="Replication Server">the section called “Replication Server”</a> for the properties of this Replication Server type.
+                                           
+                                 </p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term"><code class="option">--property {property}</code></span></dt>
+                     <dd>
+                        <p>
+                                 The name of a property to be displayed.
+                                
+                        </p>
+                        <div class="variablelist">
+                           <p>
+                                 Replication Server properties depend on the Replication Server type, which depends on the {property} you provide.
+                               
+                           </p>
+                           <p>
+                                 By default, OpenDJ directory server supports the following Replication Server types:
+                               
+                           </p>
+                           <dl class="variablelist">
+                              <dt><span class="term">replication-server</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {property}: Replication Server
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: false
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-get-replication-server-prop.html#dsconfig-get-replication-server-prop-replication-server" title="Replication Server">the section called “Replication Server”</a> for the properties of this Replication Server type.
+                                           
+                                 </p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term"><code class="option">-E | --record</code></span></dt>
+                     <dd>
+                        <p>
+                                 Modifies the display output to show one property value per line.
+                                
+                        </p>
+                        <div class="variablelist">
+                           <p>
+                                 Replication Server properties depend on the Replication Server type, which depends on the null you provide.
+                               
+                           </p>
+                           <p>
+                                 By default, OpenDJ directory server supports the following Replication Server types:
+                               
+                           </p>
+                           <dl class="variablelist">
+                              <dt><span class="term">replication-server</span></dt>
+                              <dd>
+                                 <p>
+                                             Default null: Replication Server
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: false
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-get-replication-server-prop.html#dsconfig-get-replication-server-prop-replication-server" title="Replication Server">the section called “Replication Server”</a> for the properties of this Replication Server type.
+                                           
+                                 </p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term"><code class="option">-z | --unit-size {unit}</code></span></dt>
+                     <dd>
+                        <p>
+                                 Display size data using the specified unit. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes,
+                           megabytes, gigabytes, or terabytes).
+                                
+                        </p>
+                        <div class="variablelist">
+                           <p>
+                                 Replication Server properties depend on the Replication Server type, which depends on the {unit} you provide.
+                               
+                           </p>
+                           <p>
+                                 By default, OpenDJ directory server supports the following Replication Server types:
+                               
+                           </p>
+                           <dl class="variablelist">
+                              <dt><span class="term">replication-server</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {unit}: Replication Server
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: false
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-get-replication-server-prop.html#dsconfig-get-replication-server-prop-replication-server" title="Replication Server">the section called “Replication Server”</a> for the properties of this Replication Server type.
+                                           
+                                 </p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term"><code class="option">-m | --unit-time {unit}</code></span></dt>
+                     <dd>
+                        <p>
+                                 Display time data using the specified unit. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds,
+                           minutes, hours, days, or weeks).
+                                
+                        </p>
+                        <div class="variablelist">
+                           <p>
+                                 Replication Server properties depend on the Replication Server type, which depends on the {unit} you provide.
+                               
+                           </p>
+                           <p>
+                                 By default, OpenDJ directory server supports the following Replication Server types:
+                               
+                           </p>
+                           <dl class="variablelist">
+                              <dt><span class="term">replication-server</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {unit}: Replication Server
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: false
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-get-replication-server-prop.html#dsconfig-get-replication-server-prop-replication-server" title="Replication Server">the section called “Replication Server”</a> for the properties of this Replication Server type.
+                                           
+                                 </p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                  </dl>
+               </div>
+            </div>
+            <div class="refsect1"><a id="dsconfig-get-replication-server-prop-replication-server"></a><h2>Replication Server</h2>
+               <p>
+                     Replication Servers of type replication-server have the following properties:
+                    
+               </p>
+               <div class="variablelist">
+                  <dl class="variablelist">
+                     <dt><span class="term">assured-timeout</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The timeout value when waiting for assured mode acknowledgments. Defines the number of milliseconds that the
+                                    replication server will wait for assured acknowledgments (in either Safe Data or Safe Read assured sub modes) before forgetting
+                                    them and answer to the entity that sent an update and is waiting for acknowledgment.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>1000ms</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <div xml:lang="en" class="itemizedlist">
+                                    <p>
+                                          Some property values take a time duration.
+                                          Durations are expressed as numbers followed by units.
+                                          For example <code class="literal">1 s</code> means one second,
+                                          and <code class="literal">2 w</code> means two weeks.
+                                          Some durations have minimum granularity or maximum units,
+                                          so you cannot necessary specify every duration
+                                          in milliseconds or weeks for example.
+                                          Some durations allow you to use a special value to mean unlimited.
+                                          Units are specified as follows.
+                                        
+                                    </p>
+                                    <ul class="itemizedlist" style="list-style-type: disc; ">
+                                       <li class="listitem">
+                                          <p><code class="literal">ms</code>: milliseconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">s</code>: seconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">m</code>: minutes
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">h</code>: hours
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">d</code>: days
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">w</code>: weeks
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <p>Lower limit is 1 milliseconds.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">cipher-key-length</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the key length in bits for the preferred cipher. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>128</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property take effect immediately but only affect cryptographic operations performed after the change.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">cipher-transformation</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the cipher for the directory server. The syntax is "algorithm/mode/padding". The full transformation
+                                    is required: specifying only an algorithm and allowing the cipher provider to supply the default mode and padding is not supported,
+                                    because there is no guarantee these default values are the same among different implementations. Some cipher algorithms, including
+                                    RC4 and ARCFOUR, do not have a mode or padding, and hence must be specified using NONE for the mode field and NoPadding for
+                                    the padding field. For example, RC4/NONE/NoPadding.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>AES/CBC/PKCS5Padding</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property take effect immediately but only affect cryptographic operations performed after the change.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">compute-change-number</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Whether the replication server will compute change numbers. This boolean tells the replication server to compute
+                                    change numbers for each replicated change by maintaining a change number index database. Changenumbers are computed according
+                                    to http://tools.ietf.org/html/draft-good-ldap-changelog-04. Note this functionality has an impact on CPU, disk accesses and
+                                    storage. If changenumbers are not required, it is advisable to set this value to false.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>true</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">confidentiality-enabled</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether the replication change-log should make records readable only by Directory Server. Throughput
+                                    and disk space are affected by the more expensive operations taking place. Confidentiality is achieved by encrypting records
+                                    on all domains managed by this replication server. Encrypting the records prevents unauthorized parties from accessing contents
+                                    of LDAP operations. For complete protection, consider enabling secure communications between servers. Change number indexing
+                                    is not affected by the setting.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property take effect immediately but only affect operations performed after the change.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">degraded-status-threshold</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The number of pending changes as threshold value for putting a directory server in degraded status. This value
+                                    represents a number of pending changes a replication server has in queue for sending to a directory server. Once this value
+                                    is crossed, the matching directory server goes in degraded status. When number of pending changes goes back under this value,
+                                    the directory server is put back in normal status. 0 means status analyzer is disabled and directory servers are never put
+                                    in degraded status.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>5000</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">group-id</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The group id for the replication server. This value defines the group id of the replication server. The replication
+                                    system of a LDAP server uses the group id of the replicated domain and tries to connect, if possible, to a replication with
+                                    the same group id.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>1</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 1. Upper value is 127.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">monitoring-period</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The period between sending of monitoring messages. Defines the duration that the replication server will wait
+                                    before sending new monitoring messages to its peers (replication servers and directory servers). Larger values increase the
+                                    length of time it takes for a directory server to detect and switch to a more suitable replication server, whereas smaller
+                                    values increase the amount of background network traffic.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>60s</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <div xml:lang="en" class="itemizedlist">
+                                    <p>
+                                          Some property values take a time duration.
+                                          Durations are expressed as numbers followed by units.
+                                          For example <code class="literal">1 s</code> means one second,
+                                          and <code class="literal">2 w</code> means two weeks.
+                                          Some durations have minimum granularity or maximum units,
+                                          so you cannot necessary specify every duration
+                                          in milliseconds or weeks for example.
+                                          Some durations allow you to use a special value to mean unlimited.
+                                          Units are specified as follows.
+                                        
+                                    </p>
+                                    <ul class="itemizedlist" style="list-style-type: disc; ">
+                                       <li class="listitem">
+                                          <p><code class="literal">ms</code>: milliseconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">s</code>: seconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">m</code>: minutes
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">h</code>: hours
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">d</code>: days
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">w</code>: weeks
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <p>Lower limit is 0 milliseconds.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">queue-size</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the number of changes that are kept in memory for each directory server in the Replication Domain.
+                                    
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>10000</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">replication-db-directory</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The path where the Replication Server stores all persistent information. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>changelogDb</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">replication-port</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The port on which this Replication Server waits for connections from other Replication Servers or Directory
+                                    Servers. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 1. Upper value is 65535.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">replication-purge-delay</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The time (in seconds) after which the Replication Server erases all persistent information. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>3 days</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <div xml:lang="en" class="itemizedlist">
+                                    <p>
+                                          Some property values take a time duration.
+                                          Durations are expressed as numbers followed by units.
+                                          For example <code class="literal">1 s</code> means one second,
+                                          and <code class="literal">2 w</code> means two weeks.
+                                          Some durations have minimum granularity or maximum units,
+                                          so you cannot necessary specify every duration
+                                          in milliseconds or weeks for example.
+                                          Some durations allow you to use a special value to mean unlimited.
+                                          Units are specified as follows.
+                                        
+                                    </p>
+                                    <ul class="itemizedlist" style="list-style-type: disc; ">
+                                       <li class="listitem">
+                                          <p><code class="literal">ms</code>: milliseconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">s</code>: seconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">m</code>: minutes
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">h</code>: hours
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">d</code>: days
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">w</code>: weeks
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <p>Lower limit is 0 seconds.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">replication-server</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the addresses of other Replication Servers to which this Replication Server tries to connect at startup
+                                    time. Addresses must be specified using the syntax: "hostname:port". If IPv6 addresses are used as the hostname, they must
+                                    be specified using the syntax "[IPv6Address]:port".
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A host name followed by a ":" and a port number.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">replication-server-id</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies a unique identifier for the Replication Server. Each Replication Server must have a different server
+                                    ID.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 1. Upper value is 65535.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">source-address</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  If specified, the server will bind to the address before connecting to the remote server. The address must be
+                                    one assigned to an existing network interface.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>Let the server decide.</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An IP address</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">weight</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The weight of the replication server. The weight affected to the replication server. Each replication server
+                                    of the topology has a weight. When combined together, the weights of the replication servers of a same group can be translated
+                                    to a percentage that determines the quantity of directory servers of the topology that should be connected to a replication
+                                    server. For instance imagine a topology with 3 replication servers (with the same group id) with the following weights: RS1=1,
+                                    RS2=1, RS3=2. This means that RS1 should have 25% of the directory servers connected in the topology, RS2 25%, and RS3 50%.
+                                    This may be useful if the replication servers of the topology have a different power and one wants to spread the load between
+                                    the replication servers according to their power.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>1</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 1.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">window-size</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the window size that the Replication Server uses when communicating with other Replication Servers.
+                                    This option may be deprecated and removed in future releases.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>100000</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                  </dl>
+               </div>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="rn01.html" tabindex="1">Directory Server Tools</a></span><ul>
+                              <li><span class="file"><a href="backup-1.html" tabindex="1">backup</a></span></li>
+                              <li><span class="file"><a href="backendstat-1.html" tabindex="1">backendstat</a></span></li>
+                              <li><span class="file"><a href="base64-1.html" tabindex="1">base64</a></span></li>
+                              <li><span class="file"><a href="control-panel-1.html" tabindex="1">control-panel</a></span></li>
+                              <li><span class="file"><a href="create-rc-script-1.html" tabindex="1">create-rc-script</a></span></li>
+                              <li><span class="file"><a href="dsconfig-1.html" tabindex="1">dsconfig</a></span></li>
+                              <li><span class="file"><a href="dsreplication-1.html" tabindex="1">dsreplication</a></span></li>
+                              <li><span class="file"><a href="encode-password-1.html" tabindex="1">encode-password</a></span></li>
+                              <li><span class="file"><a href="export-ldif-1.html" tabindex="1">export-ldif</a></span></li>
+                              <li><span class="file"><a href="import-ldif-1.html" tabindex="1">import-ldif</a></span></li>
+                              <li><span class="file"><a href="ldapcompare-1.html" tabindex="1">ldapcompare</a></span></li>
+                              <li><span class="file"><a href="ldapdelete-1.html" tabindex="1">ldapdelete</a></span></li>
+                              <li><span class="file"><a href="ldapmodify-1.html" tabindex="1">ldapmodify</a></span></li>
+                              <li><span class="file"><a href="ldappasswordmodify-1.html" tabindex="1">ldappasswordmodify</a></span></li>
+                              <li><span class="file"><a href="ldapsearch-1.html" tabindex="1">ldapsearch</a></span></li>
+                              <li><span class="file"><a href="ldifdiff-1.html" tabindex="1">ldifdiff</a></span></li>
+                              <li><span class="file"><a href="ldifmodify-1.html" tabindex="1">ldifmodify</a></span></li>
+                              <li><span class="file"><a href="ldifsearch-1.html" tabindex="1">ldifsearch</a></span></li>
+                              <li><span class="file"><a href="list-backends-1.html" tabindex="1">list-backends</a></span></li>
+                              <li><span class="file"><a href="makeldif-1.html" tabindex="1">makeldif</a></span></li>
+                              <li><span class="file"><a href="makeldif-template-5.html" tabindex="1">makeldif.template</a></span></li>
+                              <li><span class="file"><a href="manage-account-1.html" tabindex="1">manage-account</a></span></li>
+                              <li><span class="file"><a href="manage-tasks-1.html" tabindex="1">manage-tasks</a></span></li>
+                              <li><span class="file"><a href="rebuild-index-1.html" tabindex="1">rebuild-index</a></span></li>
+                              <li><span class="file"><a href="restore-1.html" tabindex="1">restore</a></span></li>
+                              <li><span class="file"><a href="setup-1.html" tabindex="1">setup</a></span></li>
+                              <li><span class="file"><a href="start-ds-1.html" tabindex="1">start-ds</a></span></li>
+                              <li><span class="file"><a href="status-1.html" tabindex="1">status</a></span></li>
+                              <li><span class="file"><a href="stop-ds-1.html" tabindex="1">stop-ds</a></span></li>
+                              <li><span class="file"><a href="uninstall-1.html" tabindex="1">uninstall</a></span></li>
+                              <li><span class="file"><a href="upgrade-1.html" tabindex="1">upgrade</a></span></li>
+                              <li><span class="file"><a href="verify-index-1.html" tabindex="1">verify-index</a></span></li>
+                              <li><span class="file"><a href="windows-service.html" tabindex="1">windows-service</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="dsconfig-subcommands-ref.html" tabindex="1">dsconfig Subcommands Reference</a></span><ul>
+                              <li><span class="file"><a href="dsconfig-create-access-log-filtering-criteria.html" tabindex="1">dsconfig create-access-log-filtering-criteria</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-account-status-notification-handler.html" tabindex="1">dsconfig create-account-status-notification-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-alert-handler.html" tabindex="1">dsconfig create-alert-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-backend.html" tabindex="1">dsconfig create-backend</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-backend-index.html" tabindex="1">dsconfig create-backend-index</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-backend-vlv-index.html" tabindex="1">dsconfig create-backend-vlv-index</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-certificate-mapper.html" tabindex="1">dsconfig create-certificate-mapper</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-connection-handler.html" tabindex="1">dsconfig create-connection-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-debug-target.html" tabindex="1">dsconfig create-debug-target</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-entry-cache.html" tabindex="1">dsconfig create-entry-cache</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-extended-operation-handler.html" tabindex="1">dsconfig create-extended-operation-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-group-implementation.html" tabindex="1">dsconfig create-group-implementation</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-http-authorization-mechanism.html" tabindex="1">dsconfig create-http-authorization-mechanism</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-http-endpoint.html" tabindex="1">dsconfig create-http-endpoint</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-identity-mapper.html" tabindex="1">dsconfig create-identity-mapper</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-key-manager-provider.html" tabindex="1">dsconfig create-key-manager-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-log-publisher.html" tabindex="1">dsconfig create-log-publisher</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-log-retention-policy.html" tabindex="1">dsconfig create-log-retention-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-log-rotation-policy.html" tabindex="1">dsconfig create-log-rotation-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-monitor-provider.html" tabindex="1">dsconfig create-monitor-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-password-generator.html" tabindex="1">dsconfig create-password-generator</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-password-policy.html" tabindex="1">dsconfig create-password-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-password-storage-scheme.html" tabindex="1">dsconfig create-password-storage-scheme</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-password-validator.html" tabindex="1">dsconfig create-password-validator</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-plugin.html" tabindex="1">dsconfig create-plugin</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-replication-domain.html" tabindex="1">dsconfig create-replication-domain</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-replication-server.html" tabindex="1">dsconfig create-replication-server</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-sasl-mechanism-handler.html" tabindex="1">dsconfig create-sasl-mechanism-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-schema-provider.html" tabindex="1">dsconfig create-schema-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-service-discovery-mechanism.html" tabindex="1">dsconfig create-service-discovery-mechanism</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-synchronization-provider.html" tabindex="1">dsconfig create-synchronization-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-trust-manager-provider.html" tabindex="1">dsconfig create-trust-manager-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-create-virtual-attribute.html" tabindex="1">dsconfig create-virtual-attribute</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-access-log-filtering-criteria.html" tabindex="1">dsconfig delete-access-log-filtering-criteria</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-account-status-notification-handler.html" tabindex="1">dsconfig delete-account-status-notification-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-alert-handler.html" tabindex="1">dsconfig delete-alert-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-backend.html" tabindex="1">dsconfig delete-backend</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-backend-index.html" tabindex="1">dsconfig delete-backend-index</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-backend-vlv-index.html" tabindex="1">dsconfig delete-backend-vlv-index</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-certificate-mapper.html" tabindex="1">dsconfig delete-certificate-mapper</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-connection-handler.html" tabindex="1">dsconfig delete-connection-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-debug-target.html" tabindex="1">dsconfig delete-debug-target</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-entry-cache.html" tabindex="1">dsconfig delete-entry-cache</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-extended-operation-handler.html" tabindex="1">dsconfig delete-extended-operation-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-group-implementation.html" tabindex="1">dsconfig delete-group-implementation</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-http-authorization-mechanism.html" tabindex="1">dsconfig delete-http-authorization-mechanism</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-http-endpoint.html" tabindex="1">dsconfig delete-http-endpoint</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-identity-mapper.html" tabindex="1">dsconfig delete-identity-mapper</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-key-manager-provider.html" tabindex="1">dsconfig delete-key-manager-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-log-publisher.html" tabindex="1">dsconfig delete-log-publisher</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-log-retention-policy.html" tabindex="1">dsconfig delete-log-retention-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-log-rotation-policy.html" tabindex="1">dsconfig delete-log-rotation-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-monitor-provider.html" tabindex="1">dsconfig delete-monitor-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-password-generator.html" tabindex="1">dsconfig delete-password-generator</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-password-policy.html" tabindex="1">dsconfig delete-password-policy</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-password-storage-scheme.html" tabindex="1">dsconfig delete-password-storage-scheme</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-password-validator.html" tabindex="1">dsconfig delete-password-validator</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-plugin.html" tabindex="1">dsconfig delete-plugin</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-replication-domain.html" tabindex="1">dsconfig delete-replication-domain</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-replication-server.html" tabindex="1">dsconfig delete-replication-server</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-sasl-mechanism-handler.html" tabindex="1">dsconfig delete-sasl-mechanism-handler</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-schema-provider.html" tabindex="1">dsconfig delete-schema-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-service-discovery-mechanism.html" tabindex="1">dsconfig delete-service-discovery-mechanism</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-synchronization-provider.html" tabindex="1">dsconfig delete-synchronization-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-trust-manager-provider.html" tabindex="1">dsconfig delete-trust-manager-provider</a></span></li>
+                              <li><span class="file"><a href="dsconfig-delete-virtual-attribute.html" tabindex="1">dsconfig delete-virtual-attribute</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-access-control-handler-prop.html" tabindex="1">dsconfig get-access-control-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-access-log-filtering-criteria-prop.html" tabindex="1">dsconfig get-access-log-filtering-criteria-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-account-status-notification-handler-prop.html" tabindex="1">dsconfig get-account-status-notification-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-administration-connector-prop.html" tabindex="1">dsconfig get-administration-connector-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-alert-handler-prop.html" tabindex="1">dsconfig get-alert-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-backend-index-prop.html" tabindex="1">dsconfig get-backend-index-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-backend-prop.html" tabindex="1">dsconfig get-backend-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-backend-vlv-index-prop.html" tabindex="1">dsconfig get-backend-vlv-index-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-certificate-mapper-prop.html" tabindex="1">dsconfig get-certificate-mapper-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-connection-handler-prop.html" tabindex="1">dsconfig get-connection-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-crypto-manager-prop.html" tabindex="1">dsconfig get-crypto-manager-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-debug-target-prop.html" tabindex="1">dsconfig get-debug-target-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-entry-cache-prop.html" tabindex="1">dsconfig get-entry-cache-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-extended-operation-handler-prop.html" tabindex="1">dsconfig get-extended-operation-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-external-changelog-domain-prop.html" tabindex="1">dsconfig get-external-changelog-domain-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-global-configuration-prop.html" tabindex="1">dsconfig get-global-configuration-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-group-implementation-prop.html" tabindex="1">dsconfig get-group-implementation-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-http-authorization-mechanism-prop.html" tabindex="1">dsconfig get-http-authorization-mechanism-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-http-endpoint-prop.html" tabindex="1">dsconfig get-http-endpoint-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-identity-mapper-prop.html" tabindex="1">dsconfig get-identity-mapper-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-key-manager-provider-prop.html" tabindex="1">dsconfig get-key-manager-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-log-publisher-prop.html" tabindex="1">dsconfig get-log-publisher-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-log-retention-policy-prop.html" tabindex="1">dsconfig get-log-retention-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-log-rotation-policy-prop.html" tabindex="1">dsconfig get-log-rotation-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-monitor-provider-prop.html" tabindex="1">dsconfig get-monitor-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-password-generator-prop.html" tabindex="1">dsconfig get-password-generator-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-password-policy-prop.html" tabindex="1">dsconfig get-password-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-password-storage-scheme-prop.html" tabindex="1">dsconfig get-password-storage-scheme-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-password-validator-prop.html" tabindex="1">dsconfig get-password-validator-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-plugin-prop.html" tabindex="1">dsconfig get-plugin-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-plugin-root-prop.html" tabindex="1">dsconfig get-plugin-root-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-replication-domain-prop.html" tabindex="1">dsconfig get-replication-domain-prop</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="dsconfig-get-replication-server-prop.html" tabindex="1">dsconfig get-replication-server-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-root-dn-prop.html" tabindex="1">dsconfig get-root-dn-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-root-dse-backend-prop.html" tabindex="1">dsconfig get-root-dse-backend-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-sasl-mechanism-handler-prop.html" tabindex="1">dsconfig get-sasl-mechanism-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-schema-provider-prop.html" tabindex="1">dsconfig get-schema-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-service-discovery-mechanism-prop.html" tabindex="1">dsconfig get-service-discovery-mechanism-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-synchronization-provider-prop.html" tabindex="1">dsconfig get-synchronization-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-trust-manager-provider-prop.html" tabindex="1">dsconfig get-trust-manager-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-virtual-attribute-prop.html" tabindex="1">dsconfig get-virtual-attribute-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-get-work-queue-prop.html" tabindex="1">dsconfig get-work-queue-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-access-log-filtering-criteria.html" tabindex="1">dsconfig list-access-log-filtering-criteria</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-account-status-notification-handlers.html" tabindex="1">dsconfig list-account-status-notification-handlers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-alert-handlers.html" tabindex="1">dsconfig list-alert-handlers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-backend-indexes.html" tabindex="1">dsconfig list-backend-indexes</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-backend-vlv-indexes.html" tabindex="1">dsconfig list-backend-vlv-indexes</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-backends.html" tabindex="1">dsconfig list-backends</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-certificate-mappers.html" tabindex="1">dsconfig list-certificate-mappers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-connection-handlers.html" tabindex="1">dsconfig list-connection-handlers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-debug-targets.html" tabindex="1">dsconfig list-debug-targets</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-entry-caches.html" tabindex="1">dsconfig list-entry-caches</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-extended-operation-handlers.html" tabindex="1">dsconfig list-extended-operation-handlers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-group-implementations.html" tabindex="1">dsconfig list-group-implementations</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-http-authorization-mechanisms.html" tabindex="1">dsconfig list-http-authorization-mechanisms</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-http-endpoints.html" tabindex="1">dsconfig list-http-endpoints</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-identity-mappers.html" tabindex="1">dsconfig list-identity-mappers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-key-manager-providers.html" tabindex="1">dsconfig list-key-manager-providers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-log-publishers.html" tabindex="1">dsconfig list-log-publishers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-log-retention-policies.html" tabindex="1">dsconfig list-log-retention-policies</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-log-rotation-policies.html" tabindex="1">dsconfig list-log-rotation-policies</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-monitor-providers.html" tabindex="1">dsconfig list-monitor-providers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-password-generators.html" tabindex="1">dsconfig list-password-generators</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-password-policies.html" tabindex="1">dsconfig list-password-policies</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-password-storage-schemes.html" tabindex="1">dsconfig list-password-storage-schemes</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-password-validators.html" tabindex="1">dsconfig list-password-validators</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-plugins.html" tabindex="1">dsconfig list-plugins</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-properties.html" tabindex="1">dsconfig list-properties</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-replication-domains.html" tabindex="1">dsconfig list-replication-domains</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-replication-server.html" tabindex="1">dsconfig list-replication-server</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-sasl-mechanism-handlers.html" tabindex="1">dsconfig list-sasl-mechanism-handlers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-schema-providers.html" tabindex="1">dsconfig list-schema-providers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-service-discovery-mechanisms.html" tabindex="1">dsconfig list-service-discovery-mechanisms</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-synchronization-providers.html" tabindex="1">dsconfig list-synchronization-providers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-trust-manager-providers.html" tabindex="1">dsconfig list-trust-manager-providers</a></span></li>
+                              <li><span class="file"><a href="dsconfig-list-virtual-attributes.html" tabindex="1">dsconfig list-virtual-attributes</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-access-control-handler-prop.html" tabindex="1">dsconfig set-access-control-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-access-log-filtering-criteria-prop.html" tabindex="1">dsconfig set-access-log-filtering-criteria-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-account-status-notification-handler-prop.html" tabindex="1">dsconfig set-account-status-notification-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-administration-connector-prop.html" tabindex="1">dsconfig set-administration-connector-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-alert-handler-prop.html" tabindex="1">dsconfig set-alert-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-backend-index-prop.html" tabindex="1">dsconfig set-backend-index-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-backend-prop.html" tabindex="1">dsconfig set-backend-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-backend-vlv-index-prop.html" tabindex="1">dsconfig set-backend-vlv-index-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-certificate-mapper-prop.html" tabindex="1">dsconfig set-certificate-mapper-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-connection-handler-prop.html" tabindex="1">dsconfig set-connection-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-crypto-manager-prop.html" tabindex="1">dsconfig set-crypto-manager-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-debug-target-prop.html" tabindex="1">dsconfig set-debug-target-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-entry-cache-prop.html" tabindex="1">dsconfig set-entry-cache-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-extended-operation-handler-prop.html" tabindex="1">dsconfig set-extended-operation-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-external-changelog-domain-prop.html" tabindex="1">dsconfig set-external-changelog-domain-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-global-configuration-prop.html" tabindex="1">dsconfig set-global-configuration-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-group-implementation-prop.html" tabindex="1">dsconfig set-group-implementation-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-http-authorization-mechanism-prop.html" tabindex="1">dsconfig set-http-authorization-mechanism-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-http-endpoint-prop.html" tabindex="1">dsconfig set-http-endpoint-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-identity-mapper-prop.html" tabindex="1">dsconfig set-identity-mapper-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-key-manager-provider-prop.html" tabindex="1">dsconfig set-key-manager-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-log-publisher-prop.html" tabindex="1">dsconfig set-log-publisher-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-log-retention-policy-prop.html" tabindex="1">dsconfig set-log-retention-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-log-rotation-policy-prop.html" tabindex="1">dsconfig set-log-rotation-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-monitor-provider-prop.html" tabindex="1">dsconfig set-monitor-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-password-generator-prop.html" tabindex="1">dsconfig set-password-generator-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-password-policy-prop.html" tabindex="1">dsconfig set-password-policy-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-password-storage-scheme-prop.html" tabindex="1">dsconfig set-password-storage-scheme-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-password-validator-prop.html" tabindex="1">dsconfig set-password-validator-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-plugin-prop.html" tabindex="1">dsconfig set-plugin-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-plugin-root-prop.html" tabindex="1">dsconfig set-plugin-root-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-replication-domain-prop.html" tabindex="1">dsconfig set-replication-domain-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-replication-server-prop.html" tabindex="1">dsconfig set-replication-server-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-root-dn-prop.html" tabindex="1">dsconfig set-root-dn-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-root-dse-backend-prop.html" tabindex="1">dsconfig set-root-dse-backend-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-sasl-mechanism-handler-prop.html" tabindex="1">dsconfig set-sasl-mechanism-handler-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-schema-provider-prop.html" tabindex="1">dsconfig set-schema-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-service-discovery-mechanism-prop.html" tabindex="1">dsconfig set-service-discovery-mechanism-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-synchronization-provider-prop.html" tabindex="1">dsconfig set-synchronization-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-trust-manager-provider-prop.html" tabindex="1">dsconfig set-trust-manager-provider-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-virtual-attribute-prop.html" tabindex="1">dsconfig set-virtual-attribute-prop</a></span></li>
+                              <li><span class="file"><a href="dsconfig-set-work-queue-prop.html" tabindex="1">dsconfig set-work-queue-prop</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="rn03.html" tabindex="1">OpenSolaris Support Reference</a></span><ul>
+                              <li><span class="file"><a href="configure-1.html" tabindex="1">configure</a></span></li>
+                              <li><span class="file"><a href="opendj-5.html" tabindex="1">opendj</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

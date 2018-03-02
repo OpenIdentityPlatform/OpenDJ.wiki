@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig delete-synchronization-provider</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-delete-synchronization-provider"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig delete-synchronization-provider — Deletes Synchronization Providers</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig delete-synchronization-provider</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-delete-synchronization-provider-description"/><h2>Description</h2><p>
+   Deletes Synchronization Providers.
+  </p></div><div class="refsect1"><a id="dsconfig-delete-synchronization-provider-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig delete-synchronization-provider</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--provider-name {name}</code></span></dt><dd><p>
+      The name of the Synchronization Provider.
+     </p><div class="variablelist"><p>
+   Synchronization Provider properties depend on the Synchronization Provider type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Synchronization Provider types:
+ </p><dl class="variablelist"><dt><span class="term">replication-synchronization-provider</span></dt><dd><p>
+         Default {name}: Replication Synchronization Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re97.html#dsconfig-delete-synchronization-provider-replication-synchronization-provider" title="Replication Synchronization Provider">the section called “Replication Synchronization Provider”</a> for the properties of this Synchronization Provider type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-f | --force</code></span></dt><dd><p>
+      Ignore non-existent Synchronization Providers.
+     </p><div class="variablelist"><p>
+   Synchronization Provider properties depend on the Synchronization Provider type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Synchronization Provider types:
+ </p><dl class="variablelist"><dt><span class="term">replication-synchronization-provider</span></dt><dd><p>
+         Default null: Replication Synchronization Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re97.html#dsconfig-delete-synchronization-provider-replication-synchronization-provider" title="Replication Synchronization Provider">the section called “Replication Synchronization Provider”</a> for the properties of this Synchronization Provider type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-synchronization-provider-replication-synchronization-provider"/><h2>Replication Synchronization Provider</h2><p>
+   Synchronization Providers of type replication-synchronization-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">connection-timeout</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the timeout used when connecting to peers and when performing SSL negotiation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>5 seconds</p></dd><dt><span class="term">Allowed Values</span></dt><dd><div xml:lang="en" class="itemizedlist"><p>
+   Some property values take a time duration.
+   Durations are expressed as numbers followed by units.
+   For example <code class="literal">1 s</code> means one second,
+   and <code class="literal">2 w</code> means two weeks.
+   Some durations have minimum granularity or maximum units,
+   so you cannot necessary specify every duration
+   in milliseconds or weeks for example.
+   Some durations allow you to use a special value to mean unlimited.
+   Units are specified as follows.
+ </p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">ms</code>: milliseconds</p></li><li class="listitem"><p><code class="literal">s</code>: seconds</p></li><li class="listitem"><p><code class="literal">m</code>: minutes</p></li><li class="listitem"><p><code class="literal">h</code>: hours</p></li><li class="listitem"><p><code class="literal">d</code>: days</p></li><li class="listitem"><p><code class="literal">w</code>: weeks</p></li></ul></div><p>Lower limit is 0 milliseconds.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Synchronization Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Replication Synchronization Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.replication.plugin.MultimasterReplication</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.SynchronizationProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">num-update-replay-threads</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the number of update replay threads. This value is the number of threads created for replaying every updates received for all the replication domains.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>Let the server decide.</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 1. Upper value is 65535.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

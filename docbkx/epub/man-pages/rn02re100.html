@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig get-access-control-handler-prop</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-get-access-control-handler-prop"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig get-access-control-handler-prop — Shows Access Control Handler properties</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig get-access-control-handler-prop</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-get-access-control-handler-prop-description"/><h2>Description</h2><p>
+   Shows Access Control Handler properties.
+  </p></div><div class="refsect1"><a id="dsconfig-get-access-control-handler-prop-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig get-access-control-handler-prop</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--property {property}</code></span></dt><dd><p>
+      The name of a property to be displayed.
+     </p><div class="variablelist"><p>
+   Access Control Handler properties depend on the Access Control Handler type, which depends on the {property} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Access Control Handler types:
+ </p><dl class="variablelist"><dt><span class="term">dsee-compat-access-control-handler</span></dt><dd><p>
+         Default {property}: Dsee Compat Access Control Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re100.html#dsconfig-get-access-control-handler-prop-dsee-compat-access-control-handler" title="Dsee Compat Access Control Handler">the section called “Dsee Compat Access Control Handler”</a> for the properties of this Access Control Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-E | --record</code></span></dt><dd><p>
+      Modifies the display output to show one property value per line.
+     </p><div class="variablelist"><p>
+   Access Control Handler properties depend on the Access Control Handler type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Access Control Handler types:
+ </p><dl class="variablelist"><dt><span class="term">dsee-compat-access-control-handler</span></dt><dd><p>
+         Default null: Dsee Compat Access Control Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re100.html#dsconfig-get-access-control-handler-prop-dsee-compat-access-control-handler" title="Dsee Compat Access Control Handler">the section called “Dsee Compat Access Control Handler”</a> for the properties of this Access Control Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-z | --unit-size {unit}</code></span></dt><dd><p>
+      Display size data using the specified unit. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes).
+     </p><div class="variablelist"><p>
+   Access Control Handler properties depend on the Access Control Handler type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Access Control Handler types:
+ </p><dl class="variablelist"><dt><span class="term">dsee-compat-access-control-handler</span></dt><dd><p>
+         Default {unit}: Dsee Compat Access Control Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re100.html#dsconfig-get-access-control-handler-prop-dsee-compat-access-control-handler" title="Dsee Compat Access Control Handler">the section called “Dsee Compat Access Control Handler”</a> for the properties of this Access Control Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-m | --unit-time {unit}</code></span></dt><dd><p>
+      Display time data using the specified unit. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks).
+     </p><div class="variablelist"><p>
+   Access Control Handler properties depend on the Access Control Handler type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Access Control Handler types:
+ </p><dl class="variablelist"><dt><span class="term">dsee-compat-access-control-handler</span></dt><dd><p>
+         Default {unit}: Dsee Compat Access Control Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re100.html#dsconfig-get-access-control-handler-prop-dsee-compat-access-control-handler" title="Dsee Compat Access Control Handler">the section called “Dsee Compat Access Control Handler”</a> for the properties of this Access Control Handler type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-get-access-control-handler-prop-dsee-compat-access-control-handler"/><h2>Dsee Compat Access Control Handler</h2><p>
+   Access Control Handlers of type dsee-compat-access-control-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Access Control Handler is enabled. If set to FALSE, then no access control is enforced, and any client (including unauthenticated or anonymous clients) could be allowed to perform any operation if not subject to other restrictions, such as those enforced by the privilege subsystem. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">global-aci</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Defines global access control rules. Global access control rules apply to all entries anywhere in the data managed by the OpenDJ directory server. The global access control rules may be overridden by more specific access control rules placed in the data.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>No global access control rules are defined, which means that no access is allowed for any data in the server unless specifically granted by access control rules in the data.</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p><span class="olink">????</span></p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Dsee Compat Access Control Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.authorization.dseecompat.AciHandler</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.AccessControlHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Access Control Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

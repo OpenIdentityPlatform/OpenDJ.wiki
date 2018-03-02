@@ -1,0 +1,337 @@
+'\" t
+.\"     Title: dsconfig create-backend-vlv-index
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-BAC" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-backend-vlv-index \- Creates Backend VLV Indexes
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-backend\-vlv\-index\fR\ 'u
+\fBdsconfig create\-backend\-vlv\-index\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Backend VLV Indexes\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-backend\-vlv\-index\fR
+command takes the following options:
+.PP
+\fB\-\-backend\-name {name}\fR
+.RS 4
+The name of the Pluggable Backend\&.
+Backend VLV Index properties depend on the Backend VLV Index type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Backend VLV Index types:
+.PP
+backend\-vlv\-index
+.RS 4
+Default {name}: Backend VLV Index
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqBACKEND VLV INDEX\(rq
+for the properties of this Backend VLV Index type\&.
+.RE
+.RE
+.PP
+\fB\-\-index\-name {STRING}\fR
+.RS 4
+The name of the new Backend VLV Index which will also be used as the value of the "name" property: Specifies a unique name for this VLV index\&.
+Backend VLV Index properties depend on the Backend VLV Index type, which depends on the {STRING} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Backend VLV Index types:
+.PP
+backend\-vlv\-index
+.RS 4
+Default {STRING}: Backend VLV Index
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqBACKEND VLV INDEX\(rq
+for the properties of this Backend VLV Index type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Backend VLV Index properties depend on the Backend VLV Index type, which depends on the
+\fB\-\-index\-name {STRING}\fR
+option\&.
+.RE
+.SH "BACKEND VLV INDEX"
+.PP
+Backend VLV Indexes of type backend\-vlv\-index have the following properties:
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DN used in the search query that is being indexed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt after modifying this property\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP filter used in the query that is being indexed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid LDAP search filter\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt after modifying this property\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+name
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a unique name for this VLV index\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+The VLV index name cannot be altered after the index is created\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope of the query that is being indexed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt after modifying this property\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+sort\-order
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the attributes that are used to sort the entries for the query being indexed\&. Multiple attributes can be used to determine the sort order by listing the attribute names from highest to lowest precedence\&. Optionally, + or \- can be prefixed to the attribute name to sort the attribute in ascending order or descending order respectively\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Valid attribute types defined in the schema, separated by a space and optionally prefixed by + or \-\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt after modifying this property\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

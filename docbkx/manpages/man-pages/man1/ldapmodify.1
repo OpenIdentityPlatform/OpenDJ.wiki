@@ -1,0 +1,471 @@
+'\" t
+.\"     Title: ldapmodify
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "LDAPMODIFY" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+ldapmodify \- perform LDAP modify, add, delete, mod DN operations
+.SH "SYNOPSIS"
+.HP \w'\fBldapmodify\fR\ 'u
+\fBldapmodify\fR [changes_files\ \&.\&.\&.]
+.SH "DESCRIPTION"
+.PP
+This utility can be used to perform LDAP modify, add, delete, and modify DN operations in the Directory Server\&. When not using file(s) to specify modifications, end your input with EOF (Ctrl+D on UNIX, Ctrl+Z on Windows)\&.
+.SH "OPTIONS"
+.PP
+The
+\fBldapmodify\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-\-assertionFilter {filter}\fR
+.RS 4
+Use the LDAP assertion control with the provided filter\&.
+.RE
+.PP
+\fB\-c | \-\-continueOnError\fR
+.RS 4
+Continue processing even if there are errors\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-connectTimeout {timeout}\fR
+.RS 4
+Maximum length of time (in milliseconds) that can be taken to establish a connection\&. Use \*(Aq0\*(Aq to specify no time out\&.
+.sp
+Default: 30000
+.RE
+.PP
+\fB\-J | \-\-control {controloid[:criticality[:value|::b64value|:<filePath]]}\fR
+.RS 4
+Use a request control with the provided information\&.
+For some
+\fIcontroloid\fR
+values, you can replace object identifiers with user\-friendly strings\&. The strings are listed here in lower case, but the case is not important\&. You can use camelCase if you prefer, for example\&.
+.PP
+accountusable, accountusability
+.RS 4
+Account Usability Control, Object Identifier: 1\&.3\&.6\&.1\&.4\&.1\&.42\&.2\&.27\&.9\&.5\&.8
+.RE
+.PP
+authzid, authorizationidentity
+.RS 4
+Authorization Identity Request Control, Object Identifier: 2\&.16\&.840\&.1\&.113730\&.3\&.4\&.16
+.RE
+.PP
+effectiverights, geteffectiverights
+.RS 4
+Get Effective Rights Request Control, Object Identifier: 1\&.3\&.6\&.1\&.4\&.1\&.42\&.2\&.27\&.9\&.5\&.2
+.RE
+.PP
+managedsait
+.RS 4
+Manage DSAIT Request Control, Object Identifier: 2\&.16\&.840\&.1\&.113730\&.3\&.4\&.2
+.RE
+.PP
+noop, no\-op
+.RS 4
+No\-Op Control, Object Identifier: 1\&.3\&.6\&.1\&.4\&.1\&.4203\&.1\&.10\&.2
+.RE
+.PP
+pwpolicy, passwordpolicy
+.RS 4
+Password Policy Control, Object Identifier: 1\&.3\&.6\&.1\&.4\&.1\&.42\&.2\&.27\&.8\&.5\&.1
+.RE
+.PP
+realattrsonly, realattributesonly
+.RS 4
+Real Attributes Only Request Control, Object Identifier: 2\&.16\&.840\&.1\&.113730\&.3\&.4\&.17
+.RE
+.PP
+subtreedelete, treedelete
+.RS 4
+Subtree Delete Request Control, Object Identifier: 1\&.2\&.840\&.113556\&.1\&.4\&.805
+.RE
+.PP
+virtualattrsonly, virtualattributesonly
+.RS 4
+Virtual Attributes Only Request Control, Object Identifier: 2\&.16\&.840\&.1\&.113730\&.3\&.4\&.19
+.RE
+.RE
+.PP
+\fB\-n | \-\-dry\-run\fR
+.RS 4
+Show what would be done but do not perform any operation\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-postReadAttributes {attrList}\fR
+.RS 4
+Use the LDAP ReadEntry post\-read control\&.
+.RE
+.PP
+\fB\-\-preReadAttributes {attrList}\fR
+.RS 4
+Use the LDAP ReadEntry pre\-read control\&.
+.RE
+.PP
+\fB\-Y | \-\-proxyAs {authzID}\fR
+.RS 4
+Use the proxied authorization control with the given authorization ID\&.
+.RE
+.PP
+LDAP connection options:
+.PP
+\fB\-D | \-\-bindDN {bindDN}\fR
+.RS 4
+DN to use to bind to the server\&.
+.sp
+Default:
+.RE
+.PP
+\fB\-E | \-\-reportAuthzID\fR
+.RS 4
+Use the authorization identity control\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-h | \-\-hostname {host}\fR
+.RS 4
+The fully\-qualified directory server host name that will be used when generating self\-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication\&.
+.sp
+Default: localhost\&.localdomain
+.RE
+.PP
+\fB\-j | \-\-bindPasswordFile {bindPasswordFile}\fR
+.RS 4
+Bind password file\&.
+.RE
+.PP
+\fB\-K | \-\-keyStorePath {keyStorePath}\fR
+.RS 4
+Certificate key store path\&.
+.RE
+.PP
+\fB\-N | \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-o | \-\-saslOption {name=value}\fR
+.RS 4
+SASL bind options\&.
+.RE
+.PP
+\fB\-p | \-\-port {port}\fR
+.RS 4
+Directory server port number\&.
+.sp
+Default: 389
+.RE
+.PP
+\fB\-P | \-\-trustStorePath {trustStorePath}\fR
+.RS 4
+Certificate trust store path\&.
+.RE
+.PP
+\fB\-q | \-\-useStartTLS\fR
+.RS 4
+Use StartTLS to secure communication with the server\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-T | \-\-trustStorePassword {trustStorePassword}\fR
+.RS 4
+Certificate trust store PIN\&.
+.RE
+.PP
+\fB\-u | \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-U | \-\-trustStorePasswordFile {path}\fR
+.RS 4
+Certificate trust store PIN file\&.
+.RE
+.PP
+\fB\-\-usePasswordPolicyControl\fR
+.RS 4
+Use the password policy request control\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-w | \-\-bindPassword {bindPassword}\fR
+.RS 4
+Password to use to bind to the server\&. Use \-w \- to ensure that the command prompts for the password, rather than entering the password as a command argument\&.
+.RE
+.PP
+\fB\-W | \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-X | \-\-trustAll\fR
+.RS 4
+Trust all server SSL certificates\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-Z | \-\-useSSL\fR
+.RS 4
+Use SSL for secure communication with the server\&.
+.sp
+Default: false
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments\&.
+.RE
+.PP
+\fB\-v | \-\-verbose\fR
+.RS 4
+Use verbose mode\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+\fIldap\-error\fR
+.RS 4
+An LDAP error occurred while processing the operation\&.
+.sp
+LDAP result codes are described in
+\m[blue]\fBRFC 4511\fR\m[]\&. Also see the additional information for details\&.
+.RE
+.PP
+89
+.RS 4
+An error occurred while parsing the command\-line arguments\&.
+.RE
+.SH "FILES"
+.PP
+You can use
+~/\&.opendj/tools\&.properties
+to set the defaults for bind DN, host name, and port number as in the following example\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+hostname=directory\&.example\&.com
+port=1389
+bindDN=uid=kvaughan,ou=People,dc=example,dc=com
+
+ldapcompare\&.port=1389
+ldapdelete\&.port=1389
+ldapmodify\&.port=1389
+ldappasswordmodify\&.port=1389
+ldapsearch\&.port=1389
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "EXAMPLES"
+.PP
+The following example demonstrates use of the command to add an entry to the directory:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBcat newuser\&.ldif\fR
+dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+facsimileTelephoneNumber: +1 408 555 1213
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+givenName: New
+cn: New User
+cn: Real Name
+telephoneNumber: +1 408 555 1212
+sn: Jensen
+roomNumber: 1234
+homeDirectory: /home/newuser
+uidNumber: 10389
+mail: newuser@example\&.com
+l: South Pole
+ou: Product Development
+ou: People
+gidNumber: 10636
+
+$ \fBldapmodify \-p 1389 \-D uid=kvaughan,ou=people,dc=example,dc=com \-w bribery newuser\&.ldif\fR
+Processing ADD request for uid=newuser,ou=People,dc=example,dc=com
+ADD operation successful for DN uid=newuser,ou=People,dc=example,dc=com
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following listing shows a UNIX shell script that adds a user entry:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+#!/bin/sh
+#
+# Add a new user with the ldapmodify utility\&.
+#
+
+usage(){
+        echo "Usage: $0 uid firstname lastname"
+        exit 1
+}
+[[ $# \-lt 3 ]] && usage
+
+LDAPMODIFY=/path/to/opendj/bin/ldapmodify
+HOST=opendj\&.example\&.com
+PORT=1389
+ADMIN=uid=kvaughan,ou=people,dc=example,dc=com
+PWD=bribery
+
+$LDAPMODIFY \-h $HOST \-p $PORT \-D $ADMIN \-w $PWD <<EOF
+dn: uid=$1,ou=people,dc=example,dc=com
+uid: $1
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: $2 $3
+givenName: $2
+sn: $3
+mail: $1@example\&.com
+EOF
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example demonstrates adding a Description attribute to the new user\*(Aqs entry:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBcat newdesc\&.ldif\fR
+dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: modify
+add: description
+description: A new user\*(Aqs entry
+
+$ \fBldapmodify \-p 1389 \-D uid=kvaughan,ou=people,dc=example,dc=com \-w bribery newdesc\&.ldif\fR
+Processing MODIFY request for uid=newuser,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=newuser,ou=People,dc=example,dc=com
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example demonstrates changing the Description attribute for the new user\*(Aqs entry:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBcat moddesc\&.ldif\fR
+dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: modify
+replace: description
+description: Another description
+
+$ \fBldapmodify \-p 1389 \-D uid=kvaughan,ou=people,dc=example,dc=com \-w bribery moddesc\&.ldif\fR
+Processing MODIFY request for uid=newuser,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=newuser,ou=People,dc=example,dc=com
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example demonstrates deleting the new user\*(Aqs entry:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBcat deluser\&.ldif\fR
+dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: delete
+
+$ \fBldapmodify \-p 1389 \-D uid=kvaughan,ou=people,dc=example,dc=com \-w bribery deluser\&.ldif\fR
+Processing DELETE request for uid=newuser,ou=People,dc=example,dc=com
+DELETE operation successful for DN uid=newuser,ou=People,dc=example,dc=com
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

@@ -1,0 +1,1061 @@
+'\" t
+.\"     Title: dsconfig delete-replication-server
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-REP" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-replication-server \- Deletes Replication Servers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-replication\-server\fR\ 'u
+\fBdsconfig delete\-replication\-server\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes Replication Servers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-replication\-server\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the Replication Synchronization Provider\&.
+Replication Server properties depend on the Replication Server type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Replication Server types:
+.PP
+replication\-server
+.RS 4
+Default {name}: Replication Server
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqREPLICATION SERVER\(rq
+for the properties of this Replication Server type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent Replication Servers\&.
+Replication Server properties depend on the Replication Server type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Replication Server types:
+.PP
+replication\-server
+.RS 4
+Default null: Replication Server
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqREPLICATION SERVER\(rq
+for the properties of this Replication Server type\&.
+.RE
+.RE
+.SH "REPLICATION SERVER"
+.PP
+Replication Servers of type replication\-server have the following properties:
+.PP
+assured\-timeout
+.RS 4
+.PP
+Description
+.RS 4
+The timeout value when waiting for assured mode acknowledgments\&. Defines the number of milliseconds that the replication server will wait for assured acknowledgments (in either Safe Data or Safe Read assured sub modes) before forgetting them and answer to the entity that sent an update and is waiting for acknowledgment\&.
+.RE
+.PP
+Default Value
+.RS 4
+1000ms
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+cipher\-key\-length
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the key length in bits for the preferred cipher\&.
+.RE
+.PP
+Default Value
+.RS 4
+128
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+cipher\-transformation
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the cipher for the directory server\&. The syntax is "algorithm/mode/padding"\&. The full transformation is required: specifying only an algorithm and allowing the cipher provider to supply the default mode and padding is not supported, because there is no guarantee these default values are the same among different implementations\&. Some cipher algorithms, including RC4 and ARCFOUR, do not have a mode or padding, and hence must be specified using NONE for the mode field and NoPadding for the padding field\&. For example, RC4/NONE/NoPadding\&.
+.RE
+.PP
+Default Value
+.RS 4
+AES/CBC/PKCS5Padding
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+compute\-change\-number
+.RS 4
+.PP
+Description
+.RS 4
+Whether the replication server will compute change numbers\&. This boolean tells the replication server to compute change numbers for each replicated change by maintaining a change number index database\&. Changenumbers are computed according to http://tools\&.ietf\&.org/html/draft\-good\-ldap\-changelog\-04\&. Note this functionality has an impact on CPU, disk accesses and storage\&. If changenumbers are not required, it is advisable to set this value to false\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+confidentiality\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the replication change\-log should make records readable only by Directory Server\&. Throughput and disk space are affected by the more expensive operations taking place\&. Confidentiality is achieved by encrypting records on all domains managed by this replication server\&. Encrypting the records prevents unauthorized parties from accessing contents of LDAP operations\&. For complete protection, consider enabling secure communications between servers\&. Change number indexing is not affected by the setting\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+degraded\-status\-threshold
+.RS 4
+.PP
+Description
+.RS 4
+The number of pending changes as threshold value for putting a directory server in degraded status\&. This value represents a number of pending changes a replication server has in queue for sending to a directory server\&. Once this value is crossed, the matching directory server goes in degraded status\&. When number of pending changes goes back under this value, the directory server is put back in normal status\&. 0 means status analyzer is disabled and directory servers are never put in degraded status\&.
+.RE
+.PP
+Default Value
+.RS 4
+5000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-id
+.RS 4
+.PP
+Description
+.RS 4
+The group id for the replication server\&. This value defines the group id of the replication server\&. The replication system of a LDAP server uses the group id of the replicated domain and tries to connect, if possible, to a replication with the same group id\&.
+.RE
+.PP
+Default Value
+.RS 4
+1
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 127\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+monitoring\-period
+.RS 4
+.PP
+Description
+.RS 4
+The period between sending of monitoring messages\&. Defines the duration that the replication server will wait before sending new monitoring messages to its peers (replication servers and directory servers)\&. Larger values increase the length of time it takes for a directory server to detect and switch to a more suitable replication server, whereas smaller values increase the amount of background network traffic\&.
+.RE
+.PP
+Default Value
+.RS 4
+60s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+queue\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of changes that are kept in memory for each directory server in the Replication Domain\&.
+.RE
+.PP
+Default Value
+.RS 4
+10000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-db\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The path where the Replication Server stores all persistent information\&.
+.RE
+.PP
+Default Value
+.RS 4
+changelogDb
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+replication\-port
+.RS 4
+.PP
+Description
+.RS 4
+The port on which this Replication Server waits for connections from other Replication Servers or Directory Servers\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-purge\-delay
+.RS 4
+.PP
+Description
+.RS 4
+The time (in seconds) after which the Replication Server erases all persistent information\&.
+.RE
+.PP
+Default Value
+.RS 4
+3 days
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the addresses of other Replication Servers to which this Replication Server tries to connect at startup time\&. Addresses must be specified using the syntax: "hostname:port"\&. If IPv6 addresses are used as the hostname, they must be specified using the syntax "[IPv6Address]:port"\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A host name followed by a ":" and a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-server\-id
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a unique identifier for the Replication Server\&. Each Replication Server must have a different server ID\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+source\-address
+.RS 4
+.PP
+Description
+.RS 4
+If specified, the server will bind to the address before connecting to the remote server\&. The address must be one assigned to an existing network interface\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+weight
+.RS 4
+.PP
+Description
+.RS 4
+The weight of the replication server\&. The weight affected to the replication server\&. Each replication server of the topology has a weight\&. When combined together, the weights of the replication servers of a same group can be translated to a percentage that determines the quantity of directory servers of the topology that should be connected to a replication server\&. For instance imagine a topology with 3 replication servers (with the same group id) with the following weights: RS1=1, RS2=1, RS3=2\&. This means that RS1 should have 25% of the directory servers connected in the topology, RS2 25%, and RS3 50%\&. This may be useful if the replication servers of the topology have a different power and one wants to spread the load between the replication servers according to their power\&.
+.RE
+.PP
+Default Value
+.RS 4
+1
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+window\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the window size that the Replication Server uses when communicating with other Replication Servers\&. This option may be deprecated and removed in future releases\&.
+.RE
+.PP
+Default Value
+.RS 4
+100000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>makeldif</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="makeldif-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>makeldif — generate test LDIF</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">makeldif</code>   template-file-path </p></div></div><div class="refsect1"><a id="makeldif-description"/><h2>Description</h2><p>
+     This utility can be used to generate LDIF data based on a definition in a template file.
+   </p><div class="informalexample"><p>
+  The <em class="replaceable"><code>template-file-path</code></em> can be one of the following:
+ </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
+    A full path to the template file such as
+    <code class="filename">/path/to/opendj/config/MakeLDIF/example.template</code>.
+   </p></li><li class="listitem"><p>
+    A relative path to the template file such as
+    <code class="filename">../../my-test-data.template</code>.
+   </p></li><li class="listitem"><p>
+    A file name that specifies one of the template files
+    that are built into the ${opendj.product.name.full} LDAP Toolkit,
+    such as <code class="filename">example.template</code>,
+    or <code class="filename">people_and_groups.template</code>.
+   </p></li></ul></div><p>
+  The ${opendj.product.name.full} LDAP Toolkit includes
+  these built-in template and data files:
+ </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">cities</code></span></dt><dd><p>
+     List of more than 200 cities.
+    </p></dd><dt><span class="term"><code class="filename">example.template</code></span></dt><dd><p>
+     Template to generate a base entry and users
+     in a branch <code class="literal">ou=people,[suffix]</code>,
+     where the default setting for suffix is
+     <code class="literal">suffix=dc=example,dc=com</code>.
+    </p></dd><dt><span class="term"><code class="filename">first.names</code></span></dt><dd><p>
+     List of more than 8000 first names.
+    </p></dd><dt><span class="term"><code class="filename">last.names</code></span></dt><dd><p>
+     List of more than 13000 last names.
+    </p></dd><dt><span class="term"><code class="filename">people_and_groups.template</code></span></dt><dd><p>
+     Template to generate a base entry, users, and groups.
+    </p></dd><dt><span class="term"><code class="filename">states</code></span></dt><dd><p>
+     List of US states by their two-character codes.
+    </p></dd><dt><span class="term"><code class="filename">streets</code></span></dt><dd><p>
+     List of more than 70 street names.
+    </p></dd></dl></div></div></div><div class="refsect1"><a id="makeldif-options"/><h2>Options</h2><p>
+   The <span class="command"><strong>makeldif</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-c | --constant {name=value}</code></span></dt><dd><p>
+            A constant that overrides the value set in the template file.
+          </p></dd><dt><span class="term"><code class="option">-o | --outputLDIF {file}</code></span></dt><dd><p>
+            The path to the LDIF file to be written.
+          </p></dd><dt><span class="term"><code class="option">-r | --resourcePath {path}</code></span></dt><dd><p>
+            Path to look for MakeLDIF resources (e.g., data files).
+          </p><div xml:lang="en" class="orderedlist"><p>
+  The utility looks for resources in the following locations in this order:
+ </p><ol class="orderedlist"><li class="listitem"><p>
+   The current directory where the command is run.
+  </p></li><li class="listitem"><p>
+   The resource path directory.
+  </p></li><li class="listitem"><p>
+   The built-in files.
+  </p></li></ol></div></dd><dt><span class="term"><code class="option">-s | --randomSeed {seed}</code></span></dt><dd><p>
+            The seed to use to initialize the random number generator.
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-t | --wrapColumn {wrapColumn}</code></span></dt><dd><p>
+            Maximum length of an output line (0 for no wrapping).
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8798"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">1</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8815"/><h2>Examples</h2><p>
+  The following example uses the default template to generate LDIF.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>makeldif -o ../ldif/generated.ldif ../config/MakeLDIF/example.template</code></strong>
+<code class="computeroutput">Processed 1000 entries
+Processed 2000 entries
+...
+Processed 10000 entries
+LDIF processing complete.  10003 entries written</code>
+ </pre></div><div xml:lang="en" class="refsect1"><a id="d0e8831"/><h2>See Also</h2><p>
+  <a class="xref" href="rn01re21.html" title="makeldif.template"><span class="refentrytitle">makeldif.template</span>(5)</a>
+ </p></div></div></body></html>

@@ -1,0 +1,100 @@
+'\" t
+.\"     Title: windows-service
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ ${docTargetVersion}
+.\"  Language: English
+.\"
+.TH "WINDOWS\-SERVICE" "1" "03/02/2018" "OpenDJ ${docTargetVersion}" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+windows-service \- register OpenDJ as a Windows Service
+.SH "SYNOPSIS"
+.HP \w'\fBwindows\-service\fR\ 'u
+\fBwindows\-service\fR {options}
+.SH "DESCRIPTION"
+.PP
+This utility can be used to run OpenDJ directory server as a Windows Service\&.
+.SH "SERVICE OPTIONS"
+.PP
+\fB\-c, \-\-cleanupService \fR\fB\fIserviceName\fR\fR
+.RS 4
+Disable the service and clean up the windows registry information associated with the provided service name
+.RE
+.PP
+\fB\-d, \-\-disableService\fR
+.RS 4
+Disable the server as a Windows service and stop the server
+.RE
+.PP
+\fB\-e, \-\-enableService\fR
+.RS 4
+Enable the server as a Windows service
+.RE
+.PP
+\fB\-s, \-\-serviceState\fR
+.RS 4
+Provide information about the state of the server as a Windows service
+.RE
+.SH "GENERAL OPTIONS"
+.PP
+\fB\-V, \-\-version\fR
+.RS 4
+Display version information
+.RE
+.PP
+\fB\-?, \-H, \-\-help\fR
+.RS 4
+Display usage information
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLE"
+.PP
+The following command registers OpenDJ directory server as a Windows Service\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+C:\epath\eto\eopendj\ebat> \fBwindows\-service\&.bat \-\-enableService\fR
+  
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+After running this command, you can manage the service using Windows administration tools\&.
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2013-2016 ForgeRock AS.
+.br

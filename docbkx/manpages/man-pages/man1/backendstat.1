@@ -1,0 +1,416 @@
+'\" t
+.\"     Title: backendstat
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "BACKENDSTAT" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+backendstat \- gather OpenDJ backend debugging information
+.SH "SYNOPSIS"
+.HP \w'\fBbackendstat\fR\ 'u
+\fBbackendstat\fR {subcommand}\ {options}
+.SH "DESCRIPTION"
+.PP
+This utility can be used to debug a backend\&.
+.SH "OPTIONS"
+.PP
+The
+\fBbackendstat\fR
+command takes the following options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "SUBCOMMANDS"
+.PP
+The
+\fBbackendstat\fR
+command supports the following subcommands:
+.SS "backendstat dump\-index"
+.PP
+Dump records from an index, decoding keys and values\&. Depending on index size, this subcommand can generate lots of output\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat dump\-index\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.PP
+\fB\-b | \-\-baseDN {baseDN}\fR
+.RS 4
+The base DN within the backend\&.
+.RE
+.PP
+\fB\-i | \-\-indexName {indexName}\fR
+.RS 4
+The name of the index\&.
+.RE
+.PP
+\fB\-q | \-\-statsOnly\fR
+.RS 4
+Do not display backend data, just statistics\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-K | \-\-maxKeyValue {maxKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered before the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-k | \-\-minKeyValue {minKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered after the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-X | \-\-maxHexKeyValue {maxKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered before the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-x | \-\-minHexKeyValue {minKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered after the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-S | \-\-maxDataSize {maxDataSize}\fR
+.RS 4
+Only show records whose data is no larger than the provided value\&.
+.sp
+Default: \-1
+.RE
+.PP
+\fB\-s | \-\-minDataSize {minDataSize}\fR
+.RS 4
+Only show records whose data is no smaller than the provided value\&.
+.sp
+Default: \-1
+.RE
+.PP
+\fB\-p | \-\-skipDecode\fR
+.RS 4
+Do not try to decode backend data to their appropriate types\&.
+.sp
+Default: false
+.RE
+.RE
+.SS "backendstat dump\-raw\-db"
+.PP
+Dump the raw records in hexadecimal format for a low\-level database within the pluggable backend\*(Aqs storage engine\&. Depending on index size, this subcommand can generate lots of output\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat dump\-raw\-db\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.PP
+\fB\-d | \-\-dbName {databaseName}\fR
+.RS 4
+The raw database name\&.
+.RE
+.PP
+\fB\-q | \-\-statsOnly\fR
+.RS 4
+Do not display backend data, just statistics\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-K | \-\-maxKeyValue {maxKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered before the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-k | \-\-minKeyValue {minKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered after the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-X | \-\-maxHexKeyValue {maxKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered before the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-x | \-\-minHexKeyValue {minKeyValue}\fR
+.RS 4
+Only show records with keys that should be ordered after the provided value using the comparator for the database container\&.
+.RE
+.PP
+\fB\-S | \-\-maxDataSize {maxDataSize}\fR
+.RS 4
+Only show records whose data is no larger than the provided value\&.
+.sp
+Default: \-1
+.RE
+.PP
+\fB\-s | \-\-minDataSize {minDataSize}\fR
+.RS 4
+Only show records whose data is no smaller than the provided value\&.
+.sp
+Default: \-1
+.RE
+.PP
+\fB\-l | \-\-singleLine\fR
+.RS 4
+Write hexadecimal data on a single line instead of pretty format\&.
+.sp
+Default: false
+.RE
+.RE
+.SS "backendstat list\-backends"
+.PP
+List the pluggable backends\&.
+.SS "backendstat list\-base\-dns"
+.PP
+List the base DNs in a backend\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat list\-base\-dns\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.RE
+.SS "backendstat list\-indexes"
+.PP
+List the indexes associated with a pluggable backend\&. This subcommand may take a long time to complete depending on the size of the backend\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat list\-indexes\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.PP
+\fB\-b | \-\-baseDN {baseDN}\fR
+.RS 4
+The base DN within the backend\&.
+.RE
+.RE
+.SS "backendstat list\-raw\-dbs"
+.PP
+List the low\-level databases within a pluggable backend\*(Aqs storage engine\&. This subcommand may take a long time to complete depending on the size of the backend\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat list\-raw\-dbs\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.PP
+\fB\-u | \-\-useSIUnits\fR
+.RS 4
+Uses SI Units for printing sizes\&.
+.sp
+Default: false
+.RE
+.RE
+.SS "backendstat show\-index\-status"
+.PP
+Shows the status of indexes for a backend base DN\&. This subcommand can take a long time to complete, as it reads all indexes for all backends\&.
+.PP
+When you run the \*(Aqlist\-index\-status\*(Aq command, the result is a table, followed by a "Total", which is the total number of indexes, followed by a list of indexes with "Over index\-entry\-limit keys" to show the values for which the number of entries exceeded the index entry limit\&. The table has the following columns\&.
+.PP
+Index Name
+.RS 4
+Name of the index, which takes the form
+\fIattr\&.type\fR
+for attribute indexes, and vlv\&.\fIname\fR
+for VLV indexes\&. Some indexes are for OpenDJ directory server\*(Aqs internal use\&.
+.sp
+Example:
+givenName\&.caseIgnoreSubstringsMatch:6
+.RE
+.PP
+Tree Name
+.RS 4
+Name of the backend tree, which reflects how OpenDJ directory server organizes the data in the database\&.
+.sp
+Example:
+/dc=example,dc=com/givenName\&.caseIgnoreSubstringsMatch:6
+.RE
+.PP
+Index Valid
+.RS 4
+This is
+true
+for valid indexes\&. If this is
+false, the index might be degraded\&. Verify the index, and rebuild the index if necessary\&.
+.RE
+.PP
+Record Count
+.RS 4
+Number of indexed keys\&. Use the
+\fBbackendstat dump\-tree\fR
+command to see how many entry IDs correspond to each key\&.
+.RE
+.PP
+Over Index Entry Limit
+.RS 4
+Number of keys for which there are too many values to maintain an index, based on the index entry limit\&. This is recorded as
+\-
+for VLV indexes\&.
+.sp
+In other words, with the default index entry limit of 4000, if every user in your large directory has an email address ending in
+@example\&.com, and a substring index with default substring length of 6 is maintained for
+mail, then OpenDJ directory server does not maintain indexes for keys corresponding to substrings in
+@example\&.com\&.
+.sp
+As a result, an LDAP search with the filter
+"(mail=*@example\&.com)"
+becomes an unindexed search even though a substring index exists for the mail attribute\&. By default OpenDJ directory server does not allow unindexed searches except by privileged users\&. This is usually exactly the behavior you want in order to prevent client applications from sending searches that return every user in the directory for example\&. Clients should refine their search filters instead\&.
+.RE
+.PP
+95%, 90%, 85%
+.RS 4
+Number of keys for which the number of values is approaching the index entry limit, having at least the specified percentage\&. This is a measure of how full the entry ID lists are\&.
+.RE
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbackendstat show\-index\-status\fR
+command takes the following options:
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+The backend ID of the backend\&.
+.RE
+.PP
+\fB\-b | \-\-baseDN {baseDN}\fR
+.RS 4
+The base DN within the backend\&.
+.RE
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example displays index information\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBbin/backendstat dump\-index  \-n userRoot \-b dc=example,dc=com \-i id2childrencount \fR
+
+    Key (len 2): 1#52
+    Value (len 8): 1
+    Key (len 2): 2#52
+    Value (len 8): 500000
+    Key (len 9): Total Children Count
+    Value (len 8): 500001
+
+    Total Records: 3
+    Total / Average Key Size: 13 bytes / 4 bytes
+    Total / Average Data Size: 24 bytes / 8 bytes
+
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

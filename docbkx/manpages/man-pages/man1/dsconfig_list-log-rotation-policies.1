@@ -1,0 +1,514 @@
+'\" t
+.\"     Title: dsconfig list-log-rotation-policies
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG LIST\-LOG\-" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_list-log-rotation-policies \- Lists existing Log Rotation Policies
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ list\-log\-rotation\-policies\fR\ 'u
+\fBdsconfig list\-log\-rotation\-policies\fR {options}
+.SH "DESCRIPTION"
+.PP
+Lists existing Log Rotation Policies\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig list\-log\-rotation\-policies\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Rotation Policy types:
+.PP
+fixed\-time\-log\-rotation\-policy
+.RS 4
+Default {property}: Fixed Time Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFIXED TIME LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+size\-limit\-log\-rotation\-policy
+.RS 4
+Default {property}: Size Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+time\-limit\-log\-rotation\-policy
+.RS 4
+Default {property}: Time Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTIME LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Rotation Policy types:
+.PP
+fixed\-time\-log\-rotation\-policy
+.RS 4
+Default {unit}: Fixed Time Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFIXED TIME LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+size\-limit\-log\-rotation\-policy
+.RS 4
+Default {unit}: Size Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+time\-limit\-log\-rotation\-policy
+.RS 4
+Default {unit}: Time Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTIME LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Log Rotation Policy types:
+.PP
+fixed\-time\-log\-rotation\-policy
+.RS 4
+Default {unit}: Fixed Time Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqFIXED TIME LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+size\-limit\-log\-rotation\-policy
+.RS 4
+Default {unit}: Size Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSIZE LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.PP
+time\-limit\-log\-rotation\-policy
+.RS 4
+Default {unit}: Time Limit Log Rotation Policy
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTIME LIMIT LOG ROTATION POLICY\(rq
+for the properties of this Log Rotation Policy type\&.
+.RE
+.RE
+.SH "FIXED TIME LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type fixed\-time\-log\-rotation\-policy have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Fixed Time Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.FixedTimeRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+time\-of\-day
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the time of day at which log rotation should occur\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+24 hour time of day in HHmm format\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SIZE LIMIT LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type size\-limit\-log\-rotation\-policy have the following properties:
+.PP
+file\-size\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum size that a log file can reach before it is rotated\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Size Limit Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.SizeBasedRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "TIME LIMIT LOG ROTATION POLICY"
+.PP
+Log Rotation Policies of type time\-limit\-log\-rotation\-policy have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Time Limit Log Rotation Policy implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.loggers\&.TimeLimitRotationPolicy
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.loggers\&.RotationPolicy
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rotation\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the time interval between rotations\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

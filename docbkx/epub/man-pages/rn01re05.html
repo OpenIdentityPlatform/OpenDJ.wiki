@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>create-rc-script</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="create-rc-script-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>create-rc-script — script to manage OpenDJ as a service on UNIX</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">create-rc-script</code> </p></div></div><div class="refsect1"><a id="create-rc-script-description"/><h2>Description</h2><p>
+     Create an RC script that may be used to start, stop, and restart the Directory Server on UNIX-based systems.
+   </p></div><div class="refsect1"><a id="create-rc-script-options"/><h2>Options</h2><p>
+   The <span class="command"><strong>create-rc-script</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-f | --outputFile {path}</code></span></dt><dd><p>
+            The path to the output file to create.
+          </p></dd><dt><span class="term"><code class="option">-j | --javaHome {path}</code></span></dt><dd><p>
+            The path to the Java installation that should be used to run the server.
+          </p></dd><dt><span class="term"><code class="option">-J | --javaArgs {args}</code></span></dt><dd><p>
+            A set of arguments that should be passed to the JVM when running the server.
+          </p></dd><dt><span class="term"><code class="option">-u | --userName {userName}</code></span></dt><dd><p>
+            The name of the user account under which the server should run.
+          </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e1351"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e1368"/><h2>Examples</h2><p>
+  The following example adds a script to start OpenDJ at boot time
+  on a Debian-based system,
+  and then updates the runlevel system to use the script.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>sudo create-rc-script -f /etc/init.d/opendj -u opendj-user</code></strong>
+$ <strong class="userinput"><code>sudo update-rc.d opendj</code></strong>
+ </pre></div></div></body></html>

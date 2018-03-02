@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig delete-log-retention-policy</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-delete-log-retention-policy"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig delete-log-retention-policy — Deletes Log Retention Policies</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig delete-log-retention-policy</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-delete-log-retention-policy-description"/><h2>Description</h2><p>
+   Deletes Log Retention Policies.
+  </p></div><div class="refsect1"><a id="dsconfig-delete-log-retention-policy-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig delete-log-retention-policy</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--policy-name {name}</code></span></dt><dd><p>
+      The name of the Log Retention Policy.
+     </p><div class="variablelist"><p>
+   Log Retention Policy properties depend on the Log Retention Policy type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Log Retention Policy types:
+ </p><dl class="variablelist"><dt><span class="term">file-count-log-retention-policy</span></dt><dd><p>
+         Default {name}: File Count Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-file-count-log-retention-policy" title="File Count Log Retention Policy">the section called “File Count Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd><dt><span class="term">free-disk-space-log-retention-policy</span></dt><dd><p>
+         Default {name}: Free Disk Space Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-free-disk-space-log-retention-policy" title="Free Disk Space Log Retention Policy">the section called “Free Disk Space Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd><dt><span class="term">size-limit-log-retention-policy</span></dt><dd><p>
+         Default {name}: Size Limit Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-size-limit-log-retention-policy" title="Size Limit Log Retention Policy">the section called “Size Limit Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-f | --force</code></span></dt><dd><p>
+      Ignore non-existent Log Retention Policies.
+     </p><div class="variablelist"><p>
+   Log Retention Policy properties depend on the Log Retention Policy type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Log Retention Policy types:
+ </p><dl class="variablelist"><dt><span class="term">file-count-log-retention-policy</span></dt><dd><p>
+         Default null: File Count Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-file-count-log-retention-policy" title="File Count Log Retention Policy">the section called “File Count Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd><dt><span class="term">free-disk-space-log-retention-policy</span></dt><dd><p>
+         Default null: Free Disk Space Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-free-disk-space-log-retention-policy" title="Free Disk Space Log Retention Policy">the section called “Free Disk Space Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd><dt><span class="term">size-limit-log-retention-policy</span></dt><dd><p>
+         Default null: Size Limit Log Retention Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re84.html#dsconfig-delete-log-retention-policy-size-limit-log-retention-policy" title="Size Limit Log Retention Policy">the section called “Size Limit Log Retention Policy”</a> for the properties of this Log Retention Policy type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-log-retention-policy-file-count-log-retention-policy"/><h2>File Count Log Retention Policy</h2><p>
+   Log Retention Policies of type file-count-log-retention-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the File Count Log Retention Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.FileNumberRetentionPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RetentionPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">number-of-files</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the number of archived log files to retain before the oldest ones are cleaned. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 1.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-log-retention-policy-free-disk-space-log-retention-policy"/><h2>Free Disk Space Log Retention Policy</h2><p>
+   Log Retention Policies of type free-disk-space-log-retention-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">free-disk-space</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the minimum amount of free disk space that should be available on the file system on which the archived log files are stored. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>Lower value is 1.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Free Disk Space Log Retention Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.FreeDiskSpaceRetentionPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RetentionPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-log-retention-policy-size-limit-log-retention-policy"/><h2>Size Limit Log Retention Policy</h2><p>
+   Log Retention Policies of type size-limit-log-retention-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">disk-space-used</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the maximum total disk space used by the log files. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>Lower value is 1.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Size Limit Log Retention Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.SizeBasedRetentionPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RetentionPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

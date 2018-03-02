@@ -1,0 +1,716 @@
+'\" t
+.\"     Title: dsconfig create-account-status-notification-handler
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-ACC" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-account-status-notification-handler \- Creates Account Status Notification Handlers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-account\-status\-notification\-handler\fR\ 'u
+\fBdsconfig create\-account\-status\-notification\-handler\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Account Status Notification Handlers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-account\-status\-notification\-handler\fR
+command takes the following options:
+.PP
+\fB\-\-handler\-name {name}\fR
+.RS 4
+The name of the new Account Status Notification Handler\&.
+Account Status Notification Handler properties depend on the Account Status Notification Handler type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Account Status Notification Handler types:
+.PP
+error\-log\-account\-status\-notification\-handler
+.RS 4
+Default {name}: Error Log Account Status Notification Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqERROR LOG ACCOUNT STATUS NOTIFICATION HANDLER\(rq
+for the properties of this Account Status Notification Handler type\&.
+.RE
+.PP
+smtp\-account\-status\-notification\-handler
+.RS 4
+Default {name}: SMTP Account Status Notification Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSMTP ACCOUNT STATUS NOTIFICATION HANDLER\(rq
+for the properties of this Account Status Notification Handler type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Account Status Notification Handler properties depend on the Account Status Notification Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Account Status Notification Handler which should be created\&. The value for TYPE can be one of: custom | error\-log | smtp\&.
+Account Status Notification Handler properties depend on the Account Status Notification Handler type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Account Status Notification Handler types:
+.PP
+error\-log\-account\-status\-notification\-handler
+.RS 4
+Default {type}: Error Log Account Status Notification Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqERROR LOG ACCOUNT STATUS NOTIFICATION HANDLER\(rq
+for the properties of this Account Status Notification Handler type\&.
+.RE
+.PP
+smtp\-account\-status\-notification\-handler
+.RS 4
+Default {type}: SMTP Account Status Notification Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSMTP ACCOUNT STATUS NOTIFICATION HANDLER\(rq
+for the properties of this Account Status Notification Handler type\&.
+.RE
+.RE
+.SH "ERROR LOG ACCOUNT STATUS NOTIFICATION HANDLER"
+.PP
+Account Status Notification Handlers of type error\-log\-account\-status\-notification\-handler have the following properties:
+.PP
+account\-status\-notification\-type
+.RS 4
+.PP
+Description
+.RS 4
+Indicates which types of event can trigger an account status notification\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+account\-disabled
+.RS 4
+Generate a notification whenever a user account has been disabled by an administrator\&.
+.RE
+.PP
+account\-enabled
+.RS 4
+Generate a notification whenever a user account has been enabled by an administrator\&.
+.RE
+.PP
+account\-expired
+.RS 4
+Generate a notification whenever a user authentication has failed because the account has expired\&.
+.RE
+.PP
+account\-idle\-locked
+.RS 4
+Generate a notification whenever a user account has been locked because it was idle for too long\&.
+.RE
+.PP
+account\-permanently\-locked
+.RS 4
+Generate a notification whenever a user account has been permanently locked after too many failed attempts\&.
+.RE
+.PP
+account\-reset\-locked
+.RS 4
+Generate a notification whenever a user account has been locked, because the password had been reset by an administrator but not changed by the user within the required interval\&.
+.RE
+.PP
+account\-temporarily\-locked
+.RS 4
+Generate a notification whenever a user account has been temporarily locked after too many failed attempts\&.
+.RE
+.PP
+account\-unlocked
+.RS 4
+Generate a notification whenever a user account has been unlocked by an administrator\&.
+.RE
+.PP
+password\-changed
+.RS 4
+Generate a notification whenever a user changes his/her own password\&.
+.RE
+.PP
+password\-expired
+.RS 4
+Generate a notification whenever a user authentication has failed because the password has expired\&.
+.RE
+.PP
+password\-expiring
+.RS 4
+Generate a notification whenever a password expiration warning is encountered for a user password for the first time\&.
+.RE
+.PP
+password\-reset
+.RS 4
+Generate a notification whenever a user\*(Aqs password is reset by an administrator\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Account Status Notification Handler is enabled\&. Only enabled handlers are invoked whenever a related event occurs in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Error Log Account Status Notification Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.ErrorLogAccountStatusNotificationHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.AccountStatusNotificationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Account Status Notification Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SMTP ACCOUNT STATUS NOTIFICATION HANDLER"
+.PP
+Account Status Notification Handlers of type smtp\-account\-status\-notification\-handler have the following properties:
+.PP
+email\-address\-attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies which attribute in the user\*(Aqs entries may be used to obtain the email address when notifying the end user\&. You can specify more than one email address as separate values\&. In this case, the OpenDJ server sends a notification to all email addresses identified\&.
+.RE
+.PP
+Default Value
+.RS 4
+If no email address attribute types are specified, then no attempt is made to send email notification messages to end users\&. Only those users specified in the set of additional recipient addresses are sent the notification messages\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Account Status Notification Handler is enabled\&. Only enabled handlers are invoked whenever a related event occurs in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SMTP Account Status Notification Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.SMTPAccountStatusNotificationHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.AccountStatusNotificationHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Account Status Notification Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+message\-subject
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the subject that should be used for email messages generated by this account status notification handler\&. The values for this property should begin with the name of an account status notification type followed by a colon and the subject that should be used for the associated notification message\&. If an email message is generated for an account status notification type for which no subject is defined, then that message is given a generic subject\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+message\-template\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the file containing the message template to generate the email notification messages\&. The values for this property should begin with the name of an account status notification type followed by a colon and the path to the template file that should be used for that notification type\&. If an account status notification has a notification type that is not associated with a message template file, then no email message is generated for that notification\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+recipient\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies an email address to which notification messages are sent, either instead of or in addition to the end user for whom the notification has been generated\&. This may be used to ensure that server administrators also receive a copy of any notification messages that are generated\&.
+.RE
+.PP
+Default Value
+.RS 4
+If no additional recipient addresses are specified, then only the end users that are the subjects of the account status notifications receive the notification messages\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+send\-email\-as\-html
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether an email notification message should be sent as HTML\&. If this value is true, email notification messages are marked as text/html\&. Otherwise outgoing email messages are assumed to be plaintext and marked as text/plain\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+send\-message\-without\-end\-user\-address
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether an email notification message should be generated and sent to the set of notification recipients even if the user entry does not contain any values for any of the email address attributes (that is, in cases when it is not be possible to notify the end user)\&. This is only applicable if both one or more email address attribute types and one or more additional recipient addresses are specified\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+sender\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the email address from which the message is sent\&. Note that this does not necessarily have to be a legitimate email address\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

@@ -1,0 +1,337 @@
+'\" t
+.\"     Title: dsconfig delete-synchronization-provider
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-SYN" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-synchronization-provider \- Deletes Synchronization Providers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-synchronization\-provider\fR\ 'u
+\fBdsconfig delete\-synchronization\-provider\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes Synchronization Providers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-synchronization\-provider\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the Synchronization Provider\&.
+Synchronization Provider properties depend on the Synchronization Provider type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Synchronization Provider types:
+.PP
+replication\-synchronization\-provider
+.RS 4
+Default {name}: Replication Synchronization Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREPLICATION SYNCHRONIZATION PROVIDER\(rq
+for the properties of this Synchronization Provider type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent Synchronization Providers\&.
+Synchronization Provider properties depend on the Synchronization Provider type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Synchronization Provider types:
+.PP
+replication\-synchronization\-provider
+.RS 4
+Default null: Replication Synchronization Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREPLICATION SYNCHRONIZATION PROVIDER\(rq
+for the properties of this Synchronization Provider type\&.
+.RE
+.RE
+.SH "REPLICATION SYNCHRONIZATION PROVIDER"
+.PP
+Synchronization Providers of type replication\-synchronization\-provider have the following properties:
+.PP
+connection\-timeout
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the timeout used when connecting to peers and when performing SSL negotiation\&.
+.RE
+.PP
+Default Value
+.RS 4
+5 seconds
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Synchronization Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Replication Synchronization Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.replication\&.plugin\&.MultimasterReplication
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SynchronizationProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+num\-update\-replay\-threads
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of update replay threads\&. This value is the number of threads created for replaying every updates received for all the replication domains\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

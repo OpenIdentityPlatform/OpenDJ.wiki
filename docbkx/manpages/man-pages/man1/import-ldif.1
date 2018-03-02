@@ -1,0 +1,350 @@
+'\" t
+.\"     Title: import-ldif
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "IMPORT\-LDIF" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+import-ldif \- import OpenDJ directory data from LDIF
+.SH "SYNOPSIS"
+.HP \w'\fBimport\-ldif\fR\ 'u
+\fBimport\-ldif\fR
+.SH "DESCRIPTION"
+.PP
+This utility can be used to import LDIF data into a Directory Server backend, overwriting existing data\&. It cannot be used to append data to the backend database\&.
+.SH "OPTIONS"
+.PP
+The
+\fBimport\-ldif\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-A | \-\-templateFile {templateFile}\fR
+.RS 4
+Path to a MakeLDIF template to use to generate the import data\&.
+.RE
+.PP
+\fB\-b | \-\-includeBranch {branchDN}\fR
+.RS 4
+Base DN of a branch to include in the LDIF import\&.
+.RE
+.PP
+\fB\-B | \-\-excludeBranch {branchDN}\fR
+.RS 4
+Base DN of a branch to exclude from the LDIF import\&.
+.RE
+.PP
+\fB\-c | \-\-isCompressed\fR
+.RS 4
+LDIF file is compressed\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-countRejects\fR
+.RS 4
+Count the number of entries rejected by the server and return that value as the exit code (values > 255 will be reduced to 255 due to exit code restrictions)\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-e | \-\-excludeAttribute {attribute}\fR
+.RS 4
+Attribute to exclude from the LDIF import\&.
+.RE
+.PP
+\fB\-E | \-\-excludeFilter {filter}\fR
+.RS 4
+Filter to identify entries to exclude from the LDIF import\&.
+.RE
+.PP
+\fB\-F | \-\-clearBackend\fR
+.RS 4
+Remove all entries for all base DNs in the backend before importing\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-i | \-\-includeAttribute {attribute}\fR
+.RS 4
+Attribute to include in the LDIF import\&.
+.RE
+.PP
+\fB\-I | \-\-includeFilter {filter}\fR
+.RS 4
+Filter to identify entries to include in the LDIF import\&.
+.RE
+.PP
+\fB\-l | \-\-ldifFile {ldifFile}\fR
+.RS 4
+Path to the LDIF file to be imported\&.
+.RE
+.PP
+\fB\-n | \-\-backendID {backendName}\fR
+.RS 4
+Backend ID for the backend to import\&.
+.RE
+.PP
+\fB\-O | \-\-overwrite\fR
+.RS 4
+Overwrite an existing rejects and/or skip file rather than appending to it\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-offline\fR
+.RS 4
+Indicates that the command must be run in offline mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-R | \-\-rejectFile {rejectFile}\fR
+.RS 4
+Write rejected entries to the specified file\&.
+.RE
+.PP
+\fB\-s | \-\-randomSeed {seed}\fR
+.RS 4
+Seed for the MakeLDIF random number generator\&.
+.sp
+Default: 0
+.RE
+.PP
+\fB\-S | \-\-skipSchemaValidation\fR
+.RS 4
+Skip schema validation during the LDIF import\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-skipFile {skipFile}\fR
+.RS 4
+Write skipped entries to the specified file\&.
+.RE
+.PP
+\fB\-\-threadCount {count}\fR
+.RS 4
+Number of threads used to read LDIF file during import\&. Default value (0) equals: 2 x (number of CPUs)\&.
+.sp
+Default: 0
+.RE
+.PP
+\fB\-\-tmpdirectory {directory}\fR
+.RS 4
+Path to temporary directory for index scratch files during LDIF import\&.
+.sp
+Default: import\-tmp
+.RE
+.PP
+Task Backend Connection Options
+.PP
+\fB\-\-connectTimeout {timeout}\fR
+.RS 4
+Maximum length of time (in milliseconds) that can be taken to establish a connection\&. Use \*(Aq0\*(Aq to specify no time out\&.
+.sp
+Default: 30000
+.RE
+.PP
+\fB\-D | \-\-bindDN {bindDN}\fR
+.RS 4
+DN to use to bind to the server\&.
+.sp
+Default: cn=Directory Manager
+.RE
+.PP
+\fB\-h | \-\-hostname {host}\fR
+.RS 4
+The fully\-qualified directory server host name that will be used when generating self\-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication\&.
+.sp
+Default: localhost\&.localdomain
+.RE
+.PP
+\fB\-j | \-\-bindPasswordFile {bindPasswordFile}\fR
+.RS 4
+Bind password file\&.
+.RE
+.PP
+\fB\-K | \-\-keyStorePath {keyStorePath}\fR
+.RS 4
+Certificate key store path\&.
+.RE
+.PP
+\fB\-N | \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-o | \-\-saslOption {name=value}\fR
+.RS 4
+SASL bind options\&.
+.RE
+.PP
+\fB\-p | \-\-port {port}\fR
+.RS 4
+Directory server administration port number\&.
+.sp
+Default: 4444
+.RE
+.PP
+\fB\-P | \-\-trustStorePath {trustStorePath}\fR
+.RS 4
+Certificate trust store path\&.
+.RE
+.PP
+\fB\-T | \-\-trustStorePassword {trustStorePassword}\fR
+.RS 4
+Certificate trust store PIN\&.
+.RE
+.PP
+\fB\-u | \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-U | \-\-trustStorePasswordFile {path}\fR
+.RS 4
+Certificate trust store PIN file\&.
+.RE
+.PP
+\fB\-w | \-\-bindPassword {bindPassword}\fR
+.RS 4
+Password to use to bind to the server\&. Use \-w \- to ensure that the command prompts for the password, rather than entering the password as a command argument\&.
+.RE
+.PP
+\fB\-W | \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-X | \-\-trustAll\fR
+.RS 4
+Trust all server SSL certificates\&.
+.sp
+Default: false
+.RE
+.PP
+Task Scheduling Options
+.PP
+\fB\-\-completionNotify {emailAddress}\fR
+.RS 4
+Email address of a recipient to be notified when the task completes\&. This option may be specified more than once\&.
+.RE
+.PP
+\fB\-\-dependency {taskID}\fR
+.RS 4
+ID of a task upon which this task depends\&. A task will not start execution until all its dependencies have completed execution\&.
+.RE
+.PP
+\fB\-\-errorNotify {emailAddress}\fR
+.RS 4
+Email address of a recipient to be notified if an error occurs when this task executes\&. This option may be specified more than once\&.
+.RE
+.PP
+\fB\-\-failedDependencyAction {action}\fR
+.RS 4
+Action this task will take should one if its dependent tasks fail\&. The value must be one of PROCESS,CANCEL,DISABLE\&. If not specified defaults to CANCEL\&.
+.RE
+.PP
+\fB\-\-recurringTask {schedulePattern}\fR
+.RS 4
+Indicates the task is recurring and will be scheduled according to the value argument expressed in crontab(5) compatible time/date pattern\&.
+.RE
+.PP
+\fB\-t | \-\-start {startTime}\fR
+.RS 4
+Indicates the date/time at which this operation will start when scheduled as a server task expressed in YYYYMMDDhhmmssZ format for UTC time or YYYYMMDDhhmmss for local time\&. A value of \*(Aq0\*(Aq will cause the task to be scheduled for immediate execution\&. When this option is specified the operation will be scheduled to start at the specified time after which this utility will exit immediately\&.
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments\&.
+.RE
+.PP
+\fB\-Q | \-\-quiet\fR
+.RS 4
+Use quiet mode (no output)\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example imports the content of a file,
+Example\&.ldif, with the server offline\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBimport\-ldif \-b dc=example,dc=com \-n userRoot \-l /path/to/Example\&.ldif\fR
+\&.\&.\&. category=RUNTIME_INFORMATION severity=NOTICE\&.\&.\&.
+\&.\&.\&. msg=Import LDIF environment close took 0 seconds
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

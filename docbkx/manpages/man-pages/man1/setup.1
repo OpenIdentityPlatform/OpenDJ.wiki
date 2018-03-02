@@ -1,0 +1,322 @@
+'\" t
+.\"     Title: setup
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "SETUP" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+setup \- install OpenDJ directory server
+.SH "SYNOPSIS"
+.HP \w'\fBsetup\fR\ 'u
+\fBsetup\fR
+.SH "DESCRIPTION"
+.PP
+This utility can be used to setup the Directory Server\&.
+.SH "OPTIONS"
+.PP
+The
+\fBsetup\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-a | \-\-addBaseEntry\fR
+.RS 4
+Indicates whether to create the base entry in the Directory Server database\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-acceptLicense\fR
+.RS 4
+Automatically accepts the product license (if present)\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-adminConnectorPort {port}\fR
+.RS 4
+Port on which the Administration Connector should listen for communication\&.
+.sp
+Default: 4444
+.RE
+.PP
+\fB\-b | \-\-baseDN {baseDN}\fR
+.RS 4
+Base DN for user information in the Directory Server\&. Multiple base DNs may be provided by using this option multiple times\&.
+.RE
+.PP
+\fB\-\-connectTimeout {timeout}\fR
+.RS 4
+Maximum length of time (in milliseconds) that can be taken to establish a connection\&. Use \*(Aq0\*(Aq to specify no time out\&.
+.sp
+Default: 30000
+.RE
+.PP
+\fB\-d | \-\-sampleData {numEntries}\fR
+.RS 4
+Specifies that the database should be populated with the specified number of sample entries\&.
+.sp
+Default: 0
+.RE
+.PP
+\fB\-D | \-\-rootUserDN {rootUserDN}\fR
+.RS 4
+DN for the initial root user for the Directory Server\&.
+.sp
+Default: cn=Directory Manager
+.RE
+.PP
+\fB\-\-generateSelfSignedCertificate\fR
+.RS 4
+Generate a self\-signed certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-h | \-\-hostname {host}\fR
+.RS 4
+The fully\-qualified directory server host name that will be used when generating self\-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication\&.
+.sp
+Default: localhost\&.localdomain
+.RE
+.PP
+\fB\-i | \-\-cli\fR
+.RS 4
+Use the command line install\&. If not specified the graphical interface will be launched\&. The rest of the options (excluding help and version) will only be taken into account if this option is specified\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-j | \-\-rootUserPasswordFile {rootUserPasswordFile}\fR
+.RS 4
+Path to a file containing the password for the initial root user for the Directory Server\&.
+.RE
+.PP
+\fB\-l | \-\-ldifFile {ldifFile}\fR
+.RS 4
+Path to an LDIF file containing data that should be added to the Directory Server database\&. Multiple LDIF files may be provided by using this option multiple times\&.
+.RE
+.PP
+\fB\-N | \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-O | \-\-doNotStart\fR
+.RS 4
+Do not start the server when the configuration is completed\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-p | \-\-ldapPort {port}\fR
+.RS 4
+Port on which the Directory Server should listen for LDAP communication\&.
+.sp
+Default: 1389
+.RE
+.PP
+\fB\-q | \-\-enableStartTLS\fR
+.RS 4
+Enable StartTLS to allow secure communication with the server using the LDAP port\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-R | \-\-rejectFile {rejectFile}\fR
+.RS 4
+Write rejected entries to the specified file\&.
+.RE
+.PP
+\fB\-S | \-\-skipPortCheck\fR
+.RS 4
+Skip the check to determine whether the specified ports are usable\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-skipFile {skipFile}\fR
+.RS 4
+Write skipped entries to the specified file\&.
+.RE
+.PP
+\fB\-t | \-\-backendType {backendType}\fR
+.RS 4
+The type of the userRoot backend\&.
+.sp
+Default:
+je
+for standard edition,
+pdb
+for OEM edition\&.
+.RE
+.PP
+\fB\-u | \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate\&.
+.RE
+.PP
+\fB\-\-useJavaKeystore {keyStorePath}\fR
+.RS 4
+Path of a Java Key Store (JKS) containing a certificate to be used as the server certificate\&. This does not apply to the administration connector, which uses its own key store and certificate (default: config/admin\-keystore and admin\-cert)\&.
+.RE
+.PP
+\fB\-\-useJCEKS {keyStorePath}\fR
+.RS 4
+Path of a JCEKS containing a certificate to be used as the server certificate\&.
+.RE
+.PP
+\fB\-\-usePkcs11Keystore\fR
+.RS 4
+Use a certificate in a PKCS#11 token that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-usePkcs12keyStore {keyStorePath}\fR
+.RS 4
+Path of a PKCS#12 key store containing the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-w | \-\-rootUserPassword {rootUserPassword}\fR
+.RS 4
+Password for the initial root user for the Directory Server\&.
+.RE
+.PP
+\fB\-W | \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN\&. A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate\&.
+.RE
+.PP
+\fB\-x | \-\-jmxPort {jmxPort}\fR
+.RS 4
+Port on which the Directory Server should listen for JMX communication\&.
+.sp
+Default: 1689
+.RE
+.PP
+\fB\-Z | \-\-ldapsPort {port}\fR
+.RS 4
+Port on which the Directory Server should listen for LDAPS communication\&. The LDAPS port will be configured and SSL will be enabled only if this argument is explicitly specified\&.
+.sp
+Default: 1636
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-n | \-\-no\-prompt\fR
+.RS 4
+Use non\-interactive mode\&. If data in the command is missing, the user is not prompted and the tool will fail\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments\&.
+.RE
+.PP
+\fB\-Q | \-\-quiet\fR
+.RS 4
+Use quiet mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-v | \-\-verbose\fR
+.RS 4
+Use verbose mode\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following command installs OpenDJ directory server, enabling StartTLS and importing 100 example entries without interaction\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\fB$ /path/to/opendj/setup \-\-cli \-b dc=example,dc=com \-d 100 \e
+ \-D "cn=Directory Manager" \-w password \-h opendj\&.example\&.com \-p 1389 \e
+ \-\-generateSelfSignedCertificate \-\-enableStartTLS \-n\fR
+
+OpenDJ \fIversion\fR
+ Please wait while the setup program initializes\&.\&.\&.
+
+See /var/\&.\&.\&./opends\-setup\-484\&.\&.\&.561\&.log for a detailed log of this operation\&.
+
+Configuring Directory Server \&.\&.\&.\&.\&. Done\&.
+Configuring Certificates \&.\&.\&.\&.\&. Done\&.
+Importing Automatically\-Generated Data (100 Entries) \&.\&.\&.\&.\&.\&.\&.\&.\&. Done\&.
+Starting Directory Server \&.\&.\&.\&.\&.\&.\&.\&.\&.\&. Done\&.
+
+To see basic server configuration status and configuration, you can launch
+ /path/to/opendj/bin/status
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

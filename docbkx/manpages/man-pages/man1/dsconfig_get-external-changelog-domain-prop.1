@@ -1,0 +1,297 @@
+'\" t
+.\"     Title: dsconfig get-external-changelog-domain-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-EXTERN" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-external-changelog-domain-prop \- Shows External Changelog Domain properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-external\-changelog\-domain\-prop\fR\ 'u
+\fBdsconfig get\-external\-changelog\-domain\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows External Changelog Domain properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-external\-changelog\-domain\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the Replication Synchronization Provider\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default {name}: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.PP
+\fB\-\-domain\-name {name}\fR
+.RS 4
+The name of the Replication Domain\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default {name}: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default {property}: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default null: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default {unit}: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following External Changelog Domain types:
+.PP
+external\-changelog\-domain
+.RS 4
+Default {unit}: External Changelog Domain
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL CHANGELOG DOMAIN\(rq
+for the properties of this External Changelog Domain type\&.
+.RE
+.RE
+.SH "EXTERNAL CHANGELOG DOMAIN"
+.PP
+External Changelog Domains of type external\-changelog\-domain have the following properties:
+.PP
+ecl\-include
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a list of attributes which should be published with every change log entry, regardless of whether the attribute itself has changed\&. The list of attributes may include wild cards such as "*" and "+" as well as object class references prefixed with an ampersand, for example "@person"\&. The included attributes will be published using the "includedAttributes" operational attribute as a single LDIF value rather like the "changes" attribute\&. For modify and modifyDN operations the included attributes will be taken from the entry before any changes were applied\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ecl\-include\-for\-deletes
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a list of attributes which should be published with every delete operation change log entry, in addition to those specified by the "ecl\-include" property\&. This property provides a means for applications to archive entries after they have been deleted\&. See the description of the "ecl\-include" property for further information about how the included attributes are published\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the External Changelog Domain is enabled\&. To enable computing the change numbers, set the Replication Server\*(Aqs "ds\-cfg\-compute\-change\-number" property to true\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

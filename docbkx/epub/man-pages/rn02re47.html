@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig create-http-endpoint</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-create-http-endpoint"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig create-http-endpoint — Creates HTTP Endpoints</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig create-http-endpoint</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-create-http-endpoint-description"/><h2>Description</h2><p>
+   Creates HTTP Endpoints.
+  </p></div><div class="refsect1"><a id="dsconfig-create-http-endpoint-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig create-http-endpoint</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--endpoint-name {STRING}</code></span></dt><dd><p>
+      The name of the new HTTP Endpoint which will also be used as the value of the "base-path" property: All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found.
+     </p><div class="variablelist"><p>
+   HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the {STRING} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following HTTP Endpoint types:
+ </p><dl class="variablelist"><dt><span class="term">admin-endpoint</span></dt><dd><p>
+         Default {STRING}: Admin Endpoint
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re47.html#dsconfig-create-http-endpoint-admin-endpoint" title="Admin Endpoint">the section called “Admin Endpoint”</a> for the properties of this HTTP Endpoint type.
+       </p></dd><dt><span class="term">rest2ldap-endpoint</span></dt><dd><p>
+         Default {STRING}: Rest2ldap Endpoint
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re47.html#dsconfig-create-http-endpoint-rest2ldap-endpoint" title="Rest2ldap Endpoint">the section called “Rest2ldap Endpoint”</a> for the properties of this HTTP Endpoint type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--set {PROP:VALUE}</code></span></dt><dd><p>
+      Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned. Specify the same property multiple times in order to assign more than one value to it.
+     </p><p>HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the <code class="option">--endpoint-name {STRING}</code> option.</p></dd><dt><span class="term"><code class="option">-t | --type {type}</code></span></dt><dd><p>
+      The type of HTTP Endpoint which should be created (Default: generic). The value for TYPE can be one of: admin-endpoint | generic | rest2ldap-endpoint.
+     </p><div class="variablelist"><p>
+   HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the {type} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following HTTP Endpoint types:
+ </p><dl class="variablelist"><dt><span class="term">admin-endpoint</span></dt><dd><p>
+         Default {type}: Admin Endpoint
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re47.html#dsconfig-create-http-endpoint-admin-endpoint" title="Admin Endpoint">the section called “Admin Endpoint”</a> for the properties of this HTTP Endpoint type.
+       </p></dd><dt><span class="term">rest2ldap-endpoint</span></dt><dd><p>
+         Default {type}: Rest2ldap Endpoint
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re47.html#dsconfig-create-http-endpoint-rest2ldap-endpoint" title="Rest2ldap Endpoint">the section called “Rest2ldap Endpoint”</a> for the properties of this HTTP Endpoint type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-create-http-endpoint-admin-endpoint"/><h2>Admin Endpoint</h2><p>
+   HTTP Endpoints of type admin-endpoint have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">authorization-mechanism</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              The HTTP authorization mechanisms supported by this HTTP Endpoint. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>The DN of any HTTP Authorization Mechanism. The referenced authorization mechanism must be enabled when the HTTP Endpoint is enabled.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">base-path</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A String</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>Yes</p></dd></dl></div></dd><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the HTTP Endpoint is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Admin Endpoint implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.protocols.http.rest2ldap.AdminEndpoint</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.HttpEndpoint</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-create-http-endpoint-rest2ldap-endpoint"/><h2>Rest2ldap Endpoint</h2><p>
+   HTTP Endpoints of type rest2ldap-endpoint have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">authorization-mechanism</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              The HTTP authorization mechanisms supported by this HTTP Endpoint. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>The DN of any HTTP Authorization Mechanism. The referenced authorization mechanism must be enabled when the HTTP Endpoint is enabled.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">base-path</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A String</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>Yes</p></dd></dl></div></dd><dt><span class="term">config-directory</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              The directory containing the Rest2Ldap configuration file(s) for this specific endpoint. The directory must be readable by the server and may contain multiple configuration files, one for each supported version of the REST endpoint. If a relative path is used then it will be resolved against the server's instance directory.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A directory that is readable by the server.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the HTTP Endpoint is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Rest2ldap Endpoint implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.protocols.http.rest2ldap.Rest2LdapEndpoint</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.HttpEndpoint</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

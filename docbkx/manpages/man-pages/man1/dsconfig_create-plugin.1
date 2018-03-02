@@ -1,0 +1,6862 @@
+'\" t
+.\"     Title: dsconfig create-plugin
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-PLU" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-plugin \- Creates Plugins
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-plugin\fR\ 'u
+\fBdsconfig create\-plugin\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Plugins\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-plugin\fR
+command takes the following options:
+.PP
+\fB\-\-plugin\-name {name}\fR
+.RS 4
+The name of the new Plugin\&.
+Plugin properties depend on the Plugin type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Plugin types:
+.PP
+attribute\-cleanup\-plugin
+.RS 4
+Default {name}: Attribute Cleanup Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqATTRIBUTE CLEANUP PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+change\-number\-control\-plugin
+.RS 4
+Default {name}: Change Number Control Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCHANGE NUMBER CONTROL PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+entry\-uuid\-plugin
+.RS 4
+Default {name}: Entry UUID Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY UUID PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+fractional\-ldif\-import\-plugin
+.RS 4
+Default {name}: Fractional LDIF Import Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFRACTIONAL LDIF IMPORT PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+last\-mod\-plugin
+.RS 4
+Default {name}: Last Mod Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLAST MOD PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+ldap\-attribute\-description\-list\-plugin
+.RS 4
+Default {name}: LDAP Attribute Description List Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP ATTRIBUTE DESCRIPTION LIST PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+password\-policy\-import\-plugin
+.RS 4
+Default {name}: Password Policy Import Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY IMPORT PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+profiler\-plugin
+.RS 4
+Default {name}: Profiler Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPROFILER PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+referential\-integrity\-plugin
+.RS 4
+Default {name}: Referential Integrity Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREFERENTIAL INTEGRITY PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+samba\-password\-plugin
+.RS 4
+Default {name}: Samba Password Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSAMBA PASSWORD PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+seven\-bit\-clean\-plugin
+.RS 4
+Default {name}: Seven Bit Clean Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSEVEN BIT CLEAN PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+unique\-attribute\-plugin
+.RS 4
+Default {name}: Unique Attribute Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqUNIQUE ATTRIBUTE PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Plugin properties depend on the Plugin type, which depends on the
+\fB\-\-plugin\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Plugin which should be created\&. The value for TYPE can be one of: attribute\-cleanup | change\-number\-control | custom | entry\-uuid | fractional\-ldif\-import | last\-mod | ldap\-attribute\-description\-list | password\-policy\-import | profiler | referential\-integrity | samba\-password | seven\-bit\-clean | unique\-attribute\&.
+Plugin properties depend on the Plugin type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Plugin types:
+.PP
+attribute\-cleanup\-plugin
+.RS 4
+Default {type}: Attribute Cleanup Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqATTRIBUTE CLEANUP PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+change\-number\-control\-plugin
+.RS 4
+Default {type}: Change Number Control Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCHANGE NUMBER CONTROL PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+entry\-uuid\-plugin
+.RS 4
+Default {type}: Entry UUID Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY UUID PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+fractional\-ldif\-import\-plugin
+.RS 4
+Default {type}: Fractional LDIF Import Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFRACTIONAL LDIF IMPORT PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+last\-mod\-plugin
+.RS 4
+Default {type}: Last Mod Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLAST MOD PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+ldap\-attribute\-description\-list\-plugin
+.RS 4
+Default {type}: LDAP Attribute Description List Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP ATTRIBUTE DESCRIPTION LIST PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+password\-policy\-import\-plugin
+.RS 4
+Default {type}: Password Policy Import Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY IMPORT PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+profiler\-plugin
+.RS 4
+Default {type}: Profiler Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPROFILER PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+referential\-integrity\-plugin
+.RS 4
+Default {type}: Referential Integrity Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREFERENTIAL INTEGRITY PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+samba\-password\-plugin
+.RS 4
+Default {type}: Samba Password Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSAMBA PASSWORD PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+seven\-bit\-clean\-plugin
+.RS 4
+Default {type}: Seven Bit Clean Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSEVEN BIT CLEAN PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.PP
+unique\-attribute\-plugin
+.RS 4
+Default {type}: Unique Attribute Plugin
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqUNIQUE ATTRIBUTE PLUGIN\(rq
+for the properties of this Plugin type\&.
+.RE
+.RE
+.SH "ATTRIBUTE CLEANUP PLUGIN"
+.PP
+Plugins of type attribute\-cleanup\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.AttributeCleanupPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+preparseadd
+.sp
+preparsemodify
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+remove\-inbound\-attributes
+.RS 4
+.PP
+Description
+.RS 4
+A list of attributes which should be removed from incoming add or modify requests\&.
+.RE
+.PP
+Default Value
+.RS 4
+No attributes will be removed
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rename\-inbound\-attributes
+.RS 4
+.PP
+Description
+.RS 4
+A list of attributes which should be renamed in incoming add or modify requests\&.
+.RE
+.PP
+Default Value
+.RS 4
+No attributes will be renamed
+.RE
+.PP
+Allowed Values
+.RS 4
+An attribute name mapping\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "CHANGE NUMBER CONTROL PLUGIN"
+.PP
+Plugins of type change\-number\-control\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.ChangeNumberControlPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+postOperationAdd
+.sp
+postOperationDelete
+.sp
+postOperationModify
+.sp
+postOperationModifyDN
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "ENTRY UUID PLUGIN"
+.PP
+Plugins of type entry\-uuid\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.EntryUUIDPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+ldifimport
+.sp
+preoperationadd
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FRACTIONAL LDIF IMPORT PLUGIN"
+.PP
+Plugins of type fractional\-ldif\-import\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LAST MOD PLUGIN"
+.PP
+Plugins of type last\-mod\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.LastModPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+preoperationadd
+.sp
+preoperationmodify
+.sp
+preoperationmodifydn
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LDAP ATTRIBUTE DESCRIPTION LIST PLUGIN"
+.PP
+Plugins of type ldap\-attribute\-description\-list\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.LDAPADListPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+preparsesearch
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PASSWORD POLICY IMPORT PLUGIN"
+.PP
+Plugins of type password\-policy\-import\-plugin have the following properties:
+.PP
+default\-auth\-password\-storage\-scheme
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of password storage schemes that to be used for encoding passwords contained in attributes with the auth password syntax for entries that do not include the ds\-pwp\-password\-policy\-dn attribute specifying which password policy should be used to govern them\&.
+.RE
+.PP
+Default Value
+.RS 4
+If the default password policy uses an attribute with the auth password syntax, then the server uses the default password storage schemes for that password policy\&. Otherwise, it encodes auth password values using the "SHA1" scheme\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Password Storage Scheme\&. The referenced password storage schemes must be enabled when the Password Policy Import plug\-in is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+default\-user\-password\-storage\-scheme
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the password storage schemes to be used for encoding passwords contained in attributes with the user password syntax for entries that do not include the ds\-pwp\-password\-policy\-dn attribute specifying which password policy is to be used to govern them\&.
+.RE
+.PP
+Default Value
+.RS 4
+If the default password policy uses the attribute with the user password syntax, then the server uses the default password storage schemes for that password policy\&. Otherwise, it encodes user password values using the "SSHA" scheme\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Password Storage Scheme\&. The referenced password storage schemes must be enabled when the Password Policy Import Plugin is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.PasswordPolicyImportPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+ldifimport
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PROFILER PLUGIN"
+.PP
+Plugins of type profiler\-plugin have the following properties:
+.PP
+enable\-profiling\-on\-startup
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the profiler plug\-in is to start collecting data automatically when the directory server is started\&. This property is read only when the server is started, and any changes take effect on the next restart\&. This property is typically set to "false" unless startup profiling is required, because otherwise the volume of data that can be collected can cause the server to run out of memory if it is not turned off in a timely manner\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.profiler\&.ProfilerPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+startup
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+profile\-action
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the action that should be taken by the profiler\&. A value of "start" causes the profiler thread to start collecting data if it is not already active\&. A value of "stop" causes the profiler thread to stop collecting data and write it to disk, and a value of "cancel" causes the profiler thread to stop collecting data and discard anything that has been captured\&. These operations occur immediately\&.
+.RE
+.PP
+Default Value
+.RS 4
+none
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+cancel
+.RS 4
+Stop collecting profile data and discard what has been captured\&.
+.RE
+.PP
+none
+.RS 4
+Do not take any action\&.
+.RE
+.PP
+start
+.RS 4
+Start collecting profile data\&.
+.RE
+.PP
+stop
+.RS 4
+Stop collecting profile data and write what has been captured to a file in the profile directory\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+profile\-directory
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the directory where profile information is to be written\&. This path may be either an absolute path or a path that is relative to the root of the OpenDJ directory server instance\&. The directory must exist and the directory server must have permission to create new files in it\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The path to any directory that exists on the filesystem and that can be read and written by the server user\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+profile\-sample\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the sample interval in milliseconds to be used when capturing profiling information in the server\&. When capturing data, the profiler thread sleeps for this length of time between calls to obtain traces for all threads running in the JVM\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.Upper limit is 2147483647 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this configuration attribute take effect the next time the profiler is started\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "REFERENTIAL INTEGRITY PLUGIN"
+.PP
+Plugins of type referential\-integrity\-plugin have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute types for which referential integrity is to be maintained\&. At least one attribute type must be specified, and the syntax of any attributes must be either a distinguished name (1\&.3\&.6\&.1\&.4\&.1\&.1466\&.115\&.121\&.1\&.12) or name and optional UID (1\&.3\&.6\&.1\&.4\&.1\&.1466\&.115\&.121\&.1\&.34)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DN that limits the scope within which referential integrity is maintained\&.
+.RE
+.PP
+Default Value
+.RS 4
+Referential integrity is maintained in all public naming contexts\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+check\-references
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether reference attributes must refer to existing entries\&. When this property is set to true, this plugin will ensure that any new references added as part of an add or modify operation point to existing entries, and that the referenced entries match the filter criteria for the referencing attribute, if specified\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+check\-references\-filter\-criteria
+.RS 4
+.PP
+Description
+.RS 4
+Specifies additional filter criteria which will be enforced when checking references\&. If a reference attribute has filter criteria defined then this plugin will ensure that any new references added as part of an add or modify operation refer to an existing entry which matches the specified filter\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An attribute\-filter mapping\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+check\-references\-scope\-criteria
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether referenced entries must reside within the same naming context as the entry containing the reference\&. The reference scope will only be enforced when reference checking is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+global
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+global
+.RS 4
+References may refer to existing entries located anywhere in the Directory\&.
+.RE
+.PP
+naming\-context
+.RS 4
+References must refer to existing entries located within the same naming context\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.ReferentialIntegrityPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the log file location where the update records are written when the plug\-in is in background\-mode processing\&. The default location is the logs directory of the server instance, using the file name "referint"\&.
+.RE
+.PP
+Default Value
+.RS 4
+logs/referint
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+postoperationdelete
+.sp
+postoperationmodifydn
+.sp
+subordinatemodifydn
+.sp
+subordinatedelete
+.sp
+preoperationadd
+.sp
+preoperationmodify
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+update\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the interval in seconds when referential integrity updates are made\&. If this value is 0, then the updates are made synchronously in the foreground\&.
+.RE
+.PP
+Default Value
+.RS 4
+0 seconds
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SAMBA PASSWORD PLUGIN"
+.PP
+Plugins of type samba\-password\-plugin have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.SambaPasswordPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+preoperationmodify
+.sp
+postoperationextended
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+pwd\-sync\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies which Samba passwords should be kept synchronized\&.
+.RE
+.PP
+Default Value
+.RS 4
+sync\-nt\-password
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+sync\-lm\-password
+.RS 4
+Synchronize the LanMan password attribute "sambaLMPassword"
+.RE
+.PP
+sync\-nt\-password
+.RS 4
+Synchronize the NT password attribute "sambaNTPassword"
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+samba\-administrator\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the distinguished name of the user which Samba uses to perform Password Modify extended operations against this directory server in order to synchronize the userPassword attribute after the LanMan or NT passwords have been updated\&. The user must have the \*(Aqpassword\-reset\*(Aq privilege and should not be a root user\&. This user name can be used in order to identify Samba connections and avoid double re\-synchronization of the same password\&. If this property is left undefined, then no password updates will be skipped\&.
+.RE
+.PP
+Default Value
+.RS 4
+Synchronize all updates to user passwords
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SEVEN BIT CLEAN PLUGIN"
+.PP
+Plugins of type seven\-bit\-clean\-plugin have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name or OID of an attribute type for which values should be checked to ensure that they are 7\-bit clean\&.
+.RE
+.PP
+Default Value
+.RS 4
+uid
+.sp
+mail
+.sp
+userPassword
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DN below which the checking is performed\&. Any attempt to update a value for one of the configured attributes below this base DN must be 7\-bit clean for the operation to be allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+All entries below all public naming contexts will be checked\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.SevenBitCleanPlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+ldifimport
+.sp
+preparseadd
+.sp
+preparsemodify
+.sp
+preparsemodifydn
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "UNIQUE ATTRIBUTE PLUGIN"
+.PP
+Plugins of type unique\-attribute\-plugin have the following properties:
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a base DN within which the attribute must be unique\&.
+.RE
+.PP
+Default Value
+.RS 4
+The plug\-in uses the server\*(Aqs public naming contexts in the searches\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+invoke\-for\-internal\-operations
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the plug\-in should be invoked for internal operations\&. Any plug\-in that can be invoked for internal operations must ensure that it does not create any new internal operatons that can cause the same plug\-in to be re\-invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the plug\-in implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.plugins\&.UniqueAttributePlugin
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.plugin\&.DirectoryServerPlugin
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+plugin\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the set of plug\-in types for the plug\-in, which specifies the times at which the plug\-in is invoked\&.
+.RE
+.PP
+Default Value
+.RS 4
+preoperationadd
+.sp
+preoperationmodify
+.sp
+preoperationmodifydn
+.sp
+postoperationadd
+.sp
+postoperationmodify
+.sp
+postoperationmodifydn
+.sp
+postsynchronizationadd
+.sp
+postsynchronizationmodify
+.sp
+postsynchronizationmodifydn
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+intermediateresponse
+.RS 4
+Invoked before sending an intermediate repsonse message to the client\&.
+.RE
+.PP
+ldifexport
+.RS 4
+Invoked for each operation to be written during an LDIF export\&.
+.RE
+.PP
+ldifimport
+.RS 4
+Invoked for each entry read during an LDIF import\&.
+.RE
+.PP
+ldifimportbegin
+.RS 4
+Invoked at the beginning of an LDIF import session\&.
+.RE
+.PP
+ldifimportend
+.RS 4
+Invoked at the end of an LDIF import session\&.
+.RE
+.PP
+postconnect
+.RS 4
+Invoked whenever a new connection is established to the server\&.
+.RE
+.PP
+postdisconnect
+.RS 4
+Invoked whenever an existing connection is terminated (by either the client or the server)\&.
+.RE
+.PP
+postoperationabandon
+.RS 4
+Invoked after completing the abandon processing\&.
+.RE
+.PP
+postoperationadd
+.RS 4
+Invoked after completing the core add processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationbind
+.RS 4
+Invoked after completing the core bind processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationcompare
+.RS 4
+Invoked after completing the core compare processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationdelete
+.RS 4
+Invoked after completing the core delete processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationextended
+.RS 4
+Invoked after completing the core extended processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodify
+.RS 4
+Invoked after completing the core modify processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationmodifydn
+.RS 4
+Invoked after completing the core modify DN processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationsearch
+.RS 4
+Invoked after completing the core search processing but before sending the response to the client\&.
+.RE
+.PP
+postoperationunbind
+.RS 4
+Invoked after completing the unbind processing\&.
+.RE
+.PP
+postresponseadd
+.RS 4
+Invoked after sending the add response to the client\&.
+.RE
+.PP
+postresponsebind
+.RS 4
+Invoked after sending the bind response to the client\&.
+.RE
+.PP
+postresponsecompare
+.RS 4
+Invoked after sending the compare response to the client\&.
+.RE
+.PP
+postresponsedelete
+.RS 4
+Invoked after sending the delete response to the client\&.
+.RE
+.PP
+postresponseextended
+.RS 4
+Invoked after sending the extended response to the client\&.
+.RE
+.PP
+postresponsemodify
+.RS 4
+Invoked after sending the modify response to the client\&.
+.RE
+.PP
+postresponsemodifydn
+.RS 4
+Invoked after sending the modify DN response to the client\&.
+.RE
+.PP
+postresponsesearch
+.RS 4
+Invoked after sending the search result done message to the client\&.
+.RE
+.PP
+postsynchronizationadd
+.RS 4
+Invoked after completing post\-synchronization processing for an add operation\&.
+.RE
+.PP
+postsynchronizationdelete
+.RS 4
+Invoked after completing post\-synchronization processing for a delete operation\&.
+.RE
+.PP
+postsynchronizationmodify
+.RS 4
+Invoked after completing post\-synchronization processing for a modify operation\&.
+.RE
+.PP
+postsynchronizationmodifydn
+.RS 4
+Invoked after completing post\-synchronization processing for a modify DN operation\&.
+.RE
+.PP
+preoperationadd
+.RS 4
+Invoked prior to performing the core add processing\&.
+.RE
+.PP
+preoperationbind
+.RS 4
+Invoked prior to performing the core bind processing\&.
+.RE
+.PP
+preoperationcompare
+.RS 4
+Invoked prior to performing the core compare processing\&.
+.RE
+.PP
+preoperationdelete
+.RS 4
+Invoked prior to performing the core delete processing\&.
+.RE
+.PP
+preoperationextended
+.RS 4
+Invoked prior to performing the core extended processing\&.
+.RE
+.PP
+preoperationmodify
+.RS 4
+Invoked prior to performing the core modify processing\&.
+.RE
+.PP
+preoperationmodifydn
+.RS 4
+Invoked prior to performing the core modify DN processing\&.
+.RE
+.PP
+preoperationsearch
+.RS 4
+Invoked prior to performing the core search processing\&.
+.RE
+.PP
+preparseabandon
+.RS 4
+Invoked prior to parsing an abandon request\&.
+.RE
+.PP
+preparseadd
+.RS 4
+Invoked prior to parsing an add request\&.
+.RE
+.PP
+preparsebind
+.RS 4
+Invoked prior to parsing a bind request\&.
+.RE
+.PP
+preparsecompare
+.RS 4
+Invoked prior to parsing a compare request\&.
+.RE
+.PP
+preparsedelete
+.RS 4
+Invoked prior to parsing a delete request\&.
+.RE
+.PP
+preparseextended
+.RS 4
+Invoked prior to parsing an extended request\&.
+.RE
+.PP
+preparsemodify
+.RS 4
+Invoked prior to parsing a modify request\&.
+.RE
+.PP
+preparsemodifydn
+.RS 4
+Invoked prior to parsing a modify DN request\&.
+.RE
+.PP
+preparsesearch
+.RS 4
+Invoked prior to parsing a search request\&.
+.RE
+.PP
+preparseunbind
+.RS 4
+Invoked prior to parsing an unbind request\&.
+.RE
+.PP
+searchresultentry
+.RS 4
+Invoked before sending a search result entry to the client\&.
+.RE
+.PP
+searchresultreference
+.RS 4
+Invoked before sending a search result reference to the client\&.
+.RE
+.PP
+shutdown
+.RS 4
+Invoked during a graceful directory server shutdown\&.
+.RE
+.PP
+startup
+.RS 4
+Invoked during the directory server startup process\&.
+.RE
+.PP
+subordinatedelete
+.RS 4
+Invoked in the course of deleting a subordinate entry of a delete operation\&.
+.RE
+.PP
+subordinatemodifydn
+.RS 4
+Invoked in the course of moving or renaming an entry subordinate to the target of a modify DN operation\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Plugin must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the type of attributes to check for value uniqueness\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

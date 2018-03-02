@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ldifsearch</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="ldifsearch-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ldifsearch — search LDIF with LDAP filters</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldifsearch</code>   source filter [attributes ...] </p></div></div><div class="refsect1"><a id="ldifsearch-description"/><h2>Description</h2><p>
+     This utility can be used to perform search operations against entries contained in an LDIF file.</p><p> If standard input is used to specify source, end your input with EOF (Ctrl+D on UNIX, Ctrl+Z on Windows).
+   </p></div><div class="refsect1"><a id="ldifsearch-options"/><h2>Options</h2><p>
+   The <span class="command"><strong>ldifsearch</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-A | --typesOnly</code></span></dt><dd><p>
+            Only retrieve attribute names but not their values.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+            The base DN for the search. If no base DN is provided, then the root DSE will be used.
+          </p><p>
+              Default: 
+            </p></dd><dt><span class="term"><code class="option">-l | --timeLimit {timeLimit}</code></span></dt><dd><p>
+            Maximum length of time in seconds to allow for the search.
+          </p><p>
+              Default: 0
+            </p></dd><dt><span class="term"><code class="option">-o | --outputLDIF {file}</code></span></dt><dd><p>
+            Write search results to {file} instead of stdout.
+          </p><p>
+              Default: stdout
+            </p></dd><dt><span class="term"><code class="option">-s | --searchScope {searchScope}</code></span></dt><dd><p>
+            Search scope ('base', 'one', 'sub', or 'subordinates'). Note: 'subordinates' is an LDAP extension that might not work with all LDAP servers.
+          </p><p>
+              Default: sub
+            </p></dd><dt><span class="term"><code class="option">-z | --sizeLimit {sizeLimit}</code></span></dt><dd><p>
+            Maximum number of entries to return from the search.
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-t | --wrapColumn {wrapColumn}</code></span></dt><dd><p>
+            Maximum length of an output line (0 for no wrapping).
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8425"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8442"/><h2>Examples</h2><p>
+  The following example demonstrates use of the command.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>ldifsearch -b dc=example,dc=com Example.ldif uid=bjensen</code></strong>
+<code class="computeroutput">dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+facsimiletelephonenumber: +1 408 555 1992
+givenname: Barbara
+cn: Barbara Jensen
+cn: Babs Jensen
+telephonenumber: +1 408 555 1862
+sn: Jensen
+roomnumber: 0209
+homeDirectory: /home/bjensen
+mail: bjensen@example.com
+l: San Francisco
+ou: Product Development
+ou: People
+uidNumber: 1076
+gidNumber: 1000</code>
+ </pre><p>
+  You can also use <code class="literal">@<em class="replaceable"><code>objectclass</code></em></code>
+  notation in the attribute list to return the attributes
+  of a particular object class.
+  The following example shows how to return attributes
+  of the <code class="literal">posixAccount</code> object class.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>ldifsearch -b dc=example,dc=com Example.ldif "(uid=bjensen)" @posixaccount</code></strong>
+<code class="computeroutput">dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+cn: Barbara Jensen
+cn: Babs Jensen
+homeDirectory: /home/bjensen
+uidNumber: 1076
+gidNumber: 1000</code>
+ </pre></div></div></body></html>

@@ -1,0 +1,1274 @@
+'\" t
+.\"     Title: dsconfig set-replication-domain-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-REPLIC" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-replication-domain-prop \- Modifies Replication Domain properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-replication\-domain\-prop\fR\ 'u
+\fBdsconfig set\-replication\-domain\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Replication Domain properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-replication\-domain\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the Replication Synchronization Provider\&.
+Replication Domain properties depend on the Replication Domain type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Replication Domain types:
+.PP
+replication\-domain
+.RS 4
+Default {name}: Replication Domain
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqREPLICATION DOMAIN\(rq
+for the properties of this Replication Domain type\&.
+.RE
+.RE
+.PP
+\fB\-\-domain\-name {name}\fR
+.RS 4
+The name of the Replication Domain\&.
+Replication Domain properties depend on the Replication Domain type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Replication Domain types:
+.PP
+replication\-domain
+.RS 4
+Default {name}: Replication Domain
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqREPLICATION DOMAIN\(rq
+for the properties of this Replication Domain type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Replication Domain properties depend on the Replication Domain type, which depends on the
+\fB\-\-domain\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Replication Domain properties depend on the Replication Domain type, which depends on the
+\fB\-\-domain\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Replication Domain properties depend on the Replication Domain type, which depends on the
+\fB\-\-domain\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Replication Domain properties depend on the Replication Domain type, which depends on the
+\fB\-\-domain\-name {name}\fR
+option\&.
+.RE
+.SH "REPLICATION DOMAIN"
+.PP
+Replication Domains of type replication\-domain have the following properties:
+.PP
+assured\-sd\-level
+.RS 4
+.PP
+Description
+.RS 4
+The level of acknowledgment for Safe Data assured sub mode\&. When assured replication is configured in Safe Data mode, this value defines the number of replication servers (with the same group ID of the local server) that should acknowledge the sent update before the LDAP client call can return\&.
+.RE
+.PP
+Default Value
+.RS 4
+1
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 127\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+assured\-timeout
+.RS 4
+.PP
+Description
+.RS 4
+The timeout value when waiting for assured replication acknowledgments\&. Defines the amount of milliseconds the server will wait for assured acknowledgments (in either Safe Data or Safe Read assured replication modes) before returning anyway the LDAP client call\&.
+.RE
+.PP
+Default Value
+.RS 4
+2000ms
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+assured\-type
+.RS 4
+.PP
+Description
+.RS 4
+Defines the assured replication mode of the replicated domain\&. The assured replication can be disabled or enabled\&. When enabled, two modes are available: Safe Data or Safe Read modes\&.
+.RE
+.PP
+Default Value
+.RS 4
+not\-assured
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+not\-assured
+.RS 4
+Assured replication is not enabled\&. Updates sent for replication (for being replayed on other LDAP servers in the topology) are sent without waiting for any acknowledgment and the LDAP client call returns immediately\&.
+.RE
+.PP
+safe\-data
+.RS 4
+Assured replication is enabled in Safe Data mode: updates sent for replication are subject to acknowledgment from the replication servers that have the same group ID as the local server (defined with the group\-id property)\&. The number of acknowledgments to expect is defined by the assured\-sd\-level property\&. After acknowledgments are received, LDAP client call returns\&.
+.RE
+.PP
+safe\-read
+.RS 4
+Assured replication is enabled in Safe Read mode: updates sent for replication are subject to acknowledgments from the LDAP servers in the topology that have the same group ID as the local server (defined with the group\-id property)\&. After acknowledgments are received, LDAP client call returns\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DN of the replicated data\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+changetime\-heartbeat\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the heart\-beat interval that the directory server will use when sending its local change time to the Replication Server\&. The directory server sends a regular heart\-beat to the Replication within the specified interval\&. The heart\-beat indicates the change time of the directory server to the Replication Server\&.
+.RE
+.PP
+Default Value
+.RS 4
+1000ms
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflicts\-historical\-purge\-delay
+.RS 4
+.PP
+Description
+.RS 4
+This delay indicates the time (in minutes) the domain keeps the historical information necessary to solve conflicts\&.When a change stored in the historical part of the user entry has a date (from its replication ChangeNumber) older than this delay, it is candidate to be purged\&. The purge is applied on 2 events: modify of the entry, dedicated purge task\&.
+.RE
+.PP
+Default Value
+.RS 4
+1440m
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 minutes\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+fractional\-exclude
+.RS 4
+.PP
+Description
+.RS 4
+Allows to exclude some attributes to replicate to this server\&. If fractional\-exclude configuration attribute is used, attributes specified in this attribute will be ignored (not added/modified/deleted) when an operation performed from another directory server is being replayed in the local server\&. Note that the usage of this configuration attribute is mutually exclusive with the usage of the fractional\-include attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of one or more attribute types in the named object class to be excluded\&. The object class may be "*" indicating that the attribute type(s) should be excluded regardless of the type of entry they belong to\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+fractional\-include
+.RS 4
+.PP
+Description
+.RS 4
+Allows to include some attributes to replicate to this server\&. If fractional\-include configuration attribute is used, only attributes specified in this attribute will be added/modified/deleted when an operation performed from another directory server is being replayed in the local server\&. Note that the usage of this configuration attribute is mutually exclusive with the usage of the fractional\-exclude attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of one or more attribute types in the named object class to be included\&. The object class may be "*" indicating that the attribute type(s) should be included regardless of the type of entry they belong to\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-id
+.RS 4
+.PP
+Description
+.RS 4
+The group ID associated with this replicated domain\&. This value defines the group ID of the replicated domain\&. The replication system will preferably connect and send updates to replicate to a replication server with the same group ID as its own one (the local server group ID)\&.
+.RE
+.PP
+Default Value
+.RS 4
+1
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 127\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+heartbeat\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the heart\-beat interval that the directory server will use when communicating with Replication Servers\&. The directory server expects a regular heart\-beat coming from the Replication Server within the specified interval\&. If a heartbeat is not received within the interval, the Directory Server closes its connection and connects to another Replication Server\&.
+.RE
+.PP
+Default Value
+.RS 4
+10000ms
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 100 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+initialization\-window\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the window size that this directory server may use when communicating with remote Directory Servers for initialization\&.
+.RE
+.PP
+Default Value
+.RS 4
+100
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+isolation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior of the directory server if a write operation is attempted on the data within the Replication Domain when none of the configured Replication Servers are available\&.
+.RE
+.PP
+Default Value
+.RS 4
+reject\-all\-updates
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+accept\-all\-updates
+.RS 4
+Indicates that updates should be accepted even though it is not possible to send them to any Replication Server\&. Best effort is made to re\-send those updates to a Replication Servers when one of them is available, however those changes are at risk because they are only available from the historical information\&. This mode can also introduce high replication latency\&.
+.RE
+.PP
+reject\-all\-updates
+.RS 4
+Indicates that all updates attempted on this Replication Domain are rejected when no Replication Server is available\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-changenumber
+.RS 4
+.PP
+Description
+.RS 4
+Indicates if this server logs the ChangeNumber in access log\&. This boolean indicates if the domain should log the ChangeNumber of replicated operations in the access log\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+referrals\-url
+.RS 4
+.PP
+Description
+.RS 4
+The URLs other LDAP servers should use to refer to the local server\&. URLs used by peer servers in the topology to refer to the local server through LDAP referrals\&. If this attribute is not defined, every URLs available to access this server will be used\&. If defined, only URLs specified here will be used\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A LDAP URL compliant with RFC 2255\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the addresses of the Replication Servers within the Replication Domain to which the directory server should try to connect at startup time\&. Addresses must be specified using the syntax: hostname:port
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A host name followed by a ":" and a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+server\-id
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a unique identifier for the directory server within the Replication Domain\&. Each directory server within the same Replication Domain must have a different server ID\&. A directory server which is a member of multiple Replication Domains may use the same server ID for each of its Replication Domain configurations\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+solve\-conflicts
+.RS 4
+.PP
+Description
+.RS 4
+Indicates if this server solves conflict\&. This boolean indicates if this domain keeps the historical information necessary to solve conflicts\&. When set to false the server will not maintain historical information and will therefore not be able to solve conflict\&. This should therefore be done only if the replication is used in a single master type of deployment\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+source\-address
+.RS 4
+.PP
+Description
+.RS 4
+If specified, the server will bind to the address before connecting to the remote server\&. The address must be one assigned to an existing network interface\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+window\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the window size that the directory server will use when communicating with Replication Servers\&. This option may be deprecated and removed in future releases\&.
+.RE
+.PP
+Default Value
+.RS 4
+100000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

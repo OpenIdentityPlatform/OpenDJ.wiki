@@ -1,0 +1,521 @@
+'\" t
+.\"     Title: dsconfig create-http-endpoint
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-HTT" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-http-endpoint \- Creates HTTP Endpoints
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-http\-endpoint\fR\ 'u
+\fBdsconfig create\-http\-endpoint\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates HTTP Endpoints\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-http\-endpoint\fR
+command takes the following options:
+.PP
+\fB\-\-endpoint\-name {STRING}\fR
+.RS 4
+The name of the new HTTP Endpoint which will also be used as the value of the "base\-path" property: All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found\&.
+HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the {STRING} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following HTTP Endpoint types:
+.PP
+admin\-endpoint
+.RS 4
+Default {STRING}: Admin Endpoint
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqADMIN ENDPOINT\(rq
+for the properties of this HTTP Endpoint type\&.
+.RE
+.PP
+rest2ldap\-endpoint
+.RS 4
+Default {STRING}: Rest2ldap Endpoint
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREST2LDAP ENDPOINT\(rq
+for the properties of this HTTP Endpoint type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the
+\fB\-\-endpoint\-name {STRING}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of HTTP Endpoint which should be created (Default: generic)\&. The value for TYPE can be one of: admin\-endpoint | generic | rest2ldap\-endpoint\&.
+HTTP Endpoint properties depend on the HTTP Endpoint type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following HTTP Endpoint types:
+.PP
+admin\-endpoint
+.RS 4
+Default {type}: Admin Endpoint
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqADMIN ENDPOINT\(rq
+for the properties of this HTTP Endpoint type\&.
+.RE
+.PP
+rest2ldap\-endpoint
+.RS 4
+Default {type}: Rest2ldap Endpoint
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqREST2LDAP ENDPOINT\(rq
+for the properties of this HTTP Endpoint type\&.
+.RE
+.RE
+.SH "ADMIN ENDPOINT"
+.PP
+HTTP Endpoints of type admin\-endpoint have the following properties:
+.PP
+authorization\-mechanism
+.RS 4
+.PP
+Description
+.RS 4
+The HTTP authorization mechanisms supported by this HTTP Endpoint\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any HTTP Authorization Mechanism\&. The referenced authorization mechanism must be enabled when the HTTP Endpoint is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-path
+.RS 4
+.PP
+Description
+.RS 4
+All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Endpoint is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Admin Endpoint implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.rest2ldap\&.AdminEndpoint
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.HttpEndpoint
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "REST2LDAP ENDPOINT"
+.PP
+HTTP Endpoints of type rest2ldap\-endpoint have the following properties:
+.PP
+authorization\-mechanism
+.RS 4
+.PP
+Description
+.RS 4
+The HTTP authorization mechanisms supported by this HTTP Endpoint\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any HTTP Authorization Mechanism\&. The referenced authorization mechanism must be enabled when the HTTP Endpoint is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-path
+.RS 4
+.PP
+Description
+.RS 4
+All HTTP requests matching the base path or subordinate to it will be routed to the HTTP endpoint unless a more specific HTTP endpoint is found\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+config\-directory
+.RS 4
+.PP
+Description
+.RS 4
+The directory containing the Rest2Ldap configuration file(s) for this specific endpoint\&. The directory must be readable by the server and may contain multiple configuration files, one for each supported version of the REST endpoint\&. If a relative path is used then it will be resolved against the server\*(Aqs instance directory\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A directory that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Endpoint is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Rest2ldap Endpoint implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.rest2ldap\&.Rest2LdapEndpoint
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.HttpEndpoint
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

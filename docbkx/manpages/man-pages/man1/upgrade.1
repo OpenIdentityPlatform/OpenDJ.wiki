@@ -1,0 +1,215 @@
+'\" t
+.\"     Title: upgrade
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "UPGRADE" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+upgrade \- upgrade OpenDJ configuration and application data
+.SH "SYNOPSIS"
+.HP \w'\fBupgrade\fR\ 'u
+\fBupgrade\fR {options}
+.SH "DESCRIPTION"
+.PP
+Upgrades OpenDJ configuration and application data so that it is compatible with the installed binaries\&.
+.PP
+.PP
+This tool should be run immediately after upgrading the OpenDJ binaries and before restarting the server\&.
+.PP
+.PP
+NOTE: this tool does not provide backup or restore capabilities\&. Therefore, it is the responsibility of the OpenDJ administrator to take necessary precautions before performing the upgrade\&.
+.PP
+This utility thus performs only part of the upgrade process, which includes the following phases for a single server\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Get and unpack a newer version of OpenDJ directory server software\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+Stop the current OpenDJ directory server\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+Overwrite existing binary and script files with those of the newer version, and then run this utility before restarting OpenDJ\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 4.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  4." 4.2
+.\}
+Start the upgraded OpenDJ directory server\&.
+.RE
+.if n \{\
+.sp
+.\}
+.RS 4
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBImportant\fR
+.ps -1
+.br
+.PP
+This utility
+\fIdoes not back up OpenDJ before you upgrade, nor does it restore OpenDJ if the utility fails\fR\&. In order to revert a failed upgrade, make sure you back up OpenDJ directory server before you overwrite existing binary and script files\&.
+.sp .5v
+.RE
+.PP
+By default this utility requests confirmation before making important configuration changes\&. You can use the
+\fB\-\-no\-prompt\fR
+option to run the command non\-interactively\&.
+.PP
+When using the
+\fB\-\-no\-prompt\fR
+option, if this utility cannot complete because it requires confirmation for a potentially very long or critical task, then it exits with an error and a message about how to finish making the changes\&. You can add the
+\fB\-\-force\fR
+option to force a non\-interactive upgrade to continue in this case, also performing long running and critical tasks\&.
+.PP
+After upgrading, see the resulting
+upgrade\&.log
+file for a full list of operations performed\&.
+.SH "OPTIONS"
+.PP
+The
+\fBupgrade\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-\-acceptLicense\fR
+.RS 4
+Automatically accepts the product license (if present)\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-force\fR
+.RS 4
+Forces a non\-interactive upgrade to continue even if it requires user interaction\&. In particular, long running or critical upgrade tasks, such as re\-indexing, which require user confirmation will be skipped\&. This option may only be used with the \*(Aqno\-prompt\*(Aq option\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-ignoreErrors\fR
+.RS 4
+Ignores any errors which occur during the upgrade\&. This option should be used with caution and may be useful in automated deployments where potential errors are known in advance and resolved after the upgrade has completed\&.
+.sp
+Default: false
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-n | \-\-no\-prompt\fR
+.RS 4
+Use non\-interactive mode\&. If data in the command is missing, the user is not prompted and the tool will fail\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-Q | \-\-quiet\fR
+.RS 4
+Use quiet mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-v | \-\-verbose\fR
+.RS 4
+Use verbose mode\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+2
+.RS 4
+The command was run in non\-interactive mode, but could not complete because confirmation was required to run a long or critical task\&.
+.sp
+See the error message or the log for details\&.
+.RE
+.PP
+other
+.RS 4
+An error occurred\&.
+.RE
+.PP
+See the
+OpenDJ Installation Guide
+for an example upgrade process for OpenDJ directory server installed from the cross\-platform (\&.zip) delivery\&.
+.PP
+Native packages (\&.deb, \&.rpm) perform more of the upgrade process, stopping OpenDJ if it is running, overwriting older files with newer files, running this utility, and starting OpenDJ if it was running when you upgraded the package(s)\&.
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

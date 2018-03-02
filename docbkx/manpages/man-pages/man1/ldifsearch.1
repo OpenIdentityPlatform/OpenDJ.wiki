@@ -1,0 +1,194 @@
+'\" t
+.\"     Title: ldifsearch
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "LDIFSEARCH" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+ldifsearch \- search LDIF with LDAP filters
+.SH "SYNOPSIS"
+.HP \w'\fBldifsearch\fR\ 'u
+\fBldifsearch\fR source\ filter\ [attributes\ \&.\&.\&.]
+.SH "DESCRIPTION"
+.PP
+This utility can be used to perform search operations against entries contained in an LDIF file\&.
+.PP
+If standard input is used to specify source, end your input with EOF (Ctrl+D on UNIX, Ctrl+Z on Windows)\&.
+.SH "OPTIONS"
+.PP
+The
+\fBldifsearch\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-A | \-\-typesOnly\fR
+.RS 4
+Only retrieve attribute names but not their values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-b | \-\-baseDN {baseDN}\fR
+.RS 4
+The base DN for the search\&. If no base DN is provided, then the root DSE will be used\&.
+.sp
+Default:
+.RE
+.PP
+\fB\-l | \-\-timeLimit {timeLimit}\fR
+.RS 4
+Maximum length of time in seconds to allow for the search\&.
+.sp
+Default: 0
+.RE
+.PP
+\fB\-o | \-\-outputLDIF {file}\fR
+.RS 4
+Write search results to {file} instead of stdout\&.
+.sp
+Default: stdout
+.RE
+.PP
+\fB\-s | \-\-searchScope {searchScope}\fR
+.RS 4
+Search scope (\*(Aqbase\*(Aq, \*(Aqone\*(Aq, \*(Aqsub\*(Aq, or \*(Aqsubordinates\*(Aq)\&. Note: \*(Aqsubordinates\*(Aq is an LDAP extension that might not work with all LDAP servers\&.
+.sp
+Default: sub
+.RE
+.PP
+\fB\-z | \-\-sizeLimit {sizeLimit}\fR
+.RS 4
+Maximum number of entries to return from the search\&.
+.sp
+Default: 0
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-t | \-\-wrapColumn {wrapColumn}\fR
+.RS 4
+Maximum length of an output line (0 for no wrapping)\&.
+.sp
+Default: 0
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example demonstrates use of the command\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBldifsearch \-b dc=example,dc=com Example\&.ldif uid=bjensen\fR
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+facsimiletelephonenumber: +1 408 555 1992
+givenname: Barbara
+cn: Barbara Jensen
+cn: Babs Jensen
+telephonenumber: +1 408 555 1862
+sn: Jensen
+roomnumber: 0209
+homeDirectory: /home/bjensen
+mail: bjensen@example\&.com
+l: San Francisco
+ou: Product Development
+ou: People
+uidNumber: 1076
+gidNumber: 1000
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+You can also use
+@\fIobjectclass\fR
+notation in the attribute list to return the attributes of a particular object class\&. The following example shows how to return attributes of the
+posixAccount
+object class\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBldifsearch \-b dc=example,dc=com Example\&.ldif "(uid=bjensen)" @posixaccount\fR
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+cn: Barbara Jensen
+cn: Babs Jensen
+homeDirectory: /home/bjensen
+uidNumber: 1076
+gidNumber: 1000
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

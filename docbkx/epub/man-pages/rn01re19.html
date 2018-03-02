@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>list-backends</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="list-backends-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>list-backends — list OpenDJ backends and base DNs</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">list-backends</code> </p></div></div><div class="refsect1"><a id="list-backends-description"/><h2>Description</h2><p>
+     This utility can be used to list the backends and base DNs configured in the Directory Server.
+   </p></div><div class="refsect1"><a id="list-backends-options"/><h2>Options</h2><p>
+   The <span class="command"><strong>list-backends</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+            Base DN for which to list the backend ID.
+          </p></dd><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+            Backend ID of the backend for which to list the base DNs.
+          </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8555"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e8572"/><h2>Examples</h2><p>
+   The following example demonstrates a successful run.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>list-backends</code></strong>
+<code class="computeroutput">Backend ID         : Base DN
+-------------------:----------------------
+adminRoot          : cn=admin data
+ads-truststore     : cn=ads-truststore
+backup             : cn=backups
+config             : cn=config
+monitor            : cn=monitor
+myCompanyRoot      : "dc=myCompany,dc=com"
+myOrgRoot          : o=myOrg
+schema             : cn=schema
+tasks              : cn=tasks
+userRoot           : "dc=example,dc=com"</code>
+ </pre></div></div></body></html>

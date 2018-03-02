@@ -1,0 +1,976 @@
+'\" t
+.\"     Title: dsconfig set-access-log-filtering-criteria-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-ACCESS" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-access-log-filtering-criteria-prop \- Modifies Access Log Filtering Criteria properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-access\-log\-filtering\-criteria\-prop\fR\ 'u
+\fBdsconfig set\-access\-log\-filtering\-criteria\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Access Log Filtering Criteria properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-access\-log\-filtering\-criteria\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-publisher\-name {name}\fR
+.RS 4
+The name of the Access Log Publisher\&.
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Log Filtering Criteria types:
+.PP
+access\-log\-filtering\-criteria
+.RS 4
+Default {name}: Access Log Filtering Criteria
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqACCESS LOG FILTERING CRITERIA\(rq
+for the properties of this Access Log Filtering Criteria type\&.
+.RE
+.RE
+.PP
+\fB\-\-criteria\-name {name}\fR
+.RS 4
+The name of the Access Log Filtering Criteria\&.
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Log Filtering Criteria types:
+.PP
+access\-log\-filtering\-criteria
+.RS 4
+Default {name}: Access Log Filtering Criteria
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqACCESS LOG FILTERING CRITERIA\(rq
+for the properties of this Access Log Filtering Criteria type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the
+\fB\-\-criteria\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the
+\fB\-\-criteria\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the
+\fB\-\-criteria\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Access Log Filtering Criteria properties depend on the Access Log Filtering Criteria type, which depends on the
+\fB\-\-criteria\-name {name}\fR
+option\&.
+.RE
+.SH "ACCESS LOG FILTERING CRITERIA"
+.PP
+Access Log Filtering Criteria of type access\-log\-filtering\-criteria have the following properties:
+.PP
+connection\-client\-address\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with connections which match at least one of the specified client host names or address masks\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+connection\-client\-address\-not\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with connections which do not match any of the specified client host names or address masks\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+connection\-port\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with connections to any of the specified listener port numbers\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+connection\-protocol\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with connections which match any of the specified protocols\&. Typical values include "ldap", "ldaps", or "jmx"\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The protocol name as reported in the access log\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+log\-record\-type
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records based on their type\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+abandon
+.RS 4
+Abandon operations
+.RE
+.PP
+add
+.RS 4
+Add operations
+.RE
+.PP
+bind
+.RS 4
+Bind operations
+.RE
+.PP
+compare
+.RS 4
+Compare operations
+.RE
+.PP
+connect
+.RS 4
+Client connections
+.RE
+.PP
+delete
+.RS 4
+Delete operations
+.RE
+.PP
+disconnect
+.RS 4
+Client disconnections
+.RE
+.PP
+extended
+.RS 4
+Extended operations
+.RE
+.PP
+modify
+.RS 4
+Modify operations
+.RE
+.PP
+rename
+.RS 4
+Rename operations
+.RE
+.PP
+search
+.RS 4
+Search operations
+.RE
+.PP
+unbind
+.RS 4
+Unbind operations
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+request\-target\-dn\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation log records associated with operations which target entries matching at least one of the specified DN patterns\&. Valid DN filters are strings composed of zero or more wildcards\&. A double wildcard ** replaces one or more RDN components (as in uid=dmiller,**,dc=example,dc=com)\&. A simple wildcard * replaces either a whole RDN, or a whole type, or a value substring (as in uid=bj*,ou=people,dc=example,dc=com)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+request\-target\-dn\-not\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation log records associated with operations which target entries matching none of the specified DN patterns\&. Valid DN filters are strings composed of zero or more wildcards\&. A double wildcard ** replaces one or more RDN components (as in uid=dmiller,**,dc=example,dc=com)\&. A simple wildcard * replaces either a whole RDN, or a whole type, or a value substring (as in uid=bj*,ou=people,dc=example,dc=com)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+response\-etime\-greater\-than
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation response log records associated with operations which took longer than the specified number of milli\-seconds to complete\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+response\-etime\-less\-than
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation response log records associated with operations which took less than the specified number of milli\-seconds to complete\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+response\-result\-code\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation response log records associated with operations which include any of the specified result codes\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+response\-result\-code\-not\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters operation response log records associated with operations which do not include any of the specified result codes\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+search\-response\-is\-indexed
+.RS 4
+.PP
+Description
+.RS 4
+Filters search operation response log records associated with searches which were either indexed or unindexed\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+search\-response\-nentries\-greater\-than
+.RS 4
+.PP
+Description
+.RS 4
+Filters search operation response log records associated with searches which returned more than the specified number of entries\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+search\-response\-nentries\-less\-than
+.RS 4
+.PP
+Description
+.RS 4
+Filters search operation response log records associated with searches which returned less than the specified number of entries\&. It is recommended to only use this criteria in conjunction with the "combined" output mode of the access logger, since this filter criteria is only applied to response log messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+user\-dn\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with users matching at least one of the specified DN patterns\&. Valid DN filters are strings composed of zero or more wildcards\&. A double wildcard ** replaces one or more RDN components (as in uid=dmiller,**,dc=example,dc=com)\&. A simple wildcard * replaces either a whole RDN, or a whole type, or a value substring (as in uid=bj*,ou=people,dc=example,dc=com)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+user\-dn\-not\-equal\-to
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with users which do not match any of the specified DN patterns\&. Valid DN filters are strings composed of zero or more wildcards\&. A double wildcard ** replaces one or more RDN components (as in uid=dmiller,**,dc=example,dc=com)\&. A simple wildcard * replaces either a whole RDN, or a whole type, or a value substring (as in uid=bj*,ou=people,dc=example,dc=com)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+user\-is\-member\-of
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with users which are members of at least one of the specified groups\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+user\-is\-not\-member\-of
+.RS 4
+.PP
+Description
+.RS 4
+Filters log records associated with users which are not members of any of the specified groups\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

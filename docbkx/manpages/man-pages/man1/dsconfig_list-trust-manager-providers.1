@@ -1,0 +1,948 @@
+'\" t
+.\"     Title: dsconfig list-trust-manager-providers
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG LIST\-TRUST" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_list-trust-manager-providers \- Lists existing Trust Manager Providers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ list\-trust\-manager\-providers\fR\ 'u
+\fBdsconfig list\-trust\-manager\-providers\fR {options}
+.SH "DESCRIPTION"
+.PP
+Lists existing Trust Manager Providers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig list\-trust\-manager\-providers\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Trust Manager Provider properties depend on the Trust Manager Provider type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Trust Manager Provider types:
+.PP
+blind\-trust\-manager\-provider
+.RS 4
+Default {property}: Blind Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqBLIND TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+file\-based\-trust\-manager\-provider
+.RS 4
+Default {property}: File Based Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+ldap\-trust\-manager\-provider
+.RS 4
+Default {property}: LDAP Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Trust Manager Provider properties depend on the Trust Manager Provider type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Trust Manager Provider types:
+.PP
+blind\-trust\-manager\-provider
+.RS 4
+Default {unit}: Blind Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqBLIND TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+file\-based\-trust\-manager\-provider
+.RS 4
+Default {unit}: File Based Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+ldap\-trust\-manager\-provider
+.RS 4
+Default {unit}: LDAP Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Trust Manager Provider properties depend on the Trust Manager Provider type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Trust Manager Provider types:
+.PP
+blind\-trust\-manager\-provider
+.RS 4
+Default {unit}: Blind Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqBLIND TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+file\-based\-trust\-manager\-provider
+.RS 4
+Default {unit}: File Based Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+ldap\-trust\-manager\-provider
+.RS 4
+Default {unit}: LDAP Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.RE
+.SH "BLIND TRUST MANAGER PROVIDER"
+.PP
+Trust Manager Providers of type blind\-trust\-manager\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicate whether the Trust Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the Blind Trust Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.BlindTrustManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.TrustManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "FILE BASED TRUST MANAGER PROVIDER"
+.PP
+Trust Manager Providers of type file\-based\-trust\-manager\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicate whether the Trust Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Trust Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.FileBasedTrustManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.TrustManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the file containing the trust information\&. It can be an absolute path or a path that is relative to the OpenDJ instance root\&. Changes to this configuration attribute take effect the next time that the trust manager is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An absolute path or a path that is relative to the OpenDJ directory server instance root\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the File Based Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the File Based Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the File Based Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the File Based Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the format for the data in the trust store file\&. Valid values always include \*(AqJKS\*(Aq and \*(AqPKCS12\*(Aq, but different implementations can allow other values as well\&. If no value is provided, then the JVM default value is used\&. Changes to this configuration attribute take effect the next time that the trust manager is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Any key store format supported by the Java runtime environment\&. The "JKS" and "PKCS12" formats are typically available in Java environments\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LDAP TRUST MANAGER PROVIDER"
+.PP
+Trust Manager Providers of type ldap\-trust\-manager\-provider have the following properties:
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+The base DN beneath which LDAP key store entries are located\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicate whether the Trust Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the LDAP Trust Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.LDAPTrustManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.TrustManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the LDAP Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the LDAP Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the LDAP Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the LDAP Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

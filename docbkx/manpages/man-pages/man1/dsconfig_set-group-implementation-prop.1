@@ -1,0 +1,402 @@
+'\" t
+.\"     Title: dsconfig set-group-implementation-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-GROUP\" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-group-implementation-prop \- Modifies Group Implementation properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-group\-implementation\-prop\fR\ 'u
+\fBdsconfig set\-group\-implementation\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Group Implementation properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-group\-implementation\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-implementation\-name {name}\fR
+.RS 4
+The name of the Group Implementation\&.
+Group Implementation properties depend on the Group Implementation type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Group Implementation types:
+.PP
+dynamic\-group\-implementation
+.RS 4
+Default {name}: Dynamic Group Implementation
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDYNAMIC GROUP IMPLEMENTATION\(rq
+for the properties of this Group Implementation type\&.
+.RE
+.PP
+static\-group\-implementation
+.RS 4
+Default {name}: Static Group Implementation
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTATIC GROUP IMPLEMENTATION\(rq
+for the properties of this Group Implementation type\&.
+.RE
+.PP
+virtual\-static\-group\-implementation
+.RS 4
+Default {name}: Virtual Static Group Implementation
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqVIRTUAL STATIC GROUP IMPLEMENTATION\(rq
+for the properties of this Group Implementation type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Group Implementation properties depend on the Group Implementation type, which depends on the
+\fB\-\-implementation\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Group Implementation properties depend on the Group Implementation type, which depends on the
+\fB\-\-implementation\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Group Implementation properties depend on the Group Implementation type, which depends on the
+\fB\-\-implementation\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Group Implementation properties depend on the Group Implementation type, which depends on the
+\fB\-\-implementation\-name {name}\fR
+option\&.
+.RE
+.SH "DYNAMIC GROUP IMPLEMENTATION"
+.PP
+Group Implementations of type dynamic\-group\-implementation have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Group Implementation is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Dynamic Group Implementation implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.DynamicGroup
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.Group
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Group Implementation must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "STATIC GROUP IMPLEMENTATION"
+.PP
+Group Implementations of type static\-group\-implementation have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Group Implementation is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Static Group Implementation implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.StaticGroup
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.Group
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Group Implementation must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "VIRTUAL STATIC GROUP IMPLEMENTATION"
+.PP
+Group Implementations of type virtual\-static\-group\-implementation have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Group Implementation is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Virtual Static Group Implementation implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.VirtualStaticGroup
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.Group
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Group Implementation must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

@@ -1,0 +1,259 @@
+'\" t
+.\"     Title: dsconfig get-access-control-handler-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-ACCESS" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-access-control-handler-prop \- Shows Access Control Handler properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-access\-control\-handler\-prop\fR\ 'u
+\fBdsconfig get\-access\-control\-handler\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows Access Control Handler properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-access\-control\-handler\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Access Control Handler properties depend on the Access Control Handler type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Control Handler types:
+.PP
+dsee\-compat\-access\-control\-handler
+.RS 4
+Default {property}: Dsee Compat Access Control Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDSEE COMPAT ACCESS CONTROL HANDLER\(rq
+for the properties of this Access Control Handler type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+Access Control Handler properties depend on the Access Control Handler type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Control Handler types:
+.PP
+dsee\-compat\-access\-control\-handler
+.RS 4
+Default null: Dsee Compat Access Control Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDSEE COMPAT ACCESS CONTROL HANDLER\(rq
+for the properties of this Access Control Handler type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Access Control Handler properties depend on the Access Control Handler type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Control Handler types:
+.PP
+dsee\-compat\-access\-control\-handler
+.RS 4
+Default {unit}: Dsee Compat Access Control Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDSEE COMPAT ACCESS CONTROL HANDLER\(rq
+for the properties of this Access Control Handler type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Access Control Handler properties depend on the Access Control Handler type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Access Control Handler types:
+.PP
+dsee\-compat\-access\-control\-handler
+.RS 4
+Default {unit}: Dsee Compat Access Control Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDSEE COMPAT ACCESS CONTROL HANDLER\(rq
+for the properties of this Access Control Handler type\&.
+.RE
+.RE
+.SH "DSEE COMPAT ACCESS CONTROL HANDLER"
+.PP
+Access Control Handlers of type dsee\-compat\-access\-control\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Access Control Handler is enabled\&. If set to FALSE, then no access control is enforced, and any client (including unauthenticated or anonymous clients) could be allowed to perform any operation if not subject to other restrictions, such as those enforced by the privilege subsystem\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+global\-aci
+.RS 4
+.PP
+Description
+.RS 4
+Defines global access control rules\&. Global access control rules apply to all entries anywhere in the data managed by the OpenDJ directory server\&. The global access control rules may be overridden by more specific access control rules placed in the data\&.
+.RE
+.PP
+Default Value
+.RS 4
+No global access control rules are defined, which means that no access is allowed for any data in the server unless specifically granted by access control rules in the data\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+????
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Dsee Compat Access Control Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.authorization\&.dseecompat\&.AciHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.AccessControlHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Access Control Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

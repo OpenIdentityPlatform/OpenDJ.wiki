@@ -1,0 +1,242 @@
+'\" t
+.\"     Title: makeldif
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "MAKELDIF" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+makeldif \- generate test LDIF
+.SH "SYNOPSIS"
+.HP \w'\fBmakeldif\fR\ 'u
+\fBmakeldif\fR template\-file\-path
+.SH "DESCRIPTION"
+.PP
+This utility can be used to generate LDIF data based on a definition in a template file\&.
+.PP
+The
+\fItemplate\-file\-path\fR
+can be one of the following:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A full path to the template file such as
+/path/to/opendj/config/MakeLDIF/example\&.template\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A relative path to the template file such as
+\&.\&./\&.\&./my\-test\-data\&.template\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+A file name that specifies one of the template files that are built into the ${opendj\&.product\&.name\&.full} LDAP Toolkit, such as
+example\&.template, or
+people_and_groups\&.template\&.
+.RE
+.PP
+The ${opendj\&.product\&.name\&.full} LDAP Toolkit includes these built\-in template and data files:
+.PP
+cities
+.RS 4
+List of more than 200 cities\&.
+.RE
+.PP
+example\&.template
+.RS 4
+Template to generate a base entry and users in a branch
+ou=people,[suffix], where the default setting for suffix is
+suffix=dc=example,dc=com\&.
+.RE
+.PP
+first\&.names
+.RS 4
+List of more than 8000 first names\&.
+.RE
+.PP
+last\&.names
+.RS 4
+List of more than 13000 last names\&.
+.RE
+.PP
+people_and_groups\&.template
+.RS 4
+Template to generate a base entry, users, and groups\&.
+.RE
+.PP
+states
+.RS 4
+List of US states by their two\-character codes\&.
+.RE
+.PP
+streets
+.RS 4
+List of more than 70 street names\&.
+.RE
+.SH "OPTIONS"
+.PP
+The
+\fBmakeldif\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-c | \-\-constant {name=value}\fR
+.RS 4
+A constant that overrides the value set in the template file\&.
+.RE
+.PP
+\fB\-o | \-\-outputLDIF {file}\fR
+.RS 4
+The path to the LDIF file to be written\&.
+.RE
+.PP
+\fB\-r | \-\-resourcePath {path}\fR
+.RS 4
+Path to look for MakeLDIF resources (e\&.g\&., data files)\&.
+The utility looks for resources in the following locations in this order:
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+The current directory where the command is run\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+The resource path directory\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+The built\-in files\&.
+.RE
+.RE
+.PP
+\fB\-s | \-\-randomSeed {seed}\fR
+.RS 4
+The seed to use to initialize the random number generator\&.
+.sp
+Default: 0
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-t | \-\-wrapColumn {wrapColumn}\fR
+.RS 4
+Maximum length of an output line (0 for no wrapping)\&.
+.sp
+Default: 0
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+1
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example uses the default template to generate LDIF\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBmakeldif \-o \&.\&./ldif/generated\&.ldif \&.\&./config/MakeLDIF/example\&.template\fR
+Processed 1000 entries
+Processed 2000 entries
+\&.\&.\&.
+Processed 10000 entries
+LDIF processing complete\&.  10003 entries written
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SEE ALSO"
+.PP
+makeldif\&.template(5)
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

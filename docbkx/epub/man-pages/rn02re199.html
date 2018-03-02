@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig set-log-rotation-policy-prop</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-set-log-rotation-policy-prop"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig set-log-rotation-policy-prop — Modifies Log Rotation Policy properties</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig set-log-rotation-policy-prop</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-set-log-rotation-policy-prop-description"/><h2>Description</h2><p>
+   Modifies Log Rotation Policy properties.
+  </p></div><div class="refsect1"><a id="dsconfig-set-log-rotation-policy-prop-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig set-log-rotation-policy-prop</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--policy-name {name}</code></span></dt><dd><p>
+      The name of the Log Rotation Policy.
+     </p><div class="variablelist"><p>
+   Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Log Rotation Policy types:
+ </p><dl class="variablelist"><dt><span class="term">fixed-time-log-rotation-policy</span></dt><dd><p>
+         Default {name}: Fixed Time Log Rotation Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re199.html#dsconfig-set-log-rotation-policy-prop-fixed-time-log-rotation-policy" title="Fixed Time Log Rotation Policy">the section called “Fixed Time Log Rotation Policy”</a> for the properties of this Log Rotation Policy type.
+       </p></dd><dt><span class="term">size-limit-log-rotation-policy</span></dt><dd><p>
+         Default {name}: Size Limit Log Rotation Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re199.html#dsconfig-set-log-rotation-policy-prop-size-limit-log-rotation-policy" title="Size Limit Log Rotation Policy">the section called “Size Limit Log Rotation Policy”</a> for the properties of this Log Rotation Policy type.
+       </p></dd><dt><span class="term">time-limit-log-rotation-policy</span></dt><dd><p>
+         Default {name}: Time Limit Log Rotation Policy
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re199.html#dsconfig-set-log-rotation-policy-prop-time-limit-log-rotation-policy" title="Time Limit Log Rotation Policy">the section called “Time Limit Log Rotation Policy”</a> for the properties of this Log Rotation Policy type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--set {PROP:VALUE}</code></span></dt><dd><p>
+      Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned. Specify the same property multiple times in order to assign more than one value to it.
+     </p><p>Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the <code class="option">--policy-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--reset {property}</code></span></dt><dd><p>
+      Resets a property back to its default values where PROP is the name of the property to be reset.
+     </p><p>Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the <code class="option">--policy-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--add {PROP:VALUE}</code></span></dt><dd><p>
+      Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added.
+     </p><p>Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the <code class="option">--policy-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--remove {PROP:VALUE}</code></span></dt><dd><p>
+      Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed.
+     </p><p>Log Rotation Policy properties depend on the Log Rotation Policy type, which depends on the <code class="option">--policy-name {name}</code> option.</p></dd></dl></div></div><div class="refsect1"><a id="dsconfig-set-log-rotation-policy-prop-fixed-time-log-rotation-policy"/><h2>Fixed Time Log Rotation Policy</h2><p>
+   Log Rotation Policies of type fixed-time-log-rotation-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Fixed Time Log Rotation Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.FixedTimeRotationPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RotationPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">time-of-day</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the time of day at which log rotation should occur. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>24 hour time of day in HHmm format.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-set-log-rotation-policy-prop-size-limit-log-rotation-policy"/><h2>Size Limit Log Rotation Policy</h2><p>
+   Log Rotation Policies of type size-limit-log-rotation-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">file-size-limit</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the maximum size that a log file can reach before it is rotated. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>Lower value is 1.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Size Limit Log Rotation Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.SizeBasedRotationPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RotationPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-set-log-rotation-policy-prop-time-limit-log-rotation-policy"/><h2>Time Limit Log Rotation Policy</h2><p>
+   Log Rotation Policies of type time-limit-log-rotation-policy have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Time Limit Log Rotation Policy implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.loggers.TimeLimitRotationPolicy</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.loggers.RotationPolicy</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">rotation-interval</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the time interval between rotations. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><div xml:lang="en" class="itemizedlist"><p>
+   Some property values take a time duration.
+   Durations are expressed as numbers followed by units.
+   For example <code class="literal">1 s</code> means one second,
+   and <code class="literal">2 w</code> means two weeks.
+   Some durations have minimum granularity or maximum units,
+   so you cannot necessary specify every duration
+   in milliseconds or weeks for example.
+   Some durations allow you to use a special value to mean unlimited.
+   Units are specified as follows.
+ </p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">ms</code>: milliseconds</p></li><li class="listitem"><p><code class="literal">s</code>: seconds</p></li><li class="listitem"><p><code class="literal">m</code>: minutes</p></li><li class="listitem"><p><code class="literal">h</code>: hours</p></li><li class="listitem"><p><code class="literal">d</code>: days</p></li><li class="listitem"><p><code class="literal">w</code>: weeks</p></li></ul></div><p>Lower limit is 1 milliseconds.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

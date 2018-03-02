@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>backendstat</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="backendstat-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>backendstat — gather OpenDJ backend debugging information</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">backendstat</code>   {subcommand} {options} </p></div></div><div class="refsect1"><a id="backendstat-description"/><h2>Description</h2><p>
+     This utility can be used to debug a backend.
+   </p></div><div class="refsect1"><a id="backendstat-options"/><h2>Options</h2><p>
+   The <span class="command"><strong>backendstat</strong></span> command takes the following options:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div class="refsect1"><a id="backendstat-subcommands"/><h2>Subcommands</h2><p>
+   The <span class="command"><strong>backendstat</strong></span> command supports the following subcommands:
+  </p><div class="refsect2"><a id="backendstat-dump-index"/><h3>backendstat dump-index</h3><p>
+   Dump records from an index, decoding keys and values. Depending on index size, this subcommand can generate lots of output.
+  </p><div class="refsect3"><a id="backendstat-dump-index-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat dump-index</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+               The base DN within the backend.
+             </p></dd><dt><span class="term"><code class="option">-i | --indexName {indexName}</code></span></dt><dd><p>
+               The name of the index.
+             </p></dd><dt><span class="term"><code class="option">-q | --statsOnly</code></span></dt><dd><p>
+               Do not display backend data, just statistics.
+             </p><p>
+                    Default: false
+                  </p></dd><dt><span class="term"><code class="option">-K | --maxKeyValue {maxKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered before the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-k | --minKeyValue {minKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered after the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-X | --maxHexKeyValue {maxKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered before the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-x | --minHexKeyValue {minKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered after the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-S | --maxDataSize {maxDataSize}</code></span></dt><dd><p>
+               Only show records whose data is no larger than the provided value.
+             </p><p>
+                    Default: -1
+                  </p></dd><dt><span class="term"><code class="option">-s | --minDataSize {minDataSize}</code></span></dt><dd><p>
+               Only show records whose data is no smaller than the provided value.
+             </p><p>
+                    Default: -1
+                  </p></dd><dt><span class="term"><code class="option">-p | --skipDecode</code></span></dt><dd><p>
+               Do not try to decode backend data to their appropriate types.
+             </p><p>
+                    Default: false
+                  </p></dd></dl></div></div></div><div class="refsect2"><a id="backendstat-dump-raw-db"/><h3>backendstat dump-raw-db</h3><p>
+   Dump the raw records in hexadecimal format for a low-level database within the pluggable backend's storage engine. Depending on index size, this subcommand can generate lots of output.
+  </p><div class="refsect3"><a id="backendstat-dump-raw-db-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat dump-raw-db</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd><dt><span class="term"><code class="option">-d | --dbName {databaseName}</code></span></dt><dd><p>
+               The raw database name.
+             </p></dd><dt><span class="term"><code class="option">-q | --statsOnly</code></span></dt><dd><p>
+               Do not display backend data, just statistics.
+             </p><p>
+                    Default: false
+                  </p></dd><dt><span class="term"><code class="option">-K | --maxKeyValue {maxKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered before the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-k | --minKeyValue {minKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered after the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-X | --maxHexKeyValue {maxKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered before the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-x | --minHexKeyValue {minKeyValue}</code></span></dt><dd><p>
+               Only show records with keys that should be ordered after the provided value using the comparator for the database container.
+             </p></dd><dt><span class="term"><code class="option">-S | --maxDataSize {maxDataSize}</code></span></dt><dd><p>
+               Only show records whose data is no larger than the provided value.
+             </p><p>
+                    Default: -1
+                  </p></dd><dt><span class="term"><code class="option">-s | --minDataSize {minDataSize}</code></span></dt><dd><p>
+               Only show records whose data is no smaller than the provided value.
+             </p><p>
+                    Default: -1
+                  </p></dd><dt><span class="term"><code class="option">-l | --singleLine</code></span></dt><dd><p>
+               Write hexadecimal data on a single line instead of pretty format.
+             </p><p>
+                    Default: false
+                  </p></dd></dl></div></div></div><div class="refsect2"><a id="backendstat-list-backends"/><h3>backendstat list-backends</h3><p>
+   List the pluggable backends.
+  </p></div><div class="refsect2"><a id="backendstat-list-base-dns"/><h3>backendstat list-base-dns</h3><p>
+   List the base DNs in a backend.
+  </p><div class="refsect3"><a id="backendstat-list-base-dns-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat list-base-dns</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd></dl></div></div></div><div class="refsect2"><a id="backendstat-list-indexes"/><h3>backendstat list-indexes</h3><p>
+   List the indexes associated with a pluggable backend. This subcommand may take a long time to complete depending on the size of the backend.
+  </p><div class="refsect3"><a id="backendstat-list-indexes-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat list-indexes</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+               The base DN within the backend.
+             </p></dd></dl></div></div></div><div class="refsect2"><a id="backendstat-list-raw-dbs"/><h3>backendstat list-raw-dbs</h3><p>
+   List the low-level databases within a pluggable backend's storage engine. This subcommand may take a long time to complete depending on the size of the backend.
+  </p><div class="refsect3"><a id="backendstat-list-raw-dbs-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat list-raw-dbs</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd><dt><span class="term"><code class="option">-u | --useSIUnits</code></span></dt><dd><p>
+               Uses SI Units for printing sizes.
+             </p><p>
+                    Default: false
+                  </p></dd></dl></div></div></div><div class="refsect2"><a id="backendstat-show-index-status"/><h3>backendstat show-index-status</h3><p>
+   Shows the status of indexes for a backend base DN. This subcommand can take a long time to complete, as it reads all indexes for all backends.
+  </p><div xml:lang="en" class="variablelist"><p>
+  When you run the 'list-index-status' command, the result is a table, followed by a "Total",
+  which is the total number of indexes, followed by a list of indexes with "Over index-entry-limit keys" to
+  show the values for which the number of entries exceeded the index entry limit.
+  The table has the following columns.
+ </p><dl class="variablelist"><dt><span class="term">Index Name</span></dt><dd><p>
+    Name of the index, which takes the form <em class="replaceable"><code>attr.type</code></em> for attribute indexes,
+    and vlv.<em class="replaceable"><code>name</code></em> for VLV indexes.
+    Some indexes are for OpenDJ directory server's internal use.
+   </p><p>
+    Example: <code class="literal">givenName.caseIgnoreSubstringsMatch:6</code>
+   </p></dd><dt><span class="term">Tree Name</span></dt><dd><p>
+    Name of the backend tree, which reflects how OpenDJ directory server organizes the data in the database.
+   </p><p>
+    Example: <code class="literal">/dc=example,dc=com/givenName.caseIgnoreSubstringsMatch:6</code>
+   </p></dd><dt><span class="term">Index Valid</span></dt><dd><p>
+    This is <code class="literal">true</code> for valid indexes. If this is <code class="literal">false</code>, the index might be degraded.
+    Verify the index, and rebuild the index if necessary.
+   </p></dd><dt><span class="term">Record Count</span></dt><dd><p>
+    Number of indexed keys.
+    Use the <span class="command"><strong>backendstat dump-tree</strong></span> command to see how many entry IDs correspond to each key.
+   </p></dd><dt><span class="term">Over Index Entry Limit</span></dt><dd><p>
+    Number of keys for which there are too many values to maintain an index, based on the index entry limit.
+    This is recorded as <code class="literal">-</code> for VLV indexes.
+   </p><p>
+    In other words, with the default index entry limit of 4000, if every user in your large directory has
+    an email address ending in <code class="literal">@example.com</code>, and a substring index with default substring
+    length of 6 is maintained for <code class="literal">mail</code>, then OpenDJ directory server does not maintain indexes
+    for keys corresponding to substrings in <code class="literal">@example.com</code>.
+   </p><p>
+    As a result, an LDAP search with the filter <code class="literal">"(mail=*@example.com)"</code> becomes an unindexed search
+    even though a substring index exists for the mail attribute.
+    By default OpenDJ directory server does not allow unindexed searches except by privileged users.
+    This is usually exactly the behavior you want in order to prevent client applications
+    from sending searches that return every user in the directory for example.
+    Clients should refine their search filters instead.
+   </p></dd><dt><span class="term">95%, 90%, 85%</span></dt><dd><p>
+    Number of keys for which the number of values is approaching the index entry limit, having at least the specified
+    percentage.
+    This is a measure of how full the entry ID lists are.
+   </p></dd></dl></div><div class="refsect3"><a id="backendstat-show-index-status-options"/><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>backendstat show-index-status</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --backendID {backendName}</code></span></dt><dd><p>
+               The backend ID of the backend.
+             </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+               The base DN within the backend.
+             </p></dd></dl></div></div></div></div><div xml:lang="en" class="refsect1"><a id="d0e886"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e903"/><h2>Examples</h2><p>
+  The following example displays index information.
+ </p><pre class="screen">
+$ <strong class="userinput"><code>bin/backendstat dump-index  -n userRoot -b dc=example,dc=com -i id2childrencount </code></strong>
+<code class="computeroutput">
+    Key (len 2): 1#52
+    Value (len 8): 1
+    Key (len 2): 2#52
+    Value (len 8): 500000
+    Key (len 9): Total Children Count
+    Value (len 8): 500001
+
+    Total Records: 3
+    Total / Average Key Size: 13 bytes / 4 bytes
+    Total / Average Data Size: 24 bytes / 8 bytes
+</code>
+ </pre></div></div></body></html>

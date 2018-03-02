@@ -1,0 +1,1158 @@
+'\" t
+.\"     Title: dsconfig set-service-discovery-mechanism-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-SERVIC" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-service-discovery-mechanism-prop \- Modifies Service Discovery Mechanism properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-service\-discovery\-mechanism\-prop\fR\ 'u
+\fBdsconfig set\-service\-discovery\-mechanism\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Service Discovery Mechanism properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-service\-discovery\-mechanism\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-mechanism\-name {name}\fR
+.RS 4
+The name of the Service Discovery Mechanism\&.
+Service Discovery Mechanism properties depend on the Service Discovery Mechanism type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Service Discovery Mechanism types:
+.PP
+replication\-service\-discovery\-mechanism
+.RS 4
+Default {name}: Replication Service Discovery Mechanism
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqREPLICATION SERVICE DISCOVERY MECHANISM\(rq
+for the properties of this Service Discovery Mechanism type\&.
+.RE
+.PP
+static\-service\-discovery\-mechanism
+.RS 4
+Default {name}: Static Service Discovery Mechanism
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqSTATIC SERVICE DISCOVERY MECHANISM\(rq
+for the properties of this Service Discovery Mechanism type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Service Discovery Mechanism properties depend on the Service Discovery Mechanism type, which depends on the
+\fB\-\-mechanism\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Service Discovery Mechanism properties depend on the Service Discovery Mechanism type, which depends on the
+\fB\-\-mechanism\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Service Discovery Mechanism properties depend on the Service Discovery Mechanism type, which depends on the
+\fB\-\-mechanism\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Service Discovery Mechanism properties depend on the Service Discovery Mechanism type, which depends on the
+\fB\-\-mechanism\-name {name}\fR
+option\&.
+.RE
+.SH "REPLICATION SERVICE DISCOVERY MECHANISM"
+.PP
+Service Discovery Mechanisms of type replication\-service\-discovery\-mechanism have the following properties:
+.PP
+bind\-dn
+.RS 4
+.PP
+Description
+.RS 4
+The bind DN for periodically reading replication server configurations The bind DN must be present on all replication servers and directory servers, it must be able to read the server configuration\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+bind\-password
+.RS 4
+.PP
+Description
+.RS 4
+The bind password for periodically reading replication server configurations The bind password must be the same on all replication and directory servers
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+discovery\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Interval between two replication server configuration discovery queries\&. Specifies how frequently to query a replication server configuration in order to discover information about available directory server replicas\&.
+.RE
+.PP
+Default Value
+.RS 4
+60s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Replication Service Discovery Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.backends\&.proxy\&.ReplicationServiceDiscoveryMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.backends\&.proxy\&.ServiceDiscoveryMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this Service Discovery Mechanism\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled when the Service Discovery Mechanism is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the key manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+primary\-group\-id
+.RS 4
+.PP
+Description
+.RS 4
+Replication domain group ID of preferred directory server replicas\&. Directory server replicas with this replication domain group ID will be preferred over other directory server replicas\&. Secondary server replicas will only be used when all primary server replicas become unavailable\&.
+.RE
+.PP
+Default Value
+.RS 4
+All the server replicas will be treated the same\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+replication\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the list of replication servers to contact periodically when discovering server replicas\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A host name followed by a ":" and a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the Service Discovery Mechanism should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the Service Discovery Mechanism is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used with the Service Discovery Mechanism\&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the trust manager provided by the JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when the Service Discovery Mechanism is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the trust manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-ssl
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Service Discovery Mechanism should use SSL\&. If enabled, the Service Discovery Mechanism will use SSL to encrypt communication with the clients\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-start\-tls
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Service Discovery Mechanism should use Start TLS\&. If enabled, the Service Discovery Mechanism will use Start TLS to encrypt communication with remote servers\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "STATIC SERVICE DISCOVERY MECHANISM"
+.PP
+Service Discovery Mechanisms of type static\-service\-discovery\-mechanism have the following properties:
+.PP
+discovery\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Interval between two server configuration discovery executions\&. Specifies how frequently to read the configuration of the servers in order to discover their new information\&.
+.RE
+.PP
+Default Value
+.RS 4
+60s
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 seconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Static Service Discovery Mechanism implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.backends\&.proxy\&.StaticServiceDiscoveryMechanism
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.backends\&.proxy\&.ServiceDiscoveryMechanism
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this Service Discovery Mechanism\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled when the Service Discovery Mechanism is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the key manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+primary\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a list of servers that will be used in preference to secondary servers when available\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A host name followed by a ":" and a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+secondary\-server
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a list of servers that will be used in place of primary servers when all primary servers are unavailable\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A host name followed by a ":" and a port number\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the Service Discovery Mechanism should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the Service Discovery Mechanism is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used with the Service Discovery Mechanism\&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the trust manager provided by the JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when the Service Discovery Mechanism is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the trust manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-ssl
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Service Discovery Mechanism should use SSL\&. If enabled, the Service Discovery Mechanism will use SSL to encrypt communication with the clients\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-start\-tls
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Service Discovery Mechanism should use Start TLS\&. If enabled, the Service Discovery Mechanism will use Start TLS to encrypt communication with remote servers\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Service Discovery Mechanism must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

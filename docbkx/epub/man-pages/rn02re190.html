@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig set-external-changelog-domain-prop</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-set-external-changelog-domain-prop"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig set-external-changelog-domain-prop — Modifies External Changelog Domain properties</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig set-external-changelog-domain-prop</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-set-external-changelog-domain-prop-description"/><h2>Description</h2><p>
+   Modifies External Changelog Domain properties.
+  </p></div><div class="refsect1"><a id="dsconfig-set-external-changelog-domain-prop-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig set-external-changelog-domain-prop</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--provider-name {name}</code></span></dt><dd><p>
+      The name of the Replication Synchronization Provider.
+     </p><div class="variablelist"><p>
+   External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following External Changelog Domain types:
+ </p><dl class="variablelist"><dt><span class="term">external-changelog-domain</span></dt><dd><p>
+         Default {name}: External Changelog Domain
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re190.html#dsconfig-set-external-changelog-domain-prop-external-changelog-domain" title="External Changelog Domain">the section called “External Changelog Domain”</a> for the properties of this External Changelog Domain type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--domain-name {name}</code></span></dt><dd><p>
+      The name of the Replication Domain.
+     </p><div class="variablelist"><p>
+   External Changelog Domain properties depend on the External Changelog Domain type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following External Changelog Domain types:
+ </p><dl class="variablelist"><dt><span class="term">external-changelog-domain</span></dt><dd><p>
+         Default {name}: External Changelog Domain
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re190.html#dsconfig-set-external-changelog-domain-prop-external-changelog-domain" title="External Changelog Domain">the section called “External Changelog Domain”</a> for the properties of this External Changelog Domain type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--set {PROP:VALUE}</code></span></dt><dd><p>
+      Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned. Specify the same property multiple times in order to assign more than one value to it.
+     </p><p>External Changelog Domain properties depend on the External Changelog Domain type, which depends on the <code class="option">--domain-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--reset {property}</code></span></dt><dd><p>
+      Resets a property back to its default values where PROP is the name of the property to be reset.
+     </p><p>External Changelog Domain properties depend on the External Changelog Domain type, which depends on the <code class="option">--domain-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--add {PROP:VALUE}</code></span></dt><dd><p>
+      Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added.
+     </p><p>External Changelog Domain properties depend on the External Changelog Domain type, which depends on the <code class="option">--domain-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">--remove {PROP:VALUE}</code></span></dt><dd><p>
+      Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed.
+     </p><p>External Changelog Domain properties depend on the External Changelog Domain type, which depends on the <code class="option">--domain-name {name}</code> option.</p></dd></dl></div></div><div class="refsect1"><a id="dsconfig-set-external-changelog-domain-prop-external-changelog-domain"/><h2>External Changelog Domain</h2><p>
+   External Changelog Domains of type external-changelog-domain have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">ecl-include</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies a list of attributes which should be published with every change log entry, regardless of whether the attribute itself has changed. The list of attributes may include wild cards such as "*" and "+" as well as object class references prefixed with an ampersand, for example "@person". The included attributes will be published using the "includedAttributes" operational attribute as a single LDIF value rather like the "changes" attribute. For modify and modifyDN operations the included attributes will be taken from the entry before any changes were applied.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A String</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">ecl-include-for-deletes</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies a list of attributes which should be published with every delete operation change log entry, in addition to those specified by the "ecl-include" property. This property provides a means for applications to archive entries after they have been deleted. See the description of the "ecl-include" property for further information about how the included attributes are published.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A String</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>Yes</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the External Changelog Domain is enabled. To enable computing the change numbers, set the Replication Server's "ds-cfg-compute-change-number" property to true. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

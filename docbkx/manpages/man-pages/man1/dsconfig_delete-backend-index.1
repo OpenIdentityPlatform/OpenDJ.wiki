@@ -1,0 +1,401 @@
+'\" t
+.\"     Title: dsconfig delete-backend-index
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-BAC" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-backend-index \- Deletes Backend Indexes
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-backend\-index\fR\ 'u
+\fBdsconfig delete\-backend\-index\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes Backend Indexes\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-backend\-index\fR
+command takes the following options:
+.PP
+\fB\-\-backend\-name {name}\fR
+.RS 4
+The name of the Pluggable Backend\&.
+Backend Index properties depend on the Backend Index type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Backend Index types:
+.PP
+backend\-index
+.RS 4
+Default {name}: Backend Index
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqBACKEND INDEX\(rq
+for the properties of this Backend Index type\&.
+.RE
+.RE
+.PP
+\fB\-\-index\-name {name}\fR
+.RS 4
+The name of the Backend Index\&.
+Backend Index properties depend on the Backend Index type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Backend Index types:
+.PP
+backend\-index
+.RS 4
+Default {name}: Backend Index
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqBACKEND INDEX\(rq
+for the properties of this Backend Index type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent Backend Indexes\&.
+Backend Index properties depend on the Backend Index type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Backend Index types:
+.PP
+backend\-index
+.RS 4
+Default null: Backend Index
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqBACKEND INDEX\(rq
+for the properties of this Backend Index type\&.
+.RE
+.RE
+.SH "BACKEND INDEX"
+.PP
+Backend Indexes of type backend\-index have the following properties:
+.PP
+attribute
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the attribute for which the index is to be maintained\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+confidentiality\-enabled
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether contents of the index should be confidential\&. Setting the flag to true will hash keys for equality type indexes using SHA\-1 and encrypt the list of entries matching a substring key for substring indexes\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+If the index for the attribute must be protected for security purposes and values for that attribute already exist in the database, the index must be rebuilt before it will be accurate\&. The property cannot be set on a backend for which confidentiality is not enabled\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+index\-entry\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of entries that are allowed to match a given index key before that particular index key is no longer maintained\&. This is analogous to the ALL IDs threshold in the Sun Java System Directory Server\&. If this is specified, its value overrides the JE backend\-wide configuration\&. For no limit, use 0 for the value\&.
+.RE
+.PP
+Default Value
+.RS 4
+4000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&. Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+If any index keys have already reached this limit, indexes must be rebuilt before they will be allowed to use the new limit\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+index\-extensible\-matching\-rule
+.RS 4
+.PP
+Description
+.RS 4
+The extensible matching rule in an extensible index\&. An extensible matching rule must be specified using either LOCALE or OID of the matching rule\&.
+.RE
+.PP
+Default Value
+.RS 4
+No extensible matching rules will be indexed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A Locale or an OID\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt before it will reflect the new value\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+index\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the type(s) of indexing that should be performed for the associated attribute\&. For equality, presence, and substring index types, the associated attribute type must have a corresponding matching rule\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+approximate
+.RS 4
+This index type is used to improve the efficiency of searches using approximate matching search filters\&.
+.RE
+.PP
+equality
+.RS 4
+This index type is used to improve the efficiency of searches using equality search filters\&.
+.RE
+.PP
+extensible
+.RS 4
+This index type is used to improve the efficiency of searches using extensible matching search filters\&.
+.RE
+.PP
+ordering
+.RS 4
+This index type is used to improve the efficiency of searches using "greater than or equal to" or "less then or equal to" search filters\&.
+.RE
+.PP
+presence
+.RS 4
+This index type is used to improve the efficiency of searches using the presence search filters\&.
+.RE
+.PP
+substring
+.RS 4
+This index type is used to improve the efficiency of searches using substring search filters\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+If any new index types are added for an attribute, and values for that attribute already exist in the database, the index must be rebuilt before it will be accurate\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+substring\-length
+.RS 4
+.PP
+Description
+.RS 4
+The length of substrings in a substring index\&.
+.RE
+.PP
+Default Value
+.RS 4
+6
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 3\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The index must be rebuilt before it will reflect the new value\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

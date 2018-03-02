@@ -1,0 +1,389 @@
+'\" t
+.\"     Title: dsconfig set-administration-connector-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-ADMINI" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-administration-connector-prop \- Modifies Administration Connector properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-administration\-connector\-prop\fR\ 'u
+\fBdsconfig set\-administration\-connector\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies Administration Connector properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-administration\-connector\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Administration Connector properties depend on the Administration Connector type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+Administration Connector properties depend on the Administration Connector type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+Administration Connector properties depend on the Administration Connector type, which depends on the null option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+Administration Connector properties depend on the Administration Connector type, which depends on the null option\&.
+.RE
+.SH "ADMINISTRATION CONNECTOR"
+.PP
+Administration Connectors of type administration\-connector have the following properties:
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that is used with the Administration Connector \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address or set of addresses on which this Administration Connector should listen for connections from LDAP clients\&. Multiple addresses may be provided as separate values for this attribute\&. If no values are provided, then the Administration Connector listens on all interfaces\&.
+.RE
+.PP
+Default Value
+.RS 4
+0\&.0\&.0\&.0
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the Administration Connector will listen for connections from clients\&. Only a single port number may be provided\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Administration Connector must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the Administration Connector should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cipher\-suite
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL cipher suites that are allowed for use in SSL communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL cipher suites provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but will only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-protocol
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL protocols that are allowed for use in SSL or StartTLS communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL protocols provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that is used with the Administration Connector \&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the trust manager provided by the JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

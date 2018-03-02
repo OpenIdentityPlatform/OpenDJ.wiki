@@ -1,0 +1,761 @@
+'\" t
+.\"     Title: dsconfig create-monitor-provider
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-MON" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-monitor-provider \- Creates Monitor Providers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-monitor\-provider\fR\ 'u
+\fBdsconfig create\-monitor\-provider\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Monitor Providers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-monitor\-provider\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the new Monitor Provider\&.
+Monitor Provider properties depend on the Monitor Provider type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Monitor Provider types:
+.PP
+client\-connection\-monitor\-provider
+.RS 4
+Default {name}: Client Connection Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCLIENT CONNECTION MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+entry\-cache\-monitor\-provider
+.RS 4
+Default {name}: Entry Cache Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY CACHE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+memory\-usage\-monitor\-provider
+.RS 4
+Default {name}: Memory Usage Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqMEMORY USAGE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+stack\-trace\-monitor\-provider
+.RS 4
+Default {name}: Stack Trace Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTACK TRACE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+system\-info\-monitor\-provider
+.RS 4
+Default {name}: System Info Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSYSTEM INFO MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+version\-monitor\-provider
+.RS 4
+Default {name}: Version Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqVERSION MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Monitor Provider properties depend on the Monitor Provider type, which depends on the
+\fB\-\-provider\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Monitor Provider which should be created\&. The value for TYPE can be one of: client\-connection | custom | entry\-cache | memory\-usage | stack\-trace | system\-info | version\&.
+Monitor Provider properties depend on the Monitor Provider type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Monitor Provider types:
+.PP
+client\-connection\-monitor\-provider
+.RS 4
+Default {type}: Client Connection Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCLIENT CONNECTION MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+entry\-cache\-monitor\-provider
+.RS 4
+Default {type}: Entry Cache Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY CACHE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+memory\-usage\-monitor\-provider
+.RS 4
+Default {type}: Memory Usage Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqMEMORY USAGE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+stack\-trace\-monitor\-provider
+.RS 4
+Default {type}: Stack Trace Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTACK TRACE MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+system\-info\-monitor\-provider
+.RS 4
+Default {type}: System Info Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSYSTEM INFO MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.PP
+version\-monitor\-provider
+.RS 4
+Default {type}: Version Monitor Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqVERSION MONITOR PROVIDER\(rq
+for the properties of this Monitor Provider type\&.
+.RE
+.RE
+.SH "CLIENT CONNECTION MONITOR PROVIDER"
+.PP
+Monitor Providers of type client\-connection\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Client Connection Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.ClientConnectionMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "ENTRY CACHE MONITOR PROVIDER"
+.PP
+Monitor Providers of type entry\-cache\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Entry Cache Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.EntryCacheMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "MEMORY USAGE MONITOR PROVIDER"
+.PP
+Monitor Providers of type memory\-usage\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Memory Usage Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.MemoryUsageMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "STACK TRACE MONITOR PROVIDER"
+.PP
+Monitor Providers of type stack\-trace\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Stack Trace Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.StackTraceMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SYSTEM INFO MONITOR PROVIDER"
+.PP
+Monitor Providers of type system\-info\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the System Info Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.SystemInfoMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "VERSION MONITOR PROVIDER"
+.PP
+Monitor Providers of type version\-monitor\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Monitor Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Version Monitor Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.monitors\&.VersionMonitorProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.MonitorProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

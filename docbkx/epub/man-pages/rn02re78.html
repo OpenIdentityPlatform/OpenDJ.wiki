@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig delete-group-implementation</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-delete-group-implementation"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig delete-group-implementation — Deletes Group Implementations</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig delete-group-implementation</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-delete-group-implementation-description"/><h2>Description</h2><p>
+   Deletes Group Implementations.
+  </p></div><div class="refsect1"><a id="dsconfig-delete-group-implementation-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig delete-group-implementation</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--implementation-name {name}</code></span></dt><dd><p>
+      The name of the Group Implementation.
+     </p><div class="variablelist"><p>
+   Group Implementation properties depend on the Group Implementation type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Group Implementation types:
+ </p><dl class="variablelist"><dt><span class="term">dynamic-group-implementation</span></dt><dd><p>
+         Default {name}: Dynamic Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-dynamic-group-implementation" title="Dynamic Group Implementation">the section called “Dynamic Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd><dt><span class="term">static-group-implementation</span></dt><dd><p>
+         Default {name}: Static Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-static-group-implementation" title="Static Group Implementation">the section called “Static Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd><dt><span class="term">virtual-static-group-implementation</span></dt><dd><p>
+         Default {name}: Virtual Static Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-virtual-static-group-implementation" title="Virtual Static Group Implementation">the section called “Virtual Static Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-f | --force</code></span></dt><dd><p>
+      Ignore non-existent Group Implementations.
+     </p><div class="variablelist"><p>
+   Group Implementation properties depend on the Group Implementation type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Group Implementation types:
+ </p><dl class="variablelist"><dt><span class="term">dynamic-group-implementation</span></dt><dd><p>
+         Default null: Dynamic Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-dynamic-group-implementation" title="Dynamic Group Implementation">the section called “Dynamic Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd><dt><span class="term">static-group-implementation</span></dt><dd><p>
+         Default null: Static Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-static-group-implementation" title="Static Group Implementation">the section called “Static Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd><dt><span class="term">virtual-static-group-implementation</span></dt><dd><p>
+         Default null: Virtual Static Group Implementation
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re78.html#dsconfig-delete-group-implementation-virtual-static-group-implementation" title="Virtual Static Group Implementation">the section called “Virtual Static Group Implementation”</a> for the properties of this Group Implementation type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-group-implementation-dynamic-group-implementation"/><h2>Dynamic Group Implementation</h2><p>
+   Group Implementations of type dynamic-group-implementation have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Group Implementation is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Dynamic Group Implementation implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.DynamicGroup</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.Group</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Group Implementation must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-group-implementation-static-group-implementation"/><h2>Static Group Implementation</h2><p>
+   Group Implementations of type static-group-implementation have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Group Implementation is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Static Group Implementation implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.StaticGroup</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.Group</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Group Implementation must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-group-implementation-virtual-static-group-implementation"/><h2>Virtual Static Group Implementation</h2><p>
+   Group Implementations of type virtual-static-group-implementation have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Group Implementation is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Virtual Static Group Implementation implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.VirtualStaticGroup</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.Group</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Group Implementation must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

@@ -1,0 +1,392 @@
+'\" t
+.\"     Title: dsconfig get-work-queue-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-WORK\-" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-work-queue-prop \- Shows Work Queue properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-work\-queue\-prop\fR\ 'u
+\fBdsconfig get\-work\-queue\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows Work Queue properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-work\-queue\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Work Queue properties depend on the Work Queue type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Work Queue types:
+.PP
+parallel\-work\-queue
+.RS 4
+Default {property}: Parallel Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqPARALLEL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.PP
+traditional\-work\-queue
+.RS 4
+Default {property}: Traditional Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTRADITIONAL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+Work Queue properties depend on the Work Queue type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Work Queue types:
+.PP
+parallel\-work\-queue
+.RS 4
+Default null: Parallel Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqPARALLEL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.PP
+traditional\-work\-queue
+.RS 4
+Default null: Traditional Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTRADITIONAL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Work Queue properties depend on the Work Queue type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Work Queue types:
+.PP
+parallel\-work\-queue
+.RS 4
+Default {unit}: Parallel Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqPARALLEL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.PP
+traditional\-work\-queue
+.RS 4
+Default {unit}: Traditional Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTRADITIONAL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Work Queue properties depend on the Work Queue type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Work Queue types:
+.PP
+parallel\-work\-queue
+.RS 4
+Default {unit}: Parallel Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqPARALLEL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.PP
+traditional\-work\-queue
+.RS 4
+Default {unit}: Traditional Work Queue
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqTRADITIONAL WORK QUEUE\(rq
+for the properties of this Work Queue type\&.
+.RE
+.RE
+.SH "PARALLEL WORK QUEUE"
+.PP
+Work Queues of type parallel\-work\-queue have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Parallel Work Queue implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.ParallelWorkQueue
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.WorkQueue
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+num\-worker\-threads
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of worker threads to be used for processing operations placed in the queue\&. If the value is increased, the additional worker threads are created immediately\&. If the value is reduced, the appropriate number of threads are destroyed as operations complete processing\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "TRADITIONAL WORK QUEUE"
+.PP
+Work Queues of type traditional\-work\-queue have the following properties:
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the Traditional Work Queue implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.TraditionalWorkQueue
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.WorkQueue
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-work\-queue\-capacity
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of queued operations that can be in the work queue at any given time\&. If the work queue is already full and additional requests are received by the server, then the server front end, and possibly the client, will be blocked until the work queue has available capacity\&.
+.RE
+.PP
+Default Value
+.RS 4
+1000
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+num\-worker\-threads
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of worker threads to be used for processing operations placed in the queue\&. If the value is increased, the additional worker threads are created immediately\&. If the value is reduced, the appropriate number of threads are destroyed as operations complete processing\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

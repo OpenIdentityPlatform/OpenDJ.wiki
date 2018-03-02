@@ -1,0 +1,585 @@
+'\" t
+.\"     Title: dsconfig get-crypto-manager-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-CRYPTO" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-crypto-manager-prop \- Shows Crypto Manager properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-crypto\-manager\-prop\fR\ 'u
+\fBdsconfig get\-crypto\-manager\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows Crypto Manager properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-crypto\-manager\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Crypto Manager properties depend on the Crypto Manager type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Crypto Manager types:
+.PP
+crypto\-manager
+.RS 4
+Default {property}: Crypto Manager
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqCRYPTO MANAGER\(rq
+for the properties of this Crypto Manager type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+Crypto Manager properties depend on the Crypto Manager type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Crypto Manager types:
+.PP
+crypto\-manager
+.RS 4
+Default null: Crypto Manager
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqCRYPTO MANAGER\(rq
+for the properties of this Crypto Manager type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Crypto Manager properties depend on the Crypto Manager type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Crypto Manager types:
+.PP
+crypto\-manager
+.RS 4
+Default {unit}: Crypto Manager
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqCRYPTO MANAGER\(rq
+for the properties of this Crypto Manager type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Crypto Manager properties depend on the Crypto Manager type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Crypto Manager types:
+.PP
+crypto\-manager
+.RS 4
+Default {unit}: Crypto Manager
+.sp
+Enabled by default: false
+.sp
+See
+the section called \(lqCRYPTO MANAGER\(rq
+for the properties of this Crypto Manager type\&.
+.RE
+.RE
+.SH "CRYPTO MANAGER"
+.PP
+Crypto Managers of type crypto\-manager have the following properties:
+.PP
+cipher\-key\-length
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the key length in bits for the preferred cipher\&.
+.RE
+.PP
+Default Value
+.RS 4
+128
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+cipher\-transformation
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the cipher for the directory server using the syntax algorithm/mode/padding\&. The full transformation is required: specifying only an algorithm and allowing the cipher provider to supply the default mode and padding is not supported, because there is no guarantee these default values are the same among different implementations\&. Some cipher algorithms, including RC4 and ARCFOUR, do not have a mode or padding, and hence must be specified using NONE for the mode field and NoPadding for the padding field\&. For example, RC4/NONE/NoPadding\&.
+.RE
+.PP
+Default Value
+.RS 4
+AES/CBC/PKCS5Padding
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+digest\-algorithm
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the preferred message digest algorithm for the directory server\&.
+.RE
+.PP
+Default Value
+.RS 4
+SHA\-1
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-wrapping\-transformation
+.RS 4
+.PP
+Description
+.RS 4
+The preferred key wrapping transformation for the directory server\&. This value must be the same for all server instances in a replication topology\&.
+.RE
+.PP
+Default Value
+.RS 4
+RSA/ECB/OAEPWITHSHA\-1ANDMGF1PADDING
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect immediately but will only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+mac\-algorithm
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the preferred MAC algorithm for the directory server\&.
+.RE
+.PP
+Default Value
+.RS 4
+HmacSHA1
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+mac\-key\-length
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the key length in bits for the preferred MAC algorithm\&.
+.RE
+.PP
+Default Value
+.RS 4
+128
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only affect cryptographic operations performed after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the Crypto Manager should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the Crypto Manager is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Crypto Manager must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cipher\-suite
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL cipher suites that are allowed for use in SSL or TLS communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL cipher suites provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-encryption
+.RS 4
+.PP
+Description
+.RS 4
+Specifies whether SSL/TLS is used to provide encrypted communication between two OpenDJ server components\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-protocol
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL protocols that are allowed for use in SSL or TLS communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL protocols provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

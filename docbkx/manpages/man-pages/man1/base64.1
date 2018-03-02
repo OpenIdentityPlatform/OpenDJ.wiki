@@ -1,0 +1,164 @@
+'\" t
+.\"     Title: base64
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "BASE64" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+base64 \- encode and decode base64 strings
+.SH "SYNOPSIS"
+.HP \w'\fBbase64\fR\ 'u
+\fBbase64\fR {subcommand}\ {options}
+.SH "DESCRIPTION"
+.PP
+This utility can be used to encode and decode information using base64\&.
+.SH "OPTIONS"
+.PP
+The
+\fBbase64\fR
+command takes the following options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "SUBCOMMANDS"
+.PP
+The
+\fBbase64\fR
+command supports the following subcommands:
+.SS "base64 decode"
+.PP
+Decode base64\-encoded information into raw data\&. When no options are specified, this subcommand reads from standard input and writes to standard output\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbase64 decode\fR
+command takes the following options:
+.PP
+\fB\-d | \-\-encodedData {data}\fR
+.RS 4
+The base64\-encoded data to be decoded\&.
+.RE
+.PP
+\fB\-f | \-\-encodedDataFile {path}\fR
+.RS 4
+The path to a file containing the base64\-encoded data to be decoded\&.
+.RE
+.PP
+\fB\-o | \-\-toRawFile {path}\fR
+.RS 4
+The path to a file to which the raw base64\-decoded data should be written\&.
+.RE
+.RE
+.SS "base64 encode"
+.PP
+Encode raw data using base64\&. When no options are specified, this subcommand reads from standard input and writes to standard output\&.
+.sp
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBOptions\fR
+.RS 4
+.PP
+The
+\fBbase64 encode\fR
+command takes the following options:
+.PP
+\fB\-d | \-\-rawData {data}\fR
+.RS 4
+The raw data to be base64 encoded\&.
+.RE
+.PP
+\fB\-f | \-\-rawDataFile {path}\fR
+.RS 4
+The path to a file containing the raw data to be base64 encoded\&.
+.RE
+.PP
+\fB\-o | \-\-toEncodedFile {path}\fR
+.RS 4
+The path to a file to which the base64\-encoded data should be written\&.
+.RE
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following command shows the changes from the external change log in human\-readable format\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBbase64 decode \-d YWRkOiBkZXNjcmlwdGlvbgpkZXNjcmlwdGlvbjogQSB0aGlyZCBjaGFuZ2UK\e
+LQpyZXBsYWNlOiBtb2RpZmllcnNOYW1lCm1vZGlmaWVyc05hbWU6IGNuPURpcmVjdG9yeSBNYW5hZ2V\e
+yLGNuPVJvb3QgRE5zLGNuPWNvbmZpZwotCnJlcGxhY2U6IG1vZGlmeVRpbWVzdGFtcAptb2RpZnlUaW\e
+1lc3RhbXA6IDIwMTEwNjEzMDcxMjEwWgotCg==\fR
+add: description
+description: A third change
+\-
+replace: modifiersName
+modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
+\-
+replace: modifyTimestamp
+modifyTimestamp: 20110613071210Z
+\-
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

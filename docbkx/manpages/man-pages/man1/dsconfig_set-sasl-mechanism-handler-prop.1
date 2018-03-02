@@ -1,0 +1,1460 @@
+'\" t
+.\"     Title: dsconfig set-sasl-mechanism-handler-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG SET\-SASL\-" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_set-sasl-mechanism-handler-prop \- Modifies SASL Mechanism Handler properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ set\-sasl\-mechanism\-handler\-prop\fR\ 'u
+\fBdsconfig set\-sasl\-mechanism\-handler\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Modifies SASL Mechanism Handler properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig set\-sasl\-mechanism\-handler\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-handler\-name {name}\fR
+.RS 4
+The name of the SASL Mechanism Handler\&.
+SASL Mechanism Handler properties depend on the SASL Mechanism Handler type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following SASL Mechanism Handler types:
+.PP
+anonymous\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: Anonymous SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqANONYMOUS SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.PP
+cram\-md5\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: Cram MD5 SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCRAM MD5 SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.PP
+digest\-md5\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: Digest MD5 SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDIGEST MD5 SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.PP
+external\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: External SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqEXTERNAL SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.PP
+gssapi\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: GSSAPI SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGSSAPI SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.PP
+plain\-sasl\-mechanism\-handler
+.RS 4
+Default {name}: Plain SASL Mechanism Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPLAIN SASL MECHANISM HANDLER\(rq
+for the properties of this SASL Mechanism Handler type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+SASL Mechanism Handler properties depend on the SASL Mechanism Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-reset {property}\fR
+.RS 4
+Resets a property back to its default values where PROP is the name of the property to be reset\&.
+.sp
+SASL Mechanism Handler properties depend on the SASL Mechanism Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-add {PROP:VALUE}\fR
+.RS 4
+Adds a single value to a property where PROP is the name of the property and VALUE is the single value to be added\&.
+.sp
+SASL Mechanism Handler properties depend on the SASL Mechanism Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-\-remove {PROP:VALUE}\fR
+.RS 4
+Removes a single value from a property where PROP is the name of the property and VALUE is the single value to be removed\&.
+.sp
+SASL Mechanism Handler properties depend on the SASL Mechanism Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.SH "ANONYMOUS SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type anonymous\-sasl\-mechanism\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.AnonymousSASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "CRAM MD5 SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type cram\-md5\-sasl\-mechanism\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper used with this SASL mechanism handler to match the authentication ID included in the SASL bind request to the corresponding user in the directory\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the Cram MD5 SASL Mechanism Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.CRAMMD5SASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "DIGEST MD5 SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type digest\-md5\-sasl\-mechanism\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper that is to be used with this SASL mechanism handler to match the authentication or authorization ID included in the SASL bind request to the corresponding user in the directory\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the Digest MD5 SASL Mechanism Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.DigestMD5SASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+quality\-of\-protection
+.RS 4
+.PP
+Description
+.RS 4
+The name of a property that specifies the quality of protection the server will support\&.
+.RE
+.PP
+Default Value
+.RS 4
+none
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+confidentiality
+.RS 4
+Quality of protection equals authentication with integrity and confidentiality protection\&.
+.RE
+.PP
+integrity
+.RS 4
+Quality of protection equals authentication with integrity protection\&.
+.RE
+.PP
+none
+.RS 4
+QOP equals authentication only\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+realm
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the realms that is to be used by the server for DIGEST\-MD5 authentication\&. If this value is not provided, then the server defaults to use the fully qualified hostname of the machine\&.
+.RE
+.PP
+Default Value
+.RS 4
+If this value is not provided, then the server defaults to use the fully qualified hostname of the machine\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+Any realm string that does not contain a comma\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+server\-fqdn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNS\-resolvable fully\-qualified domain name for the server that is used when validating the digest\-uri parameter during the authentication process\&. If this configuration attribute is present, then the server expects that clients use a digest\-uri equal to "ldap/" followed by the value of this attribute\&. For example, if the attribute has a value of "directory\&.example\&.com", then the server expects clients to use a digest\-uri of "ldap/directory\&.example\&.com"\&. If no value is provided, then the server does not attempt to validate the digest\-uri provided by the client and accepts any value\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to determine the fully\-qualified domain name dynamically\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The fully\-qualified address that is expected for clients to use when connecting to the server and authenticating via DIGEST\-MD5\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "EXTERNAL SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type external\-sasl\-mechanism\-handler have the following properties:
+.PP
+certificate\-attribute
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the attribute to hold user certificates\&. This property must specify the name of a valid attribute type defined in the server schema\&.
+.RE
+.PP
+Default Value
+.RS 4
+userCertificate
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+certificate\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the certificate mapper that should be used to match client certificates to user entries\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Certificate Mapper\&. The referenced certificate mapper must be enabled when the External SASL Mechanism Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+certificate\-validation\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether to attempt to validate the peer certificate against a certificate held in the user\*(Aqs entry\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+always
+.RS 4
+Always require the peer certificate to be present in the user\*(Aqs entry\&.
+.RE
+.PP
+ifpresent
+.RS 4
+If the user\*(Aqs entry contains one or more certificates, require that one of them match the peer certificate\&.
+.RE
+.PP
+never
+.RS 4
+Do not look for the peer certificate to be present in the user\*(Aqs entry\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.ExternalSASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "GSSAPI SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type gssapi\-sasl\-mechanism\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper that is to be used with this SASL mechanism handler to match the Kerberos principal included in the SASL bind request to the corresponding user in the directory\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the GSSAPI SASL Mechanism Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.GSSAPISASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+kdc\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address of the KDC that is to be used for Kerberos processing\&. If provided, this property must be a fully\-qualified DNS\-resolvable name\&. If this property is not provided, then the server attempts to determine it from the system\-wide Kerberos configuration\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to determine the KDC address from the underlying system configuration\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+keytab
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the keytab file that should be used for Kerberos processing\&. If provided, this is either an absolute path or one that is relative to the server instance root\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to use the system\-wide default keytab\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+principal\-name
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the principal name\&. It can either be a simple user name or a service name such as host/example\&.com\&. If this property is not provided, then the server attempts to build the principal name by appending the fully qualified domain name to the string "ldap/"\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to determine the principal name from the underlying system configuration\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+quality\-of\-protection
+.RS 4
+.PP
+Description
+.RS 4
+The name of a property that specifies the quality of protection the server will support\&.
+.RE
+.PP
+Default Value
+.RS 4
+none
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+confidentiality
+.RS 4
+Quality of protection equals authentication with integrity and confidentiality protection\&.
+.RE
+.PP
+integrity
+.RS 4
+Quality of protection equals authentication with integrity protection\&.
+.RE
+.PP
+none
+.RS 4
+QOP equals authentication only\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+realm
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the realm to be used for GSSAPI authentication\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to determine the realm from the underlying system configuration\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+server\-fqdn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNS\-resolvable fully\-qualified domain name for the system\&.
+.RE
+.PP
+Default Value
+.RS 4
+The server attempts to determine the fully\-qualified domain name dynamically \&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PLAIN SASL MECHANISM HANDLER"
+.PP
+SASL Mechanism Handlers of type plain\-sasl\-mechanism\-handler have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SASL mechanism handler is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+identity\-mapper
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the identity mapper that is to be used with this SASL mechanism handler to match the authentication or authorization ID included in the SASL bind request to the corresponding user in the directory\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Identity Mapper\&. The referenced identity mapper must be enabled when the Plain SASL Mechanism Handler is enabled\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SASL mechanism handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PlainSASLMechanismHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.SASLMechanismHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The SASL Mechanism Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

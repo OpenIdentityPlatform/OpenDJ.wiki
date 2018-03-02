@@ -1,0 +1,481 @@
+'\" t
+.\"     Title: dsconfig get-debug-target-prop
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG GET\-DEBUG\" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_get-debug-target-prop \- Shows Debug Target properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ get\-debug\-target\-prop\fR\ 'u
+\fBdsconfig get\-debug\-target\-prop\fR {options}
+.SH "DESCRIPTION"
+.PP
+Shows Debug Target properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig get\-debug\-target\-prop\fR
+command takes the following options:
+.PP
+\fB\-\-publisher\-name {name}\fR
+.RS 4
+The name of the Debug Log Publisher\&.
+Debug Target properties depend on the Debug Target type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default {name}: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.PP
+\fB\-\-target\-name {name}\fR
+.RS 4
+The name of the Debug Target\&.
+Debug Target properties depend on the Debug Target type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default {name}: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+Debug Target properties depend on the Debug Target type, which depends on the {property} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default {property}: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.PP
+\fB\-E | \-\-record\fR
+.RS 4
+Modifies the display output to show one property value per line\&.
+Debug Target properties depend on the Debug Target type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default null: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.PP
+\fB\-z | \-\-unit\-size {unit}\fR
+.RS 4
+Display size data using the specified unit\&. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes)\&.
+Debug Target properties depend on the Debug Target type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default {unit}: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.PP
+\fB\-m | \-\-unit\-time {unit}\fR
+.RS 4
+Display time data using the specified unit\&. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks)\&.
+Debug Target properties depend on the Debug Target type, which depends on the {unit} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Debug Target types:
+.PP
+debug\-target
+.RS 4
+Default {unit}: Debug Target
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqDEBUG TARGET\(rq
+for the properties of this Debug Target type\&.
+.RE
+.RE
+.SH "DEBUG TARGET"
+.PP
+Debug Targets of type debug\-target have the following properties:
+.PP
+debug\-exceptions\-only
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether only logs with exception should be logged\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+debug\-scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified OpenDJ Java package, class, or method affected by the settings in this target definition\&. Use the number character (#) to separate the class name and the method name (that is, org\&.opends\&.server\&.core\&.DirectoryServer#startUp)\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The fully\-qualified OpenDJ Java package, class, or method name\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Debug Target is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+include\-throwable\-cause
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the property to indicate whether to include the cause of exceptions in exception thrown and caught messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+omit\-method\-entry\-arguments
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the property to indicate whether to include method arguments in debug messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+omit\-method\-return\-value
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the property to indicate whether to include the return value in debug messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+throwable\-stack\-frames
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the property to indicate the number of stack frames to include in the stack trace for method entry and exception thrown messages\&.
+.RE
+.PP
+Default Value
+.RS 4
+0
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

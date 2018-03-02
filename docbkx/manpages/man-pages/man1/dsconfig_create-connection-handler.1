@@ -1,0 +1,4052 @@
+'\" t
+.\"     Title: dsconfig create-connection-handler
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG CREATE\-CON" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_create-connection-handler \- Creates Connection Handlers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ create\-connection\-handler\fR\ 'u
+\fBdsconfig create\-connection\-handler\fR {options}
+.SH "DESCRIPTION"
+.PP
+Creates Connection Handlers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig create\-connection\-handler\fR
+command takes the following options:
+.PP
+\fB\-\-handler\-name {name}\fR
+.RS 4
+The name of the new Connection Handler\&.
+Connection Handler properties depend on the Connection Handler type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Connection Handler types:
+.PP
+http\-connection\-handler
+.RS 4
+Default {name}: HTTP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+jmx\-connection\-handler
+.RS 4
+Default {name}: JMX Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJMX CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+ldap\-connection\-handler
+.RS 4
+Default {name}: LDAP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+ldif\-connection\-handler
+.RS 4
+Default {name}: LDIF Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDIF CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+snmp\-connection\-handler
+.RS 4
+Default {name}: SNMP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSNMP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.RE
+.PP
+\fB\-\-set {PROP:VALUE}\fR
+.RS 4
+Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned\&. Specify the same property multiple times in order to assign more than one value to it\&.
+.sp
+Connection Handler properties depend on the Connection Handler type, which depends on the
+\fB\-\-handler\-name {name}\fR
+option\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of Connection Handler which should be created\&. The value for TYPE can be one of: custom | http | jmx | ldap | ldif | snmp\&.
+Connection Handler properties depend on the Connection Handler type, which depends on the {type} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Connection Handler types:
+.PP
+http\-connection\-handler
+.RS 4
+Default {type}: HTTP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHTTP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+jmx\-connection\-handler
+.RS 4
+Default {type}: JMX Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqJMX CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+ldap\-connection\-handler
+.RS 4
+Default {type}: LDAP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+ldif\-connection\-handler
+.RS 4
+Default {type}: LDIF Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDIF CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.PP
+snmp\-connection\-handler
+.RS 4
+Default {type}: SNMP Connection Handler
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSNMP CONNECTION HANDLER\(rq
+for the properties of this Connection Handler type\&.
+.RE
+.RE
+.SH "HTTP CONNECTION HANDLER"
+.PP
+Connection Handlers of type http\-connection\-handler have the following properties:
+.PP
+accept\-backlog
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of pending connection attempts that are allowed to queue up in the accept backlog before the server starts rejecting new connection attempts\&. This is primarily an issue for cases in which a large number of connections are established to the server in a very short period of time (for example, a benchmark utility that creates a large number of client threads that each have their own connection to the server) and the connection handler is unable to keep up with the rate at which the new connections are established\&.
+.RE
+.PP
+Default Value
+.RS 4
+128
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allow\-tcp\-reuse\-address
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Connection Handler should reuse socket descriptors\&. If enabled, the SO_REUSEADDR socket option is used on the server listen socket to potentially allow the reuse of socket descriptors for clients in a TIME_WAIT state\&. This may help the server avoid temporarily running out of socket descriptors in cases in which a very large number of short\-lived connections have been established from the same client system\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allowed\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+All clients with addresses that do not match an address on the deny list are allowed\&. If there is no deny list, then all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the size in bytes of the HTTP response message write buffer\&. This property specifies write buffer size allocated by the server for each client connection and used to buffer HTTP response messages data when writing\&.
+.RE
+.PP
+Default Value
+.RS 4
+4096 bytes
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+denied\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are not allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&. If both allowed and denied client masks are defined and a client connection matches one or more masks in both lists, then the connection is denied\&. If only a denied list is specified, then any client not matching a mask in that list is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+If an allow list is specified, then only clients with addresses on the allow list are allowed\&. Otherwise, all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Connection Handler is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the HTTP Connection Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.http\&.HTTPConnectionHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ConnectionHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+keep\-stats
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Connection Handler should keep statistics\&. If enabled, the HTTP Connection Handler maintains statistics about the number and types of operations requested over HTTP and the amount of data sent and received\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this HTTP Connection Handler \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled when the HTTP Connection Handler is enabled and configured to use SSL\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the key manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address or set of addresses on which this HTTP Connection Handler should listen for connections from HTTP clients\&. Multiple addresses may be provided as separate values for this attribute\&. If no values are provided, then the HTTP Connection Handler listens on all interfaces\&.
+.RE
+.PP
+Default Value
+.RS 4
+0\&.0\&.0\&.0
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the HTTP Connection Handler will listen for connections from clients\&. Only a single port number may be provided\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-blocked\-write\-time\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum length of time that attempts to write data to HTTP clients should be allowed to block\&. If an attempt to write data to a client takes longer than this length of time, then the client connection is terminated\&.
+.RE
+.PP
+Default Value
+.RS 4
+2 minutes
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-concurrent\-ops\-per\-connection
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of internal operations that each HTTP client connection can execute concurrently\&. This property allow to limit the impact that each HTTP request can have on the whole server by limiting the number of internal operations that each HTTP request can execute concurrently\&. A value of 0 means that no limit is enforced\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-request\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the size in bytes of the largest HTTP request message that will be allowed by the HTTP Connection Handler\&. This can help prevent denial\-of\-service attacks by clients that indicate they send extremely large requests to the server causing it to attempt to allocate large amounts of memory\&.
+.RE
+.PP
+Default Value
+.RS 4
+5 megabytes
+.RE
+.PP
+Allowed Values
+.RS 4
+Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+num\-request\-handlers
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of request handlers that are used to read requests from clients\&. The HTTP Connection Handler uses one thread to accept new connections from clients, but uses one or more additional threads to read requests from existing client connections\&. This ensures that new requests are read efficiently and that the connection handler itself does not become a bottleneck when the server is under heavy load from many clients at the same time\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the HTTP Connection Handler should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the HTTP Connection Handler is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cipher\-suite
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL cipher suites that are allowed for use in SSL communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL cipher suites provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but will only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-client\-auth\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the policy that the HTTP Connection Handler should use regarding client SSL certificates\&. Clients can use the SASL EXTERNAL mechanism only if the policy is set to "optional" or "required"\&. This is only applicable if clients are allowed to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+optional
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+disabled
+.RS 4
+Clients must not provide their own certificates when performing SSL negotiation\&.
+.RE
+.PP
+optional
+.RS 4
+Clients are requested to provide their own certificates when performing SSL negotiation\&. The connection is nevertheless accepted if the client does not provide a certificate\&.
+.RE
+.PP
+required
+.RS 4
+Clients are required to provide their own certificates when performing SSL negotiation and are refused access if they do not provide a certificate\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-protocol
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL protocols that are allowed for use in SSL communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL protocols provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used with the HTTP Connection Handler \&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the trust manager provided by the JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when the HTTP Connection Handler is enabled and configured to use SSL\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the trust manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-ssl
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Connection Handler should use SSL\&. If enabled, the HTTP Connection Handler will use SSL to encrypt communication with the clients\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-tcp\-keep\-alive
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Connection Handler should use TCP keep\-alive\&. If enabled, the SO_KEEPALIVE socket option is used to indicate that TCP keepalive messages should periodically be sent to the client to verify that the associated connection is still valid\&. This may also help prevent cases in which intermediate network hardware could silently drop an otherwise idle client connection, provided that the keepalive interval configured in the underlying operating system is smaller than the timeout enforced by the network hardware\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-tcp\-no\-delay
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the HTTP Connection Handler should use TCP no\-delay\&. If enabled, the TCP_NODELAY socket option is used to ensure that response messages to the client are sent immediately rather than potentially waiting to determine whether additional response messages can be sent in the same packet\&. In most cases, using the TCP_NODELAY socket option provides better performance and lower response times, but disabling it may help for some cases in which the server sends a large number of entries to a client in response to a search request\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "JMX CONNECTION HANDLER"
+.PP
+Connection Handlers of type jmx\-connection\-handler have the following properties:
+.PP
+allowed\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+All clients with addresses that do not match an address on the deny list are allowed\&. If there is no deny list, then all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+denied\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are not allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&. If both allowed and denied client masks are defined and a client connection matches one or more masks in both lists, then the connection is denied\&. If only a denied list is specified, then any client not matching a mask in that list is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+If an allow list is specified, then only clients with addresses on the allow list are allowed\&. Otherwise, all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Connection Handler is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the JMX Connection Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.jmx\&.JmxConnectionHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ConnectionHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this JMX Connection Handler \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled when the JMX Connection Handler is enabled and configured to use SSL\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the key manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address on which this JMX Connection Handler should listen for connections from JMX clients\&. If no value is provided, then the JMX Connection Handler listens on all interfaces\&.
+.RE
+.PP
+Default Value
+.RS 4
+0\&.0\&.0\&.0
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the JMX Connection Handler will listen for connections from clients\&. Only a single port number may be provided\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+rmi\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the JMX RMI service will listen for connections from clients\&. A value of 0 indicates the service to choose a port of its own\&. If the value provided is different than 0, the value will be used as the RMI port\&. Otherwise, the RMI service will choose a port of its own\&.
+.RE
+.PP
+Default Value
+.RS 4
+0
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the JMX Connection Handler should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the JMX Connection Handler is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-ssl
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the JMX Connection Handler should use SSL\&. If enabled, the JMX Connection Handler will use SSL to encrypt communication with the clients\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LDAP CONNECTION HANDLER"
+.PP
+Connection Handlers of type ldap\-connection\-handler have the following properties:
+.PP
+accept\-backlog
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum number of pending connection attempts that are allowed to queue up in the accept backlog before the server starts rejecting new connection attempts\&. This is primarily an issue for cases in which a large number of connections are established to the server in a very short period of time (for example, a benchmark utility that creates a large number of client threads that each have their own connection to the server) and the connection handler is unable to keep up with the rate at which the new connections are established\&.
+.RE
+.PP
+Default Value
+.RS 4
+128
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allow\-ldap\-v2
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether connections from LDAPv2 clients are allowed\&. If LDAPv2 clients are allowed, then only a minimal degree of special support are provided for them to ensure that LDAPv3\-specific protocol elements (for example, Configuration Guide 25 controls, extended response messages, intermediate response messages, referrals) are not sent to an LDAPv2 client\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allow\-start\-tls
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether clients are allowed to use StartTLS\&. If enabled, the LDAP Connection Handler allows clients to use the StartTLS extended operation to initiate secure communication over an otherwise insecure channel\&. Note that this is only allowed if the LDAP Connection Handler is not configured to use SSL, and if the server is configured with a valid key manager provider and a valid trust manager provider\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allow\-tcp\-reuse\-address
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should reuse socket descriptors\&. If enabled, the SO_REUSEADDR socket option is used on the server listen socket to potentially allow the reuse of socket descriptors for clients in a TIME_WAIT state\&. This may help the server avoid temporarily running out of socket descriptors in cases in which a very large number of short\-lived connections have been established from the same client system\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allowed\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+All clients with addresses that do not match an address on the deny list are allowed\&. If there is no deny list, then all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+buffer\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the size in bytes of the LDAP response message write buffer\&. This property specifies write buffer size allocated by the server for each client connection and used to buffer LDAP response messages data when writing\&.
+.RE
+.PP
+Default Value
+.RS 4
+4096 bytes
+.RE
+.PP
+Allowed Values
+.RS 4
+Lower value is 1\&.Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+denied\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are not allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&. If both allowed and denied client masks are defined and a client connection matches one or more masks in both lists, then the connection is denied\&. If only a denied list is specified, then any client not matching a mask in that list is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+If an allow list is specified, then only clients with addresses on the allow list are allowed\&. Otherwise, all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Connection Handler is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the LDAP Connection Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.ldap\&.LDAPConnectionHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ConnectionHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+keep\-stats
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should keep statistics\&. If enabled, the LDAP Connection Handler maintains statistics about the number and types of operations requested over LDAP and the amount of data sent and received\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the key manager that should be used with this LDAP Connection Handler \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Key Manager Provider\&. The referenced key manager provider must be enabled when the LDAP Connection Handler is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the key manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address or set of addresses on which this LDAP Connection Handler should listen for connections from LDAP clients\&. Multiple addresses may be provided as separate values for this attribute\&. If no values are provided, then the LDAP Connection Handler listens on all interfaces\&.
+.RE
+.PP
+Default Value
+.RS 4
+0\&.0\&.0\&.0
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the LDAP Connection Handler will listen for connections from clients\&. Only a single port number may be provided\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-blocked\-write\-time\-limit
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the maximum length of time that attempts to write data to LDAP clients should be allowed to block\&. If an attempt to write data to a client takes longer than this length of time, then the client connection is terminated\&.
+.RE
+.PP
+Default Value
+.RS 4
+2 minutes
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 0 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+max\-request\-size
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the size in bytes of the largest LDAP request message that will be allowed by this LDAP Connection handler\&. This property is analogous to the maxBERSize configuration attribute of the Sun Java System Directory Server\&. This can help prevent denial\-of\-service attacks by clients that indicate they send extremely large requests to the server causing it to attempt to allocate large amounts of memory\&.
+.RE
+.PP
+Default Value
+.RS 4
+5 megabytes
+.RE
+.PP
+Allowed Values
+.RS 4
+Upper value is 2147483647\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+num\-request\-handlers
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the number of request handlers that are used to read requests from clients\&. The LDAP Connection Handler uses one thread to accept new connections from clients, but uses one or more additional threads to read requests from existing client connections\&. This ensures that new requests are read efficiently and that the connection handler itself does not become a bottleneck when the server is under heavy load from many clients at the same time\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+send\-rejection\-notice
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should send a notice of disconnection extended response message to the client if a new connection is rejected for some reason\&. The extended response message may provide an explanation indicating the reason that the connection was rejected\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cert\-nickname
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the nicknames (also called the aliases) of the keys or key pairs that the LDAP Connection Handler should use when performing SSL communication\&. The property can be used multiple times (referencing different nicknames) when server certificates with different public key algorithms are used in parallel (for example, RSA, DSA, and ECC\-based algorithms)\&. When a nickname refers to an asymmetric (public/private) key pair, the nickname for the public key certificate and associated private key entry must match exactly\&. A single nickname is used to retrieve both the public key and the private key\&. This is only applicable when the LDAP Connection Handler is configured to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+Let the server decide\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-cipher\-suite
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL cipher suites that are allowed for use in SSL or StartTLS communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL cipher suites provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but will only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-client\-auth\-policy
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the policy that the LDAP Connection Handler should use regarding client SSL certificates\&. Clients can use the SASL EXTERNAL mechanism only if the policy is set to "optional" or "required"\&. This is only applicable if clients are allowed to use SSL\&.
+.RE
+.PP
+Default Value
+.RS 4
+optional
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+disabled
+.RS 4
+Clients must not provide their own certificates when performing SSL negotiation\&.
+.RE
+.PP
+optional
+.RS 4
+Clients are requested to provide their own certificates when performing SSL negotiation\&. The connection is nevertheless accepted if the client does not provide a certificate\&.
+.RE
+.PP
+required
+.RS 4
+Clients are required to provide their own certificates when performing SSL negotiation and are refused access if they do not provide a certificate\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ssl\-protocol
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the names of the SSL protocols that are allowed for use in SSL or StartTLS communication\&.
+.RE
+.PP
+Default Value
+.RS 4
+Uses the default set of SSL protocols provided by the server\*(Aqs JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately but only impact new SSL/TLS\-based sessions created after the change\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-manager\-provider
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the trust manager that should be used with the LDAP Connection Handler \&.
+.RE
+.PP
+Default Value
+.RS 4
+Use the trust manager provided by the JVM\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+The DN of any Trust Manager Provider\&. The referenced trust manager provider must be enabled when the LDAP Connection Handler is enabled and configured to use SSL or StartTLS\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately, but only for subsequent attempts to access the trust manager provider for associated client connections\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-ssl
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should use SSL\&. If enabled, the LDAP Connection Handler will use SSL to encrypt communication with the clients\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-tcp\-keep\-alive
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should use TCP keep\-alive\&. If enabled, the SO_KEEPALIVE socket option is used to indicate that TCP keepalive messages should periodically be sent to the client to verify that the associated connection is still valid\&. This may also help prevent cases in which intermediate network hardware could silently drop an otherwise idle client connection, provided that the keepalive interval configured in the underlying operating system is smaller than the timeout enforced by the network hardware\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+use\-tcp\-no\-delay
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the LDAP Connection Handler should use TCP no\-delay\&. If enabled, the TCP_NODELAY socket option is used to ensure that response messages to the client are sent immediately rather than potentially waiting to determine whether additional response messages can be sent in the same packet\&. In most cases, using the TCP_NODELAY socket option provides better performance and lower response times, but disabling it may help for some cases in which the server sends a large number of entries to a client in response to a search request\&.
+.RE
+.PP
+Default Value
+.RS 4
+true
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LDIF CONNECTION HANDLER"
+.PP
+Connection Handlers of type ldif\-connection\-handler have the following properties:
+.PP
+allowed\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+All clients with addresses that do not match an address on the deny list are allowed\&. If there is no deny list, then all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+denied\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are not allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&. If both allowed and denied client masks are defined and a client connection matches one or more masks in both lists, then the connection is denied\&. If only a denied list is specified, then any client not matching a mask in that list is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+If an allow list is specified, then only clients with addresses on the allow list are allowed\&. Otherwise, all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Connection Handler is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the LDIF Connection Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.protocols\&.LDIFConnectionHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ConnectionHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+ldif\-directory
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the directory in which the LDIF files should be placed\&.
+.RE
+.PP
+Default Value
+.RS 4
+config/auto\-process\-ldif
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+poll\-interval
+.RS 4
+.PP
+Description
+.RS 4
+Specifies how frequently the LDIF connection handler should check the LDIF directory to determine whether a new LDIF file has been added\&.
+.RE
+.PP
+Default Value
+.RS 4
+5 seconds
+.RE
+.PP
+Allowed Values
+.RS 4
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.sp
+Lower limit is 1 milliseconds\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SNMP CONNECTION HANDLER"
+.PP
+Connection Handlers of type snmp\-connection\-handler have the following properties:
+.PP
+allowed\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&.
+.RE
+.PP
+Default Value
+.RS 4
+All clients with addresses that do not match an address on the deny list are allowed\&. If there is no deny list, then all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allowed\-manager
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the hosts of the managers to be granted the access rights\&. This property is required for SNMP v1 and v2 security configuration\&. An asterisk (*) opens access to all managers\&.
+.RE
+.PP
+Default Value
+.RS 4
+*
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+allowed\-user
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the users to be granted the access rights\&. This property is required for SNMP v3 security configuration\&. An asterisk (*) opens access to all users\&.
+.RE
+.PP
+Default Value
+.RS 4
+*
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+community
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the v1,v2 community or the v3 context name allowed to access the MIB 2605 monitoring information or the USM MIB\&. The mapping between "community" and "context name" is set\&.
+.RE
+.PP
+Default Value
+.RS 4
+OpenDJ
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+denied\-client
+.RS 4
+.PP
+Description
+.RS 4
+Specifies a set of host names or address masks that determine the clients that are not allowed to establish connections to this Connection Handler\&. Valid values include a host name, a fully qualified domain name, a domain name, an IP address, or a subnetwork with subnetwork mask\&. If both allowed and denied client masks are defined and a client connection matches one or more masks in both lists, then the connection is denied\&. If only a denied list is specified, then any client not matching a mask in that list is allowed\&.
+.RE
+.PP
+Default Value
+.RS 4
+If an allow list is specified, then only clients with addresses on the allow list are allowed\&. Otherwise, all clients are allowed\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address mask
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property take effect immediately and do not interfere with connections that may have already been established\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Connection Handler is enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the Java class that provides the SNMP Connection Handler implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.snmp\&.SNMPConnectionHandler
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.ConnectionHandler
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+listen\-address
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the address or set of addresses on which this SNMP Connection Handler should listen for connections from SNMP clients\&. Multiple addresses may be provided as separate values for this attribute\&. If no values are provided, then the SNMP Connection Handler listens on all interfaces\&.
+.RE
+.PP
+Default Value
+.RS 4
+0\&.0\&.0\&.0
+.RE
+.PP
+Allowed Values
+.RS 4
+An IP address
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+Restart the server
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+Yes
+.RE
+.RE
+.PP
+listen\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port number on which the SNMP Connection Handler will listen for connections from clients\&. Only a single port number may be provided\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 1\&. Upper value is 65535\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+opendmk\-jarfile
+.RS 4
+.PP
+Description
+.RS 4
+Indicates the OpenDMK runtime jar file location
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+registered\-mbean
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the SNMP objects have to be registered in the directory server MBeanServer or not allowing to access SNMP Objects with RMI connector if enabled\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+security\-agent\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the USM security configuration to receive authenticated only SNMP requests\&.
+.RE
+.PP
+Default Value
+.RS 4
+config/snmp/security/opendj\-snmp\&.security
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+security\-level
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the type of security level : NoAuthNoPriv : No security mechanisms activated, AuthNoPriv : Authentication activated with no privacy, AuthPriv : Authentication with privacy activated\&. This property is required for SNMP V3 security configuration\&.
+.RE
+.PP
+Default Value
+.RS 4
+authnopriv
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+authnopriv
+.RS 4
+Authentication activated with no privacy\&.
+.RE
+.PP
+authpriv
+.RS 4
+Authentication with privacy activated\&.
+.RE
+.PP
+noauthnopriv
+.RS 4
+No security mechanisms activated\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trap\-port
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the port to use to send SNMP Traps\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+An integer value\&. Lower value is 0\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+traps\-community
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the community string that must be included in the traps sent to define managers (trap\-destinations)\&. This property is used in the context of SNMP v1, v2 and v3\&.
+.RE
+.PP
+Default Value
+.RS 4
+OpenDJ
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+traps\-destination
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the hosts to which V1 traps will be sent\&. V1 Traps are sent to every host listed\&. If this list is empty, V1 traps are sent to "localhost"\&. Each host in the list must be identifed by its name or complete IP Addess\&.
+.RE
+.PP
+Default Value
+.RS 4
+If the list is empty, V1 traps are sent to "localhost"\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Connection Handler must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

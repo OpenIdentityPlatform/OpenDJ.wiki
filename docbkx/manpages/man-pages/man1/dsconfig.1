@@ -1,0 +1,2802 @@
+'\" t
+.\"     Title: dsconfig
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: Directory Server Tools
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "Directory Server Tools"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig \- manage OpenDJ directory server configuration
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\fR\ 'u
+\fBdsconfig\fR {subcommand}\ {options}
+.SH "DESCRIPTION"
+.PP
+This utility can be used to define a base configuration for the Directory Server\&.
+.PP
+The
+\fBdsconfig\fR
+command is the primary command\-line tool for viewing and editing OpenDJ configuration\&. When started without arguments,
+\fBdsconfig\fR
+prompts you for administration connection information, including the host name, administration port number, administrator bind DN and administrator password\&. The
+\fBdsconfig\fR
+command then connects securely to the directory server over the administration port\&. Once connected it presents you with a menu\-driven interface to the server configuration\&.
+.PP
+When you pass connection information, subcommands, and additional options to
+\fBdsconfig\fR, the command runs in script mode and so is not interactive, though it can prompt you to ask whether to apply changes and whether to trust certificates (unless you use the
+\fB\-\-no\-prompt\fR
+and
+\fB\-\-trustAll\fR
+options, respectively)\&.
+.PP
+You can prepare
+\fBdsconfig\fR
+batch scripts by running the tool with the
+\fB\-\-commandFilePath\fR
+option in interactive mode, then reading from the batch file with the
+\fB\-\-batchFilePath\fR
+option in script mode\&. Batch files can be useful when you have many
+\fBdsconfig\fR
+commands to run and want to avoid starting the JVM for each command\&. Alternatively, you can read commands from standard input by using the
+\fB\-\-batch\fR
+option\&.
+.PP
+The
+\fBdsconfig\fR
+command categorizes directory server configuration into
+components, also called
+managed objects\&. Actual components often inherit from a parent component type\&. For example, one component is a Connection Handler\&. An LDAP Connection Handler is a type of Connection Handler\&. You configure the LDAP Connection Handler component to specify how OpenDJ directory server handles LDAP connections coming from client applications\&.
+.PP
+Configuration components have
+properties\&. For example, the LDAP Connection Handler component has properties such as
+listen\-port
+and
+allow\-start\-tls\&. You can set the component\*(Aqs
+listen\-port
+property to
+389
+to use the default LDAP port number\&. You can set the component\*(Aqs
+allow\-start\-tls
+property to
+true
+to permit LDAP client applications to use StartTLS\&. Much of the configuration you do with
+\fBdsconfig\fR
+involves setting component properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig\fR
+command takes the following options:
+.PP
+Command options:
+.PP
+\fB\-\-batch\fR
+.RS 4
+Reads from standard input a set of commands to be executed\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-commandFilePath {path}\fR
+.RS 4
+The full path to the file where the equivalent non\-interactive commands will be written when this command is run in interactive mode\&.
+.RE
+.PP
+\fB\-\-connectTimeout {timeout}\fR
+.RS 4
+Maximum length of time (in milliseconds) that can be taken to establish a connection\&. Use \*(Aq0\*(Aq to specify no time out\&.
+.sp
+Default: 30000
+.RE
+.PP
+\fB\-\-displayCommand\fR
+.RS 4
+Display the equivalent non\-interactive argument in the standard output when this command is run in interactive mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-all\fR
+.RS 4
+Display all subcommands\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-core\-server\fR
+.RS 4
+Display subcommands relating to core server\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-database\fR
+.RS 4
+Display subcommands relating to caching and back\-ends\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-logging\fR
+.RS 4
+Display subcommands relating to logging\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-replication\fR
+.RS 4
+Display subcommands relating to replication\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-security\fR
+.RS 4
+Display subcommands relating to authentication and authorization\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-service\-discovery\fR
+.RS 4
+Display subcommands relating to service discovery mechanism\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-help\-user\-management\fR
+.RS 4
+Display subcommands relating to user management\&.
+.sp
+Default: false
+.RE
+.PP
+Configuration Options
+.PP
+\fB\-\-advanced\fR
+.RS 4
+Allows the configuration of advanced components and properties\&.
+.sp
+Default: false
+.RE
+.PP
+LDAP connection options:
+.PP
+\fB\-D | \-\-bindDN {bindDN}\fR
+.RS 4
+DN to use to bind to the server\&.
+.sp
+Default: cn=Directory Manager
+.RE
+.PP
+\fB\-E | \-\-reportAuthzID\fR
+.RS 4
+Use the authorization identity control\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-h | \-\-hostname {host}\fR
+.RS 4
+The fully\-qualified directory server host name that will be used when generating self\-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication\&.
+.sp
+Default: localhost\&.localdomain
+.RE
+.PP
+\fB\-j | \-\-bindPasswordFile {bindPasswordFile}\fR
+.RS 4
+Bind password file\&.
+.RE
+.PP
+\fB\-K | \-\-keyStorePath {keyStorePath}\fR
+.RS 4
+Certificate key store path\&.
+.RE
+.PP
+\fB\-N | \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
+\fB\-o | \-\-saslOption {name=value}\fR
+.RS 4
+SASL bind options\&.
+.RE
+.PP
+\fB\-p | \-\-port {port}\fR
+.RS 4
+Directory server administration port number\&.
+.sp
+Default: 4444
+.RE
+.PP
+\fB\-P | \-\-trustStorePath {trustStorePath}\fR
+.RS 4
+Certificate trust store path\&.
+.RE
+.PP
+\fB\-T | \-\-trustStorePassword {trustStorePassword}\fR
+.RS 4
+Certificate trust store PIN\&.
+.RE
+.PP
+\fB\-u | \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-U | \-\-trustStorePasswordFile {path}\fR
+.RS 4
+Certificate trust store PIN file\&.
+.RE
+.PP
+\fB\-\-usePasswordPolicyControl\fR
+.RS 4
+Use the password policy request control\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-w | \-\-bindPassword {bindPassword}\fR
+.RS 4
+Password to use to bind to the server\&. Use \-w \- to ensure that the command prompts for the password, rather than entering the password as a command argument\&.
+.RE
+.PP
+\fB\-W | \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN\&. A PIN is required when you specify to use an existing certificate as server certificate\&.
+.RE
+.PP
+\fB\-X | \-\-trustAll\fR
+.RS 4
+Trust all server SSL certificates\&.
+.sp
+Default: false
+.RE
+.PP
+Utility input/output options:
+.PP
+\fB\-F | \-\-batchFilePath {batchFilePath}\fR
+.RS 4
+Path to a batch file containing a set of commands to be executed\&.
+.RE
+.PP
+\fB\-n | \-\-no\-prompt\fR
+.RS 4
+Use non\-interactive mode\&. If data in the command is missing, the user is not prompted and the tool will fail\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments\&.
+.RE
+.PP
+\fB\-Q | \-\-quiet\fR
+.RS 4
+Use quiet mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-s | \-\-script\-friendly\fR
+.RS 4
+Use script\-friendly mode\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-v | \-\-verbose\fR
+.RS 4
+Use verbose mode\&.
+.sp
+Default: false
+.RE
+.PP
+General options:
+.PP
+\fB\-V | \-\-version\fR
+.RS 4
+Display Directory Server version information\&.
+.sp
+Default: false
+.RE
+.PP
+\fB\-H | \-\-help\fR
+.RS 4
+Display this usage information\&.
+.sp
+Default: false
+.RE
+.SH "SUBCOMMANDS"
+.PP
+The
+\fBdsconfig\fR
+command provides many subcommands\&.
+.PP
+Subcommands let you create, list, and delete entire configuration components, and also let you get and set component properties\&. Subcommands therefore have names that reflect these five actions\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+create\-\fIcomponent\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+list\-\fIcomponent\fRs
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+delete\-\fIcomponent\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+get\-\fIcomponent\fR\-prop
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+set\-\fIcomponent\fR\-prop
+.RE
+.PP
+Here,
+\fIcomponent\fR
+names are names of managed object types\&. Subcommand
+\fIcomponent\fR
+names are lower\-case, hyphenated versions of the friendly names\&. When you act on an actual configuration component, you provide the name of the component as an option argument\&.
+.PP
+For example, the Log Publisher component has these corresponding subcommands\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBcreate\-log\-publisher\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBlist\-log\-publishers\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBdelete\-log\-publisher\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBget\-log\-publisher\-prop\fR
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBset\-log\-publisher\-prop\fR
+.RE
+.PP
+When you create or delete Log Publisher components and when you get and set their configuration properties, you provide the name of the actual log publisher, which you can find by using the
+\fBlist\-log\-publishers\fR
+subcommand\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBdsconfig \e
+ list\-log\-publishers \e
+ \-\-hostname opendj\&.example\&.com \e
+ \-\-port 4444 \e
+ \-\-bindDN "cn=Directory Manager" \e
+ \-\-bindPassword password \e
+ \-\-trustAll\fR
+
+Log Publisher                 : Type                   : enabled
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-:\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-:\-\-\-\-\-\-\-\-
+File\-Based Access Logger      : file\-based\-access      : true
+File\-Based Audit Logger       : file\-based\-audit       : false
+File\-Based Debug Logger       : file\-based\-debug       : false
+File\-Based Error Logger       : file\-based\-error       : true
+File\-Based HTTP Access Logger : file\-based\-http\-access : false
+Replication Repair Logger     : file\-based\-error       : true
+
+$ \fBdsconfig \e
+ get\-log\-publisher\-prop \e
+ \-\-publisher\-name "File\-Based Access Logger" \e
+ \-\-property rotation\-policy \e
+ \-\-hostname opendj\&.example\&.com \e
+ \-\-port 4444 \e
+ \-\-bindDN "cn=Directory Manager" \e
+ \-\-bindPassword password \e
+ \-\-trustAll\fR
+Property        : Value(s)
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-:\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+rotation\-policy : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
+                : Policy
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Many subcommands let you set property values\&. Notice in the reference for the subcommands below that specific options are available for handling multi\-valued properties\&. Whereas you can assign a single property value by using the
+\fB\-\-set\fR
+option, you assign multiple values to a multi\-valued property by using the
+\fB\-\-add\fR
+option\&. You can reset the values of the multi\-valued property by using the
+\fB\-\-reset\fR
+option\&.
+.PP
+Some property values take a time duration\&. Durations are expressed as numbers followed by units\&. For example
+1 s
+means one second, and
+2 w
+means two weeks\&. Some durations have minimum granularity or maximum units, so you cannot necessary specify every duration in milliseconds or weeks for example\&. Some durations allow you to use a special value to mean unlimited\&. Units are specified as follows\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ms: milliseconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+s: seconds
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+m: minutes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+h: hours
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+d: days
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+w: weeks
+.RE
+.PP
+Use the following options to view help for subcommands\&.
+.PP
+\fBdsconfig \-\-help\-all\fR
+.RS 4
+Display all subcommands
+.RE
+.PP
+\fBdsconfig \-\-help\-core\-server\fR
+.RS 4
+Display subcommands relating to core server
+.RE
+.PP
+\fBdsconfig \-\-help\-database\fR
+.RS 4
+Display subcommands relating to caching and back\-ends
+.RE
+.PP
+\fBdsconfig \-\-help\-logging\fR
+.RS 4
+Display subcommands relating to logging
+.RE
+.PP
+\fBdsconfig \-\-help\-replication\fR
+.RS 4
+Display subcommands relating to replication
+.RE
+.PP
+\fBdsconfig \-\-help\-security\fR
+.RS 4
+Display subcommands relating to authentication and authorization
+.RE
+.PP
+\fBdsconfig \-\-help\-user\-management\fR
+.RS 4
+Display subcommands relating to user management
+.RE
+.PP
+For help with individual subcommands, either use
+\fBdsconfig \fR\fB\fIsubcommand\fR\fR\fB \-\-help\fR, or start
+\fBdsconfig\fR
+in interactive mode, without specifying a subcommand\&.
+.PP
+To view all component properties, use the
+\fBdsconfig list\-properties\fR
+command\&.
+.PP
+The
+\fBdsconfig\fR
+command supports the following subcommands:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-access\-log\-filtering\-criteria\fR\fR\m[]: Creates Access Log Filtering Criteria
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-account\-status\-notification\-handler\fR\fR\m[]: Creates Account Status Notification Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-alert\-handler\fR\fR\m[]: Creates Alert Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-backend\fR\fR\m[]: Creates Backends
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-backend\-index\fR\fR\m[]: Creates Backend Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-backend\-vlv\-index\fR\fR\m[]: Creates Backend VLV Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-certificate\-mapper\fR\fR\m[]: Creates Certificate Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-connection\-handler\fR\fR\m[]: Creates Connection Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-debug\-target\fR\fR\m[]: Creates Debug Targets
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-entry\-cache\fR\fR\m[]: Creates Entry Caches
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-extended\-operation\-handler\fR\fR\m[]: Creates Extended Operation Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-group\-implementation\fR\fR\m[]: Creates Group Implementations
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-http\-authorization\-mechanism\fR\fR\m[]: Creates HTTP Authorization Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-http\-endpoint\fR\fR\m[]: Creates HTTP Endpoints
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-identity\-mapper\fR\fR\m[]: Creates Identity Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-key\-manager\-provider\fR\fR\m[]: Creates Key Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-log\-publisher\fR\fR\m[]: Creates Log Publishers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-log\-retention\-policy\fR\fR\m[]: Creates Log Retention Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-log\-rotation\-policy\fR\fR\m[]: Creates Log Rotation Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-monitor\-provider\fR\fR\m[]: Creates Monitor Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-password\-generator\fR\fR\m[]: Creates Password Generators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-password\-policy\fR\fR\m[]: Creates Authentication Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-password\-storage\-scheme\fR\fR\m[]: Creates Password Storage Schemes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-password\-validator\fR\fR\m[]: Creates Password Validators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-plugin\fR\fR\m[]: Creates Plugins
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-replication\-domain\fR\fR\m[]: Creates Replication Domains
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-replication\-server\fR\fR\m[]: Creates Replication Servers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-sasl\-mechanism\-handler\fR\fR\m[]: Creates SASL Mechanism Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-schema\-provider\fR\fR\m[]: Creates Schema Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-service\-discovery\-mechanism\fR\fR\m[]: Creates Service Discovery Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-synchronization\-provider\fR\fR\m[]: Creates Synchronization Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-trust\-manager\-provider\fR\fR\m[]: Creates Trust Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig create\-virtual\-attribute\fR\fR\m[]: Creates Virtual Attributes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-access\-log\-filtering\-criteria\fR\fR\m[]: Deletes Access Log Filtering Criteria
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-account\-status\-notification\-handler\fR\fR\m[]: Deletes Account Status Notification Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-alert\-handler\fR\fR\m[]: Deletes Alert Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-backend\fR\fR\m[]: Deletes Backends
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-backend\-index\fR\fR\m[]: Deletes Backend Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-backend\-vlv\-index\fR\fR\m[]: Deletes Backend VLV Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-certificate\-mapper\fR\fR\m[]: Deletes Certificate Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-connection\-handler\fR\fR\m[]: Deletes Connection Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-debug\-target\fR\fR\m[]: Deletes Debug Targets
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-entry\-cache\fR\fR\m[]: Deletes Entry Caches
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-extended\-operation\-handler\fR\fR\m[]: Deletes Extended Operation Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-group\-implementation\fR\fR\m[]: Deletes Group Implementations
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-http\-authorization\-mechanism\fR\fR\m[]: Deletes HTTP Authorization Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-http\-endpoint\fR\fR\m[]: Deletes HTTP Endpoints
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-identity\-mapper\fR\fR\m[]: Deletes Identity Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-key\-manager\-provider\fR\fR\m[]: Deletes Key Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-log\-publisher\fR\fR\m[]: Deletes Log Publishers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-log\-retention\-policy\fR\fR\m[]: Deletes Log Retention Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-log\-rotation\-policy\fR\fR\m[]: Deletes Log Rotation Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-monitor\-provider\fR\fR\m[]: Deletes Monitor Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-password\-generator\fR\fR\m[]: Deletes Password Generators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-password\-policy\fR\fR\m[]: Deletes Authentication Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-password\-storage\-scheme\fR\fR\m[]: Deletes Password Storage Schemes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-password\-validator\fR\fR\m[]: Deletes Password Validators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-plugin\fR\fR\m[]: Deletes Plugins
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-replication\-domain\fR\fR\m[]: Deletes Replication Domains
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-replication\-server\fR\fR\m[]: Deletes Replication Servers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-sasl\-mechanism\-handler\fR\fR\m[]: Deletes SASL Mechanism Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-schema\-provider\fR\fR\m[]: Deletes Schema Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-service\-discovery\-mechanism\fR\fR\m[]: Deletes Service Discovery Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-synchronization\-provider\fR\fR\m[]: Deletes Synchronization Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-trust\-manager\-provider\fR\fR\m[]: Deletes Trust Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig delete\-virtual\-attribute\fR\fR\m[]: Deletes Virtual Attributes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-access\-control\-handler\-prop\fR\fR\m[]: Shows Access Control Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-access\-log\-filtering\-criteria\-prop\fR\fR\m[]: Shows Access Log Filtering Criteria properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-account\-status\-notification\-handler\-prop\fR\fR\m[]: Shows Account Status Notification Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-administration\-connector\-prop\fR\fR\m[]: Shows Administration Connector properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-alert\-handler\-prop\fR\fR\m[]: Shows Alert Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-backend\-index\-prop\fR\fR\m[]: Shows Backend Index properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-backend\-prop\fR\fR\m[]: Shows Backend properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-backend\-vlv\-index\-prop\fR\fR\m[]: Shows Backend VLV Index properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-certificate\-mapper\-prop\fR\fR\m[]: Shows Certificate Mapper properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-connection\-handler\-prop\fR\fR\m[]: Shows Connection Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-crypto\-manager\-prop\fR\fR\m[]: Shows Crypto Manager properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-debug\-target\-prop\fR\fR\m[]: Shows Debug Target properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-entry\-cache\-prop\fR\fR\m[]: Shows Entry Cache properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-extended\-operation\-handler\-prop\fR\fR\m[]: Shows Extended Operation Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-external\-changelog\-domain\-prop\fR\fR\m[]: Shows External Changelog Domain properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-global\-configuration\-prop\fR\fR\m[]: Shows Global Configuration properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-group\-implementation\-prop\fR\fR\m[]: Shows Group Implementation properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-http\-authorization\-mechanism\-prop\fR\fR\m[]: Shows HTTP Authorization Mechanism properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-http\-endpoint\-prop\fR\fR\m[]: Shows HTTP Endpoint properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-identity\-mapper\-prop\fR\fR\m[]: Shows Identity Mapper properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-key\-manager\-provider\-prop\fR\fR\m[]: Shows Key Manager Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-log\-publisher\-prop\fR\fR\m[]: Shows Log Publisher properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-log\-retention\-policy\-prop\fR\fR\m[]: Shows Log Retention Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-log\-rotation\-policy\-prop\fR\fR\m[]: Shows Log Rotation Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-monitor\-provider\-prop\fR\fR\m[]: Shows Monitor Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-password\-generator\-prop\fR\fR\m[]: Shows Password Generator properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-password\-policy\-prop\fR\fR\m[]: Shows Authentication Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-password\-storage\-scheme\-prop\fR\fR\m[]: Shows Password Storage Scheme properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-password\-validator\-prop\fR\fR\m[]: Shows Password Validator properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-plugin\-prop\fR\fR\m[]: Shows Plugin properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-plugin\-root\-prop\fR\fR\m[]: Shows Plugin Root properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-replication\-domain\-prop\fR\fR\m[]: Shows Replication Domain properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-replication\-server\-prop\fR\fR\m[]: Shows Replication Server properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-root\-dn\-prop\fR\fR\m[]: Shows Root DN properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-root\-dse\-backend\-prop\fR\fR\m[]: Shows Root DSE Backend properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-sasl\-mechanism\-handler\-prop\fR\fR\m[]: Shows SASL Mechanism Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-schema\-provider\-prop\fR\fR\m[]: Shows Schema Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-service\-discovery\-mechanism\-prop\fR\fR\m[]: Shows Service Discovery Mechanism properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-synchronization\-provider\-prop\fR\fR\m[]: Shows Synchronization Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-trust\-manager\-provider\-prop\fR\fR\m[]: Shows Trust Manager Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-virtual\-attribute\-prop\fR\fR\m[]: Shows Virtual Attribute properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig get\-work\-queue\-prop\fR\fR\m[]: Shows Work Queue properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-access\-log\-filtering\-criteria\fR\fR\m[]: Lists existing Access Log Filtering Criteria
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-account\-status\-notification\-handlers\fR\fR\m[]: Lists existing Account Status Notification Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-alert\-handlers\fR\fR\m[]: Lists existing Alert Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-backend\-indexes\fR\fR\m[]: Lists existing Backend Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-backend\-vlv\-indexes\fR\fR\m[]: Lists existing Backend VLV Indexes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-backends\fR\fR\m[]: Lists existing Backends
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-certificate\-mappers\fR\fR\m[]: Lists existing Certificate Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-connection\-handlers\fR\fR\m[]: Lists existing Connection Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-debug\-targets\fR\fR\m[]: Lists existing Debug Targets
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-entry\-caches\fR\fR\m[]: Lists existing Entry Caches
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-extended\-operation\-handlers\fR\fR\m[]: Lists existing Extended Operation Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-group\-implementations\fR\fR\m[]: Lists existing Group Implementations
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-http\-authorization\-mechanisms\fR\fR\m[]: Lists existing HTTP Authorization Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-http\-endpoints\fR\fR\m[]: Lists existing HTTP Endpoints
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-identity\-mappers\fR\fR\m[]: Lists existing Identity Mappers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-key\-manager\-providers\fR\fR\m[]: Lists existing Key Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-log\-publishers\fR\fR\m[]: Lists existing Log Publishers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-log\-retention\-policies\fR\fR\m[]: Lists existing Log Retention Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-log\-rotation\-policies\fR\fR\m[]: Lists existing Log Rotation Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-monitor\-providers\fR\fR\m[]: Lists existing Monitor Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-password\-generators\fR\fR\m[]: Lists existing Password Generators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-password\-policies\fR\fR\m[]: Lists existing Password Policies
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-password\-storage\-schemes\fR\fR\m[]: Lists existing Password Storage Schemes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-password\-validators\fR\fR\m[]: Lists existing Password Validators
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-plugins\fR\fR\m[]: Lists existing Plugins
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-properties\fR\fR\m[]: Describes managed objects and their properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-replication\-domains\fR\fR\m[]: Lists existing Replication Domains
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-replication\-server\fR\fR\m[]: Lists existing Replication Server
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-sasl\-mechanism\-handlers\fR\fR\m[]: Lists existing SASL Mechanism Handlers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-schema\-providers\fR\fR\m[]: Lists existing Schema Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-service\-discovery\-mechanisms\fR\fR\m[]: Lists existing Service Discovery Mechanisms
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-synchronization\-providers\fR\fR\m[]: Lists existing Synchronization Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-trust\-manager\-providers\fR\fR\m[]: Lists existing Trust Manager Providers
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig list\-virtual\-attributes\fR\fR\m[]: Lists existing Virtual Attributes
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-access\-control\-handler\-prop\fR\fR\m[]: Modifies Access Control Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-access\-log\-filtering\-criteria\-prop\fR\fR\m[]: Modifies Access Log Filtering Criteria properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-account\-status\-notification\-handler\-prop\fR\fR\m[]: Modifies Account Status Notification Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-administration\-connector\-prop\fR\fR\m[]: Modifies Administration Connector properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-alert\-handler\-prop\fR\fR\m[]: Modifies Alert Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-backend\-index\-prop\fR\fR\m[]: Modifies Backend Index properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-backend\-prop\fR\fR\m[]: Modifies Backend properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-backend\-vlv\-index\-prop\fR\fR\m[]: Modifies Backend VLV Index properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-certificate\-mapper\-prop\fR\fR\m[]: Modifies Certificate Mapper properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-connection\-handler\-prop\fR\fR\m[]: Modifies Connection Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-crypto\-manager\-prop\fR\fR\m[]: Modifies Crypto Manager properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-debug\-target\-prop\fR\fR\m[]: Modifies Debug Target properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-entry\-cache\-prop\fR\fR\m[]: Modifies Entry Cache properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-extended\-operation\-handler\-prop\fR\fR\m[]: Modifies Extended Operation Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-external\-changelog\-domain\-prop\fR\fR\m[]: Modifies External Changelog Domain properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-global\-configuration\-prop\fR\fR\m[]: Modifies Global Configuration properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-group\-implementation\-prop\fR\fR\m[]: Modifies Group Implementation properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-http\-authorization\-mechanism\-prop\fR\fR\m[]: Modifies HTTP Authorization Mechanism properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-http\-endpoint\-prop\fR\fR\m[]: Modifies HTTP Endpoint properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-identity\-mapper\-prop\fR\fR\m[]: Modifies Identity Mapper properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-key\-manager\-provider\-prop\fR\fR\m[]: Modifies Key Manager Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-log\-publisher\-prop\fR\fR\m[]: Modifies Log Publisher properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-log\-retention\-policy\-prop\fR\fR\m[]: Modifies Log Retention Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-log\-rotation\-policy\-prop\fR\fR\m[]: Modifies Log Rotation Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-monitor\-provider\-prop\fR\fR\m[]: Modifies Monitor Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-password\-generator\-prop\fR\fR\m[]: Modifies Password Generator properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-password\-policy\-prop\fR\fR\m[]: Modifies Authentication Policy properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-password\-storage\-scheme\-prop\fR\fR\m[]: Modifies Password Storage Scheme properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-password\-validator\-prop\fR\fR\m[]: Modifies Password Validator properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-plugin\-prop\fR\fR\m[]: Modifies Plugin properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-plugin\-root\-prop\fR\fR\m[]: Modifies Plugin Root properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-replication\-domain\-prop\fR\fR\m[]: Modifies Replication Domain properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-replication\-server\-prop\fR\fR\m[]: Modifies Replication Server properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-root\-dn\-prop\fR\fR\m[]: Modifies Root DN properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-root\-dse\-backend\-prop\fR\fR\m[]: Modifies Root DSE Backend properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-sasl\-mechanism\-handler\-prop\fR\fR\m[]: Modifies SASL Mechanism Handler properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-schema\-provider\-prop\fR\fR\m[]: Modifies Schema Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-service\-discovery\-mechanism\-prop\fR\fR\m[]: Modifies Service Discovery Mechanism properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-synchronization\-provider\-prop\fR\fR\m[]: Modifies Synchronization Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-trust\-manager\-provider\-prop\fR\fR\m[]: Modifies Trust Manager Provider properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-virtual\-attribute\-prop\fR\fR\m[]: Modifies Virtual Attribute properties
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\m[blue]\fB\fBdsconfig set\-work\-queue\-prop\fR\fR\m[]: Modifies Work Queue properties
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+Much of the
+OpenDJ Administration Guide
+consists of
+\fBdsconfig\fR
+examples with text in between\&. This section therefore remains short\&.
+.PP
+The following example starts
+\fBdsconfig\fR
+in interactive, menu\-driven mode on the default port of the current host\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBdsconfig \-h opendj\&.example\&.com \-p 4444 \-D "cn=Directory Manager" \-w password\fR
+
+>>>> OpenDJ configuration console main menu
+
+What do you want to configure?
+
+    1)   Access Control Handler               22)  Log Publisher
+    2)   Access Log Filtering Criteria        23)  Log Retention Policy
+    3)   Account Status Notification Handler  24)  Log Rotation Policy
+    4)   Administration Connector             25)  Monitor Provider
+    5)   Alert Handler                        26)  Password Generator
+    6)   Backend                              27)  Password Policy
+    7)   Backend Index                        28)  Password Storage Scheme
+    8)   Backend VLV Index                    29)  Password Validator
+    9)   Certificate Mapper                   30)  Plugin
+    10)  Connection Handler                   31)  Plugin Root
+    11)  Crypto Manager                       32)  Replication Domain
+    12)  Debug Target                         33)  Replication Server
+    13)  Entry Cache                          34)  Root DN
+    14)  Extended Operation Handler           35)  Root DSE Backend
+    15)  External Changelog Domain            36)  SASL Mechanism Handler
+    16)  Global Configuration                 37)  Schema Provider
+    17)  Group Implementation                 38)  Synchronization Provider
+    18)  HTTP Authorization Mechanism         39)  Trust Manager Provider
+    19)  HTTP Endpoint                        40)  Virtual Attribute
+    20)  Identity Mapper                      41)  Work Queue
+    21)  Key Manager Provider
+
+    q)   quit
+
+Enter choice:
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+The following example demonstrates generating a batch file that corresponds to an interactive session enabling the debug log\&. The example then demonstrates using a modified batch file to disable the debug log\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ \fBdsconfig \e
+ \-\-hostname opendj\&.example\&.com \e
+ \-\-port 4444 \e
+ \-\-bindDN "cn=Directory Manager" \e
+ \-\-bindPassword password \e
+ \-\-commandFilePath ~/enable\-debug\-log\&.batch\fR
+ \&.\&.\&.
+$ \fBcat ~/enable\-debug\-log\&.batch\fR
+# dsconfig session start date: 19/Oct/2011:08:52:22 +0000
+
+# Session operation number: 1
+# Operation date: 19/Oct/2011:08:55:06 +0000
+dsconfig set\-log\-publisher\-prop \e
+          \-\-publisher\-name File\-Based\e Debug\e Logger \e
+          \-\-set enabled:true \e
+          \-\-hostname opendj\&.example\&.com \e
+          \-\-port 4444 \e
+          \-\-trustStorePath /path/to/opendj/config/admin\-truststore \e
+          \-\-bindDN cn=Directory\e Manager \e
+          \-\-bindPassword ****** \e
+          \-\-no\-prompt
+
+$ \fBcp ~/enable\-debug\-log\&.batch ~/disable\-debug\-log\&.batch\fR
+$ \fBvi ~/disable\-debug\-log\&.batch\fR
+$ \fBcat ~/disable\-debug\-log\&.batch\fR
+set\-log\-publisher\-prop \e
+          \-\-publisher\-name File\-Based\e Debug\e Logger \e
+          \-\-set enabled:false \e
+          \-\-hostname opendj\&.example\&.com \e
+          \-\-port 4444 \e
+          \-\-trustStorePath /path/to/opendj/config/admin\-truststore \e
+          \-\-bindDN cn=Directory\e Manager \e
+          \-\-bindPassword password \e
+          \-\-no\-prompt
+
+$ \fBdsconfig \-\-batchFilePath ~/disable\-debug\-log\&.batch \-\-no\-prompt\fR
+set\-log\-publisher\-prop
+\-\-publisher\-name
+File\-Based Debug Logger
+\-\-set
+enabled:false
+\-\-hostname
+opendj\&.example\&.com
+\-\-port
+4444
+\-\-trustStorePath
+/path/to/opendj/config/admin\-truststore
+\-\-bindDN
+cn=Directory Manager
+\-\-bindPassword
+password
+\-\-no\-prompt
+
+$
+ 
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Notice that the original command file looks like a shell script with the bind password value replaced by asterisks\&. To pass the content as a batch file to
+\fBdsconfig\fR, strip
+dsconfig
+itself, and include the bind password for the administrative user or replace that option with an alternative, such as reading the password from a file\&.
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

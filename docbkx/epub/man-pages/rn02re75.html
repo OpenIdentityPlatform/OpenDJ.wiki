@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig delete-debug-target</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-delete-debug-target"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig delete-debug-target — Deletes Debug Targets</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig delete-debug-target</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-delete-debug-target-description"/><h2>Description</h2><p>
+   Deletes Debug Targets.
+  </p></div><div class="refsect1"><a id="dsconfig-delete-debug-target-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig delete-debug-target</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--publisher-name {name}</code></span></dt><dd><p>
+      The name of the Debug Log Publisher.
+     </p><div class="variablelist"><p>
+   Debug Target properties depend on the Debug Target type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Debug Target types:
+ </p><dl class="variablelist"><dt><span class="term">debug-target</span></dt><dd><p>
+         Default {name}: Debug Target
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re75.html#dsconfig-delete-debug-target-debug-target" title="Debug Target">the section called “Debug Target”</a> for the properties of this Debug Target type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--target-name {name}</code></span></dt><dd><p>
+      The name of the Debug Target.
+     </p><div class="variablelist"><p>
+   Debug Target properties depend on the Debug Target type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Debug Target types:
+ </p><dl class="variablelist"><dt><span class="term">debug-target</span></dt><dd><p>
+         Default {name}: Debug Target
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re75.html#dsconfig-delete-debug-target-debug-target" title="Debug Target">the section called “Debug Target”</a> for the properties of this Debug Target type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-f | --force</code></span></dt><dd><p>
+      Ignore non-existent Debug Targets.
+     </p><div class="variablelist"><p>
+   Debug Target properties depend on the Debug Target type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Debug Target types:
+ </p><dl class="variablelist"><dt><span class="term">debug-target</span></dt><dd><p>
+         Default null: Debug Target
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="rn02re75.html#dsconfig-delete-debug-target-debug-target" title="Debug Target">the section called “Debug Target”</a> for the properties of this Debug Target type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a id="dsconfig-delete-debug-target-debug-target"/><h2>Debug Target</h2><p>
+   Debug Targets of type debug-target have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">debug-exceptions-only</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether only logs with exception should be logged. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>false</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">debug-scope</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified OpenDJ Java package, class, or method affected by the settings in this target definition. Use the number character (#) to separate the class name and the method name (that is, org.opends.server.core.DirectoryServer#startUp). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>The fully-qualified OpenDJ Java package, class, or method name.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>Yes</p></dd></dl></div></dd><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Debug Target is enabled. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">include-throwable-cause</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the property to indicate whether to include the cause of exceptions in exception thrown and caught messages. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>false</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">omit-method-entry-arguments</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the property to indicate whether to include method arguments in debug messages. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>false</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">omit-method-return-value</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the property to indicate whether to include the return value in debug messages. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>false</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">throwable-stack-frames</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the property to indicate the number of stack frames to include in the stack trace for method entry and exception thrown messages. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>0</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 0.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

@@ -1,0 +1,6017 @@
+'\" t
+.\"     Title: dsconfig delete-virtual-attribute
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-VIR" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-virtual-attribute \- Deletes Virtual Attributes
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-virtual\-attribute\fR\ 'u
+\fBdsconfig delete\-virtual\-attribute\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes Virtual Attributes\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-virtual\-attribute\fR
+command takes the following options:
+.PP
+\fB\-\-name {name}\fR
+.RS 4
+The name of the Virtual Attribute\&.
+Virtual Attribute properties depend on the Virtual Attribute type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Virtual Attribute types:
+.PP
+collective\-attribute\-subentries\-virtual\-attribute
+.RS 4
+Default {name}: Collective Attribute Subentries Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCOLLECTIVE ATTRIBUTE SUBENTRIES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entity\-tag\-virtual\-attribute
+.RS 4
+Default {name}: Entity Tag Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTITY TAG VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entry\-dn\-virtual\-attribute
+.RS 4
+Default {name}: Entry DN Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY DN VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entry\-uuid\-virtual\-attribute
+.RS 4
+Default {name}: Entry UUID Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY UUID VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+governing\-structure\-rule\-virtual\-attribute
+.RS 4
+Default {name}: Governing Structure Rule Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGOVERNING STRUCTURE RULE VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+has\-subordinates\-virtual\-attribute
+.RS 4
+Default {name}: Has Subordinates Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHAS SUBORDINATES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+is\-member\-of\-virtual\-attribute
+.RS 4
+Default {name}: Is Member Of Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqIS MEMBER OF VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+member\-virtual\-attribute
+.RS 4
+Default {name}: Member Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqMEMBER VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+num\-subordinates\-virtual\-attribute
+.RS 4
+Default {name}: Num Subordinates Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqNUM SUBORDINATES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+password\-expiration\-time\-virtual\-attribute
+.RS 4
+Default {name}: Password Expiration Time Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD EXPIRATION TIME VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+password\-policy\-subentry\-virtual\-attribute
+.RS 4
+Default {name}: Password Policy Subentry Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY SUBENTRY VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+structural\-object\-class\-virtual\-attribute
+.RS 4
+Default {name}: Structural Object Class Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTRUCTURAL OBJECT CLASS VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+subschema\-subentry\-virtual\-attribute
+.RS 4
+Default {name}: Subschema Subentry Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSUBSCHEMA SUBENTRY VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+user\-defined\-virtual\-attribute
+.RS 4
+Default {name}: User Defined Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqUSER DEFINED VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent Virtual Attributes\&.
+Virtual Attribute properties depend on the Virtual Attribute type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Virtual Attribute types:
+.PP
+collective\-attribute\-subentries\-virtual\-attribute
+.RS 4
+Default null: Collective Attribute Subentries Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqCOLLECTIVE ATTRIBUTE SUBENTRIES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entity\-tag\-virtual\-attribute
+.RS 4
+Default null: Entity Tag Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTITY TAG VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entry\-dn\-virtual\-attribute
+.RS 4
+Default null: Entry DN Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY DN VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+entry\-uuid\-virtual\-attribute
+.RS 4
+Default null: Entry UUID Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqENTRY UUID VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+governing\-structure\-rule\-virtual\-attribute
+.RS 4
+Default null: Governing Structure Rule Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqGOVERNING STRUCTURE RULE VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+has\-subordinates\-virtual\-attribute
+.RS 4
+Default null: Has Subordinates Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqHAS SUBORDINATES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+is\-member\-of\-virtual\-attribute
+.RS 4
+Default null: Is Member Of Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqIS MEMBER OF VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+member\-virtual\-attribute
+.RS 4
+Default null: Member Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqMEMBER VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+num\-subordinates\-virtual\-attribute
+.RS 4
+Default null: Num Subordinates Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqNUM SUBORDINATES VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+password\-expiration\-time\-virtual\-attribute
+.RS 4
+Default null: Password Expiration Time Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD EXPIRATION TIME VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+password\-policy\-subentry\-virtual\-attribute
+.RS 4
+Default null: Password Policy Subentry Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPASSWORD POLICY SUBENTRY VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+structural\-object\-class\-virtual\-attribute
+.RS 4
+Default null: Structural Object Class Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSTRUCTURAL OBJECT CLASS VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+subschema\-subentry\-virtual\-attribute
+.RS 4
+Default null: Subschema Subentry Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqSUBSCHEMA SUBENTRY VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.PP
+user\-defined\-virtual\-attribute
+.RS 4
+Default null: User Defined Virtual Attribute
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqUSER DEFINED VIRTUAL ATTRIBUTE\(rq
+for the properties of this Virtual Attribute type\&.
+.RE
+.RE
+.SH "COLLECTIVE ATTRIBUTE SUBENTRIES VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type collective\-attribute\-subentries\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+collectiveAttributeSubentries
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.CollectiveAttributeSubentriesVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "ENTITY TAG VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type entity\-tag\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+etag
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+checksum\-algorithm
+.RS 4
+.PP
+Description
+.RS 4
+The algorithm which should be used for calculating the entity tag checksum value\&.
+.RE
+.PP
+Default Value
+.RS 4
+adler\-32
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+adler\-32
+.RS 4
+The Adler\-32 checksum algorithm which is almost as reliable as a CRC\-32 but can be computed much faster\&.
+.RE
+.PP
+crc\-32
+.RS 4
+The CRC\-32 checksum algorithm\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+real\-overrides\-virtual
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+excluded\-attribute
+.RS 4
+.PP
+Description
+.RS 4
+The list of attributes which should be ignored when calculating the entity tag checksum value\&. Certain attributes like "ds\-sync\-hist" may vary between replicas due to different purging schedules and should not be included in the checksum\&.
+.RE
+.PP
+Default Value
+.RS 4
+ds\-sync\-hist
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.EntityTagVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "ENTRY DN VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type entry\-dn\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+entryDN
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.EntryDNVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "ENTRY UUID VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type entry\-uuid\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+entryUUID
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+real\-overrides\-virtual
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.EntryUUIDVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "GOVERNING STRUCTURE RULE VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type governing\-structure\-rule\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+governingStructureRule
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.GoverningSturctureRuleVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "HAS SUBORDINATES VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type has\-subordinates\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+hasSubordinates
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.HasSubordinatesVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "IS MEMBER OF VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type is\-member\-of\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+isMemberOf
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.IsMemberOfVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "MEMBER VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type member\-virtual\-attribute have the following properties:
+.PP
+allow\-retrieving\-membership
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether to handle requests that request all values for the virtual attribute\&. This operation can be very expensive in some cases and is not consistent with the primary function of virtual static groups, which is to make it possible to use static group idioms to determine whether a given user is a member\&. If this attribute is set to false, attempts to retrieve the entire set of values receive an empty set, and only attempts to determine whether the attribute has a specific value or set of values (which is the primary anticipated use for virtual static groups) are handled properly\&.
+.RE
+.PP
+Default Value
+.RS 4
+false
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.MemberVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "NUM SUBORDINATES VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type num\-subordinates\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+numSubordinates
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.NumSubordinatesVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PASSWORD EXPIRATION TIME VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type password\-expiration\-time\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+ds\-pwp\-password\-expiration\-time
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PasswordExpirationTimeVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PASSWORD POLICY SUBENTRY VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type password\-policy\-subentry\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+pwdPolicySubentry
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PasswordPolicySubentryVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "STRUCTURAL OBJECT CLASS VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type structural\-object\-class\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+structuralObjectClass
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.StructuralObjectClassVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "SUBSCHEMA SUBENTRY VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type subschema\-subentry\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+subschemaSubentry
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+virtual\-overrides\-real
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.SubschemaSubentryVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "USER DEFINED VIRTUAL ATTRIBUTE"
+.PP
+Virtual Attributes of type user\-defined\-virtual\-attribute have the following properties:
+.PP
+attribute\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the attribute type for the attribute whose values are to be dynamically assigned by the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of an attribute type defined in the server schema\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the base DNs for the branches containing entries that are eligible to use this virtual attribute\&. If no values are given, then the server generates virtual attributes anywhere in the server\&.
+.RE
+.PP
+Default Value
+.RS 4
+The location of the entry in the server is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+conflict\-behavior
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the behavior that the server is to exhibit for entries that already contain one or more real values for the associated attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+real\-overrides\-virtual
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+merge\-real\-and\-virtual
+.RS 4
+Indicates that the virtual attribute provider is to preserve any real values contained in the entry and merge them with the set of generated virtual values so that both the real and virtual values are used\&.
+.RE
+.PP
+real\-overrides\-virtual
+.RS 4
+Indicates that any real values contained in the entry are preserved and used, and virtual values are not generated\&.
+.RE
+.PP
+virtual\-overrides\-real
+.RS 4
+Indicates that the virtual attribute provider suppresses any real values contained in the entry and generates virtual values and uses them\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Virtual Attribute is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+filter
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the search filters to be applied against entries to determine if the virtual attribute is to be generated for those entries\&. If no values are given, then any entry is eligible to have the value generated\&. If one or more filters are specified, then only entries that match at least one of those filters are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+(objectClass=*)
+.RE
+.PP
+Allowed Values
+.RS 4
+Any valid search filter string\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+group\-dn
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the DNs of the groups whose members can be eligible to use this virtual attribute\&. If no values are given, then group membership is not taken into account when generating the virtual attribute\&. If one or more group DNs are specified, then only members of those groups are allowed to have the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+Group membership is not taken into account when determining whether an entry is eligible to use this virtual attribute\&.
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the fully\-qualified name of the virtual attribute provider class that generates the attribute values\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.UserDefinedVirtualAttributeProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.VirtualAttributeProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Virtual Attribute must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+scope
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the LDAP scope associated with base DNs for entries that are eligible to use this virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+whole\-subtree
+.RE
+.PP
+Allowed Values
+.RS 4
+.PP
+base\-object
+.RS 4
+Search the base object only\&.
+.RE
+.PP
+single\-level
+.RS 4
+Search the immediate children of the base object but do not include any of their descendants or the base object itself\&.
+.RE
+.PP
+subordinate\-subtree
+.RS 4
+Search the entire subtree below the base object but do not include the base object itself\&.
+.RE
+.PP
+whole\-subtree
+.RS 4
+Search the base object and the entire subtree below the base object\&.
+.RE
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+value
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the values to be included in the virtual attribute\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+Yes
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

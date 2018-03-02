@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>dsconfig create-backend-vlv-index</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="dsconfig-create-backend-vlv-index"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>dsconfig create-backend-vlv-index — Creates Backend VLV Indexes</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig create-backend-vlv-index</code>   {options} </p></div></div><div class="refsect1"><a id="dsconfig-create-backend-vlv-index-description"/><h2>Description</h2><p>
+   Creates Backend VLV Indexes.
+  </p></div><div class="refsect1"><a id="dsconfig-create-backend-vlv-index-options"/><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig create-backend-vlv-index</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--backend-name {name}</code></span></dt><dd><p>
+      The name of the Pluggable Backend.
+     </p><div class="variablelist"><p>
+   Backend VLV Index properties depend on the Backend VLV Index type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Backend VLV Index types:
+ </p><dl class="variablelist"><dt><span class="term">backend-vlv-index</span></dt><dd><p>
+         Default {name}: Backend VLV Index
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re39.html#dsconfig-create-backend-vlv-index-backend-vlv-index" title="Backend VLV Index">the section called “Backend VLV Index”</a> for the properties of this Backend VLV Index type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--index-name {STRING}</code></span></dt><dd><p>
+      The name of the new Backend VLV Index which will also be used as the value of the "name" property: Specifies a unique name for this VLV index.
+     </p><div class="variablelist"><p>
+   Backend VLV Index properties depend on the Backend VLV Index type, which depends on the {STRING} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Backend VLV Index types:
+ </p><dl class="variablelist"><dt><span class="term">backend-vlv-index</span></dt><dd><p>
+         Default {STRING}: Backend VLV Index
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="rn02re39.html#dsconfig-create-backend-vlv-index-backend-vlv-index" title="Backend VLV Index">the section called “Backend VLV Index”</a> for the properties of this Backend VLV Index type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--set {PROP:VALUE}</code></span></dt><dd><p>
+      Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned. Specify the same property multiple times in order to assign more than one value to it.
+     </p><p>Backend VLV Index properties depend on the Backend VLV Index type, which depends on the <code class="option">--index-name {STRING}</code> option.</p></dd></dl></div></div><div class="refsect1"><a id="dsconfig-create-backend-vlv-index-backend-vlv-index"/><h2>Backend VLV Index</h2><p>
+   Backend VLV Indexes of type backend-vlv-index have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">base-dn</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the base DN used in the search query that is being indexed. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A valid DN.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The index must be rebuilt after modifying this property.</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">filter</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the LDAP filter used in the query that is being indexed. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A valid LDAP search filter.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The index must be rebuilt after modifying this property.</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">name</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies a unique name for this VLV index. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A String</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p><p>The VLV index name cannot be altered after the index is created.</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>Yes</p></dd></dl></div></dd><dt><span class="term">scope</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the LDAP scope of the query that is being indexed. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">base-object</span></dt><dd><p>Search the base object only.</p></dd><dt><span class="term">single-level</span></dt><dd><p>Search the immediate children of the base object but do not include any of their descendants or the base object itself.</p></dd><dt><span class="term">subordinate-subtree</span></dt><dd><p>Search the entire subtree below the base object but do not include the base object itself.</p></dd><dt><span class="term">whole-subtree</span></dt><dd><p>Search the base object and the entire subtree below the base object.</p></dd></dl></div></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The index must be rebuilt after modifying this property.</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">sort-order</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the names of the attributes that are used to sort the entries for the query being indexed. Multiple attributes can be used to determine the sort order by listing the attribute names from highest to lowest precedence. Optionally, + or - can be prefixed to the attribute name to sort the attribute in ascending order or descending order respectively.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>Valid attribute types defined in the schema, separated by a space and optionally prefixed by + or -.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The index must be rebuilt after modifying this property.</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div></body></html>

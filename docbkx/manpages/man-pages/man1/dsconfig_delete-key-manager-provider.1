@@ -1,0 +1,1091 @@
+'\" t
+.\"     Title: dsconfig delete-key-manager-provider
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG DELETE\-KEY" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_delete-key-manager-provider \- Deletes Key Manager Providers
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ delete\-key\-manager\-provider\fR\ 'u
+\fBdsconfig delete\-key\-manager\-provider\fR {options}
+.SH "DESCRIPTION"
+.PP
+Deletes Key Manager Providers\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig delete\-key\-manager\-provider\fR
+command takes the following options:
+.PP
+\fB\-\-provider\-name {name}\fR
+.RS 4
+The name of the Key Manager Provider\&.
+Key Manager Provider properties depend on the Key Manager Provider type, which depends on the {name} you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Key Manager Provider types:
+.PP
+file\-based\-key\-manager\-provider
+.RS 4
+Default {name}: File Based Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.PP
+ldap\-key\-manager\-provider
+.RS 4
+Default {name}: LDAP Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.PP
+pkcs11\-key\-manager\-provider
+.RS 4
+Default {name}: PKCS11 Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPKCS11 KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.RE
+.PP
+\fB\-f | \-\-force\fR
+.RS 4
+Ignore non\-existent Key Manager Providers\&.
+Key Manager Provider properties depend on the Key Manager Provider type, which depends on the null you provide\&.
+.sp
+By default, OpenDJ directory server supports the following Key Manager Provider types:
+.PP
+file\-based\-key\-manager\-provider
+.RS 4
+Default null: File Based Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqFILE BASED KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.PP
+ldap\-key\-manager\-provider
+.RS 4
+Default null: LDAP Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqLDAP KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.PP
+pkcs11\-key\-manager\-provider
+.RS 4
+Default null: PKCS11 Key Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPKCS11 KEY MANAGER PROVIDER\(rq
+for the properties of this Key Manager Provider type\&.
+.RE
+.RE
+.SH "FILE BASED KEY MANAGER PROVIDER"
+.PP
+Key Manager Providers of type file\-based\-key\-manager\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Key Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the File Based Key Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.FileBasedKeyManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.KeyManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Key Manager Provider must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the file that contains the private key information\&. This may be an absolute path, or a path that is relative to the OpenDJ instance root\&. Changes to this property will take effect the next time that the key manager is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the File Based Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the File Based Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined environment variable that contains the clear\-text PIN required to access the contents of the key store\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the File Based Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the File Based Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined Java property\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the File Based Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-type
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the format for the data in the key store file\&. Valid values should always include \*(AqJKS\*(Aq and \*(AqPKCS12\*(Aq, but different implementations may allow other values as well\&. If no value is provided, the JVM\-default value is used\&. Changes to this configuration attribute will take effect the next time that the key manager is accessed\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+Any key store format supported by the Java runtime environment\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "LDAP KEY MANAGER PROVIDER"
+.PP
+Key Manager Providers of type ldap\-key\-manager\-provider have the following properties:
+.PP
+base\-dn
+.RS 4
+.PP
+Description
+.RS 4
+The base DN beneath which LDAP key store entries are located\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A valid DN\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Key Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the LDAP Key Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.LDAPKeyManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.KeyManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Key Manager Provider must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the LDAP Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the LDAP Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined environment variable that contains the clear\-text PIN required to access the contents of the key store\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the LDAP Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the LDAP Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined Java property\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the LDAP Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "PKCS11 KEY MANAGER PROVIDER"
+.PP
+Key Manager Providers of type pkcs11\-key\-manager\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicates whether the Key Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the PKCS11 Key Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PKCS11KeyManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.KeyManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+The Key Manager Provider must be disabled and re\-enabled for changes to this setting to take effect
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the PKCS11 Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the PKCS11 Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined environment variable that contains the clear\-text PIN required to access the contents of the key store\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the PKCS11 Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A path to an existing file that is readable by the server\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+key\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the PKCS11 Key Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+The name of a defined Java property\&.
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Key Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br

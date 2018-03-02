@@ -1,0 +1,66 @@
+'\" t
+.\"     Title: dsconfig list-properties
+.\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 03/02/2018
+.\"    Manual: dsconfig Subcommands Reference
+.\"    Source: OpenDJ 4.1.4-SNAPSHOT
+.\"  Language: English
+.\"
+.TH "DSCONFIG LIST\-PROPE" "1" "03/02/2018" "OpenDJ 4\&.1\&.4\-SNAPSHOT" "dsconfig Subcommands Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+dsconfig_list-properties \- Describes managed objects and their properties
+.SH "SYNOPSIS"
+.HP \w'\fBdsconfig\ list\-properties\fR\ 'u
+\fBdsconfig list\-properties\fR {options}
+.SH "DESCRIPTION"
+.PP
+Describes managed objects and their properties\&.
+.SH "OPTIONS"
+.PP
+The
+\fBdsconfig list\-properties\fR
+command takes the following options:
+.PP
+\fB\-c | \-\-category {category}\fR
+.RS 4
+The category of components whose properties should be described\&.
+.RE
+.PP
+\fB\-t | \-\-type {type}\fR
+.RS 4
+The type of components whose properties should be described\&. The value for TYPE must be one of the component types associated with the CATEGORY specified using the "\-\-category" option\&.
+.RE
+.PP
+\fB\-\-inherited\fR
+.RS 4
+Modifies the display output to show the inherited properties of components\&.
+.RE
+.PP
+\fB\-\-property {property}\fR
+.RS 4
+The name of a property to be displayed\&.
+.RE
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2018 2011-2017 ForgeRock AS. 2017-2018 Open Identity Platform Community
+.br
