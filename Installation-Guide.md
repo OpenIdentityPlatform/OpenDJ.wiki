@@ -1,0 +1,1 @@
+* [Run OpenDJ from Docker](https://hub.docker.com/r/openidentityplatform/opendj/)
