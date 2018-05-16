@@ -2,4 +2,4 @@
 * [[Run from RPM (Redhat/Centos)]]
 * [[Run from DEB (Debian)]]
 * [[Run from MSI (Windows)]]
-* [[Run from ZIP]]
+* [[Run from standalone ZIP]]
