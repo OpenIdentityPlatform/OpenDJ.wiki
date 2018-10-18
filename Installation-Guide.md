@@ -710,6 +710,165 @@ To see basic server configuration status and configuration you can launch
 At this point you can use OpenDJ directory server, or you can perform additional configuration.
 
 ## To Move Data from a PDB Backend to a JE Backend
+Although the **`dsconfig`** command does not provide a way to change a database backend type, you can move data from a PDB Backend to a JE Backend as demonstrated by the script shown in [[Example Script for Changing a PDB Backend to a JE Backend]]. Alternatively, follow these steps:
+
+* List the indexes configured for the PDB backend.
+
+The following example shows indexes for a `userRoot` PDB backend:
+
+```bash
+
+$ dsconfig \
+ list-backend-indexes \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --no-prompt \
+ --trustAll
+Backend Index    : index-type          : index-entry-limit : index-extensible-matching-rule : confidentiality-enabled
+-----------------:---------------------:-------------------:--------------------------------:------------------------
+aci              : presence            : 4000              : -                              : false
+cn               : equality, substring : 4000              : -                              : false
+ds-sync-conflict : equality            : 4000              : -                              : false
+ds-sync-hist     : ordering            : 4000              : -                              : false
+entryUUID        : equality            : 4000              : -                              : false
+givenName        : equality, substring : 4000              : -                              : false
+mail             : equality, substring : 4000              : -                              : false
+member           : equality            : 4000              : -                              : false
+objectClass      : equality            : 4000              : -                              : false
+sn               : equality, substring : 4000              : -                              : false
+telephoneNumber  : equality, substring : 4000              : -                              : false
+uid              : equality            : 4000              : -                              : false
+uniqueMember     : equality            : 4000              : -                              : false
+```
+
+* Export the data in the PDB backend to LDIF.
+
+For instructions, see [[Importing and Exporting Data]] in the Administration Guide.
+
+* Delete the PDB backend.
+
+For instructions, see [[Deleting a Database Backend]] in the Administration Guide.
+
+* Create a JE backend.
+
+For instructions, see [[Creating a New Database Backend]] in the Administration Guide.
+
+* Create the same indexes for the JE backend that were present in the PDB backend.
+
+For instructions, see [[Configuring and Rebuilding Indexes]] in the Administration Guide.
+
+* Import the data from LDIF into the JE backend.
+
+### Example Script for Changing a PDB Backend to a JE Backend
+The following Bash script demonstrates how to change a PDB backend to a JE Backend:
+
+```bash
+#!/usr/bin/env bash
+#
+# The contents of this file are subject to the terms of the Common Development and
+# Distribution License (the License). You may not use this file except in compliance with the
+# License.
+#
+# You can obtain a copy of the License at legal-notices/CDDLv1.0.txt. See the License for the
+# specific language governing permission and limitations under the License.
+#
+# When distributing Covered Software, include this CDDL Header Notice in each file and include
+# the License file at legal-notices/CDDLv1.0.txt. If applicable, add the following below the CDDL
+# Header, with the fields enclosed by brackets [] replaced by your own identifying
+# information: "Portions Copyright [year] [name of copyright owner]".
+#
+# Copyright 2017-2018 ForgeRock AS.
+#
+
+if test $# -ne 1
+then
+  echo "Usage: $0 backendID"
+  echo "Migrate a PDB backend to a JE backend with all the data."
+  echo "Run this script from the server base directory, such as /path/to/opendj."
+  exit 1
+fi
+
+# Check that the server is stopped.
+echo "Verifying that the server is stopped..."
+./bin/status -n -s > /dev/null
+if test $? -ne 0
+then
+  echo "The Directory Server must be stopped to migrate a backend."
+  echo "Please stop the server and relaunch the script."
+  exit 1
+fi
+echo ""
+
+# Check for instance.loc.
+LOC=.
+if [ -f ./instance.loc ]
+then
+  LOC=`cat ./instance.loc`
+elif [ -f /etc/opendj/instance.loc ]
+then
+  LOC=`cat /etc/opendj/instance.loc`
+fi
+
+# Check the backendID.
+echo "Verifying the backend $1"
+DN=`./bin/ldifsearch --ldifFile "$LOC"/config/config.ldif "(&(objectclass=ds-cfg-pdb-backend)(ds-cfg-backend-id=$1))" dn | grep "^dn:"`
+if [ -z "$DN" ]
+then
+  echo "Could not find a PDB backend with this name. Exiting."
+  exit 2
+fi
+
+echo "Exporting data to /tmp/data_$$"
+# Export data from the PDB backend.
+./bin/export-ldif -n "$1" -l /tmp/data_$$
+if test $? -ne 0
+then
+  echo "Export from PDB failed."
+  exit 3
+fi
+
+echo "Updating configuration"
+# Change the PDB backend configuration to a JE backend configuration.
+cat > /tmp/changes_$$ << EOF
+$DN
+changetype: modify
+delete: objectClass
+objectClass: ds-cfg-pdb-backend
+-
+add: objectClass
+objectClass: ds-cfg-je-backend
+-
+replace: ds-cfg-java-class
+ds-cfg-java-class: org.opends.server.backends.jeb.JEBackend
+EOF
+
+./bin/ldifmodify --targetLDIF "$LOC"/config/config.ldif.$$ --sourceLDIF "$LOC"/config/config.ldif --changesLDIF /tmp/changes_$$
+if test $? -ne 0
+then
+  echo "Modifications failed. Restoring the original configuration"
+  rm /tmp/changes_$$
+  exit 4
+fi
+
+cp "$LOC"/config/config.ldif.$$ "$LOC"/config/config.ldif
+echo "Configuration updates done."
+echo "Importing data..."
+# Import the data into the JE backend.
+./bin/import-ldif -n $1 -l /tmp/data_$$
+if test $? -ne 0
+then
+  echo "Importing data failed."
+  echo "The exported data file is /tmp/data_$$"
+  exit 5
+fi
+echo "Backend $1 converted successfully from PDB to JE."
+rm /tmp/data_$$
+rm /tmp/changes_$$
+rm "$LOC"/config/config.ldif.$$
+```
 
 ## To Install OpenDJ REST to LDAP Gateway
 
