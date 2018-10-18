@@ -1,6 +1,75 @@
 # Installing OpenDJ Servers
+This chapter covers installation of OpenDJ server software and includes the following procedures:
+
+* "To Prepare For Installation"
+
+* "To Install OpenDJ Directory Server With the GUI"
+
+* "To Start OpenDJ Control Panel"
+
+* "To Separate OpenDJ Directory Server Tools From Data"
+
+* "To Install OpenDJ Directory Server From the Command-Line"
+
+* "To Install From the Debian Package"
+
+* "To Install From the RPM Package"
+
+* "To Install OpenDJ Directory Server With a Properties File"
+
+* "To Move Data from a PDB Backend to a JE Backend"
+
+* "To Install OpenDJ REST to LDAP Gateway"
+
+* "To Install OpenDJ REST to LDAP Gateway (3.0)"
+
+* "To Install OpenDJ DSML gateway"
 
 ## To Prepare For Installation
+Make sure you have a required Java environment installed as described in [[Java Environment]].
+
+If your default Java environment is not appropriate, set OPENDJ_JAVA_HOME to the path to the correct Java environment, or set OPENDJ_JAVA_BIN to the absolute path of the java command. The OPENDJ_JAVA_BIN environment variable is useful if you have both 32-bit and 64-bit versions of the Java environment installed, and want to make sure you use the 64-bit version.
+
+Prevent antivirus and intrusion detection systems from interfering with OpenDJ directory server.
+
+Antivirus and intrusion detection systems that do a deep inspection of database files are not compatible with OpenDJ directory server. Disable antivirus and intrusion detection systems, or at least prevent them from operating on OpenDJ directory server files.
+
+Download community software releases through the Open Identity Community. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+
+The following OpenDJ X.Y.Z server software is available:
+***
+**opendj-X.Y.Z.zip, opendj-oem-X.Y.Z.zip (OEM Edition)**
+
+Cross-platform OpenDJ directory server installation files.
+***
+**opendj_X.Y.Z-1_all.deb, opendj-oem_X.Y.Z-1_all.deb (OEM Edition)**
+
+OpenDJ directory server native package for Debian and related Linux distributions.
+***
+**opendj-X.Y.Z-1.noarch.rpm, opendj-oem-X.Y.Z-1.noarch.rpm (OEM Edition)**
+
+OpenDJ directory server native package for Red Hat and related Linux distributions.
+***
+**opendj-dsml-servlet-X.Y.Z.war**
+
+Cross-platform OpenDJ DSML gateway web archive
+***
+**opendj-rest2ldap-servlet-X.Y.Z.war**
+
+Cross-platform OpenDJ REST to LDAP gateway web archive
+***
+**Note**
+
+>The OEM distribution of OpenDJ directory server does not include Berkeley DB Java Edition, and so does not support JE backends.
+
+If you plan to install OpenDJ DSML gateway or OpenDJ REST to LDAP gateway, make sure you have an appropriate application server installed.
+
+For a list of supported application servers, see [[Java Environment]].
+
+If you plan to configure SSL or TLS to secure network communications between the server and client applications, get a properly signed digital certificate that your client applications recognize, such as one that fits with your organization's PKI or one provided by a recognized certificate authority.
+
+To use the certificate during installation, the certificate must be located in a keystore provided with Java (JKS, JCEKS, PKCS#12), or on a PKCS#11 token. To import a signed certificate into a keystore, use the Java keytool command.
+
 
 ## To Install OpenDJ Directory Server With the GUI
 
