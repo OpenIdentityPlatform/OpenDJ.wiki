@@ -119,6 +119,15 @@ _**Figure A OpenDJ Control Panel**_
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
 ## To Start OpenDJ Control Panel
+You might close OpenDJ control panel, or decide to start it later after closing the setup wizard:
+
+* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]].
+
+Depending on your host system, this command is one of the following:
+
+* (Linux|UNIX) **`/path/to/opendj/bin/control-panel`**
+
+* (Windows) **`C:\path\to\opendj\bat\control-panel.bat`**
 
 ## To Separate OpenDJ Directory Server Tools From Data
 
