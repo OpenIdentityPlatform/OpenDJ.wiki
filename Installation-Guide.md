@@ -499,7 +499,7 @@ You might need to download an RPM to install the Java runtime environment, and t
 Install the OpenDJ directory server package:
 
 ```bash
-# rpm -i opendj-3.5.3-1.noarch.rpm
+# rpm -i opendj-X.Y.Z-1.noarch.rpm
 Pre Install - initial install
 Post Install - initial install
 
@@ -544,7 +544,7 @@ Administrative Users:     cn=Directory Manager
 
 Installation Path:        /opt/opendj
 
-Version:                  OpenDJ 3.5.3
+Version:                  OpenDJ X.Y.Z
 
 Java Version:             version
 
