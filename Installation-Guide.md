@@ -366,7 +366,7 @@ Open Connections:         1
 Host Name:                opendj.example.com
 Administrative Users:     cn=Directory Manager
 Installation Path:        /path/to/opendj
-Version:                  OpenDJ 3.5.3
+Version:                  OpenDJ X.Y.Z
 Java Version:             version
 Administration Connector: Port 4444 (LDAPS)
 
@@ -390,6 +390,93 @@ Replication: Disabled
 > You can install OpenDJ in unattended and silent fashion, too. See the procedure "To Install OpenDJ Directory Server With a Properties File".
 
 ## To Install From the Debian Package
+On Debian and related Linux distributions such as Ubuntu, you can install OpenDJ directory server from the Debian package:
+
+* (Optional) Before you install OpenDJ, install a Java runtime environment if none is installed yet:
+
+```bash
+$ sudo apt-get install default-jre
+```
+   
+* Install the OpenDJ directory server package:
+
+```bash
+$ sudo dpkg -i opendj_X.Y.Z-1_all.deb
+Selecting previously unselected package opendj.
+(Reading database ... 185569 files and directories currently installed.)
+Unpacking opendj (from opendj_X.Y.Z-1_all.deb) ...
+
+Setting up opendj (X.Y.Z) ...
+ Adding system startup for /etc/init.d/opendj ...
+   /etc/rc0.d/K20opendj -> ../init.d/opendj
+   /etc/rc1.d/K20opendj -> ../init.d/opendj
+   /etc/rc6.d/K20opendj -> ../init.d/opendj
+   /etc/rc2.d/S20opendj -> ../init.d/opendj
+   /etc/rc3.d/S20opendj -> ../init.d/opendj
+   /etc/rc4.d/S20opendj -> ../init.d/opendj
+   /etc/rc5.d/S20opendj -> ../init.d/opendj
+
+Processing triggers for ureadahead ...
+ureadahead will be reprofiled on next reboot
+```
+   
+The Debian package installs OpenDJ directory server in the `/opt/opendj` directory, generates service management scripts, adds documentation files under `/usr/share/doc/opendj`, and adds man pages under `/opt/opendj/share/man`.
+
+The files are owned by root by default, making it easier to have OpenDJ listen on ports 389 and 636.
+
+* Configure OpenDJ directory server by using the command **`sudo /opt/opendj/setup`**:
+
+```bash
+
+$ sudo /opt/opendj/setup --cli
+...
+To see basic server configuration status and configuration you can launch
+ /opt/opendj/bin/status
+```
+   
+**(Optional) Check OpenDJ directory server status:**
+
+```bash
+$ service opendj status
+$opendj status: > Running.
+$ sudo /opt/opendj/bin/status
+
+
+
+>>>> Specify OpenDJ LDAP connection parameters
+
+Administrator user bind DN [cn=Directory Manager]:
+
+Password for user 'cn=Directory Manager':
+
+          --- Server Status ---
+Server Run Status:        Started
+Open Connections:         1
+
+          --- Server Details ---
+Host Name:                ubuntu.example.com
+Administrative Users:     cn=Directory Manager
+Installation Path:        /opt/opendj
+Version:                  OpenDJ X.Y.Z
+Java Version:             version
+Administration Connector: Port 4444 (LDAPS)
+
+          --- Connection Handlers ---
+Address:Port : Protocol               : State
+-------------:------------------------:---------
+--           : LDIF                   : Disabled
+0.0.0.0:161  : SNMP                   : Disabled
+0.0.0.0:389  : LDAP (allows StartTLS) : Enabled
+0.0.0.0:636  : LDAPS                  : Enabled
+0.0.0.0:1689 : JMX                    : Disabled
+0.0.0.0:8080 : HTTP                   : Disabled
+
+          --- Data Sources ---
+Base DN:     dc=example,dc=com
+Backend ID:  userRoot
+Entries:     2002
+Replication:
+```
 
 ## To Install From the RPM Package
 **On Red Hat and related Linux distributions such as Fedora and CentOS, you can install OpenDJ directory server from the RPM package:**
