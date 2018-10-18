@@ -130,6 +130,26 @@ Depending on your host system, this command is one of the following:
 * (Windows) **`C:\path\to\opendj\bat\control-panel.bat`**
 
 ## To Separate OpenDJ Directory Server Tools From Data
+The OpenDJ directory server **`setup`** command starts with OpenDJ tools and libraries distributed with the software, and generates the configuration files, log files, and data files required to run the server and to hold directory data. By default, all the files are co-located. Optionally, you can choose to put the data files in a different location from the tools and server libraries. After OpenDJ server tools and libraries are installed, but before the **`setup`** command is run, an `instance.loc` file can be used to set a different location for the configuration, logs, and data files.
+
+**Important**
+>You cannot use a single set of server tools for multiple servers.
+
+>Tools for starting and stopping the server process, for example, work with a single configured server. They do not have a mechanism to specify an alternate server location.
+
+>If you want to set up another server after running the setup command, install another set of tools and libraries.
+
+Follow these steps to put the configuration, logs, and data files in a different location:
+
+* Before running the **`setup`** command, create an `instance.loc` file to identify the location.
+
+The **`setup`** command tries to read `instance.loc` in the same directory as the **`setup`** command, such as `/path/to/opendj/`.
+
+The `instance.loc` file contains a single line identifying either the absolute location, such as `/path/to/server`, or the location relative to the `instance.loc` file.
+
+* Run the **`setup`** command to complete OpenDJ directory server installation.
+
+The directories for the server configuration, logs, and data files are located in the directory identified in the `instance.loc` file.
 
 ## To Install OpenDJ Directory Server From the Docker container
 see [Run OpenDJ from Docker](https://hub.docker.com/r/openidentityplatform/opendj/)
