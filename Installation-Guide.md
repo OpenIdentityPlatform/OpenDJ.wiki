@@ -155,6 +155,239 @@ The directories for the server configuration, logs, and data files are located i
 see [Run OpenDJ from Docker](https://hub.docker.com/r/openidentityplatform/opendj/)
 
 ## To Install OpenDJ Directory Server From the Command-Line
+The OpenDJ **`setup --cli`** command launches a command-line installation that is interactive by default. After completing the steps in "To Prepare For Installation", follow these steps:
+
+* Unzip `opendj-X.Y.Z.zip` in the file system directory where you want to install the server.
+
+The **`setup`** command, described in [[setup]], uses the directory where you unzipped the files as the installation directory, and does not ask you where to install OpenDJ directory server. Therefore, if you want to install elsewhere on the file system, unzip the files in that location.
+
+When you unzip `opendj-X.Y.Z.zip`, a top-level `opendj` directory is created in the directory where you unzipped the file. On Windows systems if you unzip `opendj-X.Y.Z.zip`, with Right-Click > Extract All, be sure to remove the trailing `opendj-X.Y.Z` directory from the folder you specify.
+
+* Run the **`setup --cli`** command found in the `/path/to/opendj` directory.
+
+This command starts the setup program in interactive mode on the command-line, prompting you for each option. Alternatively, use additional **`setup`** options to specify values for the options you choose during interactive mode, thus scripting the installation process. See **`setup --help`** and the notes below.
+
+To perform a non-interactive, silent installation, provide all the options to configure OpenDJ, and then also use the `-n` or `--no-prompt` option.
+
+The **`setup`** command without the `--cli` option runs the GUI installer.
+
+The following example shows interactive installation of OpenDJ directory server:
+```bash
+ $ /path/to/opendj/setup --cli
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+...
+
+Please read the License Agreement above.
+You must accept the terms of the agreement before continuing with the
+installation.
+Accept the license (Yes/No) [No]:Yes
+
+What would you like to use as the initial root user DN for the Directory
+Server? [cn=Directory Manager]:
+Please provide the password to use for the initial root user:
+Please re-enter the password for confirmation:
+
+Provide the fully-qualified directory server host name that will be used when
+generating self-signed certificates for LDAP SSL/StartTLS, the administration
+connector, and replication [opendj.example.com]:
+
+On which port would you like the Directory Server to accept connections from
+LDAP clients? [1389]:
+
+On which port would you like the Administration Connector to accept
+connections? [4444]:
+
+Do you want to create base DNs in the server? (yes / no) [yes]:
+
+Provide the backend type:
+
+    1)  JE Backend
+    2)  PDB Backend
+
+Enter choice [1]: 2
+
+Provide the base DN for the directory data: [dc=example,dc=com]:
+
+Options for populating the database:
+
+    1)  Only create the base entry
+    2)  Leave the database empty
+    3)  Import data from an LDIF file
+    4)  Load automatically-generated sample data
+
+Enter choice [1]: 3
+
+Please specify the path to the LDIF file containing the data to import:
+/path/to/Example.ldif
+
+Do you want to enable SSL? (yes / no) [no]:
+
+Do you want to enable Start TLS? (yes / no) [no]:
+
+Do you want to start the server when the configuration is completed? (yes /
+no) [yes]:
+
+
+Setup Summary
+=============
+LDAP Listener Port:            1389
+Administration Connector Port: 4444
+JMX Listener Port:
+LDAP Secure Access:            disabled
+Root User DN:                  cn=Directory Manager
+Directory Data:                Create New Base DN dc=example,dc=com.
+Base DN Data: Import Data from LDIF File (/path/to/Example.ldif)
+
+Start Server when the configuration is completed
+
+
+What would you like to do?
+
+    1)  Set up the server with the parameters above
+    2)  Provide the setup parameters again
+    3)  Print equivalent non-interactive command-line
+    4)  Cancel and exit
+
+Enter choice [1]:
+
+See /var/.../opendj-setup...log for a detailed log of this operation.
+
+Configuring Directory Server ..... Done.
+Importing LDIF file /path/to/Example.ldif ........... Done.
+Starting Directory Server ........... Done.
+
+To see basic server configuration status and configuration you can launch \
+/path/to/opendj/bin/status
+```
+Notes on the options follow:
+***
+
+**Initial root user DN**
+
+The root user Distinguished Name (DN) identifies a user who can perform all operations allowed for the server, called root user due to the similarity to the UNIX root user.
+
+The default, `cn=Directory Manager`, is a well-known name. For additional protection, use a different name.
+***
+
+**Initial root user password**
+
+The root user will use simple, password-based authentication. Later you can limit cleartext access to avoid snooping, but for now use a strong password here unless this is a throwaway server.
+***
+
+**Fully qualified directory server host name**
+
+OpenDJ uses fully qualified host name in self-signed certificates and for identification when you use replication.
+
+If you are installing a single server temporarily for evaluation, and are not concerned about replication and whether self-signed certificates can be trusted, then you can use an FQDN such as `localhost.localdomain`.
+
+Otherwise, use an FQDN that other hosts can resolve to reach your server.
+***
+
+**LDAP port**
+
+The default for LDAP is 389.
+
+If you are working as a user who cannot open port 389, setup suggests 1389 by default.
+***
+
+**Administration port**
+
+The default is 4444.
+
+This is the service port used to configure the server and to run tasks.
+***
+
+**Create base DNs**
+
+You need a base DN, such as `dc=example,dc=com`, to add directory data. If you already have LDIF, the base DN you want is the DN suffix common to all entries in your LDIF.
+
+When you choose to create a base DN, the **`setup`** command also prompts you for a backend type, which identifies the implementation of the repository that holds your data.
+
+Later you can add more base DNs if your data belongs in more than one suffix.
+***
+
+**Import LDIF**
+
+LDAP data interchange format (LDIF) is the standard text format for expressing LDAP data.
+
+If you have LDIF already, one reason you might not want to import the data right away is because your data uses attributes not defined in the default schema. Add schema definitions after installation, and then import from LDIF.
+
+If you have a large data set to import, also increase the import cache size, which you can do by passing a Java properties file. You might also prefer to perform data import offline.
+***
+
+**Enable SSL and TLS**
+
+Enabling SSL or TLS lets you protect the network traffic between directory clients and your server:
+
+**SSL**
+
+SSL requires its own, separate port for LDAPS traffic.
+
+The default port for LDAPS is 636.
+
+If you are working as a user who cannot open port 636, setup suggests 1636 by default.
+
+**TLS**
+
+TLS lets you use StartTLS to negotiate a secure connection between a client and server, starting from the same server port you configured for LDAP.
+
+**X.509 certificates**
+
+The digital certificate you need for SSL and TLS can be self-signed and created while you are working. Remember that client applications view self-signed certificates like fake IDs, and so do not trust them.
+
+Self-signed certificates for externally facing ports facilitate testing, but are not intended for production use.
+
+***
+**Start the server**
+If you do not start the server during installation, you can use the `/path/to/opendj/bin/start-ds` command later.
+
+***
+
+* Run the **`status`** command, described in [[status]], to make sure your OpenDJ server is working as expected as shown in the following example:
+
+```bash
+$ /path/to/opendj/bin/status
+
+>>>> Specify OpenDJ LDAP connection parameters
+
+Administrator user bind DN [cn=Directory Manager]:
+
+Password for user 'cn=Directory Manager':
+
+          --- Server Status ---
+Server Run Status:        Started
+Open Connections:         1
+
+          --- Server Details ---
+Host Name:                opendj.example.com
+Administrative Users:     cn=Directory Manager
+Installation Path:        /path/to/opendj
+Version:                  OpenDJ 3.5.3
+Java Version:             version
+Administration Connector: Port 4444 (LDAPS)
+
+          --- Connection Handlers ---
+Address:Port : Protocol : State
+-------------:----------:---------
+--           : LDIF     : Disabled
+0.0.0.0:161  : SNMP     : Disabled
+0.0.0.0:636  : LDAPS    : Disabled
+0.0.0.0:1389 : LDAP     : Enabled
+0.0.0.0:1689 : JMX      : Disabled
+
+          --- Data Sources ---
+Base DN:     dc=example,dc=com
+Backend ID:  userRoot
+Entries:     160
+Replication: Disabled
+```
+
+**Note**
+> You can install OpenDJ in unattended and silent fashion, too. See the procedure "To Install OpenDJ Directory Server With a Properties File".
 
 ## To Install From the Debian Package
 
