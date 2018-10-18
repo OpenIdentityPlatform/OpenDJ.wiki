@@ -973,6 +973,61 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/api/users/bjen
 If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/api/users/user.0.`
 
 ## To Install OpenDJ REST to LDAP Gateway (3.0)
+The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to OpenDJ Directory Server]] in the Administration Guide.
+
+**Note**
+> This procedure applies to OpenDJ REST to LDAP gateway 3.0. If you are using OpenDJ REST to LDAP gateway 3.5, see [[To Install OpenDJ REST to LDAP Gateway]].
+
+You configure the gateway to access your directory service by editing the configuration `file opendj-rest2ldap-servlet.json` in the deployed OpenDJ REST to LDAP gateway web application:
+
+* Deploy `opendj-rest2ldap-servlet-X.Y.Z-servlet.war` according to the instructions for your application server.
+
+* Edit `opendj-rest2ldap-servlet.json` where you deployed the gateway web application.
+
+The default JSON resource for the configuration includes both connection and authentication information, and also `mappings`. The `mappings` describe how the gateway translates between JSON and LDAP representations of directory data. The default `mappings` are built to work with generated example data and also the sample content in [[Example.ldif]].
+
+At minimum adjust the following gateway configuration settings:
+
+`primaryLDAPServers`: Set to the correct directory server host names and port numbers
+
+`authentication`: Set to the correct simple bind credentials
+
+`mappings`: Make sure these match the directory data
+
+For details on the configuration see [[REST to LDAP Configuration]] in the Reference.
+
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+
+* Restart the REST to LDAP gateway or the application server to make sure the configuration changes are taken into account.
+
+* Make sure that your directory server is running, and then check that the gateway is connecting correctly.
+
+The following command reads Babs Jensen's entry through the gateway to a directory server holding data from `Example.ldif`:
+
+```bash
+$ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/users/bjensen
+{
+  "_rev" : "000000002ee3b764",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "bjensen@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "bjensen@example.com",
+  "displayName" : "Barbara Jensen",
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}
+```
+   
+If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/users/user.0.`
 
 ## To Install OpenDJ DSML gateway
 
