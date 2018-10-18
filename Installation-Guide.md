@@ -586,6 +586,128 @@ opendj         0:off    1:off    2:on    3:on    4:on    5:on    6:off
 ```
 
 ## To Install OpenDJ Directory Server With a Properties File
+You can install OpenDJ directory server by using the setup command with a properties file.
+
+Property names correspond to the option names, but without leading dashes. Options that take no arguments become boolean properties as in the following example:
+
+```bash
+enableStartTLS=true
+```
+
+If you use a properties file with multiple tools, prefix the property name with the tool name followed by a dot (.), in the following example:
+
+```bash
+setup.rootUserPasswordFile=/tmp/pwd.txt
+```
+
+The following steps demonstrate use of a properties file as part of a scripted installation process:
+
+* Prepare your properties file.
+
+This procedure uses the following example properties file:
+
+```bash
+#
+# Sample properties file to set up OpenDJ directory server
+#
+hostname                        =opendj.example.com
+ldapPort                        =1389
+generateSelfSignedCertificate   =true
+enableStartTLS                  =true
+ldapsPort                       =1636
+jmxPort                         =1689
+adminConnectorPort              =4444
+rootUserDN                      =cn=Directory Manager
+rootUserPassword                =password
+baseDN                          =dc=example,dc=com
+ldifFile                        =/net/install/dj/Example.ldif
+#sampleData                     =2000
+```
+   
+If you have multiple servers to install, consider scripting creation of the properties files.
+
+* Prepare an installation script:
+
+```bash
+$ cat /net/install/dj/1/setup.sh
+#!/bin/sh
+
+unzip -d /path/to /net/install/dj/opendj-X.Y.Z.zip && cd /path/to/opendj
+./setup --cli --propertiesFilePath /net/install/dj/1/setup.props \
+  --acceptLicense --no-prompt
+```
+   
+The properties file contains only installation options, and does not fully configure OpenDJ directory server.
+
+If you also want your script to configure OpenDJ directory server, follow a successful run of the **`setup`** command with **`dsconfig`** commands to configure the server. To run a series of configuration commands as a batch using the **`dsconfig`** command, use either the `--batchFilePath` _file_ option, where _file_ contains the configuration commands, or the `--batch` option to read from standard input as in the following example that creates a backend and sets up indexes:
+
+```bash
+/path/to/opendj/bin/dsconfig \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --no-prompt \
+ --trustAll \
+ --batch <<END_OF_COMMAND_INPUT
+ create-backend        --backend-name newBackend \
+                       --type pdb \
+                       --set base-dn:"dc=example,dc=org" \
+                       --set db-cache-percent:20 \
+                       --set enabled:true
+ create-backend-index  --backend-name newBackend \
+                       --type generic \
+                       --set index-type:equality \
+                       --set index-type:substring \
+                       --index-name cn
+ create-backend-index  --backend-name newBackend \
+                       --type generic \
+                       --set index-type:equality \
+                       --set index-type:substring \
+                       --index-name sn
+ create-backend-index  --backend-name newBackend \
+                       --type generic \
+                       --set index-type:equality \
+                       --index-name uid
+ create-backend-index  --backend-name newBackend \
+                       --type generic \
+                       --set index-type:equality \
+                       --set index-type:substring \
+                       --index-name mail
+END_OF_COMMAND_INPUT
+```
+   
+* Run your installation script:
+
+```bash
+$ /net/install/dj/1/setup.sh
+Archive:  /net/install/dj/opendj-X.Y.Z.zip
+   creating: /path/to/opendj
+...
+  inflating: /path/to/opendj/setup
+  inflating: /path/to/opendj/uninstall
+  inflating: /path/to/opendj/upgrade
+
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+...
+
+Do you accept the License Agreement?yes
+See /var/folders/.../opendj-setup-....log for a detailed log of this operation.
+
+Configuring Directory Server ..... Done.
+Configuring Certificates ..... Done.
+Importing LDIF file /net/install/dj/Example.ldif ....... Done.
+Starting Directory Server ....... Done.
+
+To see basic server configuration status and configuration you can launch
+ /path/to/opendj/bin/status
+```
+   
+At this point you can use OpenDJ directory server, or you can perform additional configuration.
 
 ## To Move Data from a PDB Backend to a JE Backend
 
