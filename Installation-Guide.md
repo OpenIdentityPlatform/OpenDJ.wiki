@@ -871,6 +871,106 @@ rm "$LOC"/config/config.ldif.$$
 ```
 
 ## To Install OpenDJ REST to LDAP Gateway
+The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to User Data]] in the Administration Guide.
+
+You configure the gateway to access your directory service by editing configuration files in the deployed web application:
+***
+
+**`WEB-INF/classes/config.json`**
+
+This file defines how the gateway connects to LDAP directory servers, and how user identities extracted from HTTP requests map to LDAP user identities.
+
+For details, see [[Gateway Configuration File]] in the Reference.
+***
+
+**`WEB-INF/classes/logging.properties`**
+
+This file defines logging properties, and can be used when the gateway runs in Apache Tomcat.
+***
+
+**`WEB-INF/classes/rest2ldap/rest2ldap.json`**
+
+This file defines which LDAP features the gateway uses.
+
+For details, see [[Gateway REST2LDAP Configuration File]] in the Reference.
+***
+
+**`WEB-INF/classes/rest2ldap/endpoints/api/example-v1.json`**
+
+This file defines JSON resource to LDAP entry mappings.
+
+You can edit this file, and define additional files for alternative APIs and versions of APIs. For details, see [[Mapping Configuration File]] in the Reference.
+***
+
+Follow these steps to install the OpenDJ REST to LDAP gateway:
+
+* Deploy `opendj-rest2ldap-servlet-X.Y.Z.war` according to the instructions for your application server.
+
+* Edit the configuration files in the deployed gateway web application.
+
+At minimum adjust the following configuration settings in `WEB-INF/classes/config.json:`
+
+`primaryLDAPServers:` Set to the correct directory server host names and port numbers.
+
+`authentication:` Set to the correct simple bind credentials.
+
+The LDAP account used to authenticate needs to perform proxied authorization as described in [[Configuring Proxied Authorization]] in the Directory Server Developer's Guide.
+
+The default sample configuration configuration is built to work with generated example data and also the sample content in [[Example.ldif]]. If your data is different, then you must also change the JSON resource to LDAP entry mapping settings, described in [[Mapping Configuration File]] in the Reference.
+
+For details regarding the configuration, see Appendix A, [[REST to LDAP Configuration]] in the Reference.
+
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+
+* (Optional) If necessary, adjust the log level.
+
+Log levels are defined in [[java.util.logging.Level]].
+
+By default, the log level is set to INFO, and the gateway logs HTTP request-related messages. To have the gateway log LDAP request-related messages, set the log level to `FINEST` in one of the following ways:
+
+If the REST to LDAP gateway runs in Apache Tomcat, edit `WEB-INF/classes/logging.properties` to set `org.forgerock.opendj.rest2ldap.level = FINEST`. For details on Tomcat's implementation of the logging API, see [[Logging in Tomcat]].
+
+Messages are written to `CATALINA_BASE/logs/rest2ldap.yyyy-MM-dd.log`.
+
+If the REST to LDAP gateway runs in Jetty, make sure you set the log level system property when starting Jetty: `-Dorg.forgerock.opendj.rest2ldap.level=FINEST`.
+
+Messages are written to the Jetty log.
+
+* Restart the REST to LDAP gateway or the application server to make sure the configuration changes are taken into account.
+
+* Make sure that your directory server is running, and then check that the gateway is connecting correctly.
+
+The following command reads Babs Jensen's entry through the gateway to a directory server holding data from `Example.ldif`. In this example, the gateway is deployed under `/rest2ldap`:
+
+```bash
+$ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/api/users/bjensen
+{
+  "_id" : "bjensen",
+  "_rev" : "0000000084ebc394",
+  "_schema" : "frapi:opendj:rest2ldap:posixUser:1.0",
+  "_meta" : { },
+  "userName" : "bjensen@example.com",
+  "displayName" : [ "Barbara Jensen", "Babs Jensen" ],
+  "name" : {
+    "givenName" : "Barbara",
+    "familyName" : "Jensen"
+  },
+  "description" : "Original description",
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "bjensen@example.com"
+  },
+  "uidNumber" : "1076",
+  "gidNumber" : "1000",
+  "homeDirectory" : "/home/bjensen",
+  "manager" : {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  }
+}
+```
+   
+If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/api/users/user.0.`
 
 ## To Install OpenDJ REST to LDAP Gateway (3.0)
 
