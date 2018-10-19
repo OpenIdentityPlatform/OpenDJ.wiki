@@ -1030,6 +1030,13 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/users/bjensen
 If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/users/user.0.`
 
 ## To Install OpenDJ DSML gateway
+The OpenDJ DSML gateway functions as a web application in a web application container. The DSML gateway runs independently of OpenDJ directory server. You configure the gateway to access your directory service by editing the `ldap.host` and `ldap.port` parameters in the gateway `WEB-INF/web.xml` configuration file:
+
+* Deploy `opendj-dsml-servlet-X.Y.Z.war` according to the instructions for your application server.
+
+* Edit `WEB-INF/web.xml` to ensure the values for `ldap.host` and `ldap.port` are correct.
+
+* Restart the web application container according to the instructions for your application server.
 
 # Upgrading to OpenDJ from old version
 ## Before You Upgrade
