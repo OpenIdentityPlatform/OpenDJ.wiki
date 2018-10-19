@@ -70,7 +70,7 @@ For a list of supported application servers, see [[Java Environment]].
 
 To use the certificate during installation, the certificate must be located in a keystore provided with Java (JKS, JCEKS, PKCS#12), or on a PKCS#11 token. To import a signed certificate into a keystore, use the Java keytool command.
 
-For details see [[Preparing For Secure Communications]] in the Administration Guide.
+For details see [[Preparing For Secure Communications]].
 
 ## To Install OpenDJ Directory Server With the GUI
 The OpenDJ setup command launches a wizard that lets you install OpenDJ directory server through a GUI.
@@ -121,7 +121,7 @@ _**Figure A OpenDJ Control Panel**_
 ## To Start OpenDJ Control Panel
 You might close OpenDJ control panel, or decide to start it later after closing the setup wizard:
 
-* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]] in the Reference.
+* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]].
 
 Depending on your host system, this command is one of the following:
 
@@ -176,9 +176,9 @@ The following example shows interactive installation of OpenDJ directory server:
 ```bash
  $ /path/to/opendj/setup --cli
 READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
-THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+THE OPEN IDENTITY PLATFORM COMMUNITY SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
 BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
-TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+TERMS, DO NOT DOWNLOAD OR INSTALL THE OPEN IDENTITY PLATFORM COMMUNITY SOFTWARE.
 
 ...
 
@@ -691,9 +691,9 @@ Archive:  /net/install/dj/opendj-X.Y.Z.zip
   inflating: /path/to/opendj/upgrade
 
 READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
-THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+THE OPEN IDENTITY PLATFORM COMMUNITY SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
 BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
-TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+TERMS, DO NOT DOWNLOAD OR INSTALL THE OPEN IDENTITY PLATFORM COMMUNITY SOFTWARE.
 
 ...
 
@@ -748,19 +748,19 @@ uniqueMember     : equality            : 4000              : -                  
 
 * Export the data in the PDB backend to LDIF.
 
-For instructions, see [[Importing and Exporting Data]] in the Administration Guide.
+For instructions, see [[Importing and Exporting Data]].
 
 * Delete the PDB backend.
 
-For instructions, see [[Deleting a Database Backend]] in the Administration Guide.
+For instructions, see [[Deleting a Database Backend]].
 
 * Create a JE backend.
 
-For instructions, see [[Creating a New Database Backend]] in the Administration Guide.
+For instructions, see [[Creating a New Database Backend]].
 
 * Create the same indexes for the JE backend that were present in the PDB backend.
 
-For instructions, see [[Configuring and Rebuilding Indexes]] in the Administration Guide.
+For instructions, see [[Configuring and Rebuilding Indexes]].
 
 * Import the data from LDIF into the JE backend.
 
@@ -782,7 +782,7 @@ The following Bash script demonstrates how to change a PDB backend to a JE Backe
 # Header, with the fields enclosed by brackets [] replaced by your own identifying
 # information: "Portions Copyright [year] [name of copyright owner]".
 #
-# Copyright 2017-2018 ForgeRock AS.
+# Copyright 2017-2018 OPEN IDENTITY COMMUNITY.
 #
 
 if test $# -ne 1
@@ -873,7 +873,7 @@ rm "$LOC"/config/config.ldif.$$
 ```
 
 ## To Install OpenDJ REST to LDAP Gateway
-The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to User Data]] in the Administration Guide.
+The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to User Data]].
 
 You configure the gateway to access your directory service by editing configuration files in the deployed web application:
 ***
@@ -882,7 +882,7 @@ You configure the gateway to access your directory service by editing configurat
 
 This file defines how the gateway connects to LDAP directory servers, and how user identities extracted from HTTP requests map to LDAP user identities.
 
-For details, see [[Gateway Configuration File]] in the Reference.
+For details, see [[Gateway Configuration File]].
 ***
 
 **`WEB-INF/classes/logging.properties`**
@@ -894,14 +894,14 @@ This file defines logging properties, and can be used when the gateway runs in A
 
 This file defines which LDAP features the gateway uses.
 
-For details, see [[Gateway REST2LDAP Configuration File]] in the Reference.
+For details, see [[Gateway REST2LDAP Configuration File]].
 ***
 
 **`WEB-INF/classes/rest2ldap/endpoints/api/example-v1.json`**
 
 This file defines JSON resource to LDAP entry mappings.
 
-You can edit this file, and define additional files for alternative APIs and versions of APIs. For details, see [[Mapping Configuration File]] in the Reference.
+You can edit this file, and define additional files for alternative APIs and versions of APIs. For details, see [[Mapping Configuration File]].
 ***
 
 Follow these steps to install the OpenDJ REST to LDAP gateway:
@@ -916,13 +916,13 @@ At minimum adjust the following configuration settings in `WEB-INF/classes/confi
 
 `authentication:` Set to the correct simple bind credentials.
 
-The LDAP account used to authenticate needs to perform proxied authorization as described in [[Configuring Proxied Authorization]] in the Directory Server Developer's Guide.
+The LDAP account used to authenticate needs to perform proxied authorization as described in [[Configuring Proxied Authorization]].
 
-The default sample configuration configuration is built to work with generated example data and also the sample content in [[Example.ldif]]. If your data is different, then you must also change the JSON resource to LDAP entry mapping settings, described in [[Mapping Configuration File]] in the Reference.
+The default sample configuration configuration is built to work with generated example data and also the sample content in [[Example.ldif]]. If your data is different, then you must also change the JSON resource to LDAP entry mapping settings, described in [[Mapping Configuration File]].
 
-For details regarding the configuration, see [[Appendix A, REST to LDAP Configuration]] in the Reference.
+For details regarding the configuration, see [[REST to LDAP Configuration]].
 
-When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
 * (Optional) If necessary, adjust the log level.
 
@@ -975,7 +975,7 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/api/users/bjen
 If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/api/users/user.0.`
 
 ## To Install OpenDJ REST to LDAP Gateway (3.0)
-The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to OpenDJ Directory Server]] in the Administration Guide.
+The OpenDJ REST to LDAP gateway functions as a web application in a web application container, running independently of OpenDJ. Alternatively, you can use the HTTP connection handler in OpenDJ directory server. For instructions see [[To Set Up REST Access to OpenDJ Directory Server]].
 
 **Note**
 > This procedure applies to OpenDJ REST to LDAP gateway 3.0. If you are using OpenDJ REST to LDAP gateway 3.5, see [[To Install OpenDJ REST to LDAP Gateway]].
@@ -996,9 +996,9 @@ At minimum adjust the following gateway configuration settings:
 
 `mappings`: Make sure these match the directory data
 
-For details on the configuration see [[Appendix A, REST to LDAP Configuration]] in the Reference.
+For details on the configuration see [[REST to LDAP Configuration]].
 
-When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
 * Restart the REST to LDAP gateway or the application server to make sure the configuration changes are taken into account.
 
@@ -1091,7 +1091,53 @@ After upgrade, you can enable OpenDJ as a Windows service again.
 
 Due to changes to the backup archive format, make sure you stop OpenDJ directory server and back up the file system directory where the current OpenDJ directory server is installed rather than creating a backup archive with the **`backup`** command.
 
-## To Upgrade to OpenDJ
+## To Upgrade to OpenDJ X.Y
+If you are upgrading to the OEM edition from OpenDJ previous version, then this procedure does not apply. Skip instead to [[To Upgrade to OpenDJ OEM Edition]].
+
+Before starting this procedure, follow the steps in [[Before You Upgrade]].
+
+To upgrade to OpenDJ directory server installed from native packages (.deb, .rpm), use the command-line package management tools provided by the system.
+
+**Note**
+> OpenDJ directory server backend storage options have changed since OpenDJ previous version. The underlying implementation is based on an extensible architecture, allowing you to choose the backend storage type when you create a persistent backend for directory data.
+
+> This procedure applies when you upgrade from OpenDJ previous version, retaining the same underlying backend storage. The configuration changes from a Local DB backend to a JE Backend, and the upgrade procedure migrates the underlying backend database. There is no need to export data to LDIF when following this procedure.
+
+The following steps describe how to upgrade OpenDJ directory server installed from the cross-platform (.zip) delivery:
+
+* Log in as the user who owns the current OpenDJ server.
+
+* Stop the current OpenDJ server.
+
+* (Optional) If you have not already backed up the current OpenDJ server, make a back up copy of the directory where OpenDJ is installed.
+
+* Unpack the new files from the .zip delivery over the current server files.
+
+* Run the **`upgrade`** command, described in [[upgrade]], to bring OpenDJ configuration and application data up to date with the new binary and script files that you copied over the current server files.
+
+By default, the **`upgrade`** command requests confirmation before making important configuration changes. For some potentially long-duration tasks, such as rebuilding indexes, the default choice is to defer the tasks until after upgrade. Tasks that are not performed during upgrade must generally be performed after upgrade but before you restart the server.
+
+You can use the `--no-prompt` option to run the command non-interactively, with the `--acceptLicense` option to accept the license terms non-interactively.
+
+When using the `--no-prompt` option, if the **`upgrade`** command cannot complete because it requires confirmation for a potentially very long or critical task, then it exits with an error and a message about how to finish making the changes. You can add the `--force` option to force a non-interactive upgrade to continue in this case, also performing long running and critical tasks.
+
+* Start the upgraded OpenDJ server.
+
+At this point the upgrade process is complete. See the resulting `upgrade.log` file for a full list of operations performed.
+
+**Note**
+> When you upgrade to OpenDJ X.Y from an OpenDJ X or earlier, the upgrade procedure leaves the HTTP connection handler disabled.
+
+> The newer configuration supports inheritance and subsresources, but is not compatible with the previous configuration.
+
+> You must rewrite your configuration to the version described in [[REST to LDAP Configuration]], and then reconfigure the server to use the new configuration. For details, see [[RESTful Client Access Over HTTP]]. 
+
+* (Optional) If you are upgrading OpenDJ directory server on Windows, and you disabled OpenDJ as a Windows service in order to upgrade, enable OpenDJ as a Windows service again as in the following example:
+
+```bash
+C:\path\to\opendj\bat> windows-service.bat --enableService
+```
+
 ### Upgrading to OpenDJ
 ## To Upgrade Replicated Servers
 ## To Add a New Replica to an Existing Topology
