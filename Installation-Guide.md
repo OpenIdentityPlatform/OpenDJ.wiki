@@ -26,15 +26,15 @@ This chapter covers installation of OpenDJ server software and includes the foll
 * [[To Install OpenDJ DSML gateway]]
 
 ## To Prepare For Installation
-Make sure you have a required Java environment installed as described in [[Java Environment]].
+* Make sure you have a required Java environment installed as described in [[Java Environment]].
 
 If your default Java environment is not appropriate, set OPENDJ_JAVA_HOME to the path to the correct Java environment, or set OPENDJ_JAVA_BIN to the absolute path of the java command. The OPENDJ_JAVA_BIN environment variable is useful if you have both 32-bit and 64-bit versions of the Java environment installed, and want to make sure you use the 64-bit version.
 
-Prevent antivirus and intrusion detection systems from interfering with OpenDJ directory server.
+* Prevent antivirus and intrusion detection systems from interfering with OpenDJ directory server.
 
 Antivirus and intrusion detection systems that do a deep inspection of database files are not compatible with OpenDJ directory server. Disable antivirus and intrusion detection systems, or at least prevent them from operating on OpenDJ directory server files.
 
-Download community software releases through the [[Open Identity Platform Community]] site. Open Identity Platform Community releases are thoroughly validated builds for Open Identity Platform Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+* Download community software releases through the [[Open Identity Community]] site. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
 
 The following OpenDJ X.Y.Z server software is available:
 ***
@@ -62,11 +62,11 @@ Cross-platform OpenDJ REST to LDAP gateway web archive
 
 >The OEM distribution of OpenDJ directory server does not include Berkeley DB Java Edition, and so does not support JE backends.
 
-If you plan to install OpenDJ DSML gateway or OpenDJ REST to LDAP gateway, make sure you have an appropriate application server installed.
+* If you plan to install OpenDJ DSML gateway or OpenDJ REST to LDAP gateway, make sure you have an appropriate application server installed.
 
 For a list of supported application servers, see [[Java Environment]].
 
-If you plan to configure SSL or TLS to secure network communications between the server and client applications, get a properly signed digital certificate that your client applications recognize, such as one that fits with your organization's PKI or one provided by a recognized certificate authority.
+* If you plan to configure SSL or TLS to secure network communications between the server and client applications, get a properly signed digital certificate that your client applications recognize, such as one that fits with your organization's PKI or one provided by a recognized certificate authority.
 
 To use the certificate during installation, the certificate must be located in a keystore provided with Java (JKS, JCEKS, PKCS#12), or on a PKCS#11 token. To import a signed certificate into a keystore, use the Java keytool command.
 
@@ -1071,6 +1071,30 @@ This chapter includes the following procedures and examples:
 * [[To Upgrade OpenDJ DSML Gateway]]
 
 ## Before You Upgrade
+* Prepare to perform the upgrade procedure as the user who owns the OpenDJ server files.
+
+Make sure you have the credentials to run commands as the user who owns the server.
+
+* (Optional) If OpenDJ directory server runs with Java 6, move to a newer version before continuing the upgrade process.
+
+To move to a newer version, edit the `default.java-home` setting in the `opendj/config/java.properties` file, and then run the **`dsjavaproperties`** command.
+
+* (Optional) If you are upgrading to OpenDJ OEM edition from OpenDJ 2.6, make sure there is enough disk space to export all of the data to LDIF files.
+
+* Download community software releases through the [[Open Identity Community]] site. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+
+* (Optional) If you are upgrading OpenDJ directory server on Windows, and OpenDJ is registered as a Windows service, disable OpenDJ as a Windows service before upgrade, as in the following example:
+
+```bash
+C:\path\to\opendj\bat> windows-service.bat --disableService
+```
+   
+After upgrade, you can enable OpenDJ as a Windows service again.
+
+* Make sure you perform a full backup of your current OpenDJ installation to revert if the upgrade fails.
+
+Due to changes to the backup archive format, make sure you stop OpenDJ directory server and back up the file system directory where the current OpenDJ directory server is installed rather than creating a backup archive with the backup command.
+
 ## To Upgrade to OpenDJ
 ### Upgrading to OpenDJ
 ## To Upgrade Replicated Servers
