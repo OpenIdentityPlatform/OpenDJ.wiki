@@ -1139,6 +1139,107 @@ C:\path\to\opendj\bat> windows-service.bat --enableService
 ```
 
 ### Upgrading to OpenDJ
+The following example upgrades an OpenDJ 2.6.3 directory server, backing up the current server directory in case the upgrade process fails. In this example, the server properties are updated to use Java 8, and the Local DB backend is migrated to a JE backend:
+
+```bash
+$ cd /path/to/
+$ sed -e "s/default.java-home=.*/default.java-home=\/path\/to\/jdk1.8/" \
+ opendj/config/java.properties \
+ > opendj/config/java.properties.new ; \
+ mv opendj/config/java.properties.new opendj/config/java.properties
+$ /path/to/opendj/bin/dsjavaproperties
+$ /path/to/opendj/bin/stop-ds --quiet
+... msg=The Directory Server is now stopped
+$ zip -rq OpenDJ-backup.zip opendj/
+$ unzip -o ~/Downloads/opendj-X.Y.Z.zip
+$ /path/to/opendj/upgrade --acceptLicense
+
+>>>> OpenDJ Upgrade Utility
+
+ * OpenDJ will be upgraded from version 2.6.3.12667 to
+ X.Y.Z.build-hash
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+
+>>>> Preparing to upgrade
+
+  OpenDJ X.Y.Z introduced changes to the JE backend configuration and database
+  format. The upgrade will update all JE backend configurations, but will only
+  migrate JE backend databases which are associated with *enabled* JE
+  backends. It is very strongly recommended that any existing data has been
+  backed up and that you have read the upgrade documentation before
+  proceeding. Do you want to proceed with the upgrade? (yes/no) [no]: yes
+
+  OpenDJ X.Y.Z changed the matching rule implementations. All indexes have to
+  be rebuilt. This could take a long time to proceed. Do you want to launch
+  this process automatically at the end of the upgrade? (yes/no) [no]: yes
+
+  OpenDJ X.Y.Z improved the replication changelog storage format. As a
+  consequence, the old changelog content of the current replication server
+  will be erased by the upgrade. The new changelog content will be
+  automatically reconstructed from the changelog of other replication servers
+  in the topology. After the upgrade, dsreplication reset-change-number can be
+  used to reset the changelog change-number of the current replication server
+  to match another replication server. Do you want to proceed with the
+  upgrade? (yes/no) [no]: yes
+
+  The upgrade is ready to proceed. Do you wish to continue? (yes/no) [yes]:
+
+
+>>>> Performing upgrade
+
+  Changing matching rule for 'userCertificate' and 'caCertificate' to
+  CertificateExactMatch...............................................   100%
+  Configuring 'CertificateExactMatch' matching rule...................   100%
+  Replacing schema file '03-pwpolicyextension.ldif'...................   100%
+  Removing 'dc=replicationchanges' backend............................   100%
+  Removing ACI for 'dc=replicationchanges'............................   100%
+  Adding default privilege 'changelog-read' to all root DNs...........   100%
+  Adding PKCS5S2 password storage scheme configuration................   100%
+  Rerunning dsjavaproperties..........................................   100%
+  Updating ds-cfg-java-class attribute in File-Based Debug Logger.....   100%
+  Deleting ds-cfg-default-debug-level attribute in File-Based Debug
+  Logger..............................................................   100%
+  Updating ds-cfg-default-severity attribute in File-Based Error
+  Logger..............................................................   100%
+  Updating ds-cfg-override-severity attribute in Replication Repair
+  Logger..............................................................   100%
+  Removing config for 'Network Groups'................................   100%
+  Removing config for 'Workflows'.....................................   100%
+  Removing config for 'Workflow Elements'.............................   100%
+  Removing config for 'Network Group Plugin'..........................   100%
+  Removing config for 'Extensions'....................................   100%
+  Removing config for 'File System Entry Cache'.......................   100%
+  Removing config for 'Entry Cache Preload'...........................   100%
+  Removing file '/path/to/opendj/bin/dsframework'.....................   100%
+  Removing file '/path/to/opendj/bat/dsframework.bat'.................   100%
+  Migrating JE backend 'userRoot'.....................................   100%
+  Convert local DB backends to JE backends............................   100%
+  Convert local DB indexes to backend indexes.........................   100%
+  Convert local DB VLV indexes to backend VLV indexes.................   100%
+  Removing file '/path/to/opendj/bin/dbtest'..........................   100%
+  Removing file '/path/to/opendj/bat/dbtest.bat'......................   100%
+  Removing content of changelog in '/path/to/opendj/./changelogDb'
+  directory...........................................................   100%
+  Enable log file based replication changelog storage.................   100%
+  Replacing schema file '02-config.ldif'..............................   100%
+  Archiving concatenated schema.......................................   100%
+
+>>>> OpenDJ was successfully upgraded from version 2.6.3.12667 to
+X.Y.Z.build-hash
+
+
+>>>> Performing post upgrade tasks
+
+...
+
+>>>> Post upgrade tasks complete
+
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+
+$ /path/to/opendj/bin/start-ds --quiet
+$ 
+```
+
 ## To Upgrade Replicated Servers
 ## To Add a New Replica to an Existing Topology
 ## To Upgrade OpenDJ REST to LDAP Gateway
