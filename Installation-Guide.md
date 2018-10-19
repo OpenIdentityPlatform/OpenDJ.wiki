@@ -1,29 +1,29 @@
 # Installing OpenDJ Servers
 This chapter covers installation of OpenDJ server software and includes the following procedures:
 
-* "To Prepare For Installation"
+* [[To Prepare For Installation]]
 
-* "To Install OpenDJ Directory Server With the GUI"
+* [[To Install OpenDJ Directory Server With the GUI]]
 
-* "To Start OpenDJ Control Panel"
+* [[To Start OpenDJ Control Panel]]
 
-* "To Separate OpenDJ Directory Server Tools From Data"
+* [[To Separate OpenDJ Directory Server Tools From Data]]
 
-* "To Install OpenDJ Directory Server From the Command-Line"
+* [[To Install OpenDJ Directory Server From the Command-Line]]
 
-* "To Install From the Debian Package"
+* [[To Install From the Debian Package]]
 
-* "To Install From the RPM Package"
+* [[To Install From the RPM Package]]
 
-* "To Install OpenDJ Directory Server With a Properties File"
+* [[To Install OpenDJ Directory Server With a Properties File]]
 
-* "To Move Data from a PDB Backend to a JE Backend"
+* [[To Move Data from a PDB Backend to a JE Backend]]
 
-* "To Install OpenDJ REST to LDAP Gateway"
+* [[To Install OpenDJ REST to LDAP Gateway]]
 
-* "To Install OpenDJ REST to LDAP Gateway (3.0)"
+* [[To Install OpenDJ REST to LDAP Gateway (3.0)]]
 
-* "To Install OpenDJ DSML gateway"
+* [[To Install OpenDJ DSML gateway]]
 
 ## To Prepare For Installation
 Make sure you have a required Java environment installed as described in [[Java Environment]].
