@@ -1054,13 +1054,9 @@ This chapter includes the following procedures and examples:
 
 * [[Before You Upgrade]]
 
-* [[To Upgrade to OpenDJ 3.5]]
+* [[To Upgrade to OpenDJ X.Y]]
 
-* [[Example Upgrading to OpenDJ 3.5]]
-
-* [[To Upgrade to OpenDJ OEM Edition]]
-
-* [[Example Upgrading To OpenDJ OEM Edition]]
+* [[Example Upgrading to OpenDJ X.Y]]
 
 * [[To Upgrade Replicated Servers]]
 
@@ -1079,7 +1075,7 @@ Make sure you have the credentials to run commands as the user who owns the serv
 
 To move to a newer version, edit the `default.java-home` setting in the `opendj/config/java.properties` file, and then run the **`dsjavaproperties`** command.
 
-* (Optional) If you are upgrading to OpenDJ OEM edition from OpenDJ 2.6, make sure there is enough disk space to export all of the data to LDIF files.
+* (Optional) If you are upgrading to OpenDJ OEM edition from OpenDJ previous version, make sure there is enough disk space to export all of the data to LDIF files.
 
 * Download community software releases through the [[Open Identity Community]] site. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
 
@@ -1093,7 +1089,7 @@ After upgrade, you can enable OpenDJ as a Windows service again.
 
 * Make sure you perform a full backup of your current OpenDJ installation to revert if the upgrade fails.
 
-Due to changes to the backup archive format, make sure you stop OpenDJ directory server and back up the file system directory where the current OpenDJ directory server is installed rather than creating a backup archive with the backup command.
+Due to changes to the backup archive format, make sure you stop OpenDJ directory server and back up the file system directory where the current OpenDJ directory server is installed rather than creating a backup archive with the **`backup`** command.
 
 ## To Upgrade to OpenDJ
 ### Upgrading to OpenDJ
