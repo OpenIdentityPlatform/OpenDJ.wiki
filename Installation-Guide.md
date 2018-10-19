@@ -34,7 +34,7 @@ Prevent antivirus and intrusion detection systems from interfering with OpenDJ d
 
 Antivirus and intrusion detection systems that do a deep inspection of database files are not compatible with OpenDJ directory server. Disable antivirus and intrusion detection systems, or at least prevent them from operating on OpenDJ directory server files.
 
-Download community software releases through the Open Identity Community. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+Download community software releases through the [[Open Identity Platform Community]] site. Open Identity Platform Community releases are thoroughly validated builds for Open Identity Platform Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
 
 The following OpenDJ X.Y.Z server software is available:
 ***
@@ -70,7 +70,7 @@ If you plan to configure SSL or TLS to secure network communications between the
 
 To use the certificate during installation, the certificate must be located in a keystore provided with Java (JKS, JCEKS, PKCS#12), or on a PKCS#11 token. To import a signed certificate into a keystore, use the Java keytool command.
 
-For details see [[Java Environment]].
+For details see [[Preparing For Secure Communications]] in the Administration Guide.
 
 ## To Install OpenDJ Directory Server With the GUI
 The OpenDJ setup command launches a wizard that lets you install OpenDJ directory server through a GUI.
@@ -78,11 +78,11 @@ The OpenDJ setup command launches a wizard that lets you install OpenDJ director
 **Note**
 > If your environment picks up an old installation of Java, installation can fail. You might see an application error due to an old Java version.
 
-After completing the steps in "To Prepare For Installation", follow these steps:
+After completing the steps in [[To Prepare For Installation]], follow these steps:
 
-Unzip opendj-X.Y.Z.zip, and then run the setup command, described in [[setup]].
+Unzip opendj-X.Y.Z.zip, and then run the `setup command`, described in [[setup]].
 
-When you unzip opendj-X.Y.Z.zip, a top-level opendj directory is created in the directory where you unzipped the file. On Windows systems if you unzip opendj-X.Y.Z.zip, with Right-Click > Extract All, be sure to remove the trailing opendj-X.Y.Z directory from the folder you specify.
+When you unzip `opendj-X.Y.Z.zip`, a top-level `opendj directory` is created in the directory where you unzipped the file. On Windows systems if you unzip `opendj-X.Y.Z.zip`, with Right-Click > Extract All, be sure to remove the trailing `opendj-X.Y.Z` directory from the folder you specify.
 
 Find the **`setup`** command in the following locations:
 
@@ -112,7 +112,7 @@ This screen also allows you to select the backend type for data storage.
 
 * _Finished_: summarizes how setup completed, with the option to launch the OpenDJ control panel.
 
-Figure A, "OpenDJ Control Panel" shows the top-level window with status information. OpenDJ control panel manages directory data, LDAP schema, indexes, monitoring, and JVM runtime options through a GUI.
+[[Figure A, OpenDJ Control Panel]] shows the top-level window with status information. OpenDJ control panel manages directory data, LDAP schema, indexes, monitoring, and JVM runtime options through a GUI.
 
 _**Figure A OpenDJ Control Panel**_
 
@@ -121,7 +121,7 @@ _**Figure A OpenDJ Control Panel**_
 ## To Start OpenDJ Control Panel
 You might close OpenDJ control panel, or decide to start it later after closing the setup wizard:
 
-* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]].
+* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]] in the Reference.
 
 Depending on your host system, this command is one of the following:
 
@@ -137,7 +137,7 @@ The OpenDJ directory server **`setup`** command starts with OpenDJ tools and lib
 
 >Tools for starting and stopping the server process, for example, work with a single configured server. They do not have a mechanism to specify an alternate server location.
 
->If you want to set up another server after running the setup command, install another set of tools and libraries.
+>If you want to set up another server after running the **`setup`** command, install another set of tools and libraries.
 
 Follow these steps to put the configuration, logs, and data files in a different location:
 
@@ -155,7 +155,7 @@ The directories for the server configuration, logs, and data files are located i
 see [Run OpenDJ from Docker](https://hub.docker.com/r/openidentityplatform/opendj/)
 
 ## To Install OpenDJ Directory Server From the Command-Line
-The OpenDJ **`setup --cli`** command launches a command-line installation that is interactive by default. After completing the steps in "To Prepare For Installation", follow these steps:
+The OpenDJ **`setup --cli`** command launches a command-line installation that is interactive by default. After completing the steps in [[To Prepare For Installation]], follow these steps:
 
 * Unzip `opendj-X.Y.Z.zip` in the file system directory where you want to install the server.
 
@@ -172,6 +172,7 @@ To perform a non-interactive, silent installation, provide all the options to co
 The **`setup`** command without the `--cli` option runs the GUI installer.
 
 The following example shows interactive installation of OpenDJ directory server:
+
 ```bash
  $ /path/to/opendj/setup --cli
 READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
@@ -343,7 +344,7 @@ Self-signed certificates for externally facing ports facilitate testing, but are
 
 ***
 **Start the server**
-If you do not start the server during installation, you can use the `/path/to/opendj/bin/start-ds` command later.
+If you do not start the server during installation, you can use the **`/path/to/opendj/bin/start-ds`** command later.
 
 ***
 
@@ -387,7 +388,7 @@ Replication: Disabled
 ```
 
 **Note**
-> You can install OpenDJ in unattended and silent fashion, too. See the procedure "To Install OpenDJ Directory Server With a Properties File".
+> You can install OpenDJ in unattended and silent fashion, too. See [[To Install OpenDJ Directory Server With a Properties File]].
 
 ## To Install From the Debian Package
 On Debian and related Linux distributions such as Ubuntu, you can install OpenDJ directory server from the Debian package:
@@ -479,24 +480,25 @@ Replication:
 ```
 
 ## To Install From the RPM Package
-**On Red Hat and related Linux distributions such as Fedora and CentOS, you can install OpenDJ directory server from the RPM package:**
+On Red Hat and related Linux distributions such as Fedora and CentOS, you can install OpenDJ directory server from the RPM package:
 
-Log in as superuser to install the software:
+* Log in as superuser to install the software:
+
 ```bash
 $ su
 Password:
 #
 ```
 
-Before you install OpenDJ, install a Java runtime environment if none is installed yet.
+* Before you install OpenDJ, install a Java runtime environment if none is installed yet.
 
-You might need to download an RPM to install the Java runtime environment, and then install the RPM by using the rpm command:
+You might need to download an RPM to install the Java runtime environment, and then install the RPM by using the **`rpm`** command:
 
 ```bash
 # rpm -ivh jre-*.rpm
 ```
    
-Install the OpenDJ directory server package:
+* Install the OpenDJ directory server package:
 
 ```bash
 # rpm -i opendj-X.Y.Z-1.noarch.rpm
@@ -510,7 +512,7 @@ The RPM package installs OpenDJ directory server in the `/opt/opendj` directory,
 
 The files are owned by root by default, making it easier to have OpenDJ listen on ports 389 and 636.
 
-Configure OpenDJ directory server by using the command **`/opt/opendj/setup`**:
+* Configure OpenDJ directory server by using the command **`/opt/opendj/setup`**:
 
 ```bash
 # /opt/opendj/setup --cli
@@ -519,7 +521,7 @@ To see basic server configuration status and configuration you can launch
  /opt/opendj/bin/status
 ```
    
-(Optional) Check OpenDJ directory server status:
+* (Optional) Check OpenDJ directory server status:
 
 ```bash
 # service opendj status
@@ -586,7 +588,7 @@ opendj         0:off    1:off    2:on    3:on    4:on    5:on    6:off
 ```
 
 ## To Install OpenDJ Directory Server With a Properties File
-You can install OpenDJ directory server by using the setup command with a properties file.
+You can install OpenDJ directory server by using the **`setup`** command with a properties file.
 
 Property names correspond to the option names, but without leading dashes. Options that take no arguments become boolean properties as in the following example:
 
@@ -918,7 +920,7 @@ The LDAP account used to authenticate needs to perform proxied authorization as 
 
 The default sample configuration configuration is built to work with generated example data and also the sample content in [[Example.ldif]]. If your data is different, then you must also change the JSON resource to LDAP entry mapping settings, described in [[Mapping Configuration File]] in the Reference.
 
-For details regarding the configuration, see Appendix A, [[REST to LDAP Configuration]] in the Reference.
+For details regarding the configuration, see [[Appendix A, REST to LDAP Configuration]] in the Reference.
 
 When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
@@ -926,7 +928,7 @@ When connecting to directory servers over LDAPS or LDAP and StartTLS, you can co
 
 Log levels are defined in [[java.util.logging.Level]].
 
-By default, the log level is set to INFO, and the gateway logs HTTP request-related messages. To have the gateway log LDAP request-related messages, set the log level to `FINEST` in one of the following ways:
+By default, the log level is set to `INFO`, and the gateway logs HTTP request-related messages. To have the gateway log LDAP request-related messages, set the log level to `FINEST` in one of the following ways:
 
 If the REST to LDAP gateway runs in Apache Tomcat, edit `WEB-INF/classes/logging.properties` to set `org.forgerock.opendj.rest2ldap.level = FINEST`. For details on Tomcat's implementation of the logging API, see [[Logging in Tomcat]].
 
@@ -994,7 +996,7 @@ At minimum adjust the following gateway configuration settings:
 
 `mappings`: Make sure these match the directory data
 
-For details on the configuration see [[REST to LDAP Configuration]] in the Reference.
+For details on the configuration see [[Appendix A, REST to LDAP Configuration]] in the Reference.
 
 When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] in the Administration Guide for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
