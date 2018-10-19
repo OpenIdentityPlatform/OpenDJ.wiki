@@ -1041,6 +1041,35 @@ The OpenDJ DSML gateway functions as a web application in a web application cont
 * Restart the web application container according to the instructions for your application server.
 
 # Upgrading to OpenDJ from old version
+If the OpenDJ directory server version is older than 2.6.0, you must upgrade your deployment to use at least OpenDJ directory server 2.6.0 before following the procedures in this chapter. For details on upgrading to that version, see [[Upgrading to OpenDJ 2.6.0]].
+
+**Tip**
+> With the migration of OpenDJ project code from Subversion to Git, the upgrade code has changed to no longer rely on Subversion revision numbers.
+
+> As a result, upgrade from a nightly build is not guaranteed to work. Upgrade from one release to another works fine, as does upgrade from a release to a nightly build.
+
+> As a workaround, rather than upgrading from a nightly build, install a new server alongside the existing server and use replication to bring the new server up to date before retiring the older server.
+
+This chapter includes the following procedures and examples:
+
+* [[Before You Upgrade]]
+
+* [[To Upgrade to OpenDJ 3.5]]
+
+* [[Example Upgrading to OpenDJ 3.5]]
+
+* [[To Upgrade to OpenDJ OEM Edition]]
+
+* [[Example Upgrading To OpenDJ OEM Edition]]
+
+* [[To Upgrade Replicated Servers]]
+
+* [[To Add a New Replica to an Existing Topology]]
+
+* [[To Upgrade OpenDJ REST to LDAP Gateway]]
+
+* [[To Upgrade OpenDJ DSML Gateway]]
+
 ## Before You Upgrade
 ## To Upgrade to OpenDJ
 ### Upgrading to OpenDJ
