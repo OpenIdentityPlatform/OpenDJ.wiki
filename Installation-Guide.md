@@ -1255,6 +1255,18 @@ For each server in the replication topology, follow these steps:
 * Direct client application traffic back to the upgraded server.
 
 ## To Add a New Replica to an Existing Topology
+Newer OpenDJ servers have updates to LDAP schema that enable support for some new features. The newer schemas are not all compatible with older servers.
+
+When adding a new server to a replication topology with older servers and following the instructions in [[Enabling Replication]], also follow these recommendations:
+
+* Enable replication using the **`dsreplication`** command delivered with the new server.
+
+* Use the `--noSchemaReplication` or the `--useSecondServerAsSchemaSource` option to avoid copying the newer schema to the older server.
+
+It is acceptable to copy the older schema to the newer server, though it prevents use of new features that depend on newer schema.
+
+* If some applications depend on Internet-Draft change numbers, [[To Align Draft Change Numbers]].
+
 ## To Upgrade OpenDJ REST to LDAP Gateway
 ## To Upgrade OpenDJ DSML Gateway
 
