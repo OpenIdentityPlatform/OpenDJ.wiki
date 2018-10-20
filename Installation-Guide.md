@@ -1268,6 +1268,10 @@ It is acceptable to copy the older schema to the newer server, though it prevent
 * If some applications depend on Internet-Draft change numbers, [[To Align Draft Change Numbers]].
 
 ## To Upgrade OpenDJ REST to LDAP Gateway
+* Rewrite your configuration to work with the new formats described in [[REST to LDAP Configuration]].
+
+* Replace the gateway web application with the newer version, as for a fresh installation.
+
 ## To Upgrade OpenDJ DSML Gateway
 
 # Removing OpenDJ Servers
