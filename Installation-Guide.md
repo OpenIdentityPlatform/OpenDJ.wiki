@@ -1241,6 +1241,19 @@ $
 ```
 
 ## To Upgrade Replicated Servers
+**Important**
+> The OpenDJ directory server upgrade process is designed to support a rolling (sequential) upgrade of replicated servers.
+
+> Do not upgrade all replicated servers at once in parallel, as this removes all replication changelog data simultaneously, breaking replication.
+
+For each server in the replication topology, follow these steps:
+
+* Direct client application traffic away from the server to upgrade.
+
+* Upgrade the server as described above.
+
+* Direct client application traffic back to the upgraded server.
+
 ## To Add a New Replica to an Existing Topology
 ## To Upgrade OpenDJ REST to LDAP Gateway
 ## To Upgrade OpenDJ DSML Gateway
