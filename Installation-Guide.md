@@ -1273,6 +1273,7 @@ It is acceptable to copy the older schema to the newer server, though it prevent
 * Replace the gateway web application with the newer version, as for a fresh installation.
 
 ## To Upgrade OpenDJ DSML Gateway
+* Replace the gateway web application with the newer version, as for a fresh installation.
 
 # Removing OpenDJ Servers
 ## To Remove OpenDJ With the GUI Uninstaller
