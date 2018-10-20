@@ -1339,4 +1339,44 @@ $ rm -rf /path/to/opendj
 ```
 
 ## To Uninstall the Debian Package
+When you uninstall the Debian package from the command-line, OpenDJ directory server is stopped if it is running:
+
+* Remove the package from your system:
+
+```bash
+$ sudo dpkg -r opendj
+(Reading database ... 185725 files and directories currently installed.)
+Removing opendj ...
+*Stopping OpenDJ server...
+Stopping Server...
+[03/Jun/2013:10:00:49 +0200] category=BACKEND severity=NOTICE
+ msgID=9896306 msg=The backend userRoot is now taken offline
+[03/Jun/2013:10:00:49 +0200] category=CORE severity=NOTICE
+ msgID=458955 msg=The Directory Server is now stopped
+
+*OpenDJ successfully removed
+
+$ 
+```
+
+Removing the package does not remove your data or configuration. You must remove `/opt/opendj` manually to get rid of all files.
+
 ## To Uninstall the RPM Package
+When you uninstall the RPM package from the command-line, OpenDJ directory server is stopped if it is running.
+
+* Remove the package from your system:
+
+```bash
+# rpm -e opendj
+Pre Uninstall - uninstall
+Stopping Server...
+[03/Jun/2013:10:42:46 +0200] category=BACKEND severity=NOTICE
+ msgID=9896306 msg=The backend userRoot is now taken offline
+[03/Jun/2013:10:42:46 +0200] category=CORE severity=NOTICE
+ msgID=458955 msg=The Directory Server is now stopped
+Post Uninstall - uninstall
+OpenDJ successfully removed.
+#
+```
+   
+Removing the package does not remove your data or configuration. You must remove `/opt/opendj` manually to get rid of all files.
