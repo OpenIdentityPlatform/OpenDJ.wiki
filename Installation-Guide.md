@@ -1276,7 +1276,31 @@ It is acceptable to copy the older schema to the newer server, though it prevent
 * Replace the gateway web application with the newer version, as for a fresh installation.
 
 # Removing OpenDJ Servers
+This chapter includes the following procedures:
+
+* [[To Remove OpenDJ With the GUI Uninstaller]]
+
+* [[To Uninstall OpenDJ From the Command-Line]]
+
+* [[To Uninstall the Debian Package]]
+
+* [[To Uninstall the RPM Package]]
+
 ## To Remove OpenDJ With the GUI Uninstaller
+* Run the **`uninstall`** command, described in [[uninstall]].
+
+(UNIX) Run **`/path/to/opendj/uninstall`**.
+
+(Windows) Double-click `/path/to/opendj\uninstall.bat`.
+
+(Mac OS X) Double-click `/path/to/opendj/Uninstall.app`.
+
+The Uninstall Options screen appears.
+
+* Select the components to remove in the Uninstall Options screen, and then click Uninstall to proceed.
+
+* To complete the process, manually remove any remaining components indicated in the Finished screen.
+
 ## To Uninstall OpenDJ From the Command-Line
 ## To Uninstall the Debian Package
 ## To Uninstall the RPM Package
