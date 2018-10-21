@@ -1,52 +1,41 @@
 # Installing OpenDJ Servers
 This chapter covers installation of OpenDJ server software and includes the following procedures:
 
-* [[To Prepare For Installation]]
-
-* [[To Install OpenDJ Directory Server With the GUI]]
-
-* [[To Start OpenDJ Control Panel]]
-
-* [[To Separate OpenDJ Directory Server Tools From Data]]
-
-* [[To Install OpenDJ Directory Server From the Command-Line]]
-
-* [[To Install From the Debian Package]]
-
-* [[To Install From the RPM Package]]
-
-* [[To Install OpenDJ Directory Server With a Properties File]]
-
-* [[To Move Data from a PDB Backend to a JE Backend]]
-
-* [[To Install OpenDJ REST to LDAP Gateway]]
-
-* [[To Install OpenDJ REST to LDAP Gateway (3.0)]]
-
-* [[To Install OpenDJ DSML gateway]]
+* [To Prepare For Installation](#to-prepare-for-installation)
+* [To Install OpenDJ Directory Server With the GUI](#to-install-opendj-directory-server-with-the-gui)
+* [To Start OpenDJ Control Panel](#to-start-opendj-control-panel)
+* [To Separate OpenDJ Directory Server Tools From Data](#to-separate-opendj-directory-server-tools-from-data)
+* [To Install OpenDJ Directory Server From the Command-Line](#to-install-opendj-directory-server-from-the-command-line)
+* [To Install From the Debian Package](#to-install-from-the-debian-package)
+* [To Install From the RPM Package](#to-install-from-the-rpm-package)
+* [To Install OpenDJ Directory Server With a Properties File](#to-install-opendj-directory-server-with-a-properties-file)
+* [To Move Data from a PDB Backend to a JE Backend](#to-move-data-from-a-pdb-backend-to-a-je-backend)
+* [To Install OpenDJ REST to LDAP Gateway](#to-install-opendj-rest-to-ldap-gateway)
+* [To Install OpenDJ REST to LDAP Gateway (3.0)](#to-install-opendj-rest-to-ldap-gateway-30)
+* [To Install OpenDJ DSML gateway](#to-install-opendj-dsml-gateway)
 
 ## To Prepare For Installation
 * Make sure you have a required Java environment installed as described in [[Java Environment]].
 
-If your default Java environment is not appropriate, set OPENDJ_JAVA_HOME to the path to the correct Java environment, or set OPENDJ_JAVA_BIN to the absolute path of the java command. The OPENDJ_JAVA_BIN environment variable is useful if you have both 32-bit and 64-bit versions of the Java environment installed, and want to make sure you use the 64-bit version.
+If your default Java environment is not appropriate, set **OPENDJ_JAVA_HOME** to the path to the correct Java environment, or set **OPENDJ_JAVA_BIN** to the absolute path of the java command. The **OPENDJ_JAVA_BIN** environment variable is useful if you have both 32-bit and 64-bit versions of the Java environment installed, and want to make sure you use the 64-bit version.
 
 * Prevent antivirus and intrusion detection systems from interfering with OpenDJ directory server.
 
 Antivirus and intrusion detection systems that do a deep inspection of database files are not compatible with OpenDJ directory server. Disable antivirus and intrusion detection systems, or at least prevent them from operating on OpenDJ directory server files.
 
-* Download community software releases through the [[Open Identity Community]] site. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+* [Download OpenDJ](https://github.com/OpenIdentityPlatform/OpenDJ/releases) community software releases through the Open Identity Platform Community site. Open Identity Platform Community releases are thoroughly validated builds for Open Identity Platform  Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
 
 The following OpenDJ X.Y.Z server software is available:
 ***
-**opendj-X.Y.Z.zip, opendj-oem-X.Y.Z.zip (OEM Edition)**
+**opendj-X.Y.Z.zip**
 
 Cross-platform OpenDJ directory server installation files.
 ***
-**opendj_X.Y.Z-1_all.deb, opendj-oem_X.Y.Z-1_all.deb (OEM Edition)**
+**opendj_X.Y.Z-1_all.deb**
 
 OpenDJ directory server native package for Debian and related Linux distributions.
 ***
-**opendj-X.Y.Z-1.noarch.rpm, opendj-oem-X.Y.Z-1.noarch.rpm (OEM Edition)**
+**opendj-X.Y.Z-1.noarch.rpm**
 
 OpenDJ directory server native package for Red Hat and related Linux distributions.
 ***
@@ -59,8 +48,6 @@ Cross-platform OpenDJ DSML gateway web archive
 Cross-platform OpenDJ REST to LDAP gateway web archive
 ***
 **Note**
-
->The OEM distribution of OpenDJ directory server does not include Berkeley DB Java Edition, and so does not support JE backends.
 
 * If you plan to install OpenDJ DSML gateway or OpenDJ REST to LDAP gateway, make sure you have an appropriate application server installed.
 
@@ -78,9 +65,9 @@ The OpenDJ setup command launches a wizard that lets you install OpenDJ director
 **Note**
 > If your environment picks up an old installation of Java, installation can fail. You might see an application error due to an old Java version.
 
-After completing the steps in [[To Prepare For Installation]], follow these steps:
+After completing the steps in [To Prepare For Installation](#to-prepare-for-installation), follow these steps:
 
-Unzip opendj-X.Y.Z.zip, and then run the `setup command`, described in [[setup]].
+Unzip opendj-X.Y.Z.zip, and then run the `setup command`, described in [setup](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/setup-1.html).
 
 When you unzip `opendj-X.Y.Z.zip`, a top-level `opendj directory` is created in the directory where you unzipped the file. On Windows systems if you unzip `opendj-X.Y.Z.zip`, with Right-Click > Extract All, be sure to remove the trailing `opendj-X.Y.Z` directory from the folder you specify.
 
@@ -116,12 +103,12 @@ This screen also allows you to select the backend type for data storage.
 
 _**Figure A OpenDJ Control Panel**_
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/OpenDJ_Control_Panel.png)
 
 ## To Start OpenDJ Control Panel
 You might close OpenDJ control panel, or decide to start it later after closing the setup wizard:
 
-* To launch OpenDJ control panel, run the **`control-panel`** command, described in [[control-panel]].
+* To launch OpenDJ control panel, run the **`control-panel`** command, described in [control-panel](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/control-panel-1.html).
 
 Depending on your host system, this command is one of the following:
 
@@ -155,11 +142,11 @@ The directories for the server configuration, logs, and data files are located i
 see [Run OpenDJ from Docker](https://hub.docker.com/r/openidentityplatform/opendj/)
 
 ## To Install OpenDJ Directory Server From the Command-Line
-The OpenDJ **`setup --cli`** command launches a command-line installation that is interactive by default. After completing the steps in [[To Prepare For Installation]], follow these steps:
+The OpenDJ **`setup --cli`** command launches a command-line installation that is interactive by default. After completing the steps in [To Prepare For Installation](#to-prepare-for-installation), follow these steps:
 
 * Unzip `opendj-X.Y.Z.zip` in the file system directory where you want to install the server.
 
-The **`setup`** command, described in [[setup]], uses the directory where you unzipped the files as the installation directory, and does not ask you where to install OpenDJ directory server. Therefore, if you want to install elsewhere on the file system, unzip the files in that location.
+The **`setup`** command, described in [setup](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/setup-1.html), uses the directory where you unzipped the files as the installation directory, and does not ask you where to install OpenDJ directory server. Therefore, if you want to install elsewhere on the file system, unzip the files in that location.
 
 When you unzip `opendj-X.Y.Z.zip`, a top-level `opendj` directory is created in the directory where you unzipped the file. On Windows systems if you unzip `opendj-X.Y.Z.zip`, with Right-Click > Extract All, be sure to remove the trailing `opendj-X.Y.Z` directory from the folder you specify.
 
@@ -348,7 +335,7 @@ If you do not start the server during installation, you can use the **`/path/to/
 
 ***
 
-* Run the **`status`** command, described in [[status]], to make sure your OpenDJ server is working as expected as shown in the following example:
+* Run the **`status`** command, described in [status](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/status-1.html), to make sure your OpenDJ server is working as expected as shown in the following example:
 
 ```bash
 $ /path/to/opendj/bin/status
@@ -388,7 +375,7 @@ Replication: Disabled
 ```
 
 **Note**
-> You can install OpenDJ in unattended and silent fashion, too. See [[To Install OpenDJ Directory Server With a Properties File]].
+> You can install OpenDJ in unattended and silent fashion, too. See [To Install OpenDJ Directory Server With a Properties File](#to-install-opendj-directory-server-with-a-properties-file).
 
 ## To Install From the Debian Package
 On Debian and related Linux distributions such as Ubuntu, you can install OpenDJ directory server from the Debian package:
@@ -782,9 +769,8 @@ The following Bash script demonstrates how to change a PDB backend to a JE Backe
 # Header, with the fields enclosed by brackets [] replaced by your own identifying
 # information: "Portions Copyright [year] [name of copyright owner]".
 #
-# Copyright 2017-2018 OPEN IDENTITY COMMUNITY.
+# Copyright 2017-2018 Forgerock AS.
 #
-
 if test $# -ne 1
 then
   echo "Usage: $0 backendID"
@@ -1041,7 +1027,7 @@ The OpenDJ DSML gateway functions as a web application in a web application cont
 * Restart the web application container according to the instructions for your application server.
 
 # Upgrading to OpenDJ from old version
-If the OpenDJ directory server version is older than 2.6.0, you must upgrade your deployment to use at least OpenDJ directory server 2.6.0 before following the procedures in this chapter. For details on upgrading to that version, see [[Upgrading to OpenDJ 2.6.0]].
+If the OpenDJ directory server version is older than 2.6.0, you must upgrade your deployment to use at least OpenDJ directory server 2.6.0 before following the procedures in this chapter.
 
 **Tip**
 > With the migration of OpenDJ project code from Subversion to Git, the upgrade code has changed to no longer rely on Subversion revision numbers.
@@ -1052,19 +1038,13 @@ If the OpenDJ directory server version is older than 2.6.0, you must upgrade you
 
 This chapter includes the following procedures and examples:
 
-* [[Before You Upgrade]]
-
-* [[To Upgrade to OpenDJ X.Y]]
-
-* [[Example Upgrading to OpenDJ X.Y]]
-
-* [[To Upgrade Replicated Servers]]
-
-* [[To Add a New Replica to an Existing Topology]]
-
-* [[To Upgrade OpenDJ REST to LDAP Gateway]]
-
-* [[To Upgrade OpenDJ DSML Gateway]]
+* [Before You Upgrade](#before-you-upgrade)
+* [To Upgrade to OpenDJ X.Y](#to-upgrade-to-opendj-xy)
+* [Example Upgrading to OpenDJ X.Y](#upgrading-to-opendj)
+* [To Upgrade Replicated Servers](#to-upgrade-replicated-servers)
+* [To Add a New Replica to an Existing Topology](#to-add-a-new-replica-to-an-existing-topology)
+* [To Upgrade OpenDJ REST to LDAP Gateway](#to-upgrade-opendj-rest-to-ldap-gateway)
+* [To Upgrade OpenDJ DSML Gateway](#to-upgrade-opendj-dsml-gateway)
 
 ## Before You Upgrade
 * Prepare to perform the upgrade procedure as the user who owns the OpenDJ server files.
@@ -1075,9 +1055,7 @@ Make sure you have the credentials to run commands as the user who owns the serv
 
 To move to a newer version, edit the `default.java-home` setting in the `opendj/config/java.properties` file, and then run the **`dsjavaproperties`** command.
 
-* (Optional) If you are upgrading to OpenDJ OEM edition from OpenDJ previous version, make sure there is enough disk space to export all of the data to LDIF files.
-
-* Download community software releases through the [[Open Identity Community]] site. Open Identity Community releases are thoroughly validated builds for Open Identity Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
+* [Download OpenDJ](https://github.com/OpenIdentityPlatform/OpenDJ/releases) community software releases through the Open Identity Platform Community site. Open Identity Platform Community releases are thoroughly validated builds for Open Identity Platform  Community customers who run OpenDJ in production deployments, and for those who want to try or test with release builds.
 
 * (Optional) If you are upgrading OpenDJ directory server on Windows, and OpenDJ is registered as a Windows service, disable OpenDJ as a Windows service before upgrade, as in the following example:
 
@@ -1092,9 +1070,7 @@ After upgrade, you can enable OpenDJ as a Windows service again.
 Due to changes to the backup archive format, make sure you stop OpenDJ directory server and back up the file system directory where the current OpenDJ directory server is installed rather than creating a backup archive with the **`backup`** command.
 
 ## To Upgrade to OpenDJ X.Y
-If you are upgrading to the OEM edition from OpenDJ previous version, then this procedure does not apply. Skip instead to [[To Upgrade to OpenDJ OEM Edition]].
-
-Before starting this procedure, follow the steps in [[Before You Upgrade]].
+Before starting this procedure, follow the steps in [Before You Upgrade](#before-you-upgrade).
 
 To upgrade to OpenDJ directory server installed from native packages (.deb, .rpm), use the command-line package management tools provided by the system.
 
@@ -1113,7 +1089,7 @@ The following steps describe how to upgrade OpenDJ directory server installed fr
 
 * Unpack the new files from the .zip delivery over the current server files.
 
-* Run the **`upgrade`** command, described in [[upgrade]], to bring OpenDJ configuration and application data up to date with the new binary and script files that you copied over the current server files.
+* Run the **`upgrade`** command, described in [upgrade](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/uninstall-1.html), to bring OpenDJ configuration and application data up to date with the new binary and script files that you copied over the current server files.
 
 By default, the **`upgrade`** command requests confirmation before making important configuration changes. For some potentially long-duration tasks, such as rebuilding indexes, the default choice is to defer the tasks until after upgrade. Tasks that are not performed during upgrade must generally be performed after upgrade but before you restart the server.
 
@@ -1278,16 +1254,13 @@ It is acceptable to copy the older schema to the newer server, though it prevent
 # Removing OpenDJ Servers
 This chapter includes the following procedures:
 
-* [[To Remove OpenDJ With the GUI Uninstaller]]
-
-* [[To Uninstall OpenDJ From the Command-Line]]
-
-* [[To Uninstall the Debian Package]]
-
-* [[To Uninstall the RPM Package]]
+* [To Remove OpenDJ With the GUI Uninstaller](#to-remove-opendj-with-the-gui-uninstaller)
+* [To Uninstall OpenDJ From the Command-Line](#to-uninstall-opendj-from-the-command-line)
+* [To Uninstall the Debian Package](#to-uninstall-the-debian-package)
+* [To Uninstall the RPM Package](#to-uninstall-the-rpm-package)
 
 ## To Remove OpenDJ With the GUI Uninstaller
-* Run the **`uninstall`** command, described in [[uninstall]].
+* Run the **`uninstall`** command, described in [uninstall](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/uninstall-1.html).
 
 (UNIX) Run **`/path/to/opendj/uninstall`**.
 
