@@ -99,11 +99,11 @@ This screen also allows you to select the backend type for data storage.
 
 * _Finished_: summarizes how setup completed, with the option to launch the OpenDJ control panel.
 
-[[Figure A, OpenDJ Control Panel]] shows the top-level window with status information. OpenDJ control panel manages directory data, LDAP schema, indexes, monitoring, and JVM runtime options through a GUI.
+Figure A, [[OpenDJ Control Panel]] shows the top-level window with status information. OpenDJ control panel manages directory data, LDAP schema, indexes, monitoring, and JVM runtime options through a GUI.
 
 _**Figure A OpenDJ Control Panel**_
 
-![OpenDJ Control Panel](images/OpenDJ_Control_Panel.png)
+![OpenDJ Control Panel](images/OpenDJ-Control-Panel.png)
 
 ## To Start OpenDJ Control Panel
 You might close OpenDJ control panel, or decide to start it later after closing the setup wizard:
@@ -385,7 +385,7 @@ On Debian and related Linux distributions such as Ubuntu, you can install OpenDJ
 ```bash
 $ sudo apt-get install default-jre
 ```
-   
+
 * Install the OpenDJ directory server package:
 
 ```bash
@@ -407,7 +407,7 @@ Setting up opendj (X.Y.Z) ...
 Processing triggers for ureadahead ...
 ureadahead will be reprofiled on next reboot
 ```
-   
+
 The Debian package installs OpenDJ directory server in the `/opt/opendj` directory, generates service management scripts, adds documentation files under `/usr/share/doc/opendj`, and adds man pages under `/opt/opendj/share/man`.
 
 The files are owned by root by default, making it easier to have OpenDJ listen on ports 389 and 636.
@@ -421,7 +421,7 @@ $ sudo /opt/opendj/setup --cli
 To see basic server configuration status and configuration you can launch
  /opt/opendj/bin/status
 ```
-   
+
 **(Optional) Check OpenDJ directory server status:**
 
 ```bash
@@ -484,7 +484,7 @@ You might need to download an RPM to install the Java runtime environment, and t
 ```bash
 # rpm -ivh jre-*.rpm
 ```
-   
+
 * Install the OpenDJ directory server package:
 
 ```bash
@@ -494,7 +494,7 @@ Post Install - initial install
 
 #
 ```
-  
+
 The RPM package installs OpenDJ directory server in the `/opt/opendj` directory, generates service management scripts, and adds man pages under `/opt/opendj/share/man`.
 
 The files are owned by root by default, making it easier to have OpenDJ listen on ports 389 and 636.
@@ -507,7 +507,7 @@ The files are owned by root by default, making it easier to have OpenDJ listen o
 To see basic server configuration status and configuration you can launch
  /opt/opendj/bin/status
 ```
-   
+
 * (Optional) Check OpenDJ directory server status:
 
 ```bash
@@ -563,9 +563,9 @@ Address:Port : Protocol               : State
 Base DN:     dc=example,dc=com
 Backend ID:  userRoot
 Entries:     2002
-Replication: 
+Replication:
 ```
-  
+
 By default OpenDJ starts in run levels 2, 3, 4, and 5:
 
 ```bash
@@ -612,7 +612,7 @@ baseDN                          =dc=example,dc=com
 ldifFile                        =/net/install/dj/Example.ldif
 #sampleData                     =2000
 ```
-   
+
 If you have multiple servers to install, consider scripting creation of the properties files.
 
 * Prepare an installation script:
@@ -625,7 +625,7 @@ unzip -d /path/to /net/install/dj/opendj-X.Y.Z.zip && cd /path/to/opendj
 ./setup --cli --propertiesFilePath /net/install/dj/1/setup.props \
   --acceptLicense --no-prompt
 ```
-   
+
 The properties file contains only installation options, and does not fully configure OpenDJ directory server.
 
 If you also want your script to configure OpenDJ directory server, follow a successful run of the **`setup`** command with **`dsconfig`** commands to configure the server. To run a series of configuration commands as a batch using the **`dsconfig`** command, use either the `--batchFilePath` _file_ option, where _file_ contains the configuration commands, or the `--batch` option to read from standard input as in the following example that creates a backend and sets up indexes:
@@ -665,7 +665,7 @@ If you also want your script to configure OpenDJ directory server, follow a succ
                        --index-name mail
 END_OF_COMMAND_INPUT
 ```
-   
+
 * Run your installation script:
 
 ```bash
@@ -695,7 +695,7 @@ Starting Directory Server ....... Done.
 To see basic server configuration status and configuration you can launch
  /path/to/opendj/bin/status
 ```
-   
+
 At this point you can use OpenDJ directory server, or you can perform additional configuration.
 
 ## To Move Data from a PDB Backend to a JE Backend
@@ -957,7 +957,7 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/api/users/bjen
   }
 }
 ```
-   
+
 If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/api/users/user.0.`
 
 ## To Install OpenDJ REST to LDAP Gateway (3.0)
@@ -1014,7 +1014,7 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/users/bjensen
   } ]
 }
 ```
-   
+
 If you generated example data, Babs Jensen's entry is not included. Instead, try a URL such as `http://user.0:password@opendj.example.com:8080/rest2ldap/users/user.0.`
 
 ## To Install OpenDJ DSML gateway
@@ -1062,7 +1062,7 @@ To move to a newer version, edit the `default.java-home` setting in the `opendj/
 ```bash
 C:\path\to\opendj\bat> windows-service.bat --disableService
 ```
-   
+
 After upgrade, you can enable OpenDJ as a Windows service again.
 
 * Make sure you perform a full backup of your current OpenDJ installation to revert if the upgrade fails.
@@ -1106,7 +1106,7 @@ At this point the upgrade process is complete. See the resulting `upgrade.log` f
 
 > The newer configuration supports inheritance and subsresources, but is not compatible with the previous configuration.
 
-> You must rewrite your configuration to the version described in [[REST to LDAP Configuration]], and then reconfigure the server to use the new configuration. For details, see [[RESTful Client Access Over HTTP]]. 
+> You must rewrite your configuration to the version described in [[REST to LDAP Configuration]], and then reconfigure the server to use the new configuration. For details, see [[RESTful Client Access Over HTTP]].
 
 * (Optional) If you are upgrading OpenDJ directory server on Windows, and you disabled OpenDJ as a Windows service in order to upgrade, enable OpenDJ as a Windows service again as in the following example:
 
@@ -1213,7 +1213,7 @@ X.Y.Z.build-hash
  * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
 
 $ /path/to/opendj/bin/start-ds --quiet
-$ 
+$
 ```
 
 ## To Upgrade Replicated Servers
@@ -1305,7 +1305,7 @@ To complete the uninstallation, you must delete manually the following files
 and directories:
 /path/to/opendj/lib
 See /var/....log for a detailed log of this operation.
-   
+
 If the command output tells you to delete files manually, then remove those remaining files to complete the process:
 
 $ rm -rf /path/to/opendj
@@ -1329,7 +1329,7 @@ Stopping Server...
 
 *OpenDJ successfully removed
 
-$ 
+$
 ```
 
 Removing the package does not remove your data or configuration. You must remove `/opt/opendj` manually to get rid of all files.
@@ -1351,5 +1351,5 @@ Post Uninstall - uninstall
 OpenDJ successfully removed.
 #
 ```
-   
+
 Removing the package does not remove your data or configuration. You must remove `/opt/opendj` manually to get rid of all files.
