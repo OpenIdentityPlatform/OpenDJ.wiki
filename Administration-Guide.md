@@ -42,3 +42,52 @@ In reading and following the instructions in this guide, you will learn how to:
 * Move a directory server to a different system
 
 * Troubleshoot directory server issues
+
+# 1. Using This Guide
+This guide is intended for system administrators who build, deploy, and maintain OpenDJ directory services for their organizations.
+
+This guide starts with an introduction to directory services. The rest of this guide is written with the assumption that you have basic familiarity with the following topics:
+
+* The client-server model of distributed computing
+
+* Lightweight Directory Access Protocol (LDAP), including how clients and servers exchange messages
+
+* Managing Java-based services on operating systems and application servers
+
+* Using command-line tools and reading command-line examples written for UNIX/Linux systems
+
+* Configuring network connections on operating systems
+
+* Managing Public Key Infrastructure (PKI) used to establish secure connections
+
+Depending on the features you use, you should also have basic familiarity with the following topics:
+
+* Directory Services Markup Language (DSML), including how clients and servers exchange messages
+
+* Hypertext Transfer Protocol (HTTP), including how clients and servers exchange messages
+
+* Java Management Extensions (JMX) for monitoring services
+
+* Simple Network Management Protocol (SNMP) for monitoring services
+
+# 2. Formatting Conventions
+Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in `/path/to/server`, even if the text applies to `C:\path\to\server` as well.
+
+Absolute path names usually begin with the placeholder `/path/to/`. This path might translate to `/opt/`, `C:\Program Files\`, or somewhere else on your system.
+
+Command-line, terminal sessions are formatted as follows:
+
+```bash
+$ echo $JAVA_HOME
+/path/to/jdk
+```
+Command output is sometimes formatted for narrower, more readable output even though formatting parameters are not shown in the command.
+
+Program listings are formatted as follows:
+```bash
+class Test {
+    public static void main(String [] args)  {
+        System.out.println("This is a program listing.");
+    }
+}
+```
