@@ -43,7 +43,7 @@ In reading and following the instructions in this guide, you will learn how to:
 
 * Troubleshoot directory server issues
 
-# 1. Using This Guide
+## 1. Using This Guide
 This guide is intended for system administrators who build, deploy, and maintain OpenDJ directory services for their organizations.
 
 This guide starts with an introduction to directory services. The rest of this guide is written with the assumption that you have basic familiarity with the following topics:
@@ -70,7 +70,7 @@ Depending on the features you use, you should also have basic familiarity with t
 
 * Simple Network Management Protocol (SNMP) for monitoring services
 
-# 2. Formatting Conventions
+## 2. Formatting Conventions
 Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in `/path/to/server`, even if the text applies to `C:\path\to\server` as well.
 
 Absolute path names usually begin with the placeholder `/path/to/`. This path might translate to `/opt/`, `C:\Program Files\`, or somewhere else on your system.
@@ -92,7 +92,7 @@ class Test {
 }
 ```
 
-# 3. Accessing Documentation Online
+## 3. Accessing Documentation Online
 Open Identity Community publishes comprehensive documentation online:
 
 * Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage Open Identity Platform Community Software.
@@ -101,7 +101,107 @@ Open Identity Community publishes comprehensive documentation online:
 
 * Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
 
-# 4. Using the ForgeRock.org Site
+## 4. Using the ForgeRock.org Site
 [[Open Identity Platform Community site]] has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
 
 If you are a _Open Identity Community customer_, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
+
+# Chapter 1. Understanding Directory Services
+This chapter introduces directory concepts and directory server features. In this chapter you will learn:
+
+* Why directory services exist and what they do well
+
+* How data is arranged in directories that support Lightweight Directory Access Protocol (LDAP)
+
+* How clients and servers communicate in LDAP
+
+* What operations are standard according to LDAP and how standard extensions to the protocol work
+
+* Why directory servers index directory data
+
+* What LDAP schemas are for
+
+* What LDAP directories provide to control access to directory data
+
+* Why LDAP directory data is replicated and what replication does
+
+* What Directory Services Markup Language (DSML) is for
+
+* How HTTP applications can access directory data in the Representation State Transfer (REST) style
+
+A directory resembles a dictionary or a phone book. If you know a word, you can look it up its entry in the dictionary to learn its definition or its pronunciation. If you know a name, you can look it up its entry in the phone book to find the telephone number and street address associated with the name. If you are bored, curious, or have lots of time, you can also read through the dictionary, phone book, or directory, entry after entry.
+
+Where a directory differs from a paper dictionary or phone book is in how entries are indexed. Dictionaries typically have one index—words in alphabetical order. Phone books, too—names in alphabetical order. Directories' entries on the other hand are often indexed for multiple attributes, names, user identifiers, email addresses, and telephone numbers. This means you can look up a directory entry by the name of the user the entry belongs to, but also by their user identifier, their email address, or their telephone number, for example.
+
+OpenDJ directory services are based on the Lightweight Directory Access Protocol (LDAP). Much of this chapter serves therefore as an introduction to LDAP. OpenDJ directory services also provide RESTful access to directory data, yet, as directory administrator, you will find it useful to understand the underlying model even if most users are accessing the directory over HTTP rather than LDAP.
+
+## 1.1. How Directories and LDAP Evolved
+Phone companies have been managing directories for many decades. The Internet itself has relied on distributed directory services like DNS since the mid 1980s.
+
+It was not until the late 1980s, however, that experts from what is now the International Telecommunications Union published the X.500 set of international standards, including Directory Access Protocol. The X.500 standards specify Open Systems Interconnect (OSI) protocols and data definitions for general purpose directory services. The X.500 standards were designed to meet the needs of systems built according to the X.400 standards, covering electronic mail services.
+
+Lightweight Directory Access Protocol has been around since the early 1990s. LDAP was originally developed as an alternative protocol that would allow directory access over Internet protocols rather than OSI protocols, and be lightweight enough for desktop implementations. By the mid-1990s, LDAP directory servers became generally available and widely used.
+
+Until the late 1990s, LDAP directory servers were designed primarily with quick lookups and high availability for lookups in mind. LDAP directory servers replicate data, so when an update is made, that update is applied to other peer directory servers. Thus, if one directory server goes down, lookups can continue on other servers. Furthermore, if a directory service needs to support more lookups, the administrator can simply add another directory server to replicate with its peers.
+
+As organizations rolled out larger and larger directories serving more and more applications, they discovered that they needed high availability not only for lookups, but also for updates. Around the year 2000, directories began to support multi-master replication; that is, replication with multiple read-write servers. Soon thereafter, the organizations with the very largest directories started to need higher update performance as well as availability.
+
+The OpenDJ code base began in the mid-2000s, when engineers solving the update performance issue decided the cost of adapting the existing C-based directory technology for high-performance updates would be higher than the cost of building a next generation, high performance directory using Java technology.
+
+## 1.2. About Data In LDAP Directories
+LDAP directory data is organized into entries, similar to the entries for words in the dictionary, or for subscriber names in the phone book. A sample entry follows:
+
+```bash
+dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen
+cn: Babs Jensen
+cn: Barbara Jensen
+facsimileTelephoneNumber: +1 408 555 1992
+gidNumber: 1000
+givenName: Barbara
+homeDirectory: /home/bjensen
+l: San Francisco
+mail: bjensen@example.com
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: posixAccount
+objectClass: top
+ou: People
+ou: Product Development
+roomNumber: 0209
+sn: Jensen
+telephoneNumber: +1 408 555 1862
+uidNumber: 1076
+```
+  
+Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[[[1]]]. When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
+
+The attributes you search for are indexed in the directory, so the directory server can retrieve them more quickly.[[[2]]]
+
+The entry also has a unique identifier, shown at the top of the entry, `dn: uid=bjensen,ou=People,dc=example,dc=com`. DN is an acronym for distinguished name. No two entries in the directory have the same distinguished name. Yet, DNs are typically composed of case-insensitive attributes.
+
+Sometimes distinguished names include characters that you must escape. The following example shows an entry that includes escaped characters in the DN:
+
+```bash
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=escape)"
+dn: cn=\" # \+ \, \; \< = \> \\ DN Escape Characters,dc=example,dc=com
+objectClass: person
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: top
+givenName: " # + , ; < = > \
+uid: escape
+cn: " # + , ; < = > \ DN Escape Characters
+sn: DN Escape Characters
+mail: escape@example.com
+```
+  
+LDAP entries are arranged hierarchically in the directory. The hierarchical organization resembles a file system on a PC or a web server, often imagined as an upside-down tree structure, looking similar to a pyramid. [[[3]]] The distinguished name consists of components separated by commas, `uid=bjensen,ou=People,dc=example,dc=com`. The names are little-endian. The components reflect the hierarchy of directory entries.
+
+**_Figure 1.1. Directory Data_**
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+
+Barbara Jensen's entry is located under an entry with DN `ou=People,dc=example,dc=com`, an organization unit and parent entry for the people at Example.com. The `ou=People` entry is located under the entry with DN `dc=example,dc=com`, the base entry for Example.com. DC is an acronym for domain component. The directory has other base entries, such as `cn=config`, under which the configuration is accessible through LDAP. A directory can serve multiple organizations, too. You might find `dc=example,dc=com, dc=mycompany,dc=com`, and `o=myOrganization` in the same LDAP directory. Therefore, when you look up entries, you specify the base DN to look under in the same way you need to know whether to look in the New York, Paris, or Tokyo phone book to find a telephone number.[[[4]]]
+
+A directory server stores two kinds of attributes in a directory entry: _user attributes_ and _operational attributes_. User attributes hold the information for users of the directory. All of the attributes shown in the entry at the outset of this section are user attributes. Operational attributes hold information used by the directory itself. Examples of operational attributes include `entryUUID, modifyTimestamp,` and `subschemaSubentry`. When an LDAP search operation finds an entry in the directory, the directory server returns all the visible user attributes unless the search request restricts the list of attributes by specifying those attributes explicitly. The directory server does not, however, return any operational attributes unless the search request specifically asks for them. Generally speaking, applications should change only user attributes, and leave updates of operational attributes to the server, relying on public directory server interfaces to change server behavior. An exception is access control instruction (`aci`) attributes, which are operational attributes used to control access to directory data.
