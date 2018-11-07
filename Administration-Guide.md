@@ -91,3 +91,17 @@ class Test {
     }
 }
 ```
+
+# 3. Accessing Documentation Online
+Open Identity Community publishes comprehensive documentation online:
+
+* Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage Open Identity Platform Community Software.
+
+* While many articles are visible to community members, Open Identity Community customers have access to much more, including advanced information for customers using Open Identity Platform Community Software in a mission-critical capacity.
+
+* Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
+
+# 4. Using the ForgeRock.org Site
+[[Open Identity Platform Community site]] has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
+
+If you are a _Open Identity Community customer_, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
