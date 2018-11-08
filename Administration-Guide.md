@@ -638,3 +638,73 @@ Register OpenDJ as a Windows Service.
 
 For details see [[windows-service]].
 ****
+
+# Chapter 3. Managing Server Processes
+This chapter covers starting and stopping OpenDJ directory server. In this chapter you will learn to:
+
+* Start, restart, and stop OpenDJ directory server using OpenDJ command-line tools, OpenDJ control panel, or system service integration on Linux and Windows systems
+
+* Understand how to recognize that OpenDJ directory server is recovering from a crash or abrupt shutdown
+
+* Configure whether OpenDJ directory server loads data into cache at server startup before accepting client connections
+
+## 3.1. Starting a Server
+Use one of the following techniques:
+
+* Use the **`start-ds`** command, described in [[start-ds]]:
+
+```bash
+$ start-ds
+```
+    
+Alternatively, you can specify the `--no-detach` option to start the server in the foreground.
+
+* (Linux) If OpenDJ directory server was installed from a .deb or .rpm package, then service management scripts were created at setup time.
+
+Use the **`service opendj start`** command:
+
+```bash
+centos# service opendj start
+Starting opendj (via systemctl):                           [  OK  ]
+```
+
+```bash    
+ubuntu$ sudo service opendj start
+$Starting opendj: > SUCCESS.
+```
+    
+* (UNIX) Create an RC script by using the **`create-rc-script`** command, described in [[create-rc-script]], and then use the script to start the server.
+
+Unless you run OpenDJ on Linux as root, use the `--userName` _`userName`_ option to specify the user who installed OpenDJ:
+
+```bash
+$ sudo create-rc-script \
+ --outputFile /etc/init.d/opendj \
+ --userName mark
+
+$ sudo /etc/init.d/opendj start
+```
+    
+For example, if you run OpenDJ on Linux as root, you can use the RC script to start the server at system boot, and stop the server at system shutdown:
+
+```bash
+$ sudo update-rc.d opendj defaults
+update-rc.d: warning: /etc/init.d/opendj missing LSB information
+update-rc.d: see <http://wiki.debian.org/LSBInitScripts>
+ Adding system startup for /etc/init.d/opendj ...
+   /etc/rc0.d/K20opendj -> ../init.d/opendj
+   /etc/rc1.d/K20opendj -> ../init.d/opendj
+   /etc/rc6.d/K20opendj -> ../init.d/opendj
+   /etc/rc2.d/S20opendj -> ../init.d/opendj
+   /etc/rc3.d/S20opendj -> ../init.d/opendj
+   /etc/rc4.d/S20opendj -> ../init.d/opendj
+   /etc/rc5.d/S20opendj -> ../init.d/opendj
+```
+    
+(Windows) Register OpenDJ as a Windows Service by using the **`windows-service`** command, described in [[windows-service]], and then manage the service through Windows administration tools:
+
+```bash
+C:\path\to\opendj\bat> windows-service.bat --enableService
+```
+    
+By default OpenDJ saves a compressed version of the server configuration used on successful startup. This ensures that the server provides a last known good configuration, which can be used as a reference or copied into the active configuration if the server fails to start with the current active configuration. It is possible, though not usually recommended, to turn this behavior off by changing the global server setting `save-config-on-successful-startup to false`.
