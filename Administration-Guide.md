@@ -321,3 +321,72 @@ When you have understood enough of the concepts to build the directory services 
 [[[6]]] Renaming entire branches of entries can be a major operation for the directory, so avoid moving entire branches if you can.
 
 [[[7]]] LDAP has the object class `extensibleObject`, but its use should be the exception rather than the rule.
+
+# Chapter 2. Administration Interfaces and Tools
+This chapter covers OpenDJ administration tools. In this chapter you will learn to:
+
+* Find and run OpenDJ control panel
+
+* Find and run OpenDJ command-line tools
+
+OpenDJ server software installs with a cross-platform, Java Swing-based control panel for many day-to-day tasks. OpenDJ server software also installs command-line tools for configuration and management tasks.
+
+This chapter is one of the few to include screen shots of the control panel. Most examples make use of the command-line tools. Once you understand the concepts and how to use the command-line tools, you only need to know where to start in the control panel to accomplish what you set out to do.
+
+At a protocol level, administration tools and interfaces connect to servers through a different network port than that used to listen for traffic from other client applications.
+
+This chapter takes a quick look at the tools for managing directory services.
+
+## 2.1. Control Panel
+OpenDJ control panel offers a GUI for managing both local and remote servers. You choose the server to manage when you start the control panel. The control panel connects to the administration server port, making a secure LDAPS connection.
+
+The version of OpenDJ control panel must be the same as the target version of OpenDJ directory server.
+
+Start OpenDJ control panel by running the `**control-panel command**`, described in [[control-panel]]:
+
+* (Linux, Solaris) Run `**/path/to/opendj/bin/control-panel**`.
+
+* (Windows) Double-click `C:\path\to\opendj\bat\control-panel.bat`.
+
+* (Mac OS X) Double-click `/path/to/opendj/bin/ControlPanel.app`.
+
+When you log in to OpenDJ control panel, you authenticate over LDAP. This means that if users can run the control panel, they can use it to manage a running server. Yet, to start and stop the server process through OpenDJ control panel, you must start the control panel on the system where OpenDJ runs, as the user who owns the OpenDJ server files (such as the user who installed OpenDJ). In other words, the OpenDJ control panel does not do remote process management.
+
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+OpenDJ control panel displays key information about the server.
+
+Down the left side of OpenDJ control panel, notice what you can configure:
+***
+
+**Directory Data**
+
+Directory data provisioning is typically not something you do by hand in most deployments. Usually entries are created, modified, and deleted through specific directory client applications. The Manage Entries window can be useful in the lab as you design and test directory data and if you modify individual ACIs or debug issues with particular entries.
+
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+The Manage Entries window can check that your changes are valid before sending the request to the directory.
+
+Additionally, the Directory Data list makes it easy to create a new base DN, and then import user data for the new base DN from LDAP Data Interchange Format (LDIF) files. You can also use the tools in the list to export user data to LDIF, and to backup and restore user data.
+***
+
+**Schema**
+
+The Manage Schema window lets you browse and modify the rules that define how data is stored in the directory. You can add new schema definitions such as new attribute types and new object classes while the server is running, and the changes you make take effect immediately.
+***
+
+**Indexes**
+
+The Manage Indexes window gives you a quick overview of all the indexes currently maintained for directory attributes. To protect your directory resources from being absorbed by costly searches on unindexed attributes, you may choose to keep the default behavior, preventing unindexed searches, instead adding indexes required by specific applications. (Notice that if the number of user data entries is smaller than the default resource limits, you can still perform what appear to be unindexed searches. That is because the `dn2id` index returns all user data entries without hitting a resource limit that would make the search unindexed.)
+
+OpenDJ control panel also allows you to verify and rebuild existing indexes, which you may have to do after an upgrade operation, or if you have reason to suspect index corruption.
+***
+
+**Monitoring**
+
+The Monitoring list gives you windows to observe information about the system, the Java Virtual Machine (JVM) used, and indications about how the cache is used, whether the work queue has been filling up, as well as details about the database. You can also view the numbers and types of requests arriving over the connection handlers, and the current tasks in progress as well.
+***
+
+**Runtime Options**
+
+If you did not set appropriate JVM runtime options during the installation process, this is the list that allows you to do so through the control panel.
+***
+
