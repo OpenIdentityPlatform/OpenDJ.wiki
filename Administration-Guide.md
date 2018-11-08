@@ -413,211 +413,228 @@ All commands call Java programs and therefore involve starting a JVM.
 
 **_[[Table 2.2. Tools and Server Constraints]]_**
 
-| Commands |	Constraints |
-|:---------|:---------------|
-| backendstat 
-create-rc-script 
-dsjavaproperties 
-encode-password 
-list-backends 
-setup 
-start-ds 
-upgrade 
-windows-service | These commands must be used with the local OpenDJ directory server in the same installation as the tools. These commands are not useful with non-OpenDJ directory servers. |
-
-control-panel
-dsconfig
-export-ldif
-import-ldif
-manage-account
-manage-tasks
-rebuild-index
-restore
-status
-stop-ds
-uninstall
-verify-index
-These commands must be used with OpenDJ directory server having the same version as the command.
-
-These commands are not useful with non-OpenDJ directory servers.
-
-dsreplication
-With one exception, this command can be used with current and previous OpenDJ directory server versions. The one exception is the dsreplication reset-change-number subcommand, which requires OpenDJ directory server version 3.0.0 or later.
-
-This commands is not useful with other types of directory servers.
-
-make-ldif
-This command depends on template files. The template files can make use of configuration files installed with OpenDJ directory server under config/MakeLDIF/.
-
-The LDIF output can be used with OpenDJ and other directory servers.
-
-base64
-ldapcompare
-ldapdelete
-ldapmodify
-ldappasswordmodify
-ldapsearch
-ldif-diff
-ldifmodify
-ldifsearch
-These commands can be used independently of OpenDJ directory server, and so are not tied to a specific version.
-
+| Commands            |	Constraints    |
+|:--------------------|:---------------|
+|**`backendstat`** <br /> **`create-rc-script`** <br /> **`dsjavaproperties`** <br /> **`encode-password`** <br /> **`list-backends`** <br /> **`setup`** <br /> **`start-ds`** <br /> **`upgrade`** <br /> **`windows-service`** | These commands must be used with the local OpenDJ directory server in the same installation as the tools. <br /> These commands are not useful with non-OpenDJ directory servers.|
+| **`control-panel`** <br /> **`dsconfig`** <br /> **`export-ldif`** <br /> **`import-ldif`** <br /> **`manage-account`** <br /> **`manage-tasks`** <br /> **`rebuild-index`** <br /> **`restore`** <br /> **`status`** <br /> **`stop-ds`** <br /> **`uninstall`** <br /> **`verify-index`** | These commands must be used with OpenDJ directory server having the same version as the command. <br /> These commands are not useful with non-OpenDJ directory servers. |
+|**`dsreplication`**| With one exception, this command can be used with current and previous OpenDJ directory server versions. The one exception is the **`dsreplication reset-change-number`** subcommand, which requires OpenDJ directory server version 3.0.0 or later. <br /> This commands is not useful with other types of directory servers.|
+|**`make-ldif`**| This command depends on template files. The template files can make use of configuration files installed with OpenDJ directory server under `config/MakeLDIF/`. <br /> The LDIF output can be used with OpenDJ and other directory servers.|
+|**`base64`** <br /> **`ldapcompare`** <br /> **`ldapdelete`** <br /> **`ldapmodify`** <br /> **`ldappasswordmodify`** <br /> **`ldapsearch`** <br /> **`ldif-diff`** <br /> **`ldifmodify`** <br /> **`ldifsearch`**| These commands can be used independently of OpenDJ directory server, and so are not tied to a specific version.|
 
 The following list uses the UNIX names for the commands. On Windows all command-line tools have the extension .bat:
+****
 
-backendstat
+**`backendstat`**
+
 Debug databases for pluggable backends.
 
-For details see backendstat(1) in the Reference.
+For details see [[backendstat]].
+****
 
-backup
+**`backup`**
+
 Back up or schedule backup of directory data.
 
-For details see backup(1) in the Reference.
+For details see [[backup]].
+****
 
-base64
+**`base64`**
+
 Encode and decode data in base64 format.
 
 Base64-encoding represents binary data in ASCII, and can be used to encode character strings in LDIF, for example.
 
-For details see base64(1) in the Reference.
+For details see [[base64]].
+****
 
-create-rc-script (UNIX)
-Generate a script you can use to start, stop, and restart the server either directly or at system boot and shutdown. Use create-rc-script -f script-file.
+**`create-rc-script`** **(UNIX)**
 
-For details see create-rc-script(1) in the Reference.
+Generate a script you can use to start, stop, and restart the server either directly or at system boot and shutdown. Use `create-rc-script -f` _`script-file`_.
 
-dsconfig
-The dsconfig command is the primary command-line tool for viewing and editing an OpenDJ configuration. When started without arguments, dsconfig prompts you for administration connection information. Once connected it presents you with a menu-driven interface to the server configuration.
+For details see [[create-rc-script]].
+****
 
-When you pass connection information, subcommands, and additional options to dsconfig, the command runs in script mode and so is not interactive.
+**`dsconfig`**
 
-You can prepare dsconfig batch scripts by running the command with the --commandFilePath option in interactive mode, then reading from the batch file with the --batchFilePath option in script mode. Batch files can be useful when you have many dsconfig commands to run and want to avoid starting the JVM for each command.
+The **`dsconfig`** command is the primary command-line tool for viewing and editing an OpenDJ configuration. When started without arguments, **`dsconfig`** prompts you for administration connection information. Once connected it presents you with a menu-driven interface to the server configuration.
 
-Alternatively, you can read commands from standard input by using the --batch option.
+When you pass connection information, subcommands, and additional options to **`dsconfig`**, the command runs in script mode and so is not interactive.
 
-For details see dsconfig(1) in the Reference.
+You can prepare **`dsconfig`** batch scripts by running the command with the `--commandFilePath` option in interactive mode, then reading from the batch file with the `--batchFilePath` option in script mode. Batch files can be useful when you have many **`dsconfig`** commands to run and want to avoid starting the JVM for each command.
 
-dsjavaproperties
-Apply changes you make to opendj/config/java.properties, which sets Java runtime options.
+Alternatively, you can read commands from standard input by using the `--batch` option.
 
-For details see dsjavaproperties(1) in the Reference.
+For details see [[dsconfig]].
+****
 
-dsreplication
+**`dsjavaproperties`**
+
+Apply changes you make to `opendj/config/java.properties`, which sets Java runtime options.
+
+For details see [[dsjavaproperties]].
+****
+
+**`dsreplication`**
+
 Configure data replication between directory servers to keep their contents in sync.
 
-For details see dsreplication(1) in the Reference.
+For details see [[dsreplication]].
+****
 
-encode-password
+**`encode-password`**
+
 Encode a cleartext password according to one of the available storage schemes.
 
-For details see encode-password(1) in the Reference.
+For details see [[encode-password]].
+****
 
-export-ldif
+**`export-ldif`**
+
 Export directory data to LDIF, the standard, portable, text-based representation of directory content.
 
-For details see export-ldif(1) in the Reference.
+For details see [[export-ldif]].
+****
 
-import-ldif
+**`import-ldif`**
+
 Load LDIF content into the directory, overwriting existing data. It cannot be used to append data to the backend database.
 
-For details see import-ldif(1) in the Reference.
+For details see [[import-ldif]].
+****
 
-ldapcompare
+**`ldapcompare`**
+
 Compare the attribute values you specify with those stored on entries in the directory.
 
-For details see ldapcompare(1) in the Reference.
+For details see [[ldapcompare]].
+****
 
-ldapdelete
+**`ldapdelete`**
+
 Delete one entry or an entire branch of subordinate entries in the directory.
 
-For details see ldapdelete(1) in the Reference.
+For details see [[ldapdelete]].
+****
 
-ldapmodify
+**`ldapmodify`**
+
 Modify the specified attribute values for the specified entries.
 
-Use the ldapmodify command with the -a option to add new entries.
+Use the **`ldapmodify`** command with the `-a` option to add new entries.
 
-For details see ldapmodify(1) in the Reference.
+For details see [[ldapmodify]].
+****
 
-ldappasswordmodify
+**`ldappasswordmodify`**
+
 Modify user passwords.
 
-For details see ldappasswordmodify(1) in the Reference.
+For details see [[ldappasswordmodify]].
+****
 
-ldapsearch
+**`ldapsearch`**
+
 Search a branch of directory data for entries that match the LDAP filter you specify.
 
-For details see ldapsearch(1) in the Reference.
+For details see [[ldapsearch]].
+****
 
-ldif-diff
+**`ldif-diff`**
+
 Display differences between two LDIF files, with the resulting output having LDIF format.
 
-For details see ldif-diff(1) in the Reference.
+For details see [[ldif-diff]].
+****
 
-ldifmodify
-Similar to the ldapmodify command, modify specified attribute values for specified entries in an LDIF file.
+**`ldifmodify`**
 
-For details see ldifmodify(1) in the Reference.
+Similar to the **`ldapmodify`** command, modify specified attribute values for specified entries in an LDIF file.
 
-ldifsearch
-Similar to the ldapsearch command, search a branch of data in LDIF for entries matching the LDAP filter you specify.
+For details see [[ldifmodify]].
+****
 
-For details see ldifsearch(1) in the Reference.
+**`ldifsearch`**
 
-list-backends
+Similar to the **`ldapsearch`** command, search a branch of data in LDIF for entries matching the LDAP filter you specify.
+
+For details see [[ldifsearch]] in the Reference.
+****
+
+**`list-backends`**
+
 List backends and base DNs served by OpenDJ directory server.
 
-For details see list-backends(1) in the Reference.
+For details see [[list-backends]].
+****
 
-make-ldif
+**`make-ldif`**
+
 Generate directory data in LDIF based on templates that define how the data should appear.
 
-The make-ldif command is designed to help generate test data that mimics data expected in production, but without compromising real, potentially private information.
+The **`make-ldif`** command is designed to help generate test data that mimics data expected in production, but without compromising real, potentially private information.
 
-For details see make-ldif(1) in the Reference.
+For details see [[make-ldif]].
+****
 
-manage-account
+**`manage-account`**
+
 Lock and unlock user accounts, and view and manipulate password policy state information.
 
-For details see manage-account(1) in the Reference.
+For details see [[manage-account]].
+****
 
-manage-tasks
+**`manage-tasks`**
+
 View information about tasks scheduled to run in the server, and cancel specified tasks.
 
-For details see manage-tasks(1) in the Reference.
+For details see [[manage-tasks]].
+****
 
-rebuild-index
+**`rebuild-index`**
+
 Rebuild an index stored in an indexed backend.
 
-For details see rebuild-index(1) in the Reference.
+For details see [[rebuild-index]].
+****
 
-restore
+**`restore`**
+
 Restore data from backup.
 
-For details see restore(1) in the Reference.
+For details see [[restore]].
+****
 
-start-ds
+**`start-ds`**
+
 Start OpenDJ directory server.
 
-For details see start-ds(1) in the Reference.
+For details see [[start-ds]].
+****
 
-status
+**`status`**
+
 Display information about the server.
 
-For details see status(1) in the Reference.
+For details see [[status]].
+****
 
-stop-ds
+**`stop-ds`**
+
 Stop OpenDJ directory server.
 
-For details see stop-ds(1) in the Reference.
+For details see [[stop-ds]].
+****
 
-verify-index
+**`verify-index`**
+
 Verify that an index stored in an indexed backend is not corrupt.
 
-For details see verify-index(1) in the Reference.
+For details see [[verify-index]].
+****
 
-windows-service (Windows)
+**`windows-service`** **(Windows)**
+
 Register OpenDJ as a Windows Service.
 
-For details see windows-service(1) in the Reference.
+For details see [[windows-service]].
+****
