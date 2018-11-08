@@ -231,3 +231,17 @@ The standard operations are as follows:
 
 For practical examples showing how to perform the key operations using the command-line tools delivered with OpenDJ directory server, read [[Performing LDAP Operations]] in the _Directory Server Developer's Guide_.
 
+## 1.4. About LDAP Controls and Extensions
+LDAP has standardized two mechanisms for extending the operations directory servers can perform beyond the basic operations listed above. One mechanism involves using LDAP controls. The other mechanism involves using LDAP extended operations.
+
+LDAP controls are information added to an LDAP message to further specify how an LDAP operation should be processed. For example, the Server-Side Sort request control modifies a search to request that the directory server return entries to the client in sorted order. The Subtree Delete request control modifies a delete to request that the server also remove child entries of the entry targeted for deletion.
+
+One special search operation that OpenDJ supports is Persistent Search. The client application sets up a Persistent Search to continue receiving new results whenever changes are made to data that is in the scope of the search, thus using the search as a form of change notification. Persistent Searches are intended to remain connected permanently, though they can be idle for long periods of time.
+
+The directory server can also send response controls in some cases to indicate that the response contains special information. Examples include responses for entry change notification, password policy, and paged results.
+
+For the list of supported LDAP controls, see [[LDAP Controls]].
+
+LDAP extended operations are additional LDAP operations not included in the original standard list. For example, the Cancel Extended Operation works like an abandon operation, but finishes with a response from the server after the cancel is complete. The StartTLS Extended Operation allows a client to connect to a server on an unsecure port, but then starts Transport Layer Security negotiations to protect communications.
+
+For the list of supported LDAP extended operations, see [[LDAP Extended Operations]].
