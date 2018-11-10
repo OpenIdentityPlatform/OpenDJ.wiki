@@ -708,3 +708,68 @@ C:\path\to\opendj\bat> windows-service.bat --enableService
 ```
     
 By default OpenDJ saves a compressed version of the server configuration used on successful startup. This ensures that the server provides a last known good configuration, which can be used as a reference or copied into the active configuration if the server fails to start with the current active configuration. It is possible, though not usually recommended, to turn this behavior off by changing the global server setting `save-config-on-successful-startup to false`.
+
+## 3.2. Stopping a Server
+Although OpenDJ directory server is designed to recover from failure and disorderly shutdown, it is safer to shut the server down cleanly, because a clean shutdown reduces startup delays during which OpenDJ server attempts to recover database backend state, and prevents situations where OpenDJ server cannot recover automatically.
+
+Follow these steps to shut down OpenDJ server cleanly:
+****
+
+1. (Optional) If you are stopping a replicated server _permanently_, for example, before decommissioning the underlying system or virtual machine, first remove the server from the replication topology:
+
+```bash
+$ dsreplication \
+ disable \
+ --disableAll \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --adminUID admin \
+ --adminPassword password \
+ --trustAll \
+ --no-prompt
+```
+    
+This step unregisters the server from the replication topology, effectively removing its replication configuration from other servers. This step must be performed before you decommission the system, because the server must connect to its peers in the replication topology.
+
+2. Before shutting down the system where OpenDJ server is running, and before detaching any storage used for directory data, cleanly stop the server using one of the following techniques:
+
+* Use the **`stop-ds`** command, described in [[stop-ds]]:
+
+```bash
+$ stop-ds
+```
+
+* (Linux) If OpenDJ directory server was installed from a .deb or .rpm package, then service management scripts were created at setup time.
+
+Use the **`service opendj stop`** command:
+
+```bash
+centos# service opendj stop
+Stopping opendj (via systemctl):                           [  OK  ]
+```
+
+```bash      
+ubuntu$ sudo service opendj stop
+$Stopping opendj: ... > SUCCESS.
+```
+      
+* (UNIX) Create an RC script, and then use the script to stop the server:
+
+```bash
+$ sudo create-rc-script \
+ --outputFile /etc/init.d/opendj \
+ --userName mark
+
+$ sudo /etc/init.d/opendj stop
+```
+      
+* (Windows) Register OpenDJ as a Windows Service, and then manage the service through Windows administration tools:
+
+```bash
+C:\path\to\opendj\bat> windows-service.bat --enableService
+```
+      
+_Do not intentionally kill the OpenDJ server process_ unless the server is completely unresponsive.
+
+When stopping cleanly, the server writes state information to database backends, and releases locks that it holds on database files.
+****
