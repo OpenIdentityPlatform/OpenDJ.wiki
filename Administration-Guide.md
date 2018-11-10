@@ -814,3 +814,21 @@ $ /etc/init.d/opendj restart
 ```bash
 C:\path\to\opendj\bat> windows-service.bat --enableService
 ```
+
+## 3.4. Server Recovery
+OpenDJ tends to show resilience when restarting after a crash or after the server process is killed abruptly. OpenDJ might have to replay the last few entries in a transaction log. Generally, OpenDJ returns to service quickly.
+
+Database recovery messages are found in the database log file, such as `/path/to/opendj/db/userRoot/dj.log`.
+
+The following example shows two example messages from the recovery log. The first message is written at the beginning of the recovery process. The second message is written at the end of the process:
+
+```bash
+111104 10:23:48:967 CONFIG [/path/to/opendj/db/userRoot]Recovery
+ underway, found end of log
+...
+111104 10:23:49:015 CONFIG [/path/to/opendj/db/userRoot]Recovery finished:
+ Recovery Info ...
+```
+  
+What can take some time during server startup is preloading database content into memory when the server starts. Objects cached in memory do not survive a crash. By default, OpenDJ does not cache objects in memory before starting to accept client requests. You can, however, set the `preload-time-limit` property for the database cache of your backend if you do want to load objects into the database cache before OpenDJ begins accepting client connections.
+
