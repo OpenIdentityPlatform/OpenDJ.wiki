@@ -851,7 +851,7 @@ LDIF provides a mechanism for representing directory data in text format. LDIF d
 When you install OpenDJ, you have the option of importing sample data that is generated during the installation. This procedure demonstrates how to generate LDIF by using the **`make-ldif`** command, described in [[make-ldif]].
 ****
 
-### Procedure 4.1. To Generate Test LDIF Data
+### To Generate Test LDIF Data
 The **`make-ldif`** command uses templates to provide sample data. Default templates are located in the `/path/to/opendj/config/MakeLDIF/` directory. The `example.template` file can be used to create a suffix with entries of the type `inetOrgPerson`. You can do the equivalent in OpenDJ control panel (Directory Data > New Base DN... > Import Automatically Generated Example Data).
 
 1. Write a file to act as the template for your generated LDIF.
@@ -889,7 +889,7 @@ LDIF processing complete.  10003 entries written
 You can use OpenDJ control panel to import data (Directory Data > Import LDIF) and to export data (Directory Data > Export LDIF). The following procedures demonstrate how to use the **`import-ldif`** and **`export-ldif`** commands, described in [[import-ldif]] and [[export-ldif]].
 ****
 
-### Procedure 4.2. To Import LDIF Data
+### To Import LDIF Data
 The most efficient method of importing LDIF data is to take the OpenDJ server offline. Alternatively, you can schedule a task to import the data while the server is online.
 
 > Note
@@ -935,7 +935,7 @@ For details see [[Initializing Replicas]].
 Initializing replication overwrites data in the remote servers in the same way that import overwrites existing data with LDIF data.
 ****
 
-### Procedure 4.3. To Export LDIF Data
+### To Export LDIF Data
 The following examples export `dc=example,dc=org` data from the `userRoot` backend:
 
 1. To expedite export, shut down the server and then use the **`export-ldif`** command:
