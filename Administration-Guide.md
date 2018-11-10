@@ -773,3 +773,44 @@ _Do not intentionally kill the OpenDJ server process_ unless the server is compl
 
 When stopping cleanly, the server writes state information to database backends, and releases locks that it holds on database files.
 ****
+
+## 3.3. Restarting a Server
+Use one of the following techniques:
+
+* Use the **`stop-ds`** command:
+
+```bash
+$ stop-ds --restart
+```
+    
+* (Linux) If OpenDJ directory server was installed from a .deb or .rpm package, then service management scripts were created at setup time.
+
+Use the **`service opendj restart`** command:
+
+```bash
+centos# service opendj restart
+Restarting opendj (via systemctl):                         [  OK  ]
+```
+
+```bash    
+ubuntu$ sudo service opendj restart
+$Stopping opendj: ... > SUCCESS.
+
+$Starting opendj: > SUCCESS.
+```
+    
+* (UNIX) Create an RC script, and then use the script to stop the server:
+
+```bash
+$ sudo create-rc-script \
+ --outputFile /etc/init.d/opendj \
+ --userName mark
+
+$ /etc/init.d/opendj restart
+```
+    
+* (Windows) Register OpenDJ as a Windows Service, and then manage the service through Windows administration tools:
+
+```bash
+C:\path\to\opendj\bat> windows-service.bat --enableService
+```
