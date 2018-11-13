@@ -1006,3 +1006,26 @@ $ ldifmodify \
 ```
    
 Notice that the resulting new LDIF file is likely to be about the same size as the source LDIF file.
+
+### 4.3.3. Comparing LDIF With ldif-diff
+The **`ldif-diff`** command reports differences between two LDIF files in LDIF format:
+
+```bash
+$ ldif-diff --sourceLDIF old.ldif --targetLDIF new.ldif
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+add: initials
+initials: AAA
+-
+delete: initials
+initials: ASA
+-
+add: description
+description: This is the new description for Aaccf Amar.
+-
+delete: description
+description: This is the description for Aaccf Amar.
+```
+   
+The **`ldif-diff`** command reads both files into memory, and constructs tree maps to perform the comparison. The command is designed to work with small files and fragments, and can quickly run out of memory when calculating differences between large files.
+
