@@ -970,3 +970,18 @@ If OpenDJ is stopped at this time, then when you start OpenDJ again, the server 
 
 ## 4.3. Other Tools For Working With LDIF Data
 This section demonstrates the **`ldifsearch, ldifmodify`** and **`ldif-diff`** commands, described in [[ldifsearch]], [[ldifmodify]], and [[ldif-diff]].
+
+### 4.3.1. Searching in LDIF With **`ldifsearch`**
+The **`ldifsearch`** command is to LDIF files what the **`ldapsearch`** command is to directory servers:
+
+```bash
+$ ldifsearch \
+ --baseDN dc=example,dc=org \
+ --ldifFile generated.ldif \
+ "(sn=Grenier)" \
+ mobile
+dn: uid=user.4630,ou=People,dc=example,dc=org
+mobile: +1 728 983 6669
+```
+   
+The `--ldifFile` _`ldif-file`_ option replaces the `--hostname` and `--port` options used to connect to an LDAP directory. Otherwise, the command syntax and LDIF output is familiar to **`ldapsearch`** users.
