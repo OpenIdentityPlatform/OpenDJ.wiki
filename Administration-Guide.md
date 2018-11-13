@@ -985,3 +985,24 @@ mobile: +1 728 983 6669
 ```
    
 The `--ldifFile` _`ldif-file`_ option replaces the `--hostname` and `--port` options used to connect to an LDAP directory. Otherwise, the command syntax and LDIF output is familiar to **`ldapsearch`** users.
+
+### 4.3.2. Updating LDIF With **`ldifmodify`**
+The **`ldifmodify`** command lets you apply changes to LDIF files, generating a new, changed version of the original file:
+
+```bash
+$ cat changes.ldif
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+replace: description
+description: This is the new description for Aaccf Amar.
+-
+replace: initials
+initials: AAA
+
+$ ldifmodify \
+ --sourceLDIF generated.ldif \
+ --changesLDIF changes.ldif \
+ --targetLDIF new.ldif
+```
+   
+Notice that the resulting new LDIF file is likely to be about the same size as the source LDIF file.
