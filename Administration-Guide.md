@@ -967,3 +967,6 @@ The `--start 20111221230000` option tells OpenDJ to start the export at 11 PM on
 
 If OpenDJ is stopped at this time, then when you start OpenDJ again, the server attempts to perform the task after starting up.
 ****
+
+## 4.3. Other Tools For Working With LDIF Data
+This section demonstrates the **`ldifsearch, ldifmodify`** and **`ldif-diff`** commands, described in [[ldifsearch]], [[ldifmodify]], and [[ldif-diff]].
