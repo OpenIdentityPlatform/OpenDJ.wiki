@@ -892,7 +892,7 @@ You can use OpenDJ control panel to import data (Directory Data > Import LDIF) a
 ### To Import LDIF Data
 The most efficient method of importing LDIF data is to take the OpenDJ server offline. Alternatively, you can schedule a task to import the data while the server is online.
 
-> Note
+**Note**
 > Importing from LDIF overwrites all data in the target backend with entries from the LDIF data.
 
 1. (Optional) If you do not want to use the default `userRoot` backend, create a new backend for your data.
@@ -1118,3 +1118,130 @@ When you create a new backend using the dsconfig command, OpenDJ directory serve
 `objectClass` equality
 
 You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
+
+## 4.6. Encrypting Directory Data
+OpenDJ directory server can encrypt directory data before storing it in a database backend on disk, keeping the data confidential until it is accessed by a directory client.
+
+**Note**
+> This feature is new in OpenDJ directory server 3.5.
+
+Data encryption is useful for at least the following cases:
+****
+
+**Ensuring Confidentiality and Integrity**
+
+Encrypted directory data is confidential, remaining private until decrypted with a proper key.
+
+Encryption ensures data integrity at the moment it is accessed. OpenDJ directory cannot decrypt corrupted data.
+****
+
+**Protection on a Shared Infrastructure**
+
+When you deploy directory services on a shared infrastructure you relinquish full and sole control of directory data.
+
+For example, if OpenDJ directory server runs in the cloud, or in a data center with shared disks, the file system and disk management are not under your control.
+****
+
+Data confidentiality and encryption come with the following trade-offs:
+****
+
+**Equality Indexes Limited to Equality Matching**
+
+When an equality index is configured without confidentiality, the values can be maintained in sorted order. A non-confidential, cleartext equality index can therefore be used for searches that require ordering and searches that match an initial substring.
+
+An example of a search that requires ordering is a search with a filter `"(cn<=App)"`. The filter matches entries with `commonName` up to those starting with `App` (case-insensitive) in alphabetical order.
+
+An example of a search that matches an initial substring is a search with a filter `"(cn=A*)"`. The filter matches entries having a `commonName` that starts with `a` (case-insensitive).
+
+In an equality index with confidentiality enabled, OpenDJ directory server no longer sorts cleartext values. As a result, you must accept that ordering and initial substring searches are unindexed.
+****
+
+**Performance Impact**
+
+Encryption and decryption requires more processing than handling cleartext values.
+
+Encrypted values also take up more space than cleartext values.
+****
+
+**Replication Configuration Before Encryption**
+
+A directory server provides data confidentiality without requiring you to supply a key for encryption and decryption. It encrypts the data using a symmetric key stored under `cn=admin` data in the admin-backend. The symmetric key is encrypted in turn with the server's public key also stored there. When multiple servers are configured to replicate data as described in [[Managing Data Replication]], the servers replicate the keys as well, allowing any server replica to decrypt any other replica's encrypted data.
+
+The directory server generates a secret key the first time it must encrypt data. That key is then shared across the replication topology as described above, or until it is marked as compromised. (For details regarding compromised keys, see [[Handling Compromised Keys]].)
+
+When you configure replication, the source server overwrites `cn=admin` data in the destination server. This data includes any secret keys stored there by the destination server.
+
+Therefore, if you configure data confidentiality before replication, the destination server's keys disappear when you configure replication. The destination server can no longer decrypt any of its data.
+
+To prevent this problem, always configure replication before configuring data confidentiality.
+****
+
+As explained in [[Protect OpenDJ Directory Server Files]], OpenDJ directory server does not encrypt directory data by default. This means that any user with system access to read directory files can potentially access directory data in cleartext:
+
+```bash
+$ strings /path/to/opendj/db/userRoot/dj* | grep bjensen | sort | uniq
+'uid=bjensen,ou=People,dc=example,dc=com
+/home/bjensen
+bjensen
+bjensen@example.com
+```
+  
+To maintain data confidentiality on disk, you must configure it explicitly. In addition to preventing read access by other users as described in [[Set Up a System Account for OpenDJ Directory Server]], you can configure confidentiality for database backends. When confidentiality is enabled for a backend, OpenDJ directory server encrypts entries before storing them in the backend.
+
+**Important**
+> Encrypting stored directory data does not prevent it from being sent over the network in the clear.
+
+> Apply the suggestions in [[Protect Directory Server Network Connections]] to protect data sent over the network.
+
+Enable backend confidentiality with the default encryption settings as shown in the following example that applies to the `userRoot` backend:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set confidentiality-enabled:true \
+ --no-prompt \
+ --trustAll
+```
+  
+After confidentiality is enabled, entries are encrypted when next written. That is, OpenDJ directory server does not automatically rewrite all entries in encrypted form. Instead, it encrypts each entry on update, for example, when a user updates their entry or when you import data.
+
+The settings for data confidentiality depend on the encryption capabilities of the JVM. For example, for details about the Sun/Oracle Java implementation, see the explanations in [[javax.crypto.Cipher]]. You can accept the default settings, or choose to specify the following:
+
+* The cipher algorithm defining how the cleartext is encrypted and decrypted.
+
+* The cipher mode of operation defining how a block cipher algorithm should transform data larger than a single block.
+
+* The cipher padding defining how to pad the cleartext to reach appropriate size for the algorithm.
+
+* The cipher key length, where longer key lengths strengthen encryption at the cost of more performance impact.
+
+The default settings for confidentiality are `cipher-transformation: AES/CBC/PKCS5Padding` and `cipher-key-length: 128`. This means the algorithm is the Advanced Encryption Standard (AES), the cipher mode is Cipher Block Chaining (CBC), and the padding is PKCS#5 padding as described in [[RFC 2898: PKCS #5: Password-Based Cryptography Specification]]. The syntax for the `cipher-transformation` is _`algorithm/mode/padding`_, and all three must be specified. When the algorithm does not require a mode, use `NONE`. When the algorithm does not require padding, use `NoPadding`. Use of larger `cipher-key-length` values can require that you install JCE policy files such as those for unlimited strength.
+
+OpenDJ directory server encrypts data using a symmetric key that is stored with the server configuration. The symmetric key is encrypted in turn with the server's public key that is also stored with the server configuration. When multiple servers are configured to replicate data as described in [[Configuring Replication]], the servers replicate the keys as well, allowing any server replica to decrypt the data.
+
+In addition to entry encryption, you can enable confidentiality by backend index, as long as confidentiality is enabled for the backend itself. Confidentiality hashes keys for equality type indexes using SHA-1, and encrypts the list of entries matching a substring key for substring indexes. The following example shows how to enable confidentiality for the `mail` index:
+
+```bash
+$ dsconfig \
+ set-backend-index-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --index-name mail \
+ --set confidentiality-enabled:true \
+ --no-prompt \
+ --trustAll
+```
+  
+After changing the index configuration, you can rebuild the index to enforce confidentiality immediately. For details, see [[Configuring and Rebuilding Indexes]].
+
+Avoid using sensitive attributes in VLV indexes. Confidentiality cannot be enabled for VLV indexes.
+
+Encrypting and decrypting data comes with costs in terms of cryptographic processing that reduces throughput and of extra space for larger encrypted values. In general, tests with default settings show that the cost of enabling confidentiality can be quite modest, but your results can vary based on your systems and on the settings used for `cipher-transformation` and `cipher-key-length`. Make sure you test your deployment to qualify the impact of confidentiality before enabling it in production.
