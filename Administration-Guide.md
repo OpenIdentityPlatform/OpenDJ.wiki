@@ -1052,3 +1052,69 @@ By default, a PDB backend is configured to trade full durability with higher dis
 When a PDB backend is opened, it recovers by using its volume and journal files to recreate its B-tree structure starting with the last checkpoint marker, and then replaying more recent updates from the journal. (Recovery from an orderly shutdown is therefore optimally fast.) Recovery is a normal process, one that allows the backend to recover after an orderly shutdown or after a crash.
 
 Due to the cleanup processes, JE and PDB backends can be actively writing to disk even when there are no pending client or replication operations. To back up a server using a file system snapshot, you must _stop the server before taking the snapshot_.
+
+## 4.5. Creating a New Database Backend
+OpenDJ stores your directory data in a _backend_. A backend is a repository that a directory server can access to store data. OpenDJ directory server offers different implementations, such as memory backends, LDIF file backends, and database backends. Database backends can be backed up and restored. By default, OpenDJ stores your data in a database backend named `userRoot`.
+
+You can create new backends using the **`dsconfig create-backend`** command, described in [[dsconfig create-backend]]. OpenDJ directory server supports a variety of backend types, including in-memory backends, backends that store data in LDIF files, and backends that store data in key-value databases with indexes to improve performance with large data sets. When you create a backend, choose the type of backend that fits your purpose.
+
+The following example creates a backend named `myData`. The backend is of type `pdb`, which relies on a PDB database for data storage and indexing. Alternatively, you can choose a different backend type with a different argument to the `--type` option, as in `--type je`:
+
+```bash
+$ dsconfig \
+ create-backend \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --type pdb \
+ --backend-name myData \
+ --set base-dn:dc=example,dc=com \
+ --set enabled:true \
+ --set db-cache-percent:25 \
+ --trustAll \
+ --no-prompt
+```
+  
+Notice the setting `db-cache-percent:25`. This says to allocate 25% of memory available to the JVM to the new backend's database cache. The default setting for `db-cache-percent` allocates 50%. When creating a new database backend, take care to keep the total memory allocated to all database caches lower than the total memory available to the JVM. As an alternative to `db-cache-percent`, you can use `db-cache-size`. The `db-cache-size` value is a specific amount of memory, such as `2 GB`.
+
+After creating the backend, you can view the settings as in the following example:
+
+```bash
+$ dsconfig \
+ get-backend-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name myData \
+ --trustAll \
+ --no-prompt
+Property          : Value(s)
+------------------:--------------------
+backend-id        : myData
+base-dn           : "dc=example,dc=com"
+compact-encoding  : true
+db-cache-percent  : 25
+db-cache-size     : 0 b
+db-directory      : db
+enabled           : true
+index-entry-limit : 4000
+writability-mode  : enabled
+```
+  
+Alternatively, you can create a new backend in OpenDJ control panel (Directory Data > New Base DN > Backend > New Backend: _backend-name)_.
+
+When you create a new backend using the dsconfig command, OpenDJ directory server creates the following indexes automatically:
+
+`aci` presence
+
+`ds-sync-conflict` equality
+
+`ds-sync-hist` ordering
+
+`entryUUID` equality
+
+`objectClass` equality
+
+You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
