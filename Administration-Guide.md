@@ -1245,3 +1245,90 @@ After changing the index configuration, you can rebuild the index to enforce con
 Avoid using sensitive attributes in VLV indexes. Confidentiality cannot be enabled for VLV indexes.
 
 Encrypting and decrypting data comes with costs in terms of cryptographic processing that reduces throughput and of extra space for larger encrypted values. In general, tests with default settings show that the cost of enabling confidentiality can be quite modest, but your results can vary based on your systems and on the settings used for `cipher-transformation` and `cipher-key-length`. Make sure you test your deployment to qualify the impact of confidentiality before enabling it in production.
+
+## 4.7. Setting Disk Space Thresholds For Database Backends
+Directory data growth depends on applications that use the directory. As a result, when directory applications add more data than they delete, the database backend grows until it fills the available disk space. The system can end up in an unrecoverable state if no disk space is available.
+
+Database backends therefore have advanced properties, `disk-low-threshold` and `disk-full-threshold`. When available disk space falls below `disk-low-threshold`, OpenDJ server only allows updates from users and applications that have the `bypass-lockdown` privilege, as described in [[About Privileges]]. When available space falls below `disk-full-threshold`, OpenDJ server stops allowing updates, instead returning an `UNWILLING_TO_PERFORM` error to each update request.
+
+_OpenDJ server continues to apply replication updates without regard to the thresholds._ OpenDJ server can therefore fill available disk space despite the thresholds, by accepting replication updates made on other servers. You can give yourself more time to react to the situation both by monitoring directory data growth and also by increasing the thresholds.
+
+If growth across the directory service tends to happen quickly, set the thresholds higher than the defaults to allow more time to react when growth threatens to fill the disk. The following example sets `disk-low-threshold` to 2 GB `disk-full-threshold` to 1 GB for the `userRoot` backend:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set "disk-low-threshold:2 GB" \
+ --set "disk-full-threshold:1 GB" \
+ --trustAll \
+ --no-prompt
+```
+  
+The properties `disk-low-threshold` and `disk-full-threshold` are listed as _advanced_ properties. To examine their values with the **`dsconfig`** command, use the `--advanced` option as shown in the following example:
+
+```bash
+$ dsconfig \
+ get-backend-prop \
+ --advanced \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --property disk-low-threshold \
+ --property disk-full-threshold \
+ --trustAll \
+ --no-prompt
+Property            : Value(s)
+--------------------:---------
+disk-full-threshold : 1 gb
+disk-low-threshold  : 2 gb
+```
+
+## 4.8. Updating an Existing Backend to Add a New Base DN
+In addition to letting you create new backends as described in [[Creating a New Database Backend]], OpenDJ lets you add a new base DN to an existing backend.
+
+The following example adds the suffix `o=example` to the existing backend `userRoot`:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --add base-dn:o=example \
+ --trustAll \
+ --no-prompt
+
+$ dsconfig \
+ get-backend-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --property base-dn \
+ --trustAll \
+ --no-prompt
+Property : Value(s)
+---------:-------------------------------
+base-dn  : "dc=example,dc=com", o=example
+```
+  
+Alternatively, you can update an existing backend in OpenDJ control panel (Directory Data > New Base DN, then select the existing backend from the dropdown Backend list, and enter the new Base DN name).
+
+## 4.9. Deleting a Database Backend
+You delete a database backend by using the **`dsconfig delete-backend`** command, described in [[dsconfig delete-backend]].
+
+When you delete a database backend by using the **`dsconfig delete-backend`** command, OpenDJ does not actually remove the database files for two reasons. First, a mistake could potentially cause lots of data to be lost. Second, deleting a large database backend could cause severe service degradation due to a sudden increase in I/O load.
+
+Instead, after you run the **`dsconfig delete-backend`** command you must also manually remove the database backend files.
+
+If you do run the **`dsconfig delete-backend`** command by mistake and have not yet deleted the actual files, then you can recover from the mistake by creating the backend again, reconfiguring the indexes that were removed, and rebuilding the indexes as described in [[Configuring and Rebuilding Indexes]].
