@@ -1953,6 +1953,7 @@ Consider the following global configuration settings:
 ****
 
 **`bind-with-dn-requires-password`**
+
 Whether the directory server should reject any simple bind request that contains a DN but no password. Default: `true`
 
 To change this setting use the following command:
@@ -1970,6 +1971,7 @@ $ dsconfig \
 ****
      
 **`max-allowed-client-connections`**
+
 Restricts the number of concurrent client connections to the directory server. Default: 0, meaning no limit is set.
 
 To set a limit of 32768 use the following command:
@@ -1987,6 +1989,7 @@ $ dsconfig \
 ****
      
 **`reject-unauthenticated-requests`**
+
 Rejects any request (other than bind or StartTLS requests) received from a client that has not yet been authenticated, whose last authentication attempt was unsuccessful, or whose last authentication attempt used anonymous authentication. Default: `false`.
 
 To shut down anonymous binds use the following command:
@@ -2004,6 +2007,7 @@ $ dsconfig \
 ****
      
 **`return-bind-error-messages`**
+
 Does not restrict access, but by default prevents OpenDJ directory server from returning extra information about why a bind failed, as that information could be used by an attacker. Instead, the information is written to the server errors log. Default: `false`.
 
 To have OpenDJ return additional information about why a bind failed use the following command:
