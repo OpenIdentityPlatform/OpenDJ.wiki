@@ -2117,3 +2117,503 @@ Again, despite being a repository for CRLs, OpenDJ does not use the CRLs directl
 After a connection is negotiated, OpenDJ directory server can authenticate a client application at the LDAP level based on the certificate. For details, see [[Authenticating Using a Certificate]] in the _Directory Server Developer's Guide_.
 
 OCSP and obtaining CRLs depend on network access to the CA. If OpenDJ directory servers or the DSML or REST to LDAP gateways run on a network where the CA is not accessible, and the deployment nevertheless requires OSCP or checking CRLs for client application certificates, then you must provide some alternative means to handle OCSP or CRL requests. The JVM can be configured to use a locally available OCSP responder, for example, and that OCSP responder might depend on OpenDJ directory server. If the solution depends on CRLs, you could regularly update the CRLs in the directory with copies of the CA CRLs obtained by other means.
+
+## 5.8. RESTful Client Access Over HTTP
+This section describes how to use functionality in OpenDJ 3.5 and later. If you are using OpenDJ 3.0, see [[RESTful Client Access (3.0)]].
+
+OpenDJ offers two ways to give RESTful client applications HTTP access to directory user data as JSON resources:
+
+* Enable the listener on OpenDJ directory server to respond to REST requests.
+
+With this approach, you do not need to install additional software.
+
+For details, see the following procedures:
+
+[[To Set Up an HTTP Connection Handler]]
+
+[[To Set Up REST Access to User Data]]
+
+[[To Set Up HTTP Authorization]]
+
+* Configure the external REST to LDAP gateway Servlet to access the directory service.
+
+With this approach, you must install the gateway separately.
+
+For details, see [[To Set Up OpenDJ REST to LDAP Gateway]].
+
+OpenDJ directory server also exposes administrative data over HTTP. For details, see [[To Set Up REST Access to Administrative Data]].
+
+The REST to LDAP mappings follow these rules to determine JSON property types:
+
+* If the LDAP attribute is defined in the LDAP schema, then the REST to LDAP mapping uses the most appropriate type in JSON. For example, numbers appear as JSON numbers, and booleans as booleans.
+
+* If the LDAP attribute only has one value, then it is returned as a scalar.
+
+* If the LDAP attribute has multiple values, then the values are returned in an array.
+
+### To Set Up an HTTP Connection Handler
+OpenDJ directory server has a handler for HTTP connections. This handler exposes directory data over HTTP, including the RESTful API demonstrated in [[Performing RESTful Operations]] in the _Directory Server Developer's Guide_. The HTTP connection handler is not enabled by default.
+
+Once you enable the HTTP connection handler and at least one HTTP endpoint, client applications can connect to OpenDJ directory server over HTTP. This procedure shows you how to enable the HTTP connection handler.
+
+After you set up the HTTP connection handler, make sure that at least one HTTP endpoint is enabled, for example by following the steps described in [[To Set Up REST Access to User Data]], or the steps described in [[To Set Up REST Access to Administrative Data]]. It is possible to enable multiple HTTP endpoints, as long as their base paths are different.
+
+**Note**
+
+> The split between the HTTP connection handler and HTTP endpoint is new in OpenDJ 3.5.
+
+1. Enable the connection handler:
+
+```bash
+$ dsconfig \
+ set-connection-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --handler-name "HTTP Connection Handler" \
+ --set enabled:true \
+ --no-prompt \
+ --trustAll
+```
+    
+2. Enable the HTTP access log:
+
+```bash
+$ dsconfig \
+ set-log-publisher-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --publisher-name "File-Based HTTP Access Logger" \
+ --set enabled:true \
+ --no-prompt \
+ --trustAll
+```
+    
+This enables the HTTP access log, `opendj/logs/http-access`. For details on the format of the HTTP access log, see [[Server Logs]].
+
+3. (Optional) If necessary, change the connection handler configuration using the **`dsconfig`** command.
+
+The following example shows how to set the port to 8443, and to configure the connection handler to use transport layer security (using the default server certificate). If you did not generate a default, self-signed certificate when installing OpenDJ directory server, see [[To Create and Install a Self-Signed Certificate]], and more generally see [[Preparing For Secure Communications]] for additional instructions including how to import a CA-signed certificate:
+
+```bash
+$ dsconfig \
+ set-trust-manager-provider-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Blind Trust" \
+ --set enabled:true \
+ --no-prompt \
+ --trustAll
+
+$ dsconfig \
+ set-connection-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --handler-name "HTTP Connection Handler" \
+ --set listen-port:8443 \
+ --set use-ssl:true \
+ --set key-manager-provider:JKS \
+ --set trust-manager-provider:"Blind Trust" \
+ --no-prompt \
+ --trustAll
+
+$ stop-ds --restart
+Stopping Server...
+.... The Directory Server has started successfully
+```
+    
+### To Set Up REST Access to User Data
+The way directory data appears to client applications is configurable. You can configure one or more Rest2ldap endpoints to expose user directory data over HTTP. The mapping defined for the Rest2ldap endpoint defines a mapping between JSON resources and LDAP entries. The mapping is expressed in a configuration file, by default `/path/to/opendj/config/rest2ldap/endpoints/api/example-v1.json`. The configuration is described in [[REST to LDAP Configuration]].
+
+**Note**
+
+> The HTTP endpoint configuration is new in OpenDJ 3.5.
+
+The default Rest2ldap endpoint exposes the RESTful API demonstrated in [[Performing RESTful Operations]] in the _Directory Server Developer's Guide_. The default mapping works out of the box with Example.com data generated as part of the setup process and with example data imported from [[Example.ldif]]:
+
+1. (Optional) If necessary, change the properties of the default Rest2ldap endpoint, or create a new endpoint.
+
+A Rest2ldap HTTP endpoint named `/api after its base-path` is enabled by default. The `base-path` must be the same as the name, and is read-only after creation. By default, the `/api` endpoint requires authentication.
+
+The following example confirms the default values. Adjust these settings as necessary:
+
+```bash
+$ dsconfig \
+ set-http-endpoint-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --endpoint-name /api \
+ --set authorization-mechanism:"HTTP Basic" \
+ --set config-directory:config/rest2ldap/endpoints/api \
+ --set enabled:true \
+ --no-prompt \
+ --trustAll
+```
+    
+Alternatively, you can create another Rest2ldap endpoint to expose a different view of the directory data, or to publish data under an alternative base path, such as `/rest`:
+
+```bash
+$ dsconfig \
+ create-http-endpoint \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --endpoint-name /rest \
+ --type rest2ldap-endpoint \
+ --set authorization-mechanism:"HTTP Basic" \
+ --set config-directory:config/rest2ldap/endpoints/api \
+ --set enabled:true \
+ --no-prompt \
+ --trustAll
+```
+    
+2. (Optional) If necessary, adjust the endpoint configuration to use an alternative HTTP authorization mechanism.
+
+By default, the Rest2ldap endpoint maps HTTP Basic authentication to LDAP authentication to set the authorization identity for operations. You can change the `authorization-mechanism` setting to use a different HTTP authorization mechanism as described in [[To Set Up HTTP Authorization]].
+
+3. (Optional) Try reading a resource.
+
+The following example demonstrates reading the resource that corresponds to Barbara Jensen's entry as a JSON resource:
+
+```bash
+$ curl http://bjensen:hifalutin@opendj.example.com:8080/api/users/bjensen
+{
+  "_id": "bjensen",
+  "_rev": "000000009ce6c3c3",
+  "_schema": "frapi:opendj:rest2ldap:posixUser:1.0",
+  "_meta": {},
+  "userName": "bjensen@example.com",
+  "displayName": ["Barbara Jensen", "Babs Jensen"],
+  "name": {
+    "givenName": "Barbara",
+    "familyName": "Jensen"
+  },
+  "description": "Original description",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1862",
+    "emailAddress": "bjensen@example.com"
+  },
+  "uidNumber": 1076,
+  "gidNumber": 1000,
+  "homeDirectory": "/home/bjensen",
+  "manager": {
+    "_id": "trigden",
+    "displayName": "Torrey Rigden"
+  }
+}
+```
+    
+4. (Optional) If the HTTP connection handler is configured to use HTTPS, try reading an entry over HTTPS.
+
+The following example writes the (self-signed) server certificate into a trust store file, and uses the file to trust the server when setting up the HTTPS connection:
+
+```bash
+$ keytool \
+ -export \
+ -rfc \
+ -alias server-cert \
+ -keystore /path/to/opendj/config/keystore \
+ -storepass `cat /path/to/opendj/config/keystore.pin` \
+ -file server-cert.pem
+Certificate stored in file <server-cert.pem>
+
+$ curl \
+ --cacert server-cert.pem \
+ --user bjensen:hifalutin \
+ https://opendj.example.com:8443/api/users/bjensen
+{
+  "_id": "bjensen",
+  "_rev": "000000009ce6c3c3",
+  "_schema": "frapi:opendj:rest2ldap:posixUser:1.0",
+  "_meta": {},
+  "userName": "bjensen@example.com",
+  "displayName": ["Barbara Jensen", "Babs Jensen"],
+  "name": {
+    "givenName": "Barbara",
+    "familyName": "Jensen"
+  },
+  "description": "Original description",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1862",
+    "emailAddress": "bjensen@example.com"
+  },
+  "uidNumber": 1076,
+  "gidNumber": 1000,
+  "homeDirectory": "/home/bjensen",
+  "manager": {
+    "_id": "trigden",
+    "displayName": "Torrey Rigden"
+  }
+}
+```
+    
+Notice the `--cacert server-cert.pem` option used with the **`curl`** command. This is the way to specify a self-signed server certificate when using HTTPS.
+
+### To Set Up HTTP Authorization
+HTTP authorization mechanisms define how OpenDJ directory server authorizes client HTTP requests to directory data. Authorization mechanisms map credentials from an HTTP-based protocol, such as [[HTTP Basic authentication]] or [[OAuth 2.0]], to LDAP credentials.
+
+**Note**
+
+> The HTTP authentication mechanism configuration is new in OpenDJ 3.5.
+
+Multiple HTTP authorization mechanisms can be enabled simultaneously, and assigned to HTTP endpoints, such as Rest2ldap endpoints described in [[To Set Up REST Access to User Data]] or the Admin endpoint described in [[To Set Up REST Access to Administrative Data]].
+
+By default, these HTTP authorization mechanisms are supported: [[[10]]]
+****
+
+**HTTP Anonymous (enabled by default)**
+
+Handle anonymous HTTP requests, optionally binding with a specified DN.
+
+If no bind DN is specified (default), anonymous LDAP requests are used.
+****
+
+**HTTP Basic (enabled by default)**
+
+Handle HTTP Basic authentication requests by mapping the HTTP Basic identity to a user's directory account for the underlying LDAP operation.
+
+By default, the Exact Match identity mapper with its default configuration is used to map the HTTP Basic user name to an LDAP `uid`. OpenDJ directory server then searches in all public naming contexts to find the user's entry based in the `uid` value.
+****
+
+**HTTP OAuth2 CTS**
+
+Handle OAuth 2.0 requests as an OAuth 2.0 resource server, where OpenDJ directory server acts as an OpenAM Core Token Service (CTS) store.
+
+When the client bearing an OAuth 2.0 access token presents the token to access the JSON resource, OpenDJ directory server tries to resolve the access token against the CTS data that it serves for OpenAM. If the access token resolves correctly (is found in the CTS data and has not expired), OpenDJ directory server extracts the user identity and OAuth 2.0 scopes. If the required scopes are present and the token is valid, it maps the user identity to a user's directory account for the underlying LDAP operation.
+
+This mechanism makes it possible to resolve access tokens by making an internal request, avoiding a request to OpenAM. _This mechanism does not, however, ensure that the token requested will have already been replicated to the directory server where the request is routed_.
+
+OpenAM's CTS store is constrained to a specific layout. The `authzid-json-pointer` must therefore use `userName/0` for the user identifier.
+****
+
+**HTTP OAuth2 OpenAM**
+
+Handle OAuth 2.0 requests as an OAuth 2.0 resource server, where OpenDJ directory server sends requests to OpenAM for access token resolution.
+
+When the client bearing an OAuth 2.0 access token presents the token to access the JSON resource, OpenDJ directory server requests token information from OpenAM. If the access token is valid, OpenDJ directory server extracts the user identity and OAuth 2.0 scopes. If the required scopes are present, it maps the user identity to a user's directory account for the underlying LDAP operation.
+
+As access token resolution requests ought to be sent over HTTPS, you can configure a trust store manager if necessary to trust the authorization server certificate, and a key store manager to obtain the OpenDJ directory server certificate if the authorization server requires mutual authentication.
+
+HTTP OAuth2 Token Introspection (RFC7662)
+Handle OAuth 2.0 requests as an OAuth 2.0 resource server, where OpenDJ directory server sends requests to an RFC 7662-compliant authorization server for access token resolution.
+
+RFC 7662, OAuth 2.0 Token Introspection, defines a standard method for resolving access tokens. OpenDJ directory server must be registered as a client of the authorization server.
+
+When the client bearing an OAuth 2.0 access token presents the token to access the JSON resource, OpenDJ directory server requests token introspection from the authorization server. If the access token is valid, OpenDJ directory server extracts the user identity and OAuth 2.0 scopes. If the required scopes are present, it maps the user identity to a user's directory account for the underlying LDAP operation.
+
+As access token resolution requests ought to be sent over HTTPS, you can configure a trust store manager if necessary to trust the authorization server certificate, and a key store manager to obtain the OpenDJ directory server certificate if the authorization server requires mutual authentication.
+
+When more than one authentication mechanism is specified, mechanisms are applied in the following order:
+
+If the client request has an Authorization header, and an OAuth 2.0 mechanism is specified, the server attempts to apply the OAuth 2.0 mechanism.
+
+If the client request has an Authorization header, or has the custom credentials headers specified in the configuration, and an HTTP Basic mechanism is specified, the server attempts to apply the Basic Auth mechanism.
+
+Otherwise, if an HTTP anonymous mechanism is specified, and none of the previous mechanisms apply, the server attempts to apply the mechanism for anonymous HTTP requests.
+
+There are many possibilities when configuring HTTP authorization mechanisms. This procedure shows only one OAuth 2.0 example.
+
+The example that follows demonstrates an OpenDJ directory server configured for tests (insecure connections) to request OAuth 2.0 token information from OpenAM. Download ForgeRock Access Management or OpenAM software from https://backstage.forgerock.com/downloads/.
+
+Table 5.1. Settings for OAuth 2.0 Example With OpenAM
+Setting	Value
+OpenAM URL	http://openam.example.com:8088/openam
+Authorization server endpoint	/oauth2/tokeninfo (top-level realm)
+Identity repository	opendj.example.com:1389 with Example.ldif data
+OAuth 2.0 client ID	myClientID
+OAuth 2.0 client secret	password
+OAuth 2.0 client scopes	read, uid, write
+Rest2ldap configuration	Default settings. See Procedure 5.8, "To Set Up REST Access to User Data".
+
+Read the OpenAM documentation if necessary to install and configure OpenAM. Then follow these steps to try the demonstration:
+
+Update the default HTTP OAuth2 OpenAM configuration:
+
+$ dsconfig \
+ set-http-authorization-mechanism-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --mechanism-name "HTTP OAuth2 OpenAM" \
+ --set enabled:true \
+ --set token-info-url:http://openam.example.com:8088/openam/oauth2/tokeninfo \
+ --no-prompt \
+ --trustAll
+    
+Update the default Rest2ldap endpoint configuration to use HTTP OAuth2 OpenAM as the authorization mechanism:
+
+$ dsconfig \
+ set-http-endpoint-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --endpoint-name "/api" \
+ --set authorization-mechanism:"HTTP OAuth2 OpenAM" \
+ --no-prompt \
+ --trustAll
+    
+Obtain an access token with the appropriate scopes:
+
+$ curl \
+ --request POST \
+ --user "myClientID:password" \
+ --data "grant_type=password&username=bjensen&password=hifalutin&scope=read%20uid%20write" \
+ http://openam.example.com:8088/openam/oauth2/access_token
+{
+ "access_token": "token-string",
+ "scope": "uid read write",
+ "token_type": "Bearer",
+ "expires_in": 3599
+}
+    
+In production systems, make sure you use HTTPS when obtaining access tokens.
+
+Request a resource at the Rest2ldap endpoint using HTTP Bearer authentication with the access token:
+
+$ curl \
+ --header "Authorization: Bearer token-string" \
+ http://opendj.example.com:8080/api/users/bjensen
+{
+  "_id": "bjensen",
+  "_rev": "000000009ce6c3c3",
+  "_schema": "frapi:opendj:rest2ldap:posixUser:1.0",
+  "_meta": {},
+  "userName": "bjensen@example.com",
+  "displayName": ["Barbara Jensen", "Babs Jensen"],
+  "name": {
+    "givenName": "Barbara",
+    "familyName": "Jensen"
+  },
+  "description": "Original description",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1862",
+    "emailAddress": "bjensen@example.com"
+  },
+  "uidNumber": 1076,
+  "gidNumber": 1000,
+  "homeDirectory": "/home/bjensen",
+  "manager": {
+    "_id": "trigden",
+    "displayName": "Torrey Rigden"
+  }
+}
+    
+In production systems, make sure you use HTTPS when presenting access tokens.
+
+Procedure 5.10. To Set Up REST Access to Administrative Data
+By default, the HTTP connection handler exposes an Admin endpoint with base path /admin that is protected by the HTTP Basic authorization mechanism. (This endpoint is not available through the gateway.) The APIs for configuration and monitoring OpenDJ directory server are under the following endpoints:
+
+/admin/config
+Provides a REST API to directory server configuration with a JSON-based view of cn=config and the configuration backend.
+
+Each LDAP entry maps to a resource under /admin/config, with default values shown in the resource even if they are not set in the LDAP representation.
+
+/admin/monitor
+Provides a REST API to directory server monitoring information with a read-only JSON-based view of cn=monitor and the monitoring backend.
+
+Each LDAP entry maps to a resource under /admin/monitor.
+
+To use the Admin endpoint APIs, follow these steps:
+
+Grant users access to the endpoints as appropriate:
+
+For access to /admin/config, assign config-read or config-write privileges.
+
+The following example assigns the config-read privilege to Kirsten Vaughan:
+
+$ ldapmodify \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+changetype: modify
+add: ds-privilege-name
+ds-privilege-name: config-read
+
+Processing MODIFY request for uid=kvaughan,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=kvaughan,ou=People,dc=example,dc=com
+      
+For more detail, see Section 6.3, "Configuring Privileges".
+
+For access to /admin/monitor, authenticated users can read information.
+
+(Optional) If necessary, adjust the authorization-mechanism setting for the Admin endpoint.
+
+By default, the Admin endpoint uses the HTTP Basic authorization mechanism. The HTTP Basic authorization mechanism default configuration resolves the user identity extracted from the HTTP request to an LDAP user identity as follows:
+
+If the request has an Authorization: Basic header for HTTP Basic authentication, the server extracts the username and password.
+
+If the request has X-OpenIDM-Username and X-OpenIDM-Password headers, the server extracts the username and password.
+
+The server uses the default Exact Match identity mapper to search for a unique match between the username and the UID attribute value of an entry in the public naming contexts of the directory server.
+
+In other words, in LDAP terms, it searches under all user data base DNs for (uid=http-username). The username kvaughan maps to the example entry with DN uid=kvaughan,ou=People,dc=example,dc=com.
+
+For details on configuring HTTP authorization mechanisms, see Procedure 5.9, "To Set Up HTTP Authorization".
+
+(Optional) Consider protecting traffic to the Admin endpoint by using HTTPS as described in Procedure 5.7, "To Set Up an HTTP Connection Handler".
+
+Test access to the endpoint as an authorized user.
+
+The examples below use the (self-signed) server certificate which the following command writes into file named server-cert.pem:
+
+$ keytool \
+ -export \
+ -rfc \
+ -alias server-cert \
+ -keystore /path/to/opendj/config/keystore \
+ -storepass `cat /path/to/opendj/config/keystore.pin` \
+ -file server-cert.pem
+Certificate stored in file <server-cert.pem>
+    
+The following example demonstrates reading the Admin endpoint resource under /admin/config:
+
+$ curl \
+ --cacert server-cert.pem \
+ --user kvaughan:bribery \
+ "https://opendj.example.com:8443/admin/config/http-endpoints/%2Fadmin"
+{
+  "_id" : "/admin",
+  "_rev" : "00000000f54a6278",
+  "_schema" : "admin-endpoint",
+  "java-class" : "org.opends.server.protocols.http.rest2ldap.AdminEndpoint",
+  "base-path" : "/admin",
+  "enabled" : true,
+  "authorization-mechanism" : "HTTP Basic"
+}
+    
+Notice how the path to the resource in the example above, /admin/config/http-endpoints/%2Fadmin, corresponds to the DN of the entry under cn=config, which is ds-cfg-base-path=/admin,cn=HTTP Endpoints,cn=config.
+
+The following example demonstrates reading everything under /admin/monitor:
+
+$ curl \
+ --cacert server-cert.pem \
+ --user kvaughan:bribery \
+ "https://opendj.example.com:8443/admin/monitor?_queryFilter=true"
+{
+  "result": [... many resources under /admin/monitor ...],
+  "resultCount": 29,
+  "pagedResultsCookie": null,
+  "totalPagedResultsPolicy": "NONE",
+  "totalPagedResults": -1,
+  "remainingPagedResults": -1
+}
+    
+Procedure 5.11. To Set Up OpenDJ REST to LDAP Gateway
+Follow these steps to set up OpenDJ REST to LDAP gateway Servlet to access your directory service.
+
+Download and install the gateway as described in Procedure 1.10, "To Install OpenDJ REST to LDAP Gateway" in the Installation Guide.
+
+Adjust the configuration for your directory service as described in Appendix A, "REST to LDAP Configuration" in the Reference.
