@@ -2793,3 +2793,69 @@ $ curl \
     
 Notice the `--cacert server-cert.pem` option used with the **`curl`** command. This is the way to specify a self-signed server certificate when using HTTPS.
 
+## 5.10. DSML Client Access
+Directory Services Markup Language (DSML) client access is implemented as a servlet that runs in a web application container.
+
+You configure DSML client access by editing the `WEB-INF/web.xml` after you deploy the web application. In particular, you must at least set the `ldap.host` and `ldap.port` parameters if they differ from the default values, which are `localhost` and `389`.
+
+The list of DSML configuration parameters, including those that are optional, consists of the following:
+****
+
+**`ldap.host`**
+
+Required parameter indicating the host name of the underlying directory server. Default: `localhost`.
+****
+
+**`ldap.port`**
+
+Required parameter indicating the LDAP port of the underlying directory server. Default: 389.
+****
+
+**`ldap.userdn`**
+
+Optional parameter specifying the DN used by the DSML gateway to bind to the underlying directory server. Not used by default.
+****
+
+**`ldap.userpassword`**
+
+Optional parameter specifying the password used by the DSML gateway to bind to the underlying directory server. Not used by default.
+****
+
+**`ldap.authzidtypeisid`**
+
+This parameter can help you set up the DSML gateway to do HTTP Basic Access Authentication, given the appropriate mapping between the user ID, and the user's entry in the directory.
+
+Required boolean parameter specifying whether the HTTP Authorization header field's Basic credentials in the request hold a plain ID, rather than a DN. If set to `true`, then the gateway performs an LDAP SASL bind using SASL plain, enabled by default in OpenDJ to look for an exact match between a `uid` value and the plain ID value from the header. In other words, if the plain ID is `bjensen`, and that corresponds in the directory server to Babs Jensen's entry with DN `uid=bjensen,ou=people,dc=example,dc=com`, then the bind happens as Babs Jensen. Note also that you can configure OpenDJ identity mappers for scenarios that use a different attribute than `uid`, such as the `mail` attribute.
+
+Default: `false`
+****
+
+**`ldap.usessl`**
+
+Required parameter indicating whether `ldap.port` points to a port listening for LDAPS (LDAP/SSL) traffic. Default: `false`.
+****
+
+**`ldap.usestarttls`**
+
+Required parameter indicating whether to use StartTLS to connect to the specified ldap.port. Default: `false`.
+****
+
+**`ldap.trustall`**
+
+Required parameter indicating whether to blindly trust all certificates presented to the DSML gateway when using secure connections (LDAPS or StartTLS). Default: `false`.
+****
+
+**`ldap.truststore.path`**
+
+Optional parameter indicating the truststore used to verify certificates when using secure connections. If you want to connect using LDAPS or StartTLS, and do not want the gateway blindly to trust all certificates, then you must set up a truststore. Not used by default.
+****
+
+**`ldap.truststore.password`**
+
+Optional parameter indicating the truststore password. If you set up and configure a truststore, then you need to set this as well. Not used by default.
+****
+
+The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [[JXplorer]], where DSML Service: _/webapp-dir/_DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, [[JXplorer Accessing OpenDJ Directory Server]] shows the result.
+
+**_Figure 5.1. JXplorer Accessing OpenDJ Directory Server_**
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
