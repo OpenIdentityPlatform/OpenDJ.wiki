@@ -2858,4 +2858,108 @@ Optional parameter indicating the truststore password. If you set up and configu
 The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [[JXplorer]], where DSML Service: _/webapp-dir/_ DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, [[JXplorer Accessing OpenDJ Directory Server]] shows the result.
 
 **_Figure 5.1. JXplorer Accessing OpenDJ Directory Server_**
+
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+
+## 5.11. JMX Client Access
+You configure Java Management Extensions (JMX) client access by using the command-line tool, **`dsconfig`**.
+
+### To Set Up JMX Access
+
+1. Configure the server to activate JMX access:
+
+```bash
+$ dsconfig \
+ set-connection-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --handler-name "JMX Connection Handler" \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+```
+    
+This example uses the default port number, 1689.
+
+2. Restart the server so the change takes effect:
+
+```bash
+$ stop-ds --restart
+```
+    
+### To Configure Access To JMX
+
+After you set up OpenDJ directory server to listen for JMX connections, you must assign privileges in order to allow a user to connect over protocol:
+
+1. Assign the privileges, `jmx-notify, jmx-read`, and `jmx-write` as necessary to the user who connects over JMX. For details see [[Configuring Privileges]].
+
+2. Connect using the service URI, user name, and password:
+****
+
+**Service URI**
+
+Full URI to the service including the hostname or IP address and port number for JMX where OpenDJ directory server listens for connections. For example, if the server IP is `192.168.0.10` and you configured OpenDJ to listen for JMX connections on port 1689, then the service URI is
+`service:jmx:rmi:///jndi/rmi://192.168.0.10:1689/org.opends.server.protocols.jmx.client-unknown`.
+****
+
+**User name**
+
+The full DN of the user with privileges to connect over JMX such as `uid=kvaughan,ou=People,dc=example,dc=com`.
+****
+
+**Password**
+
+The bind password for the user.
+****
+
+## 5.12. LDIF File Access
+The LDIF connection handler lets you make changes to directory data by placing LDIF in a file system directory that OpenDJ server regularly polls for changes. The LDIF, once consumed, is deleted.
+
+You configure LDIF file access by using the command-line tool **`dsconfig`**.
+
+### To Set Up LDIF File Access
+1. Activate LDIF file access:
+
+```bash
+$ dsconfig \
+ set-connection-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --handler-name "LDIF Connection Handler" \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+```
+    
+The change takes effect immediately.
+
+2. Add the directory where you put LDIF to be processed:
+
+```bash
+$ mkdir /path/to/opendj/config/auto-process-ldif
+```
+    
+This example uses the default value of the `ldif-directory` property for the LDIF connection handler.
+
+## 5.13. SNMP Access
+For instructions on setting up the SNMP connection handler, see [[SNMP-Based Monitoring]].
+
+*****
+
+[[[8]]] Unless you use the Blind Trust Manager Provider, which is recommended only for test purposes.
+
+[[[9]]] `$JAVA_HOME/jre/lib/security/cacerts` holds the CA certificates. To read the full list, use the following command:
+
+```bash
+$ keytool \
+ -list \
+ -v \
+ -keystore $JAVA_HOME/jre/lib/security/cacerts \
+ -storepass changeit
+```
+   
+[[[10]]] The HTTP OAuth2 File mechanism is an internal interface intended for testing and not supported for production use.
