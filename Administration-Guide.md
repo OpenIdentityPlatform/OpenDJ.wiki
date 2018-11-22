@@ -2855,7 +2855,7 @@ Optional parameter indicating the truststore used to verify certificates when us
 Optional parameter indicating the truststore password. If you set up and configure a truststore, then you need to set this as well. Not used by default.
 ****
 
-The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [[JXplorer]], where DSML Service: _/webapp-dir/_DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, [[JXplorer Accessing OpenDJ Directory Server]] shows the result.
+The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [[JXplorer]], where DSML Service: _/webapp-dir/_ DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, [[JXplorer Accessing OpenDJ Directory Server]] shows the result.
 
 **_Figure 5.1. JXplorer Accessing OpenDJ Directory Server_**
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
