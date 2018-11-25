@@ -2963,3 +2963,76 @@ $ keytool \
 ```
    
 [[[10]]] The HTTP OAuth2 File mechanism is an internal interface intended for testing and not supported for production use.
+
+# Chapter 6. Configuring Privileges and Access Control
+
+OpenDJ supports two mechanisms to protect access to the directory, _access control instructions_ and administrative _privileges_. Access control instructions apply to directory data, providing fine-grained control over what a user or group member is authorized to do in terms of LDAP operations. Most access control instructions specify scopes (targets) to which they apply such that an administrative user who has all access to `dc=example,dc=com` need not have any access to `dc=example,dc=org`. Privileges control the administrative tasks that users can perform, such as bypassing the access control mechanism, performing backup and restore operations, making changes to the configuration, and other tasks.
+
+Privileges are implemented independently from access control. By default, privileges restrict administrative access to directory root users, though any user can be assigned a privilege. Privileges apply to a directory server, and do not have a scope. This chapter covers both access control and privileges. In this chapter you will learn to:
+
+* Configure privileges for directory administration
+
+* Read and write access control instructions
+
+* Configure access rights by setting access control instructions
+
+* Evaluate effective access rights for a particular user
+
+Some operations require both privileges and also access control instructions. For example, in order to reset user's passwords, an administrator needs both the `password-reset` privilege and also access control to write `userPassword` values on the user entries. By combining an access control instruction with a privilege, you can effectively restrict the scope of that privilege to a particular branch of the Directory Information Tree.
+
+## 6.1. About Access Control Instructions
+
+OpenDJ directory server access control instructions (ACIs) exist as operational `aci` attribute values on directory entries, and as global ACIs stored in the configuration. ACIs apply to a scope defined in the instruction, and set permissions that depend on what operation is requested, who requested the operation, and how the client connected to the server.
+
+For example, the ACIs on the following entry allow anonymous read access to all attributes except passwords, and allow read-write access for directory administrators under `dc=example,dc=com`:
+
+```bash
+dn: dc=example,dc=com
+objectClass: domain
+objectClass: top
+dc: example
+aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
+ "userPassword")(version 3.0;acl "Anonymous read-search access";
+ allow (read, search, compare)(userdn = "ldap:///anyone");)
+aci: (target="ldap:///dc=example,dc=com") (targetattr =
+ "*")(version 3.0; acl "allow all Admin group"; allow(all) groupdn =
+ "ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)
+```
+  
+OpenDJ directory server's default behavior is that no access is allowed unless it is specifically granted by an access control instruction. In addition privileges assigned to certain users such as `cn=Directory
+Manager` allow them to bypass access control checks.
+
+OpenDJ directory server provides several global ACIs out of the box to facilitate evaluation while maintaining a reasonable security policy. By default users are allow to read the root DSE, to read the schema, to use certain controls and extended operations, to modify their own entries, to bind, and other operations. Global ACIs are defined on the access control handler, and apply to the entire directory server. You must adjust the default global ACIs to match the security policies for your organization, for example, to restrict anonymous access.
+
+ACI attribute values use a specific language described in this section. Although ACI attribute values can become difficult to read in LDIF, the basic syntax is simple:
+
+```bash
+targets(version 3.0;acl "name";permissions subjects;)
+```
+
+The following list briefly explains the variables in the syntax above:
+****
+
+**_targets_**
+
+The _targets_ specifies entries, attributes, controls, and extended operations to which the ACI applies.
+
+To include multiple _targets_, enclose each individual target in parentheses, (). When you specify multiple targets, all targets must match for the ACI to apply `(AND)`.
+****
+
+**_name_**
+
+Supplies a human-readable description of what the ACI does.
+****
+
+**_permissions_**
+
+Defines which actions to allow, and which to deny. Paired with _subjects_.
+****
+
+**_subjects_**
+
+Identify clients to which the ACI applies depending on who connected, and when, where, and how they connected. Paired with _permissions_.
+****
+
+Separate multiple pairs of _permissions subjects_ definitions with semicolons, ;. When you specify multiple permissions-subjects pairs, at least one must match `(OR)`.
