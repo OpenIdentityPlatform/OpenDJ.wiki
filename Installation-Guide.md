@@ -1353,3 +1353,156 @@ OpenDJ successfully removed.
 ```
 
 Removing the package does not remove your data or configuration. You must remove `/opt/opendj` manually to get rid of all files.
+
+### 6.1.1. ACI Targets
+
+The seven types of ACI targets identify the objects to which the ACI applies. Most expressions allow you to use either `=` to specify that the target should match the value or `!=` to specify that the target should not match the value:
+****
+
+**`(target [!]= "ldap:///DN")`**
+
+Sets the scope to the entry with distinguished name _DN_, and to child entries.
+
+You can use asterisks, `*`, to replace attribute types, attribute values, and entire DN components. In other words, the following specification targets both `uid=bjensen,ou=People,dc=example,dc=com` and also `cn=Frank Zappa,ou=Musicians,dc=example,dc=com`:
+
+```bash
+(target = "ldap:///*=*,*,dc=example,dc=com")
+```
+
+The _DN_ must be in the subtree of the entry on which the ACI is defined.
+
+If you do not specify `target`, then the entry holding this ACI will be affected. If `targetscope` is also omitted, then this entry and all subordinates will be affected.
+****
+
+**`(targetattr [!]= "attr-list")`**
+
+Replace _attr-list_ with a list of attribute type names, such as `userPassword`, separating multiple attribute type names with `||`.
+
+This specification affects the entry where the ACI is located, or the entries specified by other targets in the ACI.
+
+You can use an asterisk, `*`, to specify all user attributes, although you will see better performance when explicitly including or excluding attribute types needed. You can use a plus sign, `+`, to specify all operational attributes.
+
+Note that a negated _attr-list_ of operational attributes will only match other operational attributes and never any user attributes, and vice-versa.
+
+If you do not include this target specification, then by default no attributes are affected by the ACI.
+****
+
+**`(targetfilter [!]= "ldap-filter")`**
+
+Sets the scope to match the _ldap-filter_ dynamically, as in an LDAP search. The _ldap-filter_ can be any valid LDAP filter.
+****
+
+**`(targattrfilters [!]= "expression")`**
+
+Use this target specification when managing changes made to particular attributes.
+
+Here _expression_ takes one of the following forms. Separate expressions with semicolons (`;`):
+
+```bash
+op=attr1:filter1[&& attr2:filter2 …][;op=attr3:filter3[&& attr4:filter4 …] …]
+```
+
+Here _op_ can be either `add` for operations creating attributes, or `del` for operations removing them. Replace _attr_ with an attribute type. Replace _filter_ with an LDAP filter that corresponds to the _attr_ attribute type.
+****
+
+**`(targetscope = "base|onelevel|subtree|subordinate")`**
+
+Here `base` refers to the entry where the ACI is defined, `onelevel` to immediate children, `subtree` to the base entry and all children, and `subordinate` to all children only.
+
+If you do not specify `targetscope`, then the default is `subtree`.
+****
+
+**`(targetcontrol [!]= "OID")`**
+
+Replace _OID_ with the object identifier for the LDAP control to target. Separate multiple OIDs with `||`.
+
+To use an LDAP control, the bind DN user must have `allow(read)` permissions.
+
+This target cannot be restricted to a specific subtree by combining it with another target.
+****
+
+**`(extop [!]= "OID")`**
+
+Replace _OID_ with the object identifier for the extended operation to target. Separate multiple OIDs with `||`.
+
+To use an LDAP extended operation, the bind DN user must have `allow(read)` permissions.
+
+This target cannot be restricted to a specific subtree by combining it with another target.
+****
+
+### 6.1.2. ACI Permissions
+
+ACI permission definitions take one of the following forms:
+
+```bash
+allow(action[, action …])
+```
+```bash
+deny(action[, action …])
+```
+
+**Tip**
+
+> Although `deny` is supported, avoid restricting permissions by using `deny`. Instead, explicitly `allow` access only where needed. What looks harmless and simple in your lab examples can grow difficult to maintain in a real-world deployment with nested ACIs.
+
+Replace _action_ with one of the following:
+****
+
+**`add`**
+
+Entry creation, as for an LDAP add operation.
+****
+
+**`all`**
+
+All permissions, except `export, import, proxy`.
+****
+
+**`compare`**
+
+Attribute value comparison, as for an LDAP compare operation.
+****
+
+**`delete`**
+
+Entry deletion, as for an LDAP delete operation.
+****
+
+**`export`**
+
+Entry export during a modify DN operation.
+
+Despite the name, this action is unrelated to LDIF export operations.
+****
+
+**`import`**
+
+Entry import during a modify DN operation.
+
+Despite the name, this action is unrelated to LDIF import operations.
+****
+
+**`proxy`**
+
+Access the ACI target using the rights of another user.
+****
+
+**`read`**
+
+Read entries and attributes, or use an LDAP control or extended operation.
+****
+
+**`search`**
+
+Search the ACI targets. Needs to be combine with `read` in order to read the search results.
+****
+
+**`selfwrite`**
+
+Add or delete own DN from a group.
+****
+
+**`write`**
+
+Modify attributes on ACI target entries.
+****
