@@ -7,7 +7,7 @@
 # After import 100K entry
 
 # Environment 
-For stress test used single host with thread pool like 256 concurrent users in simple loop: 
+For stress test used single node with thread pool like 256 concurrent users in simple loop: 
 * Bind 
 * Add
 * Search
