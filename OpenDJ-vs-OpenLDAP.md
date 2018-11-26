@@ -1,6 +1,6 @@
 # Version
 * [OpenDJ 4.2.5](https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/4.2.5) with default config on Java 11
-* [OpenLDAP 2.4.5 slapd  (Ubuntu) (Oct 23 2018 12:47:19)](https://www.openldap.org/software/download/) with default config + MDB database
+* [OpenLDAP 2.4.5 slapd  (Ubuntu) (Oct 23 2018 12:47:19)](https://www.openldap.org/software/download/) with default config on MDB database
 
 # Before import 100K entry
 
