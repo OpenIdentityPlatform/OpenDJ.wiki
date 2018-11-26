@@ -22,7 +22,7 @@ For stress test used single node with [jmeter](https://jmeter.apache.org/downloa
 ## OpenLDAP
 
 ```bash
-/tmp/apache-jmeter-5.0/bin/jmeter -n -t openldap.jmx -l openldap.result -e -o /tmp/OpenDJ_vs_OpenLDAP/openldap
+apache-jmeter-5.0/bin/jmeter -n -t openldap.jmx -l openldap.result -e -o /tmp/OpenDJ_vs_OpenLDAP/openldap
 Creating summariser <summary>
 Created the tree successfully using openldap.jmx
 Starting the test @ Mon Nov 26 23:23:21 MSK 2018 (1543263801314)
@@ -56,7 +56,7 @@ Tidying up ...    @ Mon Nov 26 23:28:22 MSK 2018 (1543264102456)
 ## OpenDJ
 
 ```bash
-/tmp/apache-jmeter-5.0/bin/jmeter -n -t opendj.jmx -l opendj.result -e -o /tmp/OpenDJ_vs_OpenLDAP/opendj
+apache-jmeter-5.0/bin/jmeter -n -t opendj.jmx -l opendj.result -e -o /tmp/OpenDJ_vs_OpenLDAP/opendj
 Creating summariser <summary>
 Created the tree successfully using opendj.jmx
 Starting the test @ Mon Nov 26 23:46:49 MSK 2018 (1543265209703)
