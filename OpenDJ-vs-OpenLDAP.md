@@ -16,7 +16,7 @@ For stress test used single node with thread pool like 256 concurrent users in s
 
 For run test use [jmeter](https://jmeter.apache.org/download_jmeter.cgi) with script:
 ```bash
-jmeter -n -t stress.jmx -l /tmp/result.txt -e -o /tmp/report
+apache-jmeter-5.0/bin/jmeter -n -t openldap.jmx -l openldap.result -e -o /tmp/OpenDJ_vs_OpenLDAP/openldap
 ```
 
 # Before import 100K entry
