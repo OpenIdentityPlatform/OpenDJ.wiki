@@ -17,7 +17,7 @@ For stress test used single node with [jmeter](https://jmeter.apache.org/downloa
 
 [Download test plan and results](stress/OpenDJ_vs_OpenLDAP.zip)
 
-# Before import 100K entry
+# Before import 100k entry
 
 ## OpenLDAP
 
@@ -86,4 +86,4 @@ summary = 345989 in 00:05:00 = 1152.1/s Avg:   221 Min:     0 Max:  2426 Err:   
 Tidying up ...    @ Mon Nov 26 23:51:51 MSK 2018 (1543265511256)
 ... end of run
 ```
-# After import 100K entry
+# After import 100k entry
