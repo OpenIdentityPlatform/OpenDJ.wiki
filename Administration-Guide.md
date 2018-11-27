@@ -3521,5 +3521,5 @@ Search using a filter with no correponding index
 Change OpenDJ schema definitions
 ****
 
-* = default directory root user privileges
+`*` = default directory root user privileges
 
