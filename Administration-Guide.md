@@ -3236,11 +3236,11 @@ The `userattr` subject specifies an attribute that must match on both the bind e
 
 To match when the user attribute on the bind DN entry corresponds directly to the attribute on the target entry, replace _attr_ with the user attribute type, and _value_ with the attribute value. To get the attributes of the bind entry, OpenDJ performs an internal search for the user attributes. This ACI subject therefore does not work with operational attributes.
 
-To match when the target entry is identified by an LDAP URL, and the bind DN is in the subtree of the DN of the LDAP URL, use _ldap-url#_LDAPURL.
+To match when the target entry is identified by an LDAP URL, and the bind DN is in the subtree of the DN of the LDAP URL, use _ldap-url#_ LDAPURL.
 
-To match when the bind DN corresponds to a member of the group identified by the _attr_ value on the target entry, use _attr#_GROUPDN.
+To match when the bind DN corresponds to a member of the group identified by the _attr_ value on the target entry, use _attr#_ GROUPDN.
 
-To match when the bind DN corresponds to the _attr_ value on the target entry, use _attr#_USERDN.
+To match when the bind DN corresponds to the _attr_ value on the target entry, use _attr#_ USERDN.
 
 The optional inheritance specification, `parent[child-level].`, lets you specify how many levels below the target entry inherit the ACI. Here _child-level_ is a number from 0 to 9, with 0 indicating the target entry only. Separate multiple _child-level_ digits with commas (`,`).
 ****
