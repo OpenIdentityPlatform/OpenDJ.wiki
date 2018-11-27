@@ -3189,3 +3189,101 @@ Add or delete own DN from a group.
 
 Modify attributes on ACI target entries.
 ****
+
+### 6.1.3. ACI Subjects
+
+ACI subjects match characteristics of the client connection to the server. Use subjects to restrict whether the ACI applies depending on who connected, and when, where, and how they connected. Most expressions allow you to use either `=` to specify that the subject condition should match the value or `!=` to specify that the subject condition should not match the value:
+****
+
+**`authmethod [!]= "none|simple|ssl|sasl mech"`**
+
+Here you use `none` to mean do not check, `simple` for simple authentication, `ssl` for certificate-based authentication over LDAPS, `sasl mech` for SASL where _mech_ is DIGEST-MD5, EXTERNAL, or GSSAPI.
+****
+
+**`dayofweek [!]= "day[, day …]"`**
+
+Replace _day_ with one of `sun, mon, tue, wed, thu, fri, sat`.
+****
+
+**`dns [!]= "hostname"`**
+
+You can use asterisks, `*`, to replace name components, such as `dns = "*.myCompany.com"`.
+****
+
+**`groupdn [!]= "ldap:///DN[|| ldap:///DN …]"`**
+
+Replace _DN_ with the distinguished name of a group to permit or restrict access for members.
+****
+
+**`ip [!]= "addresses"`**
+
+Here _addresses_ can be specified for IPv4 or IPv6. IPv6 addresses are specified in brackets as `ldap://[address]/subnet-prefix` where _/subnet-prefix_ is optional. You can specify individual IPv4 addresses, addresses with asterisks (`*`) to replace subnets and host numbers, CIDR notation, and forms such as `192.168.0.*+255.255.255.0` to specify subnet masks.
+****
+
+**`ssf = "strength", ssf != "strength", ssf > "strength", ssf >= "strength", ssf < "strength", ssf <= "strength"`**
+
+Here the security strength factor pertains to the cipher key strength for connections using DIGEST-MD5, GSSAPI, SSL, or TLS. For example, to require that the connection must have at least 128 bits of encryption, specify `ssf >= "128"`.
+****
+
+**`timeofday = "hhmm", timeofday != "hhmm", timeofday > "hhmm", timeofday >= "hhmm", timeofday < "hhmm", timeofday <= "hhmm"`**
+
+Here _hhmm_ is expressed as on a 24-hour clock. For example, 1:15 PM is written `1315`.
+****
+
+**`userattr [!]= "attr#value", userattr [!]= ldap-url#LDAPURL", userattr [!]= "[parent[child-level]. ]attr#GROUPDN|USERDN"`**
+
+The `userattr` subject specifies an attribute that must match on both the bind entry and the target of the ACI.
+
+To match when the user attribute on the bind DN entry corresponds directly to the attribute on the target entry, replace _attr_ with the user attribute type, and _value_ with the attribute value. To get the attributes of the bind entry, OpenDJ performs an internal search for the user attributes. This ACI subject therefore does not work with operational attributes.
+
+To match when the target entry is identified by an LDAP URL, and the bind DN is in the subtree of the DN of the LDAP URL, use _ldap-url#_LDAPURL.
+
+To match when the bind DN corresponds to a member of the group identified by the _attr_ value on the target entry, use _attr#_GROUPDN.
+
+To match when the bind DN corresponds to the _attr_ value on the target entry, use _attr#_USERDN.
+
+The optional inheritance specification, `parent[child-level].`, lets you specify how many levels below the target entry inherit the ACI. Here _child-level_ is a number from 0 to 9, with 0 indicating the target entry only. Separate multiple _child-level_ digits with commas (`,`).
+****
+
+**`userdn [!]= "ldap-url++[|| ldap-url++ …]"`**
+
+To match the bind DN, replace _ldap-url_++ with either a valid LDAP URL such as `ldap:///uid=bjensen,ou=People,dc=example,dc=com, ldap:///dc=example,dc=com??sub?(uid=bjensen)`, or a special LDAP URL-like keyword from the following list:
+****
+
+**`ldap:///all`**
+
+Match authenticated users.
+****
+
+**`ldap:///anyone`**
+
+Match anonymous and authenticated users.
+****
+
+**`ldap:///parent`**
+
+Match when the bind DN is a parent of the ACI target.
+****
+
+**`ldap:///self`**
+
+Match when the bind DN entry corresponds to ACI target.
+****
+
+### 6.1.4. How ACI is Evaluated
+
+Understanding how OpenDJ evaluates the `aci` values is critical when implementing an access control policy. The rules the server follows are simple:
+
+1. To determine if an operation is allowed or denied, the OpenDJ server looks in the directory for the target of the operation. It collects any aci values from that entry, and then walks up the directory tree to the suffix, collecting all aci values en route. Global aci values are then collected.
+
+2. It then separates the aci values into two lists; one list contains all the aci values that matches the target and denies the required access, and the other list contains all the aci values that matches the target and allows the required access.
+
+3. If the deny list contains any aci values after this procedure, access will be immediately denied.
+
+4. If the deny list is empty, then the allow list is processed. If the allow list contains any aci values, access will be allowed.
+
+5. If both lists are empty, access will be denied.
+
+**Note**
+
+> Some operations require multiple permissions and involve multiple targets. Evaluation will therefore take place multiple times. For example, a search operation requires the `search` permission for each attribute in the search filter. If all those are allowed, the `read` permission is used to decide what attributes and values can be returned.
