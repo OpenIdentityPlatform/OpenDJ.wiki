@@ -3703,6 +3703,7 @@ ds-privilege-name: proxied-auth
     
 2. Set the privilege attribute for the account to deny the privilege:
 
+```bash
 $ ldapmodify \
  --port 1389 \
  --bindDN "cn=Directory Manager" \
@@ -3718,6 +3719,7 @@ MODIFY operation successful for DN uid=kvaughan,ou=people,dc=example,dc=com
     
 3. Observe that the privilege is no longer in effect:
 
+```bash
 $ ldappasswordmodify \
  --port 1389 \
  --bindDN "uid=kvaughan,ou=people,dc=example,dc=com" \
