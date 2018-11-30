@@ -3757,9 +3757,9 @@ You must test client applications when modifying or deleting the specified ACI.
 
 ### Table 6.1. Default Global ACIs
 
-| Name	| Description	| ACI Definition                                        |
-|:------|:--------------|:------------------------------------------------------|
-|Anonymous control access| Anonymous and authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications. | `(targetcontrol="2.16.840.1.113730.3.4.2 || 2.16.840.1.113730.3.4.17 || 2.16.840.1.113730.3.4.19 || 1.3.6.1.4.1.4203.1.10.2 || 1.3.6.1.4.1.42.2.27.8.5.1 || 2.16.840.1.113730.3.4.16 || 1.2.840.113556.1.4.1413 || 1.3.6.1.4.1.36733.2.1.5.1") (version 3.0; acl "Anonymous control access"; allow(read) userdn="ldap:///anyone";)` |
+| Name	  | Description	   | ACI Definition                                          |
+| :------ | :------------- | :------------------------------------------------------ |
+|Anonymous control access| Anonymous and authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications. | <br /> `(targetcontrol="2.16.840.1.113730.3.4.2 || <br /> 2.16.840.1.113730.3.4.17 || 2.16.840.1.113730.3.4.19 || 1.3.6.1.4.1.4203.1.10.2 || 1.3.6.1.4.1.42.2.27.8.5.1 || 2.16.840.1.113730.3.4.16 || 1.2.840.113556.1.4.1413 || 1.3.6.1.4.1.36733.2.1.5.1") (version 3.0; acl "Anonymous control access"; allow(read) userdn="ldap:///anyone";)` |
 
 Anonymous control access
 
