@@ -72,7 +72,7 @@ Tidying up ...    @ Fri Dec 07 09:10:39 MSK 2018 (1544163039247)
 ... end of run
 ```
 
-Accumulations result (count records):
+Accumulation result (count records):
 
 ```bash
 ldapsearch -LLL -s sub -x -h localhost -p 2389 -D "cn=admin,dc=example,dc=com" -w "1" -b "ou=people,dc=example,dc=com" "(objectClass=*)" cn | grep cn: | wc -l
@@ -133,7 +133,7 @@ Tidying up ...    @ Fri Dec 07 08:57:07 MSK 2018 (1544162227372)
 ... end of run
 ```
 
-Accumulations result (count records):
+Accumulation result (count records):
 
 ```bash
 ldapsearch -LLL -s sub -x -h localhost -p 1389 -D "cn=Directory Manager" -w "1" -b "ou=people,dc=example,dc=com" "(objectClass=*)" cn | grep cn: | wc -l
