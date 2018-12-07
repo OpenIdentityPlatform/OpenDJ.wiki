@@ -72,6 +72,13 @@ Tidying up ...    @ Fri Dec 07 09:10:39 MSK 2018 (1544163039247)
 ... end of run
 ```
 
+Accumulations result (count records):
+
+```bash
+ldapsearch -LLL -s sub -x -h localhost -p 2389 -D "cn=admin,dc=example,dc=com" -w "1" -b "ou=people,dc=example,dc=com" "(objectClass=*)" cn | grep cn: | wc -l
+41747
+```
+
 # OpenDJ
 
 ```bash
@@ -124,4 +131,11 @@ summary +  17790 in 00:00:07 = 2413.5/s Avg:   104 Min:     0 Max:  1460 Err:   
 summary = 994480 in 00:10:00 = 1656.9/s Avg:   154 Min:     0 Max:  5448 Err:     0 (0.00%)
 Tidying up ...    @ Fri Dec 07 08:57:07 MSK 2018 (1544162227372)
 ... end of run
+```
+
+Accumulations result (count records):
+
+```bash
+ldapsearch -LLL -s sub -x -h localhost -p 1389 -D "cn=Directory Manager" -w "1" -b "ou=people,dc=example,dc=com" "(objectClass=*)" cn | grep cn: | wc -l
+124333
 ```
