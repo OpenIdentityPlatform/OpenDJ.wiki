@@ -3755,190 +3755,35 @@ You must test client applications when modifying or deleting the specified ACI.
 
 * Do not modify or delete.
 
-### Table 6.1. Default Global ACIs
+### [[Table 6.1. Default Global ACIs]]
 
-| Name	  | Description	   | ACI Definition                                          |
-| :------ | :------------- | :------------------------------------------------------ |
-|Anonymous control access| Anonymous and authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications. | <br /> `(targetcontrol="2.16.840.1.113730.3.4.2 || <br /> 2.16.840.1.113730.3.4.17 || 2.16.840.1.113730.3.4.19 || 1.3.6.1.4.1.4203.1.10.2 || 1.3.6.1.4.1.42.2.27.8.5.1 || 2.16.840.1.113730.3.4.16 || 1.2.840.113556.1.4.1413 || 1.3.6.1.4.1.36733.2.1.5.1") (version 3.0; acl "Anonymous control access"; allow(read) userdn="ldap:///anyone";)` |
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
-Anonymous control access
+Users with write access to add ACIs and with the `modify-acl` privilege can use the **`ldapmodify`** command to change ACIs located in user data.
 
-Anonymous and authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications.
-
-(targetcontrol="2.16.840.1.113730.3.4.2 || 2.16.840.1.113730.3.4.17 || 2.16.840.1.113730.3.4.19 || 1.3.6.1.4.1.4203.1.10.2 || 1.3.6.1.4.1.42.2.27.8.5.1 || 2.16.840.1.113730.3.4.16 || 1.2.840.113556.1.4.1413 || 1.3.6.1.4.1.36733.2.1.5.1") (version 3.0; acl "Anonymous control access"; allow(read) userdn="ldap:///anyone";)
-
-Anonymous control access
-
-Anonymous and authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications.
-
-(targetcontrol="2.16.840.1.113730.3.4.2 || 2.16.840.1.113730.3.4.17 || 2.16.840.1.113730.3.4.19 || 1.3.6.1.4.1.4203.1.10.2 || 1.3.6.1.4.1.42.2.27.8.5.1 || 2.16.840.1.113730.3.4.16 || 1.2.840.113556.1.4.1413 || 1.3.6.1.4.1.36733.2.1.5.1") (version 3.0; acl "Anonymous control access"; allow(read) userdn="ldap:///anyone";)
-
-Anonymous extended operation access
-
-Anonymous and authenticated users can request the LDAP extended operations that are specified by OID. Modification or removal may affect applications.
-
-(extop="1.3.6.1.4.1.26027.1.6.1 || 1.3.6.1.4.1.26027.1.6.3 || 1.3.6.1.4.1.4203.1.11.1 || 1.3.6.1.4.1.1466.20037 || 1.3.6.1.4.1.4203.1.11.3") (version 3.0; acl "Anonymous extended operation access"; allow(read) userdn="ldap:///anyone";)
-
-Anonymous extended operation access
-
-Anonymous and authenticated users can request the LDAP extended operations that are specified by OID. Modification or removal may affect applications.
-
-(extop="1.3.6.1.4.1.26027.1.6.1 || 1.3.6.1.4.1.26027.1.6.3 || 1.3.6.1.4.1.4203.1.11.1 || 1.3.6.1.4.1.1466.20037 || 1.3.6.1.4.1.4203.1.11.3") (version 3.0; acl "Anonymous extended operation access"; allow(read) userdn="ldap:///anyone";)
-
-Anonymous extended operation access
-
-Anonymous and authenticated users can request the LDAP extended operations that are specified by OID. Modification or removal may affect applications.
-
-(extop="1.3.6.1.4.1.26027.1.6.1 || 1.3.6.1.4.1.26027.1.6.3 || 1.3.6.1.4.1.4203.1.11.1 || 1.3.6.1.4.1.1466.20037 || 1.3.6.1.4.1.4203.1.11.3") (version 3.0; acl "Anonymous extended operation access"; allow(read) userdn="ldap:///anyone";)
-
-Anonymous read access
-
-Anonymous and authenticated users can read the user data attributes that are specified by their names. Modification or removal is permitted.
-
-(targetattr!="userPassword||authPassword||debugsearchindex||changes||changeNumber||changeType||changeTime||targetDN||newRDN||newSuperior||deleteOldRDN")(version 3.0; acl "Anonymous read access"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-Anonymous read access
-
-Anonymous and authenticated users can read the user data attributes that are specified by their names. Modification or removal is permitted.
-
-(targetattr!="userPassword||authPassword||debugsearchindex||changes||changeNumber||changeType||changeTime||targetDN||newRDN||newSuperior||deleteOldRDN")(version 3.0; acl "Anonymous read access"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-Anonymous read access
-
-Anonymous and authenticated users can read the user data attributes that are specified by their names. Modification or removal is permitted.
-
-(targetattr!="userPassword||authPassword||debugsearchindex||changes||changeNumber||changeType||changeTime||targetDN||newRDN||newSuperior||deleteOldRDN")(version 3.0; acl "Anonymous read access"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-Authenticated users control access
-
-Authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications.
-
-(targetcontrol="1.3.6.1.1.12 || 1.3.6.1.1.13.1 || 1.3.6.1.1.13.2 || 1.2.840.113556.1.4.319 || 1.2.826.0.1.3344810.2.3 || 2.16.840.1.113730.3.4.18 || 2.16.840.1.113730.3.4.9 || 1.2.840.113556.1.4.473 || 1.3.6.1.4.1.42.2.27.9.5.9") (version 3.0; acl "Authenticated users control access"; allow(read) userdn="ldap:///all";)
-
-Authenticated users control access
-
-Authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications.
-
-(targetcontrol="1.3.6.1.1.12 || 1.3.6.1.1.13.1 || 1.3.6.1.1.13.2 || 1.2.840.113556.1.4.319 || 1.2.826.0.1.3344810.2.3 || 2.16.840.1.113730.3.4.18 || 2.16.840.1.113730.3.4.9 || 1.2.840.113556.1.4.473 || 1.3.6.1.4.1.42.2.27.9.5.9") (version 3.0; acl "Authenticated users control access"; allow(read) userdn="ldap:///all";)
-
-Authenticated users control access
-
-Authenticated users can use the LDAP controls that are specified by OID. Modification or removal may affect applications.
-
-(targetcontrol="1.3.6.1.1.12 || 1.3.6.1.1.13.1 || 1.3.6.1.1.13.2 || 1.2.840.113556.1.4.319 || 1.2.826.0.1.3344810.2.3 || 2.16.840.1.113730.3.4.18 || 2.16.840.1.113730.3.4.9 || 1.2.840.113556.1.4.473 || 1.3.6.1.4.1.42.2.27.9.5.9") (version 3.0; acl "Authenticated users control access"; allow(read) userdn="ldap:///all";)
-
-Self entry modification
-
-Authenticated users can modify the specified attributes on their own entries. Modification or removal is permitted.
-
-(targetattr="audio||authPassword||description||displayName||givenName||homePhone||homePostalAddress||initials||jpegPhoto||labeledURI||mobile||pager||postalAddress||postalCode||preferredLanguage||telephoneNumber||userPassword")(version 3.0; acl "Self entry modification"; allow (write) userdn="ldap:///self";)
-
-Self entry modification
-
-Authenticated users can modify the specified attributes on their own entries. Modification or removal is permitted.
-
-(targetattr="audio||authPassword||description||displayName||givenName||homePhone||homePostalAddress||initials||jpegPhoto||labeledURI||mobile||pager||postalAddress||postalCode||preferredLanguage||telephoneNumber||userPassword")(version 3.0; acl "Self entry modification"; allow (write) userdn="ldap:///self";)
-
-Self entry modification
-
-Authenticated users can modify the specified attributes on their own entries. Modification or removal is permitted.
-
-(targetattr="audio||authPassword||description||displayName||givenName||homePhone||homePostalAddress||initials||jpegPhoto||labeledURI||mobile||pager||postalAddress||postalCode||preferredLanguage||telephoneNumber||userPassword")(version 3.0; acl "Self entry modification"; allow (write) userdn="ldap:///self";)
-
-Self entry read
-
-Authenticated users can read the password values on their own entries. By default, the server applies a one-way hash algorithm to the password value before writing it to the entry, so it is computationally difficult to recover the cleartext version of the password from the stored value. Modification or removal is permitted.
-
-(targetattr="userPassword||authPassword")(version 3.0; acl "Self entry read"; allow (read,search,compare) userdn="ldap:///self";)
-
-Self entry read
-
-Authenticated users can read the password values on their own entries. By default, the server applies a one-way hash algorithm to the password value before writing it to the entry, so it is computationally difficult to recover the cleartext version of the password from the stored value. Modification or removal is permitted.
-
-(targetattr="userPassword||authPassword")(version 3.0; acl "Self entry read"; allow (read,search,compare) userdn="ldap:///self";)
-
-Self entry read
-
-Authenticated users can read the password values on their own entries. By default, the server applies a one-way hash algorithm to the password value before writing it to the entry, so it is computationally difficult to recover the cleartext version of the password from the stored value. Modification or removal is permitted.
-
-(targetattr="userPassword||authPassword")(version 3.0; acl "Self entry read"; allow (read,search,compare) userdn="ldap:///self";)
-
-User-Visible Operational Attributes
-
-Anonymous and authenticated users can read attributes that identify entries and that contain information about modifications to entries. Modification or removal may affect applications.
-
-(targetattr="createTimestamp||creatorsName||modifiersName||modifyTimestamp||entryDN||entryUUID||subschemaSubentry||etag||governingStructureRule||structuralObjectClass||hasSubordinates||numSubordinates||isMemberOf")(version 3.0; acl "User-Visible Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Operational Attributes
-
-Anonymous and authenticated users can read attributes that identify entries and that contain information about modifications to entries. Modification or removal may affect applications.
-
-(targetattr="createTimestamp||creatorsName||modifiersName||modifyTimestamp||entryDN||entryUUID||subschemaSubentry||etag||governingStructureRule||structuralObjectClass||hasSubordinates||numSubordinates||isMemberOf")(version 3.0; acl "User-Visible Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Operational Attributes
-
-Anonymous and authenticated users can read attributes that identify entries and that contain information about modifications to entries. Modification or removal may affect applications.
-
-(targetattr="createTimestamp||creatorsName||modifiersName||modifyTimestamp||entryDN||entryUUID||subschemaSubentry||etag||governingStructureRule||structuralObjectClass||hasSubordinates||numSubordinates||isMemberOf")(version 3.0; acl "User-Visible Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Root DSE Operational Attributes
-
-Anonymous and authenticated users can read attributes that describe what the server supports. Modification or removal may affect applications.
-
-(target="ldap:///")(targetscope="base")(targetattr="objectClass||namingContexts||supportedAuthPasswordSchemes||supportedControl||supportedExtension||supportedFeatures||supportedLDAPVersion||supportedSASLMechanisms||supportedTLSCiphers||supportedTLSProtocols||vendorName||vendorVersion")(version 3.0; acl "User-Visible Root DSE Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Root DSE Operational Attributes
-
-Anonymous and authenticated users can read attributes that describe what the server supports. Modification or removal may affect applications.
-
-(target="ldap:///")(targetscope="base")(targetattr="objectClass||namingContexts||supportedAuthPasswordSchemes||supportedControl||supportedExtension||supportedFeatures||supportedLDAPVersion||supportedSASLMechanisms||supportedTLSCiphers||supportedTLSProtocols||vendorName||vendorVersion")(version 3.0; acl "User-Visible Root DSE Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Root DSE Operational Attributes
-
-Anonymous and authenticated users can read attributes that describe what the server supports. Modification or removal may affect applications.
-
-(target="ldap:///")(targetscope="base")(targetattr="objectClass||namingContexts||supportedAuthPasswordSchemes||supportedControl||supportedExtension||supportedFeatures||supportedLDAPVersion||supportedSASLMechanisms||supportedTLSCiphers||supportedTLSProtocols||vendorName||vendorVersion")(version 3.0; acl "User-Visible Root DSE Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Schema Operational Attributes
-
-Anonymous and authenticated users can read LDAP schema definitions. Modification or removal may affect applications.
-
-(target="ldap:///cn=schema")(targetscope="base")(targetattr="objectClass||attributeTypes||dITContentRules||dITStructureRules||ldapSyntaxes||matchingRules||matchingRuleUse||nameForms||objectClasses")(version 3.0; acl "User-Visible Schema Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Schema Operational Attributes
-
-Anonymous and authenticated users can read LDAP schema definitions. Modification or removal may affect applications.
-
-(target="ldap:///cn=schema")(targetscope="base")(targetattr="objectClass||attributeTypes||dITContentRules||dITStructureRules||ldapSyntaxes||matchingRules||matchingRuleUse||nameForms||objectClasses")(version 3.0; acl "User-Visible Schema Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-User-Visible Schema Operational Attributes
-
-Anonymous and authenticated users can read LDAP schema definitions. Modification or removal may affect applications.
-
-(target="ldap:///cn=schema")(targetscope="base")(targetattr="objectClass||attributeTypes||dITContentRules||dITStructureRules||ldapSyntaxes||matchingRules||matchingRuleUse||nameForms||objectClasses")(version 3.0; acl "User-Visible Schema Operational Attributes"; allow (read,search,compare) userdn="ldap:///anyone";)
-
-
-Users with write access to add ACIs and with the modify-acl privilege can use the ldapmodify command to change ACIs located in user data.
-
-This section therefore focuses on ACI examples, rather than demonstrating how to update the directory for each example. To update ACIs, either change them using the ldapmodify command, or using OpenDJ control panel.
+This section therefore focuses on ACI examples, rather than demonstrating how to update the directory for each example. To update ACIs, either change them using the **`ldapmodify`** command, or using OpenDJ control panel.
 
 If you use OpenDJ control panel, find the entry to modify in the Manage Entries window. Then try View > LDIF View to edit the entry. The control panel checks your syntax and lets you know if you made an error before it saves any changes.
 
-For hints on updating directory entries with the ldapmodify command, see Section 3.4.2, "Modifying Entry Attributes" in the Directory Server Developer's Guide, keeping in mind that the name of the ACI attribute is aci as shown in the examples that follow.
+For hints on updating directory entries with the **`ldapmodify`** command, see [[Modifying Entry Attributes]] in the _Directory Server Developer's Guide_, keeping in mind that the name of the ACI attribute is `aci` as shown in the examples that follow.
 
-Example 6.1. ACI: Anonymous Reads and Searches
+### Example 6.1. ACI: Anonymous Reads and Searches
+
 This works when the only attributes you do not want world-readable are password attributes:
 
+```bash
 aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
  "authPassword || userPassword")(version 3.0;acl "Anonymous read-search access";
  allow (read, search, compare)(userdn = "ldap:///anyone");)
- 
+``` 
 
-Example 6.2. ACI: Disable Anonymous Access
-By default OpenDJ denies access unless an access control explicitly allows access.[11] However, OpenDJ also allows anonymous access by default to use some controls, to perform certain extended operations, to view root DSE operational attributes, to view directory schema definitions, to view some other operational attributes, and to perform compare and search operations.
+### Example 6.2. ACI: Disable Anonymous Access
 
-These default capabilities are defined on the global-aci property of the access control handler, which you can read by using the dsconfig get-access-control-handler-prop command:
+By default OpenDJ denies access unless an access control explicitly allows access. [[[11]]] However, OpenDJ also allows anonymous access by default to use some controls, to perform certain extended operations, to view root DSE operational attributes, to view directory schema definitions, to view some other operational attributes, and to perform compare and search operations.
 
+These default capabilities are defined on the `global-aci` property of the access control handler, which you can read by using the **`dsconfig get-access-control-handler-prop`** command:
+
+```bash
 $ dsconfig \
  get-access-control-handler-prop \
  --port 4444 \
@@ -3946,11 +3791,13 @@ $ dsconfig \
  --bindDN "cn=Directory Manager" \
  --bindPassword password \
  --property global-aci
+```
    
-You can disable anonymous access either by editing relevant global-aci properties, or by using the global server configuration property, reject-unauthenticated-requests. Editing relevant global-aci properties lets you take a fine-grained approach to limit anonymous access. Setting reject-unauthenticated-requests:true causes OpenDJ directory server to reject all requests from clients who are not authenticated except bind requests and StartTLS requests.
+You can disable anonymous access either by editing relevant `global-aci` properties, or by using the global server configuration property, `reject-unauthenticated-requests`. Editing relevant `global-aci` properties lets you take a fine-grained approach to limit anonymous access. Setting `reject-unauthenticated-requests:true` causes OpenDJ directory server to reject all requests from clients who are not authenticated except bind requests and StartTLS requests.
 
-To take a fine-grained approach, use the dsconfig command to edit global-aci properties. One of the most expedient ways to do this is to use the command interactively on one OpenDJ directory server, capturing the output to a script with the --commandFilePath script option, and then editing the script for use on other servers. With this approach, you can allow anonymous read access to the root DSE and to directory schemas so that clients do not have to authenticate to discover server capabilities, and also allow anonymous users access to some controls and extended operations:
+To take a fine-grained approach, use the **`dsconfig`** command to edit `global-aci` properties. One of the most expedient ways to do this is to use the command interactively on one OpenDJ directory server, capturing the output to a script with the `--commandFilePath script` option, and then editing the script for use on other servers. With this approach, you can allow anonymous read access to the root DSE and to directory schemas so that clients do not have to authenticate to discover server capabilities, and also allow anonymous users access to some controls and extended operations:
 
+```bash
 $ dsconfig \
  --port 4444 \
  --hostname opendj.example.com \
@@ -3966,11 +3813,13 @@ $ dsconfig \
 
 # To make this change, you first remove the existing values,
 # then add the edited values, and finally apply the changes.
+```
    
 Make sure that you also set appropriate ACIs on any data that you import.
 
 At this point, clients must authenticate to view search results, for example:
 
+```bash
 $ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=bjensen)"
 $ ldapsearch  \
  --bindDN uid=bjensen,ou=people,dc=example,dc=com \
@@ -3982,11 +3831,13 @@ dn: uid=bjensen,ou=People,dc=example,dc=com
 cn: Barbara Jensen
 cn: Babs Jensen
 uid: bjensen
+```
    
-An example of the captured command is the shell script, captured-global-aci-edits.sh.
+An example of the captured command is the shell script, [[captured-global-aci-edits.sh]].
 
-To reject anonymous access except bind and StartTLS requests, set reject-unauthenticated-requests:true:
+To reject anonymous access except bind and StartTLS requests, set `reject-unauthenticated-requests:true:`
 
+```bash
 $ dsconfig \
  set-global-configuration-prop \
  --port 4444 \
@@ -3996,48 +3847,60 @@ $ dsconfig \
  --trustAll \
  --no-prompt \
  --set reject-unauthenticated-requests:true
+```
    
-Once you set the property, anonymous clients trying to search, for example, get an Unwilling to Perform response from OpenDJ directory server:
+Once you set the property, anonymous clients trying to search, for example, get an `Unwilling to Perform` response from OpenDJ directory server:
 
+```bash
 $ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=bjensen)"
 SEARCH operation failed
 Result Code:  53 (Unwilling to Perform)
 Additional Information:  Rejecting the requested operation
  because the connection has not been authenticated
+```
    
 In both cases, notice that the changes apply to a single OpenDJ directory server configuration, and so are not replicated to other servers. You must instead apply the changes separately to each server.
 
 
-Example 6.3. ACI: Full Access for Administrators
+### Example 6.3. ACI: Full Access for Administrators
+
 Directory Administrators need privileges as well for full access to administrative operations:
 
+```bash
 aci: (target="ldap:///dc=example,dc=com") (targetattr =
  "* || +")(version 3.0;acl "Admins can run amok"; allow(
  all, proxy, import, export) groupdn =
  "ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)
+```
  
-targetattr = "* || +" permits access to all user attributes and all operational attributes. allow(all, proxy, import, export) permits all user operations, proxy authorization, and data import and export operations.
+`targetattr = "* || +"` permits access to all user attributes and all operational attributes. `allow(all, proxy, import, export)` permits all user operations, proxy authorization, and data import and export operations.
 
 
-Example 6.4. ACI: Change Your Password
+### Example 6.4. ACI: Change Your Password
+
 By default this capability is set in a global ACI:
 
+```bash
 aci: (target ="ldap:///ou=People,dc=example,dc=com")(targetattr =
  "authPassword || userPassword")(version 3.0;acl "Allow users to change pass
  words"; allow (write)(userdn = "ldap:///self");)
-   
+```   
 
-Example 6.5. ACI: Manage Your Group Membership
+### Example 6.5. ACI: Manage Your Group Membership
+
 For some static groups such as carpoolers and social club members, you might choose to let users manage their own memberships:
 
+```bash
 aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(
  targetattr = "member")(version 3.0;acl "Self registration"; allow(selfwrite)(
  userdn = "ldap:///uid=*,ou=People,dc=example,dc=com");)
-   
+```   
 
-Example 6.6. ACI: Manage Self-Service Groups
+### Example 6.6. ACI: Manage Self-Service Groups
+
 Let users create and delete self-managed groups:
 
+```bash
 aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(
  targattrfilters="add=objectClass:(objectClass=groupOfNames)")(version 3.0;
  acl "All can create self service groups"; allow (add)(userdn= "
@@ -4045,14 +3908,17 @@ aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(
 aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(version 3
  .0; acl "Owner can delete self service groups"; allow (delete)(userattr= "
  owner#USERDN");)
-   
+```   
 
-Example 6.7. ACI: Permit Cleartext Access Over Loopback Only
+### Example 6.7. ACI: Permit Cleartext Access Over Loopback Only
+
 This ACI uses IP address and Security Strength Factor subjects:
 
+```bash
 aci: (target = "ldap:///dc=example,dc=com")(targetattr =
  "*")(version 3.0;acl "Use loopback only for LDAP in the clear"; deny (all)(
  ip != "127.0.0.1" and ssf <= "1");)
+```
    
-When you use TLS but have not configured a cipher, ssf is one. Packets are checksummed for integrity checking, but all content is sent in cleartext.
+When you use TLS but have not configured a cipher, `ssf` is one. Packets are checksummed for integrity checking, but all content is sent in cleartext.
 
