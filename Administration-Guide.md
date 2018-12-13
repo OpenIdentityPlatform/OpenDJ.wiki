@@ -4100,3 +4100,133 @@ This is how OpenDJ directory server uses indexes. When the search filter is `(cn
 For each candidate, OpenDJ directory server retrieves the entry by ID from a special system index called `id2entry`, which, as its name suggests, returns an entry for an entry ID. If there is a match, and the client application has the right to access to the data, OpenDJ directory server returns the search result. It continues this process until no candidates are left.
 
 If there are no indexes that correspond to a search request, then OpenDJ directory server must potentially check for a match against every entry in the scope of the search. Evaluating every entry for a match is referred to as an _unindexed_ search. An unindexed search is an expensive operation, particularly for large directories. For this reason, OpenDJ directory server refuses unindexed searches unless the user making the request has specific permission to make such requests. Permission to perform an unindexed search is granted with the `unindexed-search` privilege. This privilege is reserved for the directory root user by default, and should not be granted lightly.
+
+## 7.2. What To Index
+
+OpenDJ search performance depends on indexes as described in [[About Indexes]].
+
+OpenDJ directory server maintains generally useful indexes for data imported into the default `userRoot` backend. When you create a new backend, OpenDJ directory server only maintains the necessary system indexes unless you configure additional indexes. For details, see [[Default Indexes]].
+
+The default settings are fine for evaluating OpenDJ directory server, and they work well with sample data. The default settings might not, however, fit your directory data and the searches performed on your directory service.
+
+You can view and edit what is indexed through OpenDJ control panel, Indexes > Manage Indexes. Alternatively, you can manage indexes using the command-line tools demonstrated in [[Configuring and Rebuilding Indexes]].
+
+### 7.2.1. Determining Which Indexes Are Needed
+Index maintenance has its costs. Every time an indexed attribute is updated, OpenDJ directory server must update each affected index to reflect the change, which is wasteful if the index is hardly used. Indexes, especially substring indexes, can take up more memory and disk space than the corresponding data.
+
+Aim to maintain only those indexes that speed up appropriate searches, and that allow OpenDJ directory server to operate properly. The latter indexes include non-configurable internal indexes, and generally are handled by OpenDJ directory server without intervention. The former, indexes for appropriate searches, require thought and investigation. Whether a search is appropriate depends on the circumstances.
+
+Begin by reviewing the attributes of your directory data. Which attributes would you expect to see in a search filter? If an attribute is going to show up frequently in reasonable search filters, then it ought to be indexed.
+
+Compare your guesses with what you see actually happening in the directory. One way of doing this is to review the access log for search results that are marked `unindexed`:
+
+```bash
+$ grep -B 1 unindexed /path/to/opendj/logs/access
+SEARCH REQ conn=5 op=0 msgID=1 base="ou=people,dc=example,dc=com" scope=sub
+ filter="(&(mail=*.net)(objectclass=person))" attrs="ALL"
+SEARCH RES conn=5 op=0 msgID=1 result=50 message="You do not have sufficient
+ privileges to perform an unindexed search" nentries=0 unindexed etime=9
+--
+SEARCH REQ conn=9 op=0 msgID=1 base="ou=people,dc=example,dc=com" scope=sub
+ filter="(&(employeenumber=86182)(mail=*@maildomain.net))" attrs="ALL"
+SEARCH RES conn=9 op=0 msgID=1 result=50 message="You do not have sufficient
+ privileges to perform an unindexed search" nentries=0 unindexed etime=3
+--
+SEARCH REQ conn=11 op=0 msgID=1 base="ou=people,dc=example,dc=com" scope=sub
+ filter="(objectclass=person)" attrs="ALL"
+SEARCH RES conn=11 op=0 msgID=1 result=50 message="You do not have sufficient
+ privileges to perform an unindexed search" nentries=0 unindexed etime=3
+```
+   
+Understand the search filter that led to each unindexed search. If the filter is appropriate and frequently used, add an index to facilitate the search. You can either consume the access logs to determine how often a search filter is used, or monitor what is happening in the directory by using the index analysis feature.
+
+OpenDJ directory server provides this feature to collect information about filters in search requests. You can activate the index analysis mechanism using the **`dsconfig set-backend-prop`** command:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set index-filter-analyzer-enabled:true \
+ --no-prompt \
+ --trustAll
+```
+   
+The command causes OpenDJ directory server to analyze filters used, and to keep the results in memory, so that you can read them through the `cn=monitor` interface:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --baseDN "cn=userRoot Storage,cn=monitor" \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ "(objectclass=*)" \
+ filter-use
+dn: cn=userRoot Storage,cn=monitor
+filter-use: (objectClass=ldapSubentry) hits:1 maxmatches:0 message:
+filter-use: (aci=*) hits:1 maxmatches:0 message:
+filter-use: (employeenumber=86182) hits:6 maxmatches:-1 message:equality index t
+ ype is disabled for the employeeNumber attribute
+filter-use: (mail=*@maildomain.net) hits:6 maxmatches:-1 message:The filter valu
+ e exceeded the index entry limit for the /dc=com,dc=example/mail.caseIgnoreIA5S
+ ubstringsMatch:6 index...
+filter-use: (objectClass=subentry) hits:1 maxmatches:0 message:
+filter-use: (cn=aa*) hits:2 maxmatches:50 message:
+filter-use: (objectClass=ds-virtual-static-group) hits:1 maxmatches:0 message:
+filter-use: (objectClass=groupOfNames) hits:1 maxmatches:0 message:
+filter-use: (uid=user.86182) hits:2 maxmatches:1 message:
+filter-use: (mail=*.net) hits:1 maxmatches:-1 message:The filter value exceeded
+ the index entry limit for the /dc=com,dc=example/mail.caseIgnoreIA5SubstringsMa
+ tch:6 index
+filter-use: (objectclass=person) hits:3 maxmatches:-1 message:The filter value e
+ xceeded the index entry limit for the /dc=com,dc=example/objectClass.objectIden
+ tifierMatch index
+filter-use: (objectClass=groupOfEntries) hits:1 maxmatches:0 message:
+filter-use: (objectClass=groupOfUniqueNames) hits:1 maxmatches:0 message:
+filter-use: (objectClass=groupOfURLs) hits:1 maxmatches:0 message:
+```
+   
+The `filter-use` values are the filter, the `hits` (number of times the filter was used), the `maxmatches` (number of matches found), and an optional message.
+
+Notice in the example output above that you see filters for internal use, such as `(aci=*)`. You also see filters for searches that are not indexed.
+
+One appropriate search filter that led to an unindexed search, `(employeenumber=86182)`, had no matches because, "equality index type is disabled for the employeeNumber attribute." Some client application is trying to find specific users by employee number, but no index exists for that purpose. If this appears regularly as a frequent search, add an employee number index as described in [[Configuring a Standard Index]].
+
+One inappropriate search filter that led to an unindexed search, `(mail=*.net)`, had no matches because, "The filter value exceeded the index entry limit for the /dc=com,dc=example/mail.caseIgnoreIA5SubstringsMatch:6 index." It appears that some client application is trying to list all entries with an email address ending in `.net`. There are so many such entries that although an index exists for the `mail` attribute, OpenDJ directory server has given up maintaining the list of entries with email addresses ending in `.net`. In a large directory, there might be many thousands of matching entries. If you take action to allow this expensive search, the requests could consume a large share of directory resources, or even cause a denial of service to other requests.
+
+To avoid impacting OpenDJ directory server performance, turn off index analysis after you collect the information you need. You turn off index analysis with the **`dsconfig set-backend-prop`** command:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set index-filter-analyzer-enabled:false \
+ --no-prompt \
+ --trustAll
+```
+   
+Directory users might complain to you that their searches are refused because they are unindexed. Ask for the result code, additional information, and search filter. OpenDJ directory server responds to an LDAP client application that attempts an unindexed search with a result code of 50 and additional information about an unindexed search. The following example attempts, anonymously, to get the entries for all users whose email address ends in `.net`:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --baseDN ou=people,dc=example,dc=com \
+ "(&(mail=*.net)(objectclass=person))"
+SEARCH operation failed
+Result Code:  50 (Insufficient Access Rights)
+Additional Information:
+ You do not have sufficient privileges to perform an unindexed search
+```
+   
+Rather than adjusting settings to permit the search, try to understand why the user wants to perform an unindexed search.
+
+Perhaps they are unintentionally requesting an unindexed search. If so, you can help them find a less expensive search, by using an approach that limits the number of candidate result entries. For example, if a GUI application lets a user browse a group of entries, the application could use a browsing index to retrieve a block of entries for each screen, rather than retrieving all the entries at once.
+
+Perhaps they do have a legitimate reason to get the full list of all entries in one operation, such as regularly rebuilding some database that depends on the directory. If so, their application can perform the search as a user who has the `unindexed-search` privilege. To assign the `unindexed-search privilege`, see [[Configuring Privileges]].
