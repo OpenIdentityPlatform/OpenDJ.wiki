@@ -4052,3 +4052,51 @@ aclRights;entryLevel: add:0,delete:0,read:1,write:0,proxy:0
 
 ****
 [[[11]]] This does not apply to the directory root user, such as `cn=Directory Manager`, who bypasses ACIs.
+
+# Chapter 7. Indexing Attribute Values
+
+This chapter covers OpenDJ indexing features used to speed up searches, and to limit the impact of searches on directory server resources. In this chapter you will learn to:
+
+* Define indexes and explain why they are useful
+
+* Determine what to index and what types of indexes to use
+
+* Configure, build, and rebuild indexes
+
+* Check that indexes are valid
+
+## 7.1. About Indexes
+
+A basic, standard directory feature is the ability to respond quickly to searches.
+
+An LDAP search specifies the following information that directly affects how long the directory might take to respond:
+
+* The base DN for the search.
+
+* The more specific the base DN, the less information to check during the search. For example, a request with base DN `dc=example,dc=com` potentially involves checking many more entries than a request with base DN `uid=bjensen,ou=people,dc=example,dc=com`.
+
+* The scope of the search.
+
+A subtree or one-level scope targets many entries, whereas a base search is limited to one entry.
+
+* The search filter to match.
+
+A search filter, such as `(cn=Babs Jensen)`, asserts that an attribute on the entry to search for, in this case `cn`, corresponds to some value. In this case, the attribute must have a value that equals `Babs Jensen`, ignoring case sensitivity.
+
+It would generally be a waste of resources to have the directory server check all entries to see whether they have a CN of Babs Jensen. Instead, directory servers maintain indexes to expedite checking whether a search filter matches.
+
+Directories like OpenDJ directory server even go so far as to disallow searches that cannot be handled expediently using indexes. Maintaining appropriate indexes is a key aspect of directory administration.
+
+The role of an index is to answer the question, "Which entries have an attribute with this corresponding value?" Each index is therefore specific to an attribute. Each index is also specific to the comparison implied in the search filter. For example, OpenDJ directory server maintains distinct indexes for exact (equality) matching and for substring matching. The types of indexes are explained in [[Index Types and Their Functions]]. Furthermore, indexes are configured in specific directory backends.
+
+An OpenDJ index is implemented as a tree of key-value pairs. The key is a form of the value to match, such as `babs jensen`. The value is a list of IDs for entries that match the key. [[Figure 7.1, "An OpenDJ Equality Index"]] shows an equality (case ignore exact match) index with five keys from a total of four entries. If the data set were large, there could be more than one entry ID per key.
+
+**_Figure 7.1. An OpenDJ Equality Index_**
+
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+
+This is how OpenDJ directory server uses indexes. When the search filter is `(cn=Babs Jensen)`, OpenDJ directory server retrieves the IDs for entries with a CN matching `Babs Jensen` from the equality index of the CN attribute. (For a complex filter, OpenDJ directory server might optimize the search by changing the order in which it uses the indexes.) A successful result is zero or more entry IDs. These are the candidate result entries.
+
+For each candidate, OpenDJ directory server retrieves the entry by ID from a special system index called `id2entry`, which, as its name suggests, returns an entry for an entry ID. If there is a match, and the client application has the right to access to the data, OpenDJ directory server returns the search result. It continues this process until no candidates are left.
+
+If there are no indexes that correspond to a search request, then OpenDJ directory server must potentially check for a match against every entry in the scope of the search. Evaluating every entry for a match is referred to as an _unindexed_ search. An unindexed search is an expensive operation, particularly for large directories. For this reason, OpenDJ directory server refuses unindexed searches unless the user making the request has specific permission to make such requests. Permission to perform an unindexed search is granted with the `unindexed-search` privilege. This privilege is reserved for the directory root user by default, and should not be granted lightly.
