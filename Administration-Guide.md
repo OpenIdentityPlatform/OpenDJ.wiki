@@ -4230,3 +4230,97 @@ Rather than adjusting settings to permit the search, try to understand why the u
 Perhaps they are unintentionally requesting an unindexed search. If so, you can help them find a less expensive search, by using an approach that limits the number of candidate result entries. For example, if a GUI application lets a user browse a group of entries, the application could use a browsing index to retrieve a block of entries for each screen, rather than retrieving all the entries at once.
 
 Perhaps they do have a legitimate reason to get the full list of all entries in one operation, such as regularly rebuilding some database that depends on the directory. If so, their application can perform the search as a user who has the `unindexed-search` privilege. To assign the `unindexed-search privilege`, see [[Configuring Privileges]].
+
+### 7.2.2. Clarifying Which Indexes Are Used by a Search
+
+Sometimes it is not obvious by inspection how OpenDJ directory server handles a given search request internally. The directory root user can inspect how OpenDJ directory server resolves the search request by performing the same search with the `debugsearchindex` attribute. The following example demonstrates this feature for an exact match search:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --baseDN dc=example,dc=com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ "(uid=user.1000)" \
+ debugsearchindex
+dn: cn=debugsearch
+debugsearchindex: filter=(uid=user.1000)[INDEX:uid.equality][COUNT:1] final=[COU
+ NT:1]
+```
+   
+When you request the `debugsearchindex` attribute, instead of performing the search, OpenDJ directory server returns debug information indicating how it would process the search operation. In the example above, notice that OpenDJ directory server uses the equality index for the `uid` attribute.
+
+A search with a less exact filter requires more work. In the following example OpenDJ directory server would have to evaluate over 10,000 entries:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --baseDN dc=example,dc=com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ "(uid=*)" \
+ debugsearchindex
+dn: cn=debugsearch
+debugsearchindex: filter=(uid=*)[NOT-INDEXED] scope=sub[LIMIT-EXCEEDED:10002]
+ final=[NOT-INDEXED]
+```
+   
+Although an index exists, the set of results is so large that OpenDJ directory server has stopped maintaining the list of entry IDs, and so the search is considered unindexed.
+
+If an index already exists, but you suspect it is not working properly, see [[Verifying Indexes]].
+
+**About `debugsearchindex` Values**
+
+The values of the `debugsearchindex` attribute show you how OpenDJ directory server uses search filters and scope to determine the results of the search. In general, the `debugsearchindex` attribute has the form: `(filter|vlv)=filter-with-info(
+scope=scope-idscope-info)
+final=final-info`.
+
+If a normal filter applies, the value starts with `filter=`. If the search operation parameters have an associated VLV index, the value starts with `vlv=`. A `scope` component provides information about how the scope affected the results. The `final` component provides information about the overall result.
+
+****
+
+**_filter-with-info_**
+This field looks like a string representation of the LDAP filter with extra information after the closing parenthesis of each simple filter component.
+
+For a VLV index, only the extra information is shown:
+
+The extra information takes the form: `([INDEX:index-id])([COUNT:entry-count]|[LIMIT-EXCEEDED]|[NOT-INDEXED])`, where:
+
+* `[INDEX:index-id]` identifies the index that could be used to find matches for this filter.
+
+* `[COUNT:entry-count]` specifies the number of entries found to match the filter.
+
+* `[LIMIT-EXCEEDED]` indicates the server maintains a matching index, but the index entry limit was exceeded for the value specified.
+
+* `[NOT-INDEXED]` indicates no matching index value or index key was found.
+
+For example, the `debugsearchindex` attribute value excerpt `filter=(&(objectClass=person)[INDEX:objectClass.equality]
+[LIMIT-EXCEEDED](cn=*a*)[INDEX:cn.substring][NOT-INDEXED])[NOT-INDEXED]` provides information about how OpenDJ evaluates the complex filter `(&(objectClass=person)(cn=*a*))`. The filter component `(objectClass=person)` does correspond to the equality index for `objectClass`, but there are so many entries matching `objectClass=person` that the server has stopped maintaining index entries for that value. The filter component `cn=*a*` did not match an index, as might be expected for such a short substring. No matching index was found for the whole complex filter.
+
+****
+
+**_scope-id_**
+
+The scope can be one of `base`, `one`, `sub`, or `subordinate`.
+
+****
+
+**_scope-info_**
+
+This field is similar to the extra information for filter components:
+
+* `[COUNT:entry-count]` specifies the number of entries found in the scope.
+
+* `[LIMIT-EXCEEDED:entry-count]` indicates the scope did not prevent the search from exceeding the resource limit that caps the number of entries a search can return.
+
+For example, the `debugsearchindex` attribute value excerpt `scope=sub[LIMIT-EXCEEDED:10002]` indicates that the number of matches in the subtree scope that exceeded the resource limit capping how many entries a search can return.
+
+****
+
+**_final-info_**
+
+This field shows at a glance whether the search was indexed:
+
+* `[COUNT:entry-count]` specifies the number of entries found, and indicates that the search was indexed.
+
+* `[NOT-INDEXED]` indicates that the search was unindexed.
