@@ -4324,3 +4324,245 @@ This field shows at a glance whether the search was indexed:
 * `[COUNT:entry-count]` specifies the number of entries found, and indicates that the search was indexed.
 
 * `[NOT-INDEXED]` indicates that the search was unindexed.
+****
+
+## 7.3. Index Types and Their Functions
+
+OpenDJ directory server supports multiple index types, each corresponding to a different type of search. This section describes the index types and what they are used for.
+
+View what is indexed through OpenDJ control panel, Indexes > Manage Indexes. Alternatively, use the **`backendstat list-indexes`** command. For details about a particular index, you can use the **`backendstat dump-index`** command.
+
+### 7.3.1. Presence Index
+
+A presence index is used to match an attribute that is present on the entry, regardless of the value. The `aci` attribute is indexed for presence by default to allow quick retrieval of entries with ACIs:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN dc=example,dc=com \
+ "(aci=*)" -
+dn: dc=example,dc=com
+
+dn: ou=People,dc=example,dc=com
+```
+   
+Due to its implementation, a presence index takes up less space than other indexes. In a presence index, there is just one key with a list of IDs.
+
+As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the ACI presence index for Example.ldif data:
+
+```bash
+$ backendstat \
+ dump-index \
+ --backendID userRoot \
+ --baseDN dc=example,dc=com \
+ --indexName aci.presence
+Key (len 1): PRESENCE
+Value (len 5): [COUNT:2] 100003 100011
+
+Total Records: 1
+Total / Average Key Size: 1 bytes / 1 bytes
+Total / Average Data Size: 5 bytes / 5 bytes
+```
+   
+In this case, there are two entries that have ACI attributes. Their IDs are `100003` and `100011`.
+
+### 7.3.2. Equality Index
+
+An equality index is used to match values that correspond exactly (though generally without case sensitivity) to the value provided in the search filter. An equality index requires clients to match values without wildcards or misspellings:
+
+```bash
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=bjensen)" mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+```
+   
+An equality index has one list of entry IDs for each attribute value. Depending on the backend implementation, the keys in a case-insensitive index might not be strings. For example, a key of `6A656E73656E` could represent `jensen`.
+
+As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the SN equality index for Example.ldif data:
+
+```bash
+$ backendstat \
+ dump-index \
+ --backendID userRoot \
+ --baseDN dc=example,dc=com \
+ --indexName sn.caseIgnoreMatch
+...
+Key (len 6): jensen
+Value (len 12): [COUNT:9] 100018 100031 100032 100066 100079 100094 100133
+ 100134 100150
+...
+
+Total Records: 87
+Total / Average Key Size: 528 bytes / 6 bytes
+Total / Average Data Size: 414 bytes / 4 bytes
+```
+   
+In this case, there are nine entries that have an SN of Jensen.
+
+As long as the keys of the equality index are not encrypted, OpenDJ directory server can reuse an equality index for some other searches, such as ordering and initial substring searches.
+
+### 7.3.3. Approximate Index
+
+An approximate index is used to match values that "sound like" those provided in the filter. An approximate index on `cn` lets client applications find people even when they misspell names, as in the following example:
+
+```bash
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn~=Babs Jansen)" cn
+dn: uid=bjensen,ou=People,dc=example,dc=com
+cn: Barbara Jensen
+cn: Babs Jensen
+```
+   
+An approximate index squashes attribute values into a normalized form.
+
+As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN approximate index for Example.ldif data:
+
+```bash
+$ backendstat \
+ dump-index \
+ --backendID userRoot \
+ --baseDN dc=example,dc=com \
+ --indexName sn.ds-mr-double-metaphone-approx
+...
+Key (len 4): JNSN
+Value (len 13): [COUNT:10] 100018 100031 100032 100059 100066 100079 100094
+ 100133 100134 100150
+...
+
+Total Records: 84
+Total / Average Key Size: 276 bytes / 3 bytes
+Total / Average Data Size: 405 bytes / 4 bytes
+```
+   
+In this case, there are ten entries that have an SN that sounds like Jensen.
+
+### 7.3.4. Substring Index
+
+A substring index is used to match values that are specified with wildcards in the filter. Substring indexes can be expensive to maintain, especially for large attribute values:
+
+```bash
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn=Barb*)" cn
+dn: uid=bfrancis,ou=People,dc=example,dc=com
+cn: Barbara Francis
+
+dn: uid=bhal2,ou=People,dc=example,dc=com
+cn: Barbara Hall
+
+dn: uid=bjablons,ou=People,dc=example,dc=com
+cn: Barbara Jablonski
+
+dn: uid=bjensen,ou=People,dc=example,dc=com
+cn: Barbara Jensen
+cn: Babs Jensen
+
+dn: uid=bmaddox,ou=People,dc=example,dc=com
+cn: Barbara Maddox
+```
+   
+In a substring index, there are enough keys to allow OpenDJ directory server to match any substring in the attribute values. Each key is associated with a list of IDs. The default maximum size of a substring key is 6 bytes.
+
+As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN substring index for Example.ldif data:
+
+```bash
+$ backendstat \
+ dump-index \
+ --backendID userRoot \
+ --baseDN dc=example,dc=com \
+ --indexName sn.caseIgnoreSubstringsMatch:6
+...
+Key (len 1): e
+Value (len 25): [COUNT:22] 100024 100027 100035 100046 100048 100052 100058
+ 100070 100073 100074 100075 100080 100091 100093 100100 100115 100117 100123
+ 100142 100148 100152 100155
+...
+Key (len 2): en
+Value (len 15): [COUNT:12] 100018 100031 100032 100037 100066 100079 100094
+ 100122 100133 100134 100150 100156
+...
+Key (len 3): ens
+Value (len 4): [COUNT:1] 100147
+Key (len 5): ensen
+Value (len 12): [COUNT:9] 100018 100031 100032 100066 100079 100094 100133
+ 100134 100150
+...
+Key (len 6): jensen
+Value (len 12): [COUNT:9] 100018 100031 100032 100066 100079 100094 100133
+ 100134 100150
+...
+Key (len 1): n
+Value (len 35): [COUNT:32] 100013 100014 100018 100019 100020 100022 100031
+ 100032 100037 100049 100054 100059 100066 100071 100077 100079 100088 100094
+ 100097 100102 100106 100113 100116 100122 100124 100133 100134 100143 100144
+ 100150 100153 100156
+...
+Key (len 2): ns
+Value (len 4): [COUNT:1] 100147
+Key (len 4): nsen
+Value (len 12): [COUNT:9] 100018 100031 100032 100066 100079 100094 100133
+ 100134 100150
+...
+Key (len 1): s
+Value (len 15): [COUNT:12] 100012 100026 100047 100064 100095 100098 100108
+ 100131 100135 100147 100149 100154
+...
+Key (len 2): se
+Value (len 9): [COUNT:6] 100052 100058 100075 100117 100123 100148
+Key (len 3): sen
+Value (len 12): [COUNT:9] 100018 100031 100032 100066 100079 100094 100133
+ 100134 100150
+...
+
+Total Records: 391
+Total / Average Key Size: 1653 bytes / 4 bytes
+Total / Average Data Size: 2095 bytes / 5 bytes
+```
+   
+In this case, the SN value Jensen shares substrings with many other entries. Given the size of the lists and number of keys in a substring index, it is much more expensive to maintain than other indexes. This is particularly true for longer attribute values.
+
+### 7.3.5. Ordering Index
+
+An ordering index is used to match values for a filter that specifies a range. For example, the `ds-sync-hist` attribute, which is for OpenDJ directory server's internal use, has an ordering index by default. Searches on that attribute often seek entries with changes more recent than the last time a search was performed.
+
+The following example shows a search that specifies a range on the SN attribute value:
+
+```bash
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com  "(sn>=winter)" sn
+dn: uid=aworrell,ou=People,dc=example,dc=com
+sn: Worrell
+
+dn: uid=kwinters,ou=People,dc=example,dc=com
+sn: Winters
+
+dn: uid=pworrell,ou=People,dc=example,dc=com
+sn: Worrell
+```
+   
+In this case, OpenDJ directory server only requires an ordering index if it cannot reuse the (ordered) equality index instead. For example, if the equality index is encrypted, the ordering index would need to be maintained separately.
+
+### 7.3.6. Virtual List View (Browsing) Index
+
+A virtual list view (VLV) or browsing index is designed to help the server respond to client applications that need virtual list view results, for example, to browse through a long list in a GUI. They also help the server respond to clients that request server-side sorting of the search results.
+
+VLV indexes correspond to particular searches. Configure your VLV indexes using the control panel, and copy the command-line equivalent from the Details pane for the operation, if necessary.
+
+### 7.3.7. Extensible Matching Rule Index
+
+In some cases you need an index for a matching rule other than those described above. For example, OpenDJ supports generalized time-based matching so that applications can search for all times later than, or earlier than a specified time.
+
+## 7.4. Configuring and Rebuilding Indexes
+
+You modify index configurations by using the **`dsconfig`** command. The subcommands to use depend on the backend type, as shown in the examples that follow. The configuration changes then take effect after you rebuild the index according to the new configuration, using the **`rebuild-index`** command. The **`dsconfig --help-database`** command lists subcommands for creating, reading, updating, and deleting index configuration.
+
+**Tip**
+> Indexes are per directory backend rather than per suffix. To maintain separate indexes for different suffixes on the same directory server, put the suffixes in different backends.
+
+This section includes the following procedures:
+
+* [[Configuring a Standard Index]]
+
+* [[Configuring a Virtual List View Index]]
+
+* [[Rebuilding Indexes]]
+
+* [[Understanding Index Entry Limits]]
