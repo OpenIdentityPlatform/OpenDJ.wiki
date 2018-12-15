@@ -4566,3 +4566,122 @@ This section includes the following procedures:
 * [[Rebuilding Indexes]]
 
 * [[Understanding Index Entry Limits]]
+
+### 7.4.1. Configuring a Standard Index
+
+You can configure standard indexes from the control panel, and also on the command-line using the **`dsconfig`** command. After you finish configuring the index, you must rebuild the index for the changes to take effect.
+
+To prevent indexed values from appearing in cleartext in a backend, you can enable confidentiality by backend index. For details, see [[Encrypting Directory Data]].
+
+### Example 7.1. Create a New Index
+
+The following example creates a new equality index for the `cn` (common name) attribute in a backend of type `pdb` named `myData`:
+
+```bash
+$ dsconfig \
+ create-backend-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name myData \
+ --index-name cn \
+ --set index-type:equality \
+ --trustAll \
+ --no-prompt
+```    
+
+### Example 7.2. Configure an Approximate Index
+
+The following example configures an approximate index for the `cn` (common name) attribute in a backend of type `pdb` named `myData`:
+
+```bash
+$ dsconfig \
+ set-backend-index-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name myData \
+ --index-name cn \
+ --set index-type:approximate \
+ --trustAll \
+ --no-prompt
+```
+    
+Approximate indexes depend on the Double Metaphone matching rule, described in [[Configure an Extensible Match Index]].
+
+
+### Example 7.3. Configure an Extensible Match Index
+
+OpenDJ directory server supports matching rules defined in LDAP RFCs. It also defines OpenDJ-specific extensible matching rules.
+
+The following are OpenDJ-specific extensible matching rules:
+****
+
+```bash
+Name: ds-mr-double-metaphone-approx, OID: 1.3.6.1.4.1.26027.1.4.1
+```
+
+Double Metaphone Approximate Match described at [[http://aspell.net/metaphone/]]. The OpenDJ implementation always produces a single value rather than one or possibly two values.
+
+Configure approximate indexes as described in [[Configure an Approximate Index]].
+
+For an example using this matching rule, see [[Search: Finding an Approximate Match]] in the _Directory Server Developer's Guide_.
+****
+```bash
+Name: ds-mr-user-password-exact, OID: 1.3.6.1.4.1.26027.1.4.2
+```
+
+User password exact matching rule used to compare encoded bytes of two hashed password values for exact equality.
+****
+```bash
+Name: ds-mr-user-password-equality, OID: 1.3.6.1.4.1.26027.1.4.3
+```
+
+User password matching rule implemented as the user password exact matching rule.
+****
+```bash
+Name: partialDateAndTimeMatchingRule, OID: 1.3.6.1.4.1.26027.1.4.7
+```
+
+Partial date and time matching rule for matching parts of dates in time-based searches.
+
+For an example using this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+****
+```bash
+Name: relativeTimeOrderingMatch.gt, OID: 1.3.6.1.4.1.26027.1.4.5
+```
+
+Greater-than relative time matching rule for time-based searches.
+
+For an example that configures an index with this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+****
+```bash
+Name: relativeTimeOrderingMatch.lt, OID: 1.3.6.1.4.1.26027.1.4.6
+```
+
+Less-than relative time matching rule for time-based searches.
+
+For an example using this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+****
+
+The OpenDJ control panel New Index window does not help you set up extensible matching rule indexes. Use the **`dsconfig`** command instead.
+
+The following example configures an extensible matching rule index for "later than" and "earlier than" generalized time matching on a `lastLoginTime` attribute in a backend of type `pdb` named `myData`:
+
+```bash
+$ dsconfig \
+ create-backend-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name myData \
+ --set index-type:extensible \
+ --set index-extensible-matching-rule:1.3.6.1.4.1.26027.1.4.5 \
+ --set index-extensible-matching-rule:1.3.6.1.4.1.26027.1.4.6 \
+ --index-name lastLoginTime \
+ --trustAll \
+ --no-prompt
+```
