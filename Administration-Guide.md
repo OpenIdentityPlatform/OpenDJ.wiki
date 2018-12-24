@@ -4619,9 +4619,7 @@ OpenDJ directory server supports matching rules defined in LDAP RFCs. It also de
 The following are OpenDJ-specific extensible matching rules:
 ****
 
-```bash
-Name: ds-mr-double-metaphone-approx, OID: 1.3.6.1.4.1.26027.1.4.1
-```
+**Name:** `ds-mr-double-metaphone-approx`, **OID:** `1.3.6.1.4.1.26027.1.4.1`
 
 Double Metaphone Approximate Match described at [[http://aspell.net/metaphone/]]. The OpenDJ implementation always produces a single value rather than one or possibly two values.
 
@@ -4629,37 +4627,32 @@ Configure approximate indexes as described in [[Configure an Approximate Index]]
 
 For an example using this matching rule, see [[Search: Finding an Approximate Match]] in the _Directory Server Developer's Guide_.
 ****
-```bash
-Name: ds-mr-user-password-exact, OID: 1.3.6.1.4.1.26027.1.4.2
-```
+
+**Name:** `ds-mr-user-password-exact`, **OID:** `1.3.6.1.4.1.26027.1.4.2`
 
 User password exact matching rule used to compare encoded bytes of two hashed password values for exact equality.
 ****
-```bash
-Name: ds-mr-user-password-equality, OID: 1.3.6.1.4.1.26027.1.4.3
-```
+
+**Name:** `ds-mr-user-password-equality`, **OID:** `1.3.6.1.4.1.26027.1.4.3`
 
 User password matching rule implemented as the user password exact matching rule.
 ****
-```bash
-Name: partialDateAndTimeMatchingRule, OID: 1.3.6.1.4.1.26027.1.4.7
-```
+
+**Name:** `partialDateAndTimeMatchingRule`, **OID:** `1.3.6.1.4.1.26027.1.4.7`
 
 Partial date and time matching rule for matching parts of dates in time-based searches.
 
 For an example using this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
 ****
-```bash
-Name: relativeTimeOrderingMatch.gt, OID: 1.3.6.1.4.1.26027.1.4.5
-```
+
+**Name:** `relativeTimeOrderingMatch.gt`, **OID:** `1.3.6.1.4.1.26027.1.4.5`
 
 Greater-than relative time matching rule for time-based searches.
 
 For an example that configures an index with this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
 ****
-```bash
-Name: relativeTimeOrderingMatch.lt, OID: 1.3.6.1.4.1.26027.1.4.6
-```
+
+**Name:** `relativeTimeOrderingMatch.lt`, **OID:** `1.3.6.1.4.1.26027.1.4.6`
 
 Less-than relative time matching rule for time-based searches.
 
