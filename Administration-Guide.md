@@ -4678,3 +4678,261 @@ $ dsconfig \
  --trustAll \
  --no-prompt
 ```
+
+### 7.4.2. Configuring a Virtual List View Index
+
+In the OpenDJ control panel, select Manage Indexes > New VLV Index, and then set up your VLV index using the New VLV Index window as shown in [[Figure 7.2, "New VLV Index Window"]].
+
+Figure 7.2. New VLV Index Window
+
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+
+After you finish configuring your index and click OK, the Control Panel prompts you to make the additional changes necessary to complete the VLV index configuration, and then to build the index.
+
+You can also create the equivalent index configuration by using the **`dsconfig`** command.
+
+The following example shows how to create the VLV index for a backend of type pdb named `myData`:
+
+```bash
+$ dsconfig \
+ create-backend-vlv-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDn "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name myData \
+ --index-name people-by-last-name \
+ --set base-dn:ou=People,dc=example,dc=com \
+ --set filter:"(|(givenName=*)(sn=*))" \
+ --set scope:single-level \
+ --set sort-order:"+sn +givenName" \
+ --trustAll \
+ --no-prompt
+```
+   
+**Note**
+> When referring to a VLV index after creation, you must add `vlv.` as a prefix. In other words, if you named the VLV index `people-by-last-name`, you refer to it as `vlv.people-by-last-name` when rebuilding indexes, changing index properties such as the index entry limit, or verifying indexes.
+
+### 7.4.3. Rebuilding Indexes
+
+After you change an index configuration, or when you find that an index is corrupt, you can rebuild the index. When you rebuild indexes, you specify the base DN of the data to index, and either the list of indexes to rebuild or `--rebuildAll`. You can rebuild indexes while the server is offline, or while the server is online. If you rebuild the index while the server is online, then you must schedule the rebuild process as a task.
+
+This section includes the following examples:
+
+* [[Example 7.4, "Rebuild Index"]]
+
+* [[Example 7.5, "Rebuild Degraded Indexes"]]
+
+*[[Example 7.6, "Clear New, Unused, Degraded Indexes"]]
+
+### Example 7.4. Rebuild Index
+
+The following example rebuilds the `cn` index immediately with the server online:
+
+```bash
+$ rebuild-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN dc=example,dc=com \
+ --index cn \
+ --start 0 \
+ --trustAll
+Rebuild Index task 20150219181540575 scheduled to start Feb 19, 2015 6:15:40
+```    
+
+### Example 7.5. Rebuild Degraded Indexes
+
+The following example rebuilds degraded indexes immediately with the server online:
+
+```bash
+$ rebuild-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN dc=example,dc=com \
+ --rebuildDegraded
+...
+...message="Due to changes in the configuration,
+ index dc=com,dc=example_description is currently operating in a degraded state
+ and must be rebuilt before it can be used"
+...message="Rebuild of all degraded indexes started
+ with 177 total entries to process"
+..."Rebuild complete. Processed 177 entries in 0 seconds
+ (average rate 3160.7/sec)"
+...
+Rebuild Index task 20151031164835613 has been successfully completed
+```    
+
+### Example 7.6. Clear New, Unused, Degraded Indexes
+
+When you add a new attribute as described in [[Updating Directory Schema]], and then create indexes for the new attribute, the new indexes appear as degraded, even though the attribute has not yet been used, and so indexes are sure to be empty, rather than degraded.
+
+In this special case, you can safely use the **`rebuild-index --clearDegradedState`** command to avoid having to scan the entire directory backend before rebuilding the new, unused index. In this example, an index has just been created for `newUnusedAttribute`.
+
+Before using the **`rebuild-index`** command, test the index status to make sure that the index has not yet been used: by using the **`backendstat`** command, described in [[backendstat(1)]] in the _Reference_.
+
+OpenDJ directory server must be stopped before you use the **`backendstat`** command:
+
+```bash
+$ stop-ds
+```
+    
+The third column of the output is the `Index Valid` column, which is `false` before the rebuild, `true` after:
+
+```bash
+$ backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com \
+ | grep newunusedattribute
+newunusedattribute.presence                       ...                false ...
+newunusedattribute.caseIgnoreMatch                ...                false ...
+newunusedattribute.caseIgnoreSubstringsMatch:6    ...                false ...
+```
+    
+Update the index information to fix the value of the unused index:
+
+```bash
+$ rebuild-index --baseDN dc=example,dc=com --clearDegradedState \
+ --index newUnusedAttribute
+```
+    
+Check that the `Index Valid` column for the index status is now set to `true`:
+
+```bash
+$ backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com \
+ | grep newunusedattribute
+newunusedattribute.presence                       ...                true ...
+newunusedattribute.caseIgnoreMatch                ...                true ...
+newunusedattribute.caseIgnoreSubstringsMatch:6    ...                true ...
+```
+    
+Start OpenDJ directory server:
+
+```bash
+$ start-ds
+```
+    
+If the newly indexed attribute has already been used, rebuild the index instead of clearing the degraded state.
+
+
+### 7.4.4. Understanding Index Entry Limits
+
+As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The key is what the search is trying to match. The value is a list of entry IDs.
+
+As the number of entries in the directory grows, the list of entry IDs for some keys can become very large. For example, every entry in the directory has the value `top` for the `objectClass` attribute. If the directory maintains a substring index for `mail`, the number of entries ending in `.com` could be huge.
+
+OpenDJ directory server therefore defines an _index entry limit_. When the number of entry IDs for a key exceeds the limit, OpenDJ directory server stops maintaining a list of IDs for that key. The limit effectively makes a search using that key unindexed. Searches using other keys in the same index are not affected.
+
+[[Figure 7.3, "Index Entry Limit Exceeded For a Single Key"]] shows a fragment from a substring index for the `mail` attribute. The number of email addresses ending in `.com` has exceeded the index entry limit. For the other substring keys, the entry ID lists are still maintained, but to save space the entry IDs are not shown in the diagram.
+
+[[Figure 7.3. Index Entry Limit Exceeded For a Single Key]]
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+
+Ideally, the limit is set at the point where it becomes more expensive to maintain the entry ID list for a key and to perform an indexed search than to perform an unindexed search. In practice, the limit is a trade off, with a default index entry limit value of 4000.
+
+****
+The following steps show how to get information about indexes where the index entry limit is exceeded for some keys. In this case, the directory server holds 10,000 user entries. The settings for this directory server are reasonable.
+
+Use the **`backendstat show-index-status`** command, described in [[backendstat(1)]] in the _Reference_.
+
+1. Stop OpenDJ directory server before you use the **`backendstat`** command:
+
+```bash
+$ stop-ds
+```
+     
+2. Non-zero values in the Over Entry Limit column of the output table indicate the number of keys for which the limit has been reached. The keys that are over the limit are then listed below the table:
+
+```bash
+$ backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com
+Index Name                            ... Index Valid  Record Count  Over Entry Limit  95%  90%  85%
+--------------------------------------...-----------------------------------------------------------
+uniqueMember.uniqueMemberMatch        ... true         0             0                 0    0    0
+mail.caseIgnoreIA5Match               ... true         10000         0                 0    0    0
+mail.caseIgnoreIA5SubstringsMatch:6   ... true         31235         15                0    0    0
+telephoneNumber....                   ... true         73235         0                 0    0    0
+telephoneNumber.telephoneNumberMatch  ... true         10000         0                 0    0    0
+aci.presence                          ... true         0             0                 0    0    0
+ds-sync-hist....                      ... true         0             0                 0    0    0
+cn.caseIgnoreMatch                    ... true         10000         0                 0    0    0
+cn.caseIgnoreSubstringsMatch:6        ... true         86040         0                 0    0    0
+objectClass.objectIdentifierMatch     ... true         6             4                 0    0    0
+entryUUID.uuidMatch                   ... true         10002         0                 0    0    0
+uid.caseIgnoreMatch                   ... true         10000         0                 0    0    0
+givenName.caseIgnoreMatch             ... true         8605          0                 0    0    0
+givenName.caseIgnoreSubstringsMatch:6 ... true         19629         0                 0    0    0
+member.distinguishedNameMatch         ... true         0             0                 0    0    0
+sn.caseIgnoreMatch                    ... true         10000         0                 0    0    0
+sn.caseIgnoreSubstringsMatch:6        ... true         32217         0                 0    0    0
+ds-sync-conflict....                  ... true         0             0                 0    0    0
+
+Total: 18
+
+Index: /dc=com,dc=example/objectClass.objectIdentifierMatch
+Over index-entry-limit keys: [2.5.6.0] [2.5.6.6] [2.5.6.7] [inetorgperson]
+
+Index: /dc=com,dc=example/mail.caseIgnoreIA5SubstringsMatch:6
+Over index-entry-limit keys: [.net] [@maild] [aildom] [ain.ne] [domain] [et] [ildoma]
+ [in.net] [ldomai] [maildo] [main.n] [n.net] [net] [omain.] [t]
+````
+      
+Every user entry has the object classes listed, and every user entry has an email address ending in `@maildomain.net`, so those values are not specific enough to be used in search filters.
+
+3. Start OpenDJ directory server:
+
+```
+$ start-ds
+```
+****
+     
+### Example 7.7. Index Entry Limit Changes
+
+In rare cases, the index entry limit might be too low for a certain key. This could manifest itself as a frequent, useful search becoming unindexed, with no reasonable way to narrow the search.
+
+You can change the index entry limit on a per-index basis. Do not do this in production unless you can explain and show why the benefits outweigh the costs.
+
+**Important**
+> Changing the index entry limit significantly can result in serious performance degradation. Be prepared to test performance thoroughly before you roll out an index entry limit change in production.
+
+Consider a directory with more than 4000 groups in a backend. When the backend is brought online, OpenDJ directory server searches for the groups with a search filter of `(|(objectClass=groupOfNames)(objectClass=groupOfEntries)(objectClass=groupOfUniqueNames))`, which is an unindexed search due to the default index entry limit setting. The following example raises the index entry limit for the `objectClass` index to `10000`, and then rebuilds the index for the configuration change to take effect. The steps are the same for any other index:
+
+```bash
+$ dsconfig \
+ set-backend-index-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --index-name objectClass \
+ --set index-entry-limit:10000 \
+ --trustAll \
+ --no-prompt
+
+$ rebuild-index \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN dc=example,dc=com \
+ --index objectClass \
+ --start 0
+Rebuild Index task 20160729123736723 scheduled to start ...
+```    
+
+It is also possible, but not recommended, to configure the global `index-entry-limit` for a backend. This changes the default for all indexes in the backend. Use the **`dsconfig set-backend-prop`** command as shown in the following example:
+
+```bash
+# Not recommended
+$ dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set index-entry-limit:10000 \
+ --trustAll \
+ --no-prompt
+```
