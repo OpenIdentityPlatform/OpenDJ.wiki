@@ -4723,7 +4723,7 @@ This section includes the following examples:
 
 * [[Example 7.5, "Rebuild Degraded Indexes"]]
 
-*[[Example 7.6, "Clear New, Unused, Degraded Indexes"]]
+* [[Example 7.6, "Clear New, Unused, Degraded Indexes"]]
 
 ### Example 7.4. Rebuild Index
 
@@ -4827,6 +4827,7 @@ OpenDJ directory server therefore defines an _index entry limit_. When the numbe
 [[Figure 7.3, "Index Entry Limit Exceeded For a Single Key"]] shows a fragment from a substring index for the `mail` attribute. The number of email addresses ending in `.com` has exceeded the index entry limit. For the other substring keys, the entry ID lists are still maintained, but to save space the entry IDs are not shown in the diagram.
 
 [[Figure 7.3. Index Entry Limit Exceeded For a Single Key]]
+
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
 Ideally, the limit is set at the point where it becomes more expensive to maintain the entry ID list for a key and to perform an indexed search than to perform an unindexed search. In practice, the limit is a trade off, with a default index entry limit value of 4000.
