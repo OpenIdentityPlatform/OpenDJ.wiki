@@ -4961,3 +4961,42 @@ $ verify-index \
 ```
    
 Ignore the messages regarding lock tables and cleaner threads. The important information is whether any errors are found in the indexes.
+
+## 7.6. Default Indexes
+
+When you first install OpenDJ directory server and import your data from LDIF, the following indexes are configured.
+
+**_Table 7.1. Default Indexes_**
+
+| Index | Approx. |	Equality |	Ordering |	Presence |	Substring |	Entry Limit |
+|:-----:|:-------:|:------------:|:-------------:|:-------------:|:--------------:|:---------------:|
+aci	-	-	-	Yes	-	4000
+cn	-	Yes	-	-	Yes	4000
+dn2id	Non-configurable internal index
+ds-sync-conflict	-	Yes	-	-	-	4000
+ds-sync-hist	-	-	Yes	-	-	4000
+entryUUID	-	Yes	-	-	-	4000
+givenName	-	Yes	-	-	Yes	4000
+id2children	Non-configurable internal index
+id2subtree	Non-configurable internal index
+mail	-	Yes	-	-	Yes	4000
+member	-	Yes	-	-	-	4000
+objectClass	-	Yes	-	-	-	4000
+sn	-	Yes	-	-	Yes	4000
+telephone­Number	-	Yes	-	-	Yes	4000
+uid	-	Yes	-	-	-	4000
+unique­Member	-	Yes	-	-	-	4000
+
+When you create a new backend using the **`dsconfig`** command, OpenDJ directory server creates the following indexes automatically:
+
+`aci` presence
+
+`ds-sync-conflict` equality
+
+`ds-sync-hist` ordering
+
+`entryUUID` equality
+
+`objectClass` equality
+
+You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
