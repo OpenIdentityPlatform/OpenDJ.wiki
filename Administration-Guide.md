@@ -4937,3 +4937,27 @@ $ dsconfig \
  --trustAll \
  --no-prompt
 ```
+
+## 7.5. Verifying Indexes
+
+You can verify that indexes correspond to current directory data, and that indexes do not contain errors by using the **`verify-index`** command, described in [[verify-index]] in the _Reference_.
+
+### Example 7.8. Verify Index
+
+The following example verifies the `cn` (common name) index for completeness and for errors:
+
+```bash
+$ verify-index \
+ --baseDN dc=example,dc=com \
+ --index cn \
+ --clean \
+ --countErrors
+...msg=Checked 1316 records and found 0 error(s) in 0 seconds
+ (average rate 2506.7/sec)
+...msg=Number of records referencing more than one entry: 315
+...msg=Number of records that exceed the entry limit: 0
+...msg=Average number of entries referenced is 1.58/record
+...msg=Maximum number of entries referenced by any record is 32
+```
+   
+Ignore the messages regarding lock tables and cleaner threads. The important information is whether any errors are found in the indexes.
