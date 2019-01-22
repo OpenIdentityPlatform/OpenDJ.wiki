@@ -4972,7 +4972,7 @@ When you first install OpenDJ directory server and import your data from LDIF, t
 |:-----:|:-------:|:------------:|:-------------:|:-------------:|:--------------:|:---------------:|
 |`aci`|	-|	-|	-|	Yes|	-|	4000|
 |`cn`|	-|	Yes|	-|	-|	Yes|	4000|
-|`dn2id`|	Non-configurable internal index
+|`dn2id`|	Non-configurable internal index| Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|
 |`ds-sync-conflict`|	-|	Yes|	-|	-|	-|	|4000|
 |`ds-sync-hist`|	-|	-|	Yes|	-|	-|	4000|
 |`entryUUID`|	-|	Yes|	-|	-|	-|	4000|
