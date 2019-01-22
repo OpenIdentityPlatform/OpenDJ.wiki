@@ -4977,8 +4977,8 @@ When you first install OpenDJ directory server and import your data from LDIF, t
 |`ds-sync-hist`|	-|	-|	Yes|	-|	-|	4000|
 |`entryUUID`|	-|	Yes|	-|	-|	-|	4000|
 |`givenName`|	-|	Yes|	-|	-|	Yes|	4000|
-|`id2children`|	Non-configurable internal index
-|`id2subtree`|	Non-configurable internal index
+|`id2children`|	Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|
+|`id2subtree`|	Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|Non-configurable internal index|
 |`mail`|	-|	Yes|	-|	-|	Yes|	4000|
 |`member`|	-|	Yes|	-|	-|	-|	4000|
 |`objectClass`|	-|	Yes|	-|	-|	-|	4000|
