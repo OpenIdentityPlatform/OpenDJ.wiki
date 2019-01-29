@@ -124,7 +124,7 @@ $(document).ready(function () {
      * then show a link.
      */
 //    var project = "opendj";       // E.g. "OpenAM"
-//    var version = "4.3.1";    // E.g. "11.0.0"
+//    var version = "4.3.2";    // E.g. "11.0.0"
 //    var jsonUrl = "http://docs.forgerock.org/latest.json";        // E.g. "http://docs.forgerock.org/latest.json"
 //    var language = "en";
 //    var latestUrl, latest;
