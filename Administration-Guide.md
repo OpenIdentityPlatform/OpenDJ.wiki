@@ -5000,3 +5000,21 @@ When you create a new backend using the **`dsconfig`** command, OpenDJ directory
 `objectClass` equality
 
 You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
+
+# Chapter 8. Managing Data Replication
+
+OpenDJ uses advanced data replication with automated conflict resolution to help ensure your directory services remain available during administrative operations that take an individual server offline, or in the event a server crashes or a network goes down. This chapter explains how to manage OpenDJ directory data replication. In this chapter you will learn to:
+
+* Set up replication as part of initial installation using OpenDJ control panel, or at any time using command-line tools
+
+* Understand how replication operates in order to configure it appropriately
+
+* Enable, initialize, and stop data replication
+
+* Configure standalone directory servers and replication servers, or break a server that plays both roles into two standalone servers
+
+* Configure replication groups, read-only replicas, assured replication, subtree replication, and fractional replication for complex deployments
+
+* Configure and use change notification to synchronize external applications with changes to directory data
+
+* Recover from situations where a user error has been applied to all replicas
