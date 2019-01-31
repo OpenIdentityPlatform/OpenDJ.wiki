@@ -5018,3 +5018,25 @@ OpenDJ uses advanced data replication with automated conflict resolution to help
 * Configure and use change notification to synchronize external applications with changes to directory data
 
 * Recover from situations where a user error has been applied to all replicas
+
+## 8.1. Replication Quick Setup
+
+You can set up replication during installation by using the setup wizard, starting with the Topology Options screen:
+
+* In the Topology Options screen for the first server you set up, select This server will be part of a replication topology.
+
+If you also choose Configure as Secure, then replication traffic is protected by Transport Layer Security.
+
+* In the Topology Options screen for subsequent servers, select There is already a server in the topology.
+
+Provide the Host Name, Administration Connector Port number, global Admin User identifier, and Admin Password for the first server.
+
+* When presented with the Create Global Administrator screen, provide a Global Administrator ID and Global Administrator Password.
+
+The Global Administrator account exists on all servers in the replication topology. The account is stored under `cn=admin data`. It provides an account to administer replication with the same credentials on every server in the topology.
+
+* In the Data Replication screen, select the user and application data base DN(s) to replicate.
+
+OpenDJ directory server automatically replicates configuration data and directory schema.
+
+Once replication is set up, it works for all the replicas. You can monitor replication status through OpenDJ control panel.
