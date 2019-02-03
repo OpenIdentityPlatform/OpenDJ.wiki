@@ -5099,7 +5099,7 @@ The directory server regularly updates the list of replication servers in case i
 
 ## 8.3. Configuring Replication
 
-This section shows how to configure replication with command-line tools, such as the **`dsreplication`** command, described in [[dsreplication(1)]].
+This section shows how to configure replication with command-line tools, such as the **`dsreplication`** command, described in [[dsreplication(1)]] in the _Reference_.
 
 ### 8.3.1. Enabling Replication
 
