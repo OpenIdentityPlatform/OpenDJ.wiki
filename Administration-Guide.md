@@ -5162,3 +5162,222 @@ As you see in the command output, replication is set up to function once enabled
 > When scripting the configuration to set up multiple replicas in quick succession, use the same initial replication server each time you run the command. In other words, pass the same `--host1, --port1, --bindDN1, --bindPassword1`, and `--replicationPort1` options for each of the other replicas that you set up in your script.
 
 If you need to add another OpenDJ directory server to participate in replication, use the **`dsreplication enable`** with the new server as the second server.
+
+### 8.3.2. Initializing Replicas
+
+You can initialize replication between servers by performing initialization over the network after you have enabled replication, or by importing the same LDIF data on all servers and then enabling replication. You can also add a new server by restoring a backup from an existing replica onto the new server and then enabling replication with an existing replica.
+
+The alternatives are described step-by-step in the following procedures:
+
+* [[To Initialize Replication Over the Network]]
+
+* [[To Initialize All Servers From the Same LDIF]]
+
+* [[To Create a New Replica From an Existing Backup]]
+
+* [[To Restore All Replicas to a Known State]]
+
+### To Initialize Replication Over the Network
+
+Initialization over the network while the server is online works well when you have no initial data, or when your network bandwidth is large compared to the initial amount of data to replicate.
+
+1. Enable replication on all servers.
+
+See [[Enabling Replication]] for instructions.
+
+2. Start replication with the **`dsreplication initialize-all`** command:
+
+```bash
+$ dsreplication \
+ initialize-all \
+ --adminUID admin \
+ --adminPassword password \
+ --baseDN dc=example,dc=com \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --trustAll \
+ --no-prompt
+
+Initializing base DN dc=example,dc=com with the contents from
+ opendj.example.com:4444: 160 entries processed (100 % complete).
+Base DN initialized successfully.
+
+See
+/var/.../opends-replication-5020375834904394170.log
+for a detailed log of this operation.
+```
+     
+### To Initialize All Servers From the Same LDIF
+
+This procedure can be useful when you are starting with a large amount of directory data that is available locally to all directory servers.
+
+1. Enable replication for all servers.
+
+**Important**
+> Enabling replication means overwriting data on the destination replica with data from the source replica, including administrative data. If the destination server replica generated encryption keys before replication was enabled, the destination server's encryption keys are overwritten when the administrative data is substituted with administrative data from the source server. Any data encrypted with the destination server's old keys can no longer be decrypted.
+
+> Once replication is enabled, however, the administrative data is also shared through replication. If you use data confidentiality to protect data stored on disk, then replication must be enabled before you import data to allow the replicas to share rather than overwrite each others' encryption keys.
+
+See [[Enabling Replication]] for instructions.
+
+2. (Optional) If you have not already done so, enable data confidentiality as described in [[Encrypting Directory Data]] and [[To Encrypt External Change Log Data]].
+
+3. Import the same LDIF on all servers as described in [[To Import LDIF Data]].
+
+Do not yet accept updates to the directory data. [[Read-Only Replicas]] shows how to prevent replicas from accepting updates from clients.
+
+4. Allow updates to the directory data by setting `writability-mode:enabled` using a command like the one you found in [[Read-Only Replicas]].
+
+### To Create a New Replica From an Existing Backup
+
+You can create a new replica from a backup of a server in the existing topology.
+
+1. Install a new server to use as the new replica.
+
+2. Backup the database on an existing server as described in [[Backing Up Directory Data]].
+
+At this point, other servers in the topology can continue to process updates.
+
+3. Enable replication on the new replica:
+
+```bash
+$ dsreplication \
+ enable \
+ --adminUID admin \
+ --adminPassword password \
+ --baseDN dc=example,dc=com \
+ --host1 opendj.example.com \
+ --port1 4444 \
+ --bindDN1 "cn=Directory Manager" \
+ --bindPassword1 password \
+ --replicationPort1 8989 \
+ --host2 opendj3.example.com \
+ --port2 4444 \
+ --bindDN2 "cn=Directory Manager" \
+ --bindPassword2 password \
+ --replicationPort2 8989 \
+ --trustAll \
+ --no-prompt
+
+Establishing connections ..... Done.
+Checking registration information ..... Done.
+Updating remote references on server opendj.example.com:4444 ..... Done.
+Configuring Replication port on server opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj2.example.com:4444 ..... Done.
+Updating remote references on server opendj2.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj3.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj2.example.com:4444 ..... Done.
+Initializing registration information on server opendj3.example.com:4444 with
+ the contents of server opendj.example.com:4444 ..... Done.
+
+Replication has been successfully enabled.  Note that for replication to
+ work you must initialize the contents of the base DN's that are being
+ replicated (use dsreplication initialize to do so).
+
+See
+/var/.../opends-replication-1672058070147419978.log
+for a detailed log of this operation.
+```
+     
+Contrary to the message from the command, you do not need to use the **`dsreplication initialize`** command at this point.
+
+On the new server, restore the database from the backup archive as described in [[To Restore a Replica]].
+
+As long as you restore the database on the new replica before the replication purge delay runs out, updates processed by other servers after you created the backup are replicated to the new server after you restore the data.
+
+### To Restore All Replicas to a Known State
+
+OpenDJ replication is designed to make directory data converge across all replicas in a topology. Directory replication mechanically applies new changes to ensure that replicated data is the same everywhere, with newer changes taking precedence over older changes.
+
+When you restore older backup data, for example, directory replication applies newer changes to the older data. This behavior is a good thing when the newer changes are correct.
+
+This behavior can be problematic in the following cases:
+
+* A bug or serious user error results in unwanted new changes that are hard to fix.
+
+* The data in a test or proof-of-concept environment must regularly be reinitialized to a known state.
+
+The **`dsreplication`** command has the following subcommands that let you reinitialize directory data, preventing replication from replaying changes that occurred before reinitialization:
+
+* The **`dsreplication pre-external-initialization`** command removes the setting for the _generation ID_ across the topology for a specified base DN. The generation ID is an internal-use identifier that replication uses to determine what changes to apply. This halts replication.
+
+* The **`dsreplication post-external-initialization`** command sets a new generation ID across the topology, effectively resuming replication.
+
+**Caution**
+> The steps in this procedure reinitialize the replication changelog, eliminating the history of changes that occurred before replication resumed. The replication changelog is described in [[Change Notification For Your Applications]]. Applications that depend on the changelog for change notifications must be reinitialized after this procedure is completed.
+
+1. (Optional) Prevent changes to the affected data during the procedure, as such changes are lost for the purposes of replication.
+
+For example, make each replica read-only as described in [[Read-Only Replicas]].
+
+2. On a single server in the topology, run the **`dsreplication pre-external-initialization`** command for the base DN holding the relevant data, as shown in the following example:
+
+```bash
+$ dsreplication \
+ pre-external-initialization \
+ --adminUID admin \
+ --adminPassword password \
+ --baseDN dc=example,dc=com \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --trustAll \
+ --no-prompt
+
+Preparing base DN dc=example,dc=com to be initialized externally ..... Done.
+
+Now you can proceed to the initialization of the contents of the base DNs on
+all the replicated servers.  You can use the command import-ldif or the binary
+copy to do so.  You must use the same LDIF file or binary copy on each server.
+
+When the initialization is completed you must use the subcommand
+'post-external-initialization' for replication to work with the new base DNs
+contents.
+```
+     
+Replication halts as the command takes effect.
+
+_Changes made at this time are not replicated, even after replication resumes._
+
+3. On each server in the topology, restore the data in the topology to the known state in one of the following ways:
+
+* Import the data from LDIF as described in [[To Import LDIF Data]].
+
+* Restore the data from backup as described [[To Restore a Stand-alone Server]].
+
+4. On a single server in the topology, run the **`dsreplication post-external-initialization`** command for the base DN holding the relevant data, as shown in the following example:
+
+```bash
+$ dsreplication \
+ post-external-initialization \
+ --adminUID admin \
+ --adminPassword password \
+ --baseDN dc=example,dc=com \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --trustAll \
+ --no-prompt
+
+Updating replication information on base DN dc=example,dc=com ..... Done.
+
+
+Post initialization procedure completed successfully.
+```
+     
+Replication resumes as the command takes effect.
+
+5. (Optional) If you made replicas read-only, make them read-write again by setting `writability-mode:enabled`.
