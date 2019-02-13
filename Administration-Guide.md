@@ -175,7 +175,7 @@ telephoneNumber: +1 408 555 1862
 uidNumber: 1076
 ```
   
-Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[(1)](#(1)). When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
+Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[(1)](#1.11.-About-Building-Directory-Services). When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
 
 The attributes you search for are indexed in the directory, so the directory server can retrieve them more quickly.[[[2]]]
 
