@@ -175,7 +175,7 @@ telephoneNumber: +1 408 555 1862
 uidNumber: 1076
 ```
   
-Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[[1]](#[1]). When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
+Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[[1]](#1-11-About-Building-Directory-Services-[1]). When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
 
 The attributes you search for are indexed in the directory, so the directory server can retrieve them more quickly.[[[2]]]
 
@@ -308,7 +308,7 @@ This chapter is meant to serve as an introduction, and so does not even cover ev
 When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [[Tuning Servers For Performance]] for a look at how to meet the service levels that directory clients expect.
 
 ***
-### [1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
+[1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
 
 [2] Attribute values do not have to be strings. Some attribute values are pure binary like certificates and photos.
 
