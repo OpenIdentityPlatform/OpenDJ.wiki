@@ -308,19 +308,19 @@ This chapter is meant to serve as an introduction, and so does not even cover ev
 When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [[Tuning Servers For Performance]] for a look at how to meet the service levels that directory clients expect.
 
 ***
-[[[1]]] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
+[1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
 
-[[[2]]] Attribute values do not have to be strings. Some attribute values are pure binary like certificates and photos.
+[2] Attribute values do not have to be strings. Some attribute values are pure binary like certificates and photos.
 
-[[[3]]] Hence pyramid icons are associated with directory servers.
+[3] Hence pyramid icons are associated with directory servers.
 
-[[[4]]] The root entry for the directory, technically the entry with DN "" (the empty string), is called the root DSE, and contains information about what the server supports, including the other base DNs it serves.
+[4] The root entry for the directory, technically the entry with DN "" (the empty string), is called the root DSE, and contains information about what the server supports, including the other base DNs it serves.
 
-[[[5]]] If the client does not bind explicitly, the server treats the client as an anonymous client. An anonymous client is allowed to do anything that can be done anonymously. What can be done anonymously depends on access control and configuration settings. The client can also bind again on the same connection.
+[5] If the client does not bind explicitly, the server treats the client as an anonymous client. An anonymous client is allowed to do anything that can be done anonymously. What can be done anonymously depends on access control and configuration settings. The client can also bind again on the same connection.
 
-[[[6]]] Renaming entire branches of entries can be a major operation for the directory, so avoid moving entire branches if you can.
+[6] Renaming entire branches of entries can be a major operation for the directory, so avoid moving entire branches if you can.
 
-[[[7]]] LDAP has the object class `extensibleObject`, but its use should be the exception rather than the rule.
+[7] LDAP has the object class `extensibleObject`, but its use should be the exception rather than the rule.
 
 # Chapter 2. Administration Interfaces and Tools
 This chapter covers OpenDJ administration tools. In this chapter you will learn to:
