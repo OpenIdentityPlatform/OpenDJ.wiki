@@ -393,7 +393,7 @@ If you did not set appropriate JVM runtime options during the installation proce
 ## 2.2. Command-Line Tools
 Before you try the examples in this guide, set your PATH to include the OpenDJ directory server tools. The location of the tools depends on the operating environment and on the packages used to install OpenDJ. Table 2.1, "Paths To Administration Tools" indicates where to find the tools.
 
-**_[[Table 2.1. Paths To Administration Tools]]_**
+**_Table 2.1. Paths To Administration Tools_**
 
 | OpenDJ running on...        |	OpenDJ installed from... |	Default path to tools... |
 |:----------------------------|:-------------------------|:------------------------------|
@@ -409,9 +409,9 @@ All OpenDJ command-line tools take the `--help` option.
 
 All commands call Java programs and therefore involve starting a JVM.
 
-[[Table 2.2, "Tools and Server Constraints"]] indicates the constraints, if any, that apply when using a command-line tool with a directory server.
+Table 2.2, "Tools and Server Constraints" indicates the constraints, if any, that apply when using a command-line tool with a directory server.
 
-**_[[Table 2.2. Tools and Server Constraints]]_**
+**_Table 2.2. Tools and Server Constraints_**
 
 | Commands            |	Constraints    |
 |:--------------------|:---------------|
@@ -897,7 +897,7 @@ The most efficient method of importing LDIF data is to take the OpenDJ server of
 
 1. (Optional) If you do not want to use the default `userRoot` backend, create a new backend for your data.
 
-See [[Creating a New Database Backend]] for details.
+See [Creating a New Database Backend](#45-Creating-a-New-Database-Backend) for details.
 
 2. The following example imports `dc=example,dc=org` data into the `userRoot` backend, overwriting existing data:
 
@@ -930,7 +930,7 @@ The `--trustAll` option trusts all SSL certificates, such as a default self-sign
 
 3. If the server is replicated with other servers, initialize replication again after the successful import.
 
-For details see [[Initializing Replicas]].
+For details see [Initializing Replicas](#832-Initializing-Replicas).
 
 Initializing replication overwrites data in the remote servers in the same way that import overwrites existing data with LDIF data.
 ****
@@ -1032,7 +1032,7 @@ The **`ldif-diff`** command reads both files into memory, and constructs tree ma
 ## 4.4. About Database Backends
 OpenDJ directory server stores data in a _backend_. A backend is a private server repository that can be implemented in memory, as a file, or as an embedded database.
 
-Database backends are designed to hold large amounts of user data. OpenDJ directory server has tools for backing up and restoring database backends, as described in [[Backing Up and Restoring Data]]. By default, OpenDJ directory server stores user data in a database backend named `userRoot`.
+Database backends are designed to hold large amounts of user data. OpenDJ directory server has tools for backing up and restoring database backends, as described in [Backing Up and Restoring Data](#Chapter-9-Backing-Up-and-Restoring-Data). By default, OpenDJ directory server stores user data in a database backend named `userRoot`.
 
 When installing the server and importing user data, and when creating a database backend, you choose the backend type. OpenDJ directory server offers a choice of JE and PDB types.
 
@@ -1056,7 +1056,7 @@ Due to the cleanup processes, JE and PDB backends can be actively writing to dis
 ## 4.5. Creating a New Database Backend
 OpenDJ stores your directory data in a _backend_. A backend is a repository that a directory server can access to store data. OpenDJ directory server offers different implementations, such as memory backends, LDIF file backends, and database backends. Database backends can be backed up and restored. By default, OpenDJ stores your data in a database backend named `userRoot`.
 
-You can create new backends using the **`dsconfig create-backend`** command, described in [[dsconfig create-backend]]. OpenDJ directory server supports a variety of backend types, including in-memory backends, backends that store data in LDIF files, and backends that store data in key-value databases with indexes to improve performance with large data sets. When you create a backend, choose the type of backend that fits your purpose.
+You can create new backends using the **`dsconfig create-backend`** command, described in [dsconfig create-backend](Reference#dsconfig-create-backend-Creates-Backends). OpenDJ directory server supports a variety of backend types, including in-memory backends, backends that store data in LDIF files, and backends that store data in key-value databases with indexes to improve performance with large data sets. When you create a backend, choose the type of backend that fits your purpose.
 
 The following example creates a backend named `myData`. The backend is of type `pdb`, which relies on a PDB database for data storage and indexing. Alternatively, you can choose a different backend type with a different argument to the `--type` option, as in `--type je`:
 
@@ -1117,7 +1117,7 @@ When you create a new backend using the dsconfig command, OpenDJ directory serve
 
 `objectClass` equality
 
-You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
+You can create additional indexes as described in [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes).
 
 ## 4.6. Encrypting Directory Data
 OpenDJ directory server can encrypt directory data before storing it in a database backend on disk, keeping the data confidential until it is accessed by a directory client.
@@ -1165,9 +1165,9 @@ Encrypted values also take up more space than cleartext values.
 
 **Replication Configuration Before Encryption**
 
-A directory server provides data confidentiality without requiring you to supply a key for encryption and decryption. It encrypts the data using a symmetric key stored under `cn=admin` data in the admin-backend. The symmetric key is encrypted in turn with the server's public key also stored there. When multiple servers are configured to replicate data as described in [[Managing Data Replication]], the servers replicate the keys as well, allowing any server replica to decrypt any other replica's encrypted data.
+A directory server provides data confidentiality without requiring you to supply a key for encryption and decryption. It encrypts the data using a symmetric key stored under `cn=admin` data in the admin-backend. The symmetric key is encrypted in turn with the server's public key also stored there. When multiple servers are configured to replicate data as described in [Managing Data Replication](#Chapter-8-Managing-Data-Replication), the servers replicate the keys as well, allowing any server replica to decrypt any other replica's encrypted data.
 
-The directory server generates a secret key the first time it must encrypt data. That key is then shared across the replication topology as described above, or until it is marked as compromised. (For details regarding compromised keys, see [[Handling Compromised Keys]].)
+The directory server generates a secret key the first time it must encrypt data. That key is then shared across the replication topology as described above, or until it is marked as compromised. (For details regarding compromised keys, see [Handling Compromised Keys](#2272-Handling-Compromised-Keys).)
 
 When you configure replication, the source server overwrites `cn=admin` data in the destination server. This data includes any secret keys stored there by the destination server.
 
@@ -1176,7 +1176,7 @@ Therefore, if you configure data confidentiality before replication, the destina
 To prevent this problem, always configure replication before configuring data confidentiality.
 ****
 
-As explained in [[Protect OpenDJ Directory Server Files]], OpenDJ directory server does not encrypt directory data by default. This means that any user with system access to read directory files can potentially access directory data in cleartext:
+As explained in [Protect OpenDJ Directory Server Files](#2272-Handling-Compromised-Keys), OpenDJ directory server does not encrypt directory data by default. This means that any user with system access to read directory files can potentially access directory data in cleartext:
 
 ```bash
 $ strings /path/to/opendj/db/userRoot/dj* | grep bjensen | sort | uniq
@@ -1186,12 +1186,12 @@ bjensen
 bjensen@example.com
 ```
   
-To maintain data confidentiality on disk, you must configure it explicitly. In addition to preventing read access by other users as described in [[Set Up a System Account for OpenDJ Directory Server]], you can configure confidentiality for database backends. When confidentiality is enabled for a backend, OpenDJ directory server encrypts entries before storing them in the backend.
+To maintain data confidentiality on disk, you must configure it explicitly. In addition to preventing read access by other users as described in [Set Up a System Account for OpenDJ Directory Server](#19-1-Set-Up-a-System-Account-for-OpenDJ-Directory-Server), you can configure confidentiality for database backends. When confidentiality is enabled for a backend, OpenDJ directory server encrypts entries before storing them in the backend.
 
 **Important**
 > Encrypting stored directory data does not prevent it from being sent over the network in the clear.
 
-> Apply the suggestions in [[Protect Directory Server Network Connections]] to protect data sent over the network.
+> Apply the suggestions in [Protect Directory Server Network Connections](#197-Protect-Directory-Server-Network-Connections) to protect data sent over the network.
 
 Enable backend confidentiality with the default encryption settings as shown in the following example that applies to the `userRoot` backend:
 
@@ -1210,7 +1210,7 @@ $ dsconfig \
   
 After confidentiality is enabled, entries are encrypted when next written. That is, OpenDJ directory server does not automatically rewrite all entries in encrypted form. Instead, it encrypts each entry on update, for example, when a user updates their entry or when you import data.
 
-The settings for data confidentiality depend on the encryption capabilities of the JVM. For example, for details about the Sun/Oracle Java implementation, see the explanations in [[javax.crypto.Cipher]]. You can accept the default settings, or choose to specify the following:
+The settings for data confidentiality depend on the encryption capabilities of the JVM. For example, for details about the Sun/Oracle Java implementation, see the explanations in [javax.crypto.Cipher](https://docs.oracle.com/javase/7/docs/api/index.html?javax/crypto/Cipher.html). You can accept the default settings, or choose to specify the following:
 
 * The cipher algorithm defining how the cleartext is encrypted and decrypted.
 
@@ -1220,9 +1220,9 @@ The settings for data confidentiality depend on the encryption capabilities of t
 
 * The cipher key length, where longer key lengths strengthen encryption at the cost of more performance impact.
 
-The default settings for confidentiality are `cipher-transformation: AES/CBC/PKCS5Padding` and `cipher-key-length: 128`. This means the algorithm is the Advanced Encryption Standard (AES), the cipher mode is Cipher Block Chaining (CBC), and the padding is PKCS#5 padding as described in [[RFC 2898: PKCS #5: Password-Based Cryptography Specification]]. The syntax for the `cipher-transformation` is _`algorithm/mode/padding`_, and all three must be specified. When the algorithm does not require a mode, use `NONE`. When the algorithm does not require padding, use `NoPadding`. Use of larger `cipher-key-length` values can require that you install JCE policy files such as those for unlimited strength.
+The default settings for confidentiality are `cipher-transformation: AES/CBC/PKCS5Padding` and `cipher-key-length: 128`. This means the algorithm is the Advanced Encryption Standard (AES), the cipher mode is Cipher Block Chaining (CBC), and the padding is PKCS#5 padding as described in [RFC 2898: PKCS #5: Password-Based Cryptography Specification](https://tools.ietf.org/html/rfc2898). The syntax for the `cipher-transformation` is _`algorithm/mode/padding`_, and all three must be specified. When the algorithm does not require a mode, use `NONE`. When the algorithm does not require padding, use `NoPadding`. Use of larger `cipher-key-length` values can require that you install JCE policy files such as those for unlimited strength.
 
-OpenDJ directory server encrypts data using a symmetric key that is stored with the server configuration. The symmetric key is encrypted in turn with the server's public key that is also stored with the server configuration. When multiple servers are configured to replicate data as described in [[Configuring Replication]], the servers replicate the keys as well, allowing any server replica to decrypt the data.
+OpenDJ directory server encrypts data using a symmetric key that is stored with the server configuration. The symmetric key is encrypted in turn with the server's public key that is also stored with the server configuration. When multiple servers are configured to replicate data as described in [Configuring Replication](#83-Configuring-Replication), the servers replicate the keys as well, allowing any server replica to decrypt the data.
 
 In addition to entry encryption, you can enable confidentiality by backend index, as long as confidentiality is enabled for the backend itself. Confidentiality hashes keys for equality type indexes using SHA-1, and encrypts the list of entries matching a substring key for substring indexes. The following example shows how to enable confidentiality for the `mail` index:
 
@@ -1240,7 +1240,7 @@ $ dsconfig \
  --trustAll
 ```
   
-After changing the index configuration, you can rebuild the index to enforce confidentiality immediately. For details, see [[Configuring and Rebuilding Indexes]].
+After changing the index configuration, you can rebuild the index to enforce confidentiality immediately. For details, see [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes).
 
 Avoid using sensitive attributes in VLV indexes. Confidentiality cannot be enabled for VLV indexes.
 
@@ -1249,7 +1249,7 @@ Encrypting and decrypting data comes with costs in terms of cryptographic proces
 ## 4.7. Setting Disk Space Thresholds For Database Backends
 Directory data growth depends on applications that use the directory. As a result, when directory applications add more data than they delete, the database backend grows until it fills the available disk space. The system can end up in an unrecoverable state if no disk space is available.
 
-Database backends therefore have advanced properties, `disk-low-threshold` and `disk-full-threshold`. When available disk space falls below `disk-low-threshold`, OpenDJ server only allows updates from users and applications that have the `bypass-lockdown` privilege, as described in [[About Privileges]]. When available space falls below `disk-full-threshold`, OpenDJ server stops allowing updates, instead returning an `UNWILLING_TO_PERFORM` error to each update request.
+Database backends therefore have advanced properties, `disk-low-threshold` and `disk-full-threshold`. When available disk space falls below `disk-low-threshold`, OpenDJ server only allows updates from users and applications that have the `bypass-lockdown` privilege, as described in [About Privileges](#62-About-Privileges). When available space falls below `disk-full-threshold`, OpenDJ server stops allowing updates, instead returning an `UNWILLING_TO_PERFORM` error to each update request.
 
 _OpenDJ server continues to apply replication updates without regard to the thresholds._ OpenDJ server can therefore fill available disk space despite the thresholds, by accepting replication updates made on other servers. You can give yourself more time to react to the situation both by monitoring directory data growth and also by increasing the thresholds.
 
@@ -1291,7 +1291,7 @@ disk-low-threshold  : 2 gb
 ```
 
 ## 4.8. Updating an Existing Backend to Add a New Base DN
-In addition to letting you create new backends as described in [[Creating a New Database Backend]], OpenDJ lets you add a new base DN to an existing backend.
+In addition to letting you create new backends as described in [Creating a New Database Backend](#45-Creating-a-New-Database-Backend), OpenDJ lets you add a new base DN to an existing backend.
 
 The following example adds the suffix `o=example` to the existing backend `userRoot`:
 
@@ -1325,16 +1325,16 @@ base-dn  : "dc=example,dc=com", o=example
 Alternatively, you can update an existing backend in OpenDJ control panel (Directory Data > New Base DN, then select the existing backend from the dropdown Backend list, and enter the new Base DN name).
 
 ## 4.9. Deleting a Database Backend
-You delete a database backend by using the **`dsconfig delete-backend`** command, described in [[dsconfig delete-backend]].
+You delete a database backend by using the **`dsconfig delete-backend`** command, described in [dsconfig delete-backend](Reference#dsconfig-delete-backend-Deletes-Backends).
 
 When you delete a database backend by using the **`dsconfig delete-backend`** command, OpenDJ does not actually remove the database files for two reasons. First, a mistake could potentially cause lots of data to be lost. Second, deleting a large database backend could cause severe service degradation due to a sudden increase in I/O load.
 
 Instead, after you run the **`dsconfig delete-backend`** command you must also manually remove the database backend files.
 
-If you do run the **`dsconfig delete-backend`** command by mistake and have not yet deleted the actual files, then you can recover from the mistake by creating the backend again, reconfiguring the indexes that were removed, and rebuilding the indexes as described in [[Configuring and Rebuilding Indexes]].
+If you do run the **`dsconfig delete-backend`** command by mistake and have not yet deleted the actual files, then you can recover from the mistake by creating the backend again, reconfiguring the indexes that were removed, and rebuilding the indexes as described in [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes).
 
 # Chapter 5. Configuring Connection Handlers
-This chapter shows you how to configure OpenDJ directory server to listen for directory client requests using connection handlers. You can view information about connection handlers in the OpenDJ control panel, and update the configuration using the **`dsconfig`** command, described in [[dsconfig]].
+This chapter shows you how to configure OpenDJ directory server to listen for directory client requests using connection handlers. You can view information about connection handlers in the OpenDJ control panel, and update the configuration using the **`dsconfig`** command, described in [dsconfig](Reference#dsconfig-manage-OpenDJ-directory-server-configuration).
 
 In this chapter you will learn to:
 
@@ -1947,7 +1947,7 @@ $ dsconfig \
 ## 5.5. Restricting Client Access
 Using the OpenDJ directory server global configuration properties, you can add global restrictions on how clients access the server. These settings are per server, and so must be set independently on each server in replication topology.
 
-These global settings are fairly coarse-grained. For a full discussion of the rich set of administrative privileges and fine-grained access control instructions that OpenDJ directory server supports, see [[Configuring Privileges and Access Control]].
+These global settings are fairly coarse-grained. For a full discussion of the rich set of administrative privileges and fine-grained access control instructions that OpenDJ directory server supports, see [Configuring Privileges and Access Control](#Chapter-6-Configuring-Privileges-and-Access-Control).
 
 Consider the following global configuration settings:
 ****
