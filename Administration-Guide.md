@@ -271,7 +271,7 @@ As directory administrator, you can control who has access to what data when, ho
 
 As ACIs are stored on entries in the directory, you can furthermore update access controls while the service is running, and even delegate that control to client applications. OpenDJ combines the strengths of ACIs with separate administrative privileges to help you secure access to directory data.
 
-For more information, read [[Configuring Privileges and Access Control]].
+For more information, read [Configuring Privileges and Access Control](#Chapter-6-Configuring-Privileges-and-Access-Control).
 
 ## 1.8. About Replication
 Replication in OpenDJ consists of copying each update to the directory service to multiple directory servers. This brings both redundancy, in the case of network partitions or of crashes, and also scalability for read operations. Most directory deployments involve multiple servers replicating together.
