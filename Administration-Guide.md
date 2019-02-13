@@ -300,12 +300,12 @@ A primary distinction between LDAP entries and JSON resources is that LDAP entri
 
 Despite some extra cost in terms of system resources, exposing directory data over HTTP can unlock your directory services for a new generation of applications. The configuration provides flexible mapping, so that you can configure views that correspond to how client applications need to see directory data. OpenDJ also gives you a deployment choice for HTTP access. You can deploy the REST to LDAP gateway, which is a Servlet that connects to any standard LDAPv3 directory, or you can activate the HTTP connection handler on OpenDJ itself to allow direct and more efficient HTTP and HTTPS access.
 
-For examples showing how to use RESTful access, see [[Performing RESTful Operations]].
+For examples showing how to use RESTful access, see [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations).
 
 ## 1.11. About Building Directory Services
 This chapter is meant to serve as an introduction, and so does not even cover everything in this guide, let alone everything you might want to know about directory services.
 
-When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [[Tuning Servers For Performance]] for a look at how to meet the service levels that directory clients expect.
+When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [Tuning Servers For Performance](#Chapter-18-Tuning-Servers-For-Performance) for a look at how to meet the service levels that directory clients expect.
 
 ***
 [1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
@@ -342,7 +342,7 @@ OpenDJ control panel offers a GUI for managing both local and remote servers. Yo
 
 The version of OpenDJ control panel must be the same as the target version of OpenDJ directory server.
 
-Start OpenDJ control panel by running the `**control-panel command**`, described in [[control-panel]]:
+Start OpenDJ control panel by running the `**control-panel command**`, described in [control-panel](Reference#control-panel-start-the-OpenDJ-graphical-admin-interface):
 
 * (Linux, Solaris) Run `**/path/to/opendj/bin/control-panel**`.
 
@@ -391,7 +391,7 @@ If you did not set appropriate JVM runtime options during the installation proce
 ***
 
 ## 2.2. Command-Line Tools
-Before you try the examples in this guide, set your PATH to include the OpenDJ directory server tools. The location of the tools depends on the operating environment and on the packages used to install OpenDJ. Table 2.1, "Paths To Administration Tools" indicates where to find the tools.
+Before you try the examples in this guide, set your PATH to include the OpenDJ directory server tools. The location of the tools depends on the operating environment and on the packages used to install OpenDJ. Table 2.1, Paths To Administration Tools indicates where to find the tools.
 
 **_Table 2.1. Paths To Administration Tools_**
 
@@ -651,7 +651,7 @@ This chapter covers starting and stopping OpenDJ directory server. In this chapt
 ## 3.1. Starting a Server
 Use one of the following techniques:
 
-* Use the **`start-ds`** command, described in [[start-ds]]:
+* Use the **`start-ds`** command, described in [start-ds](Reference#start-ds-start-OpenDJ-directory-server):
 
 ```bash
 $ start-ds
@@ -673,7 +673,7 @@ ubuntu$ sudo service opendj start
 $Starting opendj: > SUCCESS.
 ```
     
-* (UNIX) Create an RC script by using the **`create-rc-script`** command, described in [[create-rc-script]], and then use the script to start the server.
+* (UNIX) Create an RC script by using the **`create-rc-script`** command, described in [create-rc-script](Reference#create-rc-script-script-to-manage-OpenDJ-as-a-service-on-UNIX), and then use the script to start the server.
 
 Unless you run OpenDJ on Linux as root, use the `--userName` _`userName`_ option to specify the user who installed OpenDJ:
 
@@ -701,7 +701,7 @@ update-rc.d: see <http://wiki.debian.org/LSBInitScripts>
    /etc/rc5.d/S20opendj -> ../init.d/opendj
 ```
     
-(Windows) Register OpenDJ as a Windows Service by using the **`windows-service`** command, described in [[windows-service]], and then manage the service through Windows administration tools:
+(Windows) Register OpenDJ as a Windows Service by using the **`windows-service`** command, described in [windows-service](Reference#windows-service-register-OpenDJ-as-a-Windows-Service), and then manage the service through Windows administration tools:
 
 ```bash
 C:\path\to\opendj\bat> windows-service.bat --enableService
@@ -733,7 +733,7 @@ This step unregisters the server from the replication topology, effectively remo
 
 2. Before shutting down the system where OpenDJ server is running, and before detaching any storage used for directory data, cleanly stop the server using one of the following techniques:
 
-* Use the **`stop-ds`** command, described in [[stop-ds]]:
+* Use the **`stop-ds`** command, described in [stop-ds](Reference#stop-ds-stop-OpenDJ-directory-server):
 
 ```bash
 $ stop-ds
@@ -848,7 +848,7 @@ This chapter covers management of LDAP Data Interchange Format (LDIF) data. In t
 LDIF provides a mechanism for representing directory data in text format. LDIF data is typically used to initialize directory databases, but also may be used to move data between different directories that cannot replicate directly, or even as an alternative backup format.
 
 ## 4.1. Generating Test Data
-When you install OpenDJ, you have the option of importing sample data that is generated during the installation. This procedure demonstrates how to generate LDIF by using the **`make-ldif`** command, described in [[make-ldif]].
+When you install OpenDJ, you have the option of importing sample data that is generated during the installation. This procedure demonstrates how to generate LDIF by using the **`make-ldif`** command, described in [make-ldif](Reference#make-ldif-generate-test-LDIF).
 ****
 
 ### To Generate Test LDIF Data
@@ -858,7 +858,7 @@ The **`make-ldif`** command uses templates to provide sample data. Default templ
 
 The resulting test data template depends on what data you expect to encounter in production. Base your work on your knowledge of the production data, and on the sample template, `/path/to/opendj/config/MakeLDIF/example.template`, and associated data.
 
-See [[make-ldif.template]] for reference information about template files.
+See [make-ldif.template](Reference#make-ldif.template-template-file-for-the-make-ldif-command) for reference information about template files.
 
 2. Create additional data files for the content in your template to be selected randomly from a file, rather than generated by an expression.
 
@@ -886,7 +886,7 @@ LDIF processing complete.  10003 entries written
 ****
 
 ## 4.2. Importing and Exporting Data
-You can use OpenDJ control panel to import data (Directory Data > Import LDIF) and to export data (Directory Data > Export LDIF). The following procedures demonstrate how to use the **`import-ldif`** and **`export-ldif`** commands, described in [[import-ldif]] and [[export-ldif]].
+You can use OpenDJ control panel to import data (Directory Data > Import LDIF) and to export data (Directory Data > Export LDIF). The following procedures demonstrate how to use the **`import-ldif`** and **`export-ldif`** commands, described in [import-ldif](Reference#import-ldif-import-OpenDJ-directory-data-from-LDIF) and [export-ldif](Reference#export-ldif-export-OpenDJ-directory-data-in-LDIF).
 ****
 
 ### To Import LDIF Data
@@ -969,7 +969,7 @@ If OpenDJ is stopped at this time, then when you start OpenDJ again, the server 
 ****
 
 ## 4.3. Other Tools For Working With LDIF Data
-This section demonstrates the **`ldifsearch, ldifmodify`** and **`ldif-diff`** commands, described in [[ldifsearch]], [[ldifmodify]], and [[ldif-diff]].
+This section demonstrates the **`ldifsearch, ldifmodify`** and **`ldif-diff`** commands, described in [ldifsearch](Reference#ldifsearch-search-LDIF-with-LDAP-filters), [ldifmodify](Reference#ldifmodify-apply-LDIF-changes-to-LDIF), and [ldif-diff](Reference#ldif-diff-compare-small-LDIF-files).
 
 ### 4.3.1. Searching in LDIF With **`ldifsearch`**
 The **`ldifsearch`** command is to LDIF files what the **`ldapsearch`** command is to directory servers:
@@ -3755,7 +3755,7 @@ You must test client applications when modifying or deleting the specified ACI.
 
 * Do not modify or delete.
 
-### [[Table 6.1. Default Global ACIs]]
+### Table 6.1. Default Global ACIs
 
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
@@ -3765,7 +3765,7 @@ This section therefore focuses on ACI examples, rather than demonstrating how to
 
 If you use OpenDJ control panel, find the entry to modify in the Manage Entries window. Then try View > LDIF View to edit the entry. The control panel checks your syntax and lets you know if you made an error before it saves any changes.
 
-For hints on updating directory entries with the **`ldapmodify`** command, see [[Modifying Entry Attributes]] in the _Directory Server Developer's Guide_, keeping in mind that the name of the ACI attribute is `aci` as shown in the examples that follow.
+For hints on updating directory entries with the **`ldapmodify`** command, see [Modifying Entry Attributes](Directory-Server-Developer's-Guide#342-Modifying-Entry-Attributes) in the _Directory Server Developer's Guide_, keeping in mind that the name of the ACI attribute is `aci` as shown in the examples that follow.
 
 ### Example 6.1. ACI: Anonymous Reads and Searches
 
@@ -3779,7 +3779,7 @@ aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
 
 ### Example 6.2. ACI: Disable Anonymous Access
 
-By default OpenDJ denies access unless an access control explicitly allows access. [[[11]]] However, OpenDJ also allows anonymous access by default to use some controls, to perform certain extended operations, to view root DSE operational attributes, to view directory schema definitions, to view some other operational attributes, and to perform compare and search operations.
+By default OpenDJ denies access unless an access control explicitly allows access. [[11]](#Chapter-7-Indexing-Attribute-Values) However, OpenDJ also allows anonymous access by default to use some controls, to perform certain extended operations, to view root DSE operational attributes, to view directory schema definitions, to view some other operational attributes, and to perform compare and search operations.
 
 These default capabilities are defined on the `global-aci` property of the access control handler, which you can read by using the **`dsconfig get-access-control-handler-prop`** command:
 
@@ -4051,7 +4051,7 @@ aclRights;entryLevel: add:0,delete:0,read:1,write:0,proxy:0
 ```  
 
 ****
-[[[11]]] This does not apply to the directory root user, such as `cn=Directory Manager`, who bypasses ACIs.
+[11] This does not apply to the directory root user, such as `cn=Directory Manager`, who bypasses ACIs.
 
 # Chapter 7. Indexing Attribute Values
 
@@ -4087,9 +4087,9 @@ It would generally be a waste of resources to have the directory server check al
 
 Directories like OpenDJ directory server even go so far as to disallow searches that cannot be handled expediently using indexes. Maintaining appropriate indexes is a key aspect of directory administration.
 
-The role of an index is to answer the question, "Which entries have an attribute with this corresponding value?" Each index is therefore specific to an attribute. Each index is also specific to the comparison implied in the search filter. For example, OpenDJ directory server maintains distinct indexes for exact (equality) matching and for substring matching. The types of indexes are explained in [[Index Types and Their Functions]]. Furthermore, indexes are configured in specific directory backends.
+The role of an index is to answer the question, "Which entries have an attribute with this corresponding value?" Each index is therefore specific to an attribute. Each index is also specific to the comparison implied in the search filter. For example, OpenDJ directory server maintains distinct indexes for exact (equality) matching and for substring matching. The types of indexes are explained in [Index Types and Their Functions](#73-Index-Types-and-Their-Functions). Furthermore, indexes are configured in specific directory backends.
 
-An OpenDJ index is implemented as a tree of key-value pairs. The key is a form of the value to match, such as `babs jensen`. The value is a list of IDs for entries that match the key. [[Figure 7.1, "An OpenDJ Equality Index"]] shows an equality (case ignore exact match) index with five keys from a total of four entries. If the data set were large, there could be more than one entry ID per key.
+An OpenDJ index is implemented as a tree of key-value pairs. The key is a form of the value to match, such as `babs jensen`. The value is a list of IDs for entries that match the key. Figure 7.1, An OpenDJ Equality Index shows an equality (case ignore exact match) index with five keys from a total of four entries. If the data set were large, there could be more than one entry ID per key.
 
 **_Figure 7.1. An OpenDJ Equality Index_**
 
@@ -4103,13 +4103,13 @@ If there are no indexes that correspond to a search request, then OpenDJ directo
 
 ## 7.2. What To Index
 
-OpenDJ search performance depends on indexes as described in [[About Indexes]].
+OpenDJ search performance depends on indexes as described in [About Indexes](#71-About-Indexes).
 
-OpenDJ directory server maintains generally useful indexes for data imported into the default `userRoot` backend. When you create a new backend, OpenDJ directory server only maintains the necessary system indexes unless you configure additional indexes. For details, see [[Default Indexes]].
+OpenDJ directory server maintains generally useful indexes for data imported into the default `userRoot` backend. When you create a new backend, OpenDJ directory server only maintains the necessary system indexes unless you configure additional indexes. For details, see [Default Indexes](#76-Default-Indexes).
 
 The default settings are fine for evaluating OpenDJ directory server, and they work well with sample data. The default settings might not, however, fit your directory data and the searches performed on your directory service.
 
-You can view and edit what is indexed through OpenDJ control panel, Indexes > Manage Indexes. Alternatively, you can manage indexes using the command-line tools demonstrated in [[Configuring and Rebuilding Indexes]].
+You can view and edit what is indexed through OpenDJ control panel, Indexes > Manage Indexes. Alternatively, you can manage indexes using the command-line tools demonstrated in [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes).
 
 ### 7.2.1. Determining Which Indexes Are Needed
 Index maintenance has its costs. Every time an indexed attribute is updated, OpenDJ directory server must update each affected index to reflect the change, which is wasteful if the index is hardly used. Indexes, especially substring indexes, can take up more memory and disk space than the corresponding data.
@@ -4193,7 +4193,7 @@ The `filter-use` values are the filter, the `hits` (number of times the filter w
 
 Notice in the example output above that you see filters for internal use, such as `(aci=*)`. You also see filters for searches that are not indexed.
 
-One appropriate search filter that led to an unindexed search, `(employeenumber=86182)`, had no matches because, "equality index type is disabled for the employeeNumber attribute." Some client application is trying to find specific users by employee number, but no index exists for that purpose. If this appears regularly as a frequent search, add an employee number index as described in [[Configuring a Standard Index]].
+One appropriate search filter that led to an unindexed search, `(employeenumber=86182)`, had no matches because, "equality index type is disabled for the employeeNumber attribute." Some client application is trying to find specific users by employee number, but no index exists for that purpose. If this appears regularly as a frequent search, add an employee number index as described in [Configuring a Standard Index](#741-Configuring-a-Standard-Index).
 
 One inappropriate search filter that led to an unindexed search, `(mail=*.net)`, had no matches because, "The filter value exceeded the index entry limit for the /dc=com,dc=example/mail.caseIgnoreIA5SubstringsMatch:6 index." It appears that some client application is trying to list all entries with an email address ending in `.net`. There are so many such entries that although an index exists for the `mail` attribute, OpenDJ directory server has given up maintaining the list of entries with email addresses ending in `.net`. In a large directory, there might be many thousands of matching entries. If you take action to allow this expensive search, the requests could consume a large share of directory resources, or even cause a denial of service to other requests.
 
@@ -4229,7 +4229,7 @@ Rather than adjusting settings to permit the search, try to understand why the u
 
 Perhaps they are unintentionally requesting an unindexed search. If so, you can help them find a less expensive search, by using an approach that limits the number of candidate result entries. For example, if a GUI application lets a user browse a group of entries, the application could use a browsing index to retrieve a block of entries for each screen, rather than retrieving all the entries at once.
 
-Perhaps they do have a legitimate reason to get the full list of all entries in one operation, such as regularly rebuilding some database that depends on the directory. If so, their application can perform the search as a user who has the `unindexed-search` privilege. To assign the `unindexed-search privilege`, see [[Configuring Privileges]].
+Perhaps they do have a legitimate reason to get the full list of all entries in one operation, such as regularly rebuilding some database that depends on the directory. If so, their application can perform the search as a user who has the `unindexed-search` privilege. To assign the `unindexed-search privilege`, see [Configuring Privileges](#63-Configuring Privileges).
 
 ### 7.2.2. Clarifying Which Indexes Are Used by a Search
 
@@ -4267,7 +4267,7 @@ debugsearchindex: filter=(uid=*)[NOT-INDEXED] scope=sub[LIMIT-EXCEEDED:10002]
    
 Although an index exists, the set of results is so large that OpenDJ directory server has stopped maintaining the list of entry IDs, and so the search is considered unindexed.
 
-If an index already exists, but you suspect it is not working properly, see [[Verifying Indexes]].
+If an index already exists, but you suspect it is not working properly, see [Verifying Indexes](#75-Verifying-Indexes).
 
 **About `debugsearchindex` Values**
 
@@ -4350,7 +4350,7 @@ dn: ou=People,dc=example,dc=com
    
 Due to its implementation, a presence index takes up less space than other indexes. In a presence index, there is just one key with a list of IDs.
 
-As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the ACI presence index for Example.ldif data:
+As described in [About Indexes](#71-About-Indexes), an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the ACI presence index for Example.ldif data:
 
 ```bash
 $ backendstat \
@@ -4380,7 +4380,7 @@ mail: bjensen@example.com
    
 An equality index has one list of entry IDs for each attribute value. Depending on the backend implementation, the keys in a case-insensitive index might not be strings. For example, a key of `6A656E73656E` could represent `jensen`.
 
-As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the SN equality index for Example.ldif data:
+As described in [About Indexes](#71-About-Indexes), an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines the SN equality index for Example.ldif data:
 
 ```bash
 $ backendstat \
@@ -4416,7 +4416,7 @@ cn: Babs Jensen
    
 An approximate index squashes attribute values into a normalized form.
 
-As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN approximate index for Example.ldif data:
+As described in [About Indexes](#71-About-Indexes), an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN approximate index for Example.ldif data:
 
 ```bash
 $ backendstat \
@@ -4462,7 +4462,7 @@ cn: Barbara Maddox
    
 In a substring index, there are enough keys to allow OpenDJ directory server to match any substring in the attribute values. Each key is associated with a list of IDs. The default maximum size of a substring key is 6 bytes.
 
-As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN substring index for Example.ldif data:
+As described in [About Indexes](#71-About-Indexes), an OpenDJ directory server index is implemented as a tree of key-value pairs. The following command examines an SN substring index for Example.ldif data:
 
 ```bash
 $ backendstat \
@@ -4559,19 +4559,19 @@ You modify index configurations by using the **`dsconfig`** command. The subcomm
 
 This section includes the following procedures:
 
-* [[Configuring a Standard Index]]
+* [Configuring a Standard Index](#741-Configuring-a-Standard-Index)
 
-* [[Configuring a Virtual List View Index]]
+* [Configuring a Virtual List View Index](#742-Configuring-a-Virtual-List-View-Index)
 
-* [[Rebuilding Indexes]]
+* [Rebuilding Indexes](#743-Rebuilding-Indexes)
 
-* [[Understanding Index Entry Limits]]
+* [Understanding Index Entry Limits](#Understanding-Index-Entry-Limits)
 
 ### 7.4.1. Configuring a Standard Index
 
 You can configure standard indexes from the control panel, and also on the command-line using the **`dsconfig`** command. After you finish configuring the index, you must rebuild the index for the changes to take effect.
 
-To prevent indexed values from appearing in cleartext in a backend, you can enable confidentiality by backend index. For details, see [[Encrypting Directory Data]].
+To prevent indexed values from appearing in cleartext in a backend, you can enable confidentiality by backend index. For details, see [Encrypting Directory Data](#46-Encrypting-Directory-Data).
 
 ### Example 7.1. Create a New Index
 
@@ -4609,7 +4609,7 @@ $ dsconfig \
  --no-prompt
 ```
     
-Approximate indexes depend on the Double Metaphone matching rule, described in [[Configure an Extensible Match Index]].
+Approximate indexes depend on the Double Metaphone matching rule, described in [Configure an Extensible Match Index](#Example-73-Configure-an-Extensible-Match-Index).
 
 
 ### Example 7.3. Configure an Extensible Match Index
@@ -4623,9 +4623,9 @@ The following are OpenDJ-specific extensible matching rules:
 
 Double Metaphone Approximate Match described at [[http://aspell.net/metaphone/]]. The OpenDJ implementation always produces a single value rather than one or possibly two values.
 
-Configure approximate indexes as described in [[Configure an Approximate Index]].
+Configure approximate indexes as described in [Configure an Approximate Index](#Example-72-Configure-an-Approximate-Index).
 
-For an example using this matching rule, see [[Search: Finding an Approximate Match]] in the _Directory Server Developer's Guide_.
+For an example using this matching rule, see [Search: Finding an Approximate Match](Directory-Server-Developer's-Guide#Example-35-Search-Finding-an-Approximate-Match) in the _Directory Server Developer's Guide_.
 ****
 
 **Name:** `ds-mr-user-password-exact`, **OID:** `1.3.6.1.4.1.26027.1.4.2`
@@ -4642,21 +4642,21 @@ User password matching rule implemented as the user password exact matching rule
 
 Partial date and time matching rule for matching parts of dates in time-based searches.
 
-For an example using this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+For an example using this matching rule, see [Search: Listing Active Accounts](Directory-Server-Developer's-Guide#Example-37-Search-Listing-Active-Accounts) in the _Directory Server Developer's Guide_.
 ****
 
 **Name:** `relativeTimeOrderingMatch.gt`, **OID:** `1.3.6.1.4.1.26027.1.4.5`
 
 Greater-than relative time matching rule for time-based searches.
 
-For an example that configures an index with this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+For an example that configures an index with this matching rule, see [Search: Listing Active Accounts](Directory-Server-Developer's-Guide#Example-37-Search-Listing-Active-Accounts) in the _Directory Server Developer's Guide_.
 ****
 
 **Name:** `relativeTimeOrderingMatch.lt`, **OID:** `1.3.6.1.4.1.26027.1.4.6`
 
 Less-than relative time matching rule for time-based searches.
 
-For an example using this matching rule, see [[Search: Listing Active Accounts]] in the _Directory Server Developer's Guide_.
+For an example using this matching rule, see [Search: Listing Active Accounts](Directory-Server-Developer's-Guide#Example-37-Search-Listing-Active-Accounts) in the _Directory Server Developer's Guide_.
 ****
 
 The OpenDJ control panel New Index window does not help you set up extensible matching rule indexes. Use the **`dsconfig`** command instead.
@@ -4681,7 +4681,7 @@ $ dsconfig \
 
 ### 7.4.2. Configuring a Virtual List View Index
 
-In the OpenDJ control panel, select Manage Indexes > New VLV Index, and then set up your VLV index using the New VLV Index window as shown in [[Figure 7.2, "New VLV Index Window"]].
+In the OpenDJ control panel, select Manage Indexes > New VLV Index, and then set up your VLV index using the New VLV Index window as shown in Figure 7.2, New VLV Index Window.
 
 Figure 7.2. New VLV Index Window
 
@@ -4719,11 +4719,11 @@ After you change an index configuration, or when you find that an index is corru
 
 This section includes the following examples:
 
-* [[Example 7.4, "Rebuild Index"]]
+* [Example 7.4, Rebuild Index](#Example-74-Rebuild-Index)
 
-* [[Example 7.5, "Rebuild Degraded Indexes"]]
+* [Example 7.5, Rebuild Degraded Indexes](#Example-75-Rebuild-Degraded-Indexes)
 
-* [[Example 7.6, "Clear New, Unused, Degraded Indexes"]]
+* [Example 7.6, Clear New, Unused, Degraded Indexes](#Example-76-Clear-New-Unused-Degraded-Indexes)
 
 ### Example 7.4. Rebuild Index
 
@@ -4768,11 +4768,11 @@ Rebuild Index task 20151031164835613 has been successfully completed
 
 ### Example 7.6. Clear New, Unused, Degraded Indexes
 
-When you add a new attribute as described in [[Updating Directory Schema]], and then create indexes for the new attribute, the new indexes appear as degraded, even though the attribute has not yet been used, and so indexes are sure to be empty, rather than degraded.
+When you add a new attribute as described in [Updating Directory Schema](#142-Updating-Directory-Schema), and then create indexes for the new attribute, the new indexes appear as degraded, even though the attribute has not yet been used, and so indexes are sure to be empty, rather than degraded.
 
 In this special case, you can safely use the **`rebuild-index --clearDegradedState`** command to avoid having to scan the entire directory backend before rebuilding the new, unused index. In this example, an index has just been created for `newUnusedAttribute`.
 
-Before using the **`rebuild-index`** command, test the index status to make sure that the index has not yet been used: by using the **`backendstat`** command, described in [[backendstat(1)]] in the _Reference_.
+Before using the **`rebuild-index`** command, test the index status to make sure that the index has not yet been used: by using the **`backendstat`** command, described in [backendstat](Reference#backendstat-gather-OpenDJ-backend-debugging-information) in the _Reference_.
 
 OpenDJ directory server must be stopped before you use the **`backendstat`** command:
 
@@ -4818,13 +4818,13 @@ If the newly indexed attribute has already been used, rebuild the index instead 
 
 ### 7.4.4. Understanding Index Entry Limits
 
-As described in [[About Indexes]], an OpenDJ directory server index is implemented as a tree of key-value pairs. The key is what the search is trying to match. The value is a list of entry IDs.
+As described in [About Indexes](#71-About-Indexes), an OpenDJ directory server index is implemented as a tree of key-value pairs. The key is what the search is trying to match. The value is a list of entry IDs.
 
 As the number of entries in the directory grows, the list of entry IDs for some keys can become very large. For example, every entry in the directory has the value `top` for the `objectClass` attribute. If the directory maintains a substring index for `mail`, the number of entries ending in `.com` could be huge.
 
 OpenDJ directory server therefore defines an _index entry limit_. When the number of entry IDs for a key exceeds the limit, OpenDJ directory server stops maintaining a list of IDs for that key. The limit effectively makes a search using that key unindexed. Searches using other keys in the same index are not affected.
 
-[[Figure 7.3, "Index Entry Limit Exceeded For a Single Key"]] shows a fragment from a substring index for the `mail` attribute. The number of email addresses ending in `.com` has exceeded the index entry limit. For the other substring keys, the entry ID lists are still maintained, but to save space the entry IDs are not shown in the diagram.
+Figure 7.3, Index Entry Limit Exceeded For a Single Key shows a fragment from a substring index for the `mail` attribute. The number of email addresses ending in `.com` has exceeded the index entry limit. For the other substring keys, the entry ID lists are still maintained, but to save space the entry IDs are not shown in the diagram.
 
 [[Figure 7.3. Index Entry Limit Exceeded For a Single Key]]
 
@@ -4835,7 +4835,7 @@ Ideally, the limit is set at the point where it becomes more expensive to mainta
 ****
 The following steps show how to get information about indexes where the index entry limit is exceeded for some keys. In this case, the directory server holds 10,000 user entries. The settings for this directory server are reasonable.
 
-Use the **`backendstat show-index-status`** command, described in [[backendstat(1)]] in the _Reference_.
+Use the **`backendstat show-index-status`** command, described in [backendstat](Reference#backendstat-gather-OpenDJ-backend-debugging-information) in the _Reference_.
 
 1. Stop OpenDJ directory server before you use the **`backendstat`** command:
 
@@ -4940,7 +4940,7 @@ $ dsconfig \
 
 ## 7.5. Verifying Indexes
 
-You can verify that indexes correspond to current directory data, and that indexes do not contain errors by using the **`verify-index`** command, described in [[verify-index]] in the _Reference_.
+You can verify that indexes correspond to current directory data, and that indexes do not contain errors by using the **`verify-index`** command, described in [verify-index](Reference#verify-index-check-index-for-consistency-or-errors) in the _Reference_.
 
 ### Example 7.8. Verify Index
 
@@ -4999,7 +4999,7 @@ When you create a new backend using the **`dsconfig`** command, OpenDJ directory
 
 `objectClass` equality
 
-You can create additional indexes as described in [[Configuring and Rebuilding Indexes]].
+You can create additional indexes as described in [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes).
 
 # Chapter 8. Managing Data Replication
 
@@ -5047,7 +5047,7 @@ Before you take replication further than setting up replication in the setup wiz
 
 ### 8.2.1. Replication Defined
 
-Replication is the process of copying updates between OpenDJ directory servers such that all servers converge on identical copies of directory data. Replication is designed to let convergence happen over time by default. [[[12]]] Letting convergence happen over time means that different replicas can be momentarily out of sync, but it also means that if you lose an individual server or even an entire data center, your directory service can keep on running, and then get back in sync when the servers are restarted or the network is repaired.
+Replication is the process of copying updates between OpenDJ directory servers such that all servers converge on identical copies of directory data. Replication is designed to let convergence happen over time by default. [[12]](#Chapter-9-Backing-Up-and-Restoring-Data) Letting convergence happen over time means that different replicas can be momentarily out of sync, but it also means that if you lose an individual server or even an entire data center, your directory service can keep on running, and then get back in sync when the servers are restarted or the network is repaired.
 
 Replication is specific to the OpenDJ directory service. Replication uses a specific protocol that replays update operations quickly, storing enough historical information about the updates to resolve most conflicts automatically. For example, if two client applications separately update a user entry to change the phone number, replication can identify the latest change, and apply it across servers. The historical information needed to resolve these issues is periodically purged to avoid becoming too large. As a directory administrator, you must ensure that you do not purge the historical information more often than you back up your directory data.
 
@@ -5055,7 +5055,7 @@ Keep server clocks synchronized for your topology. You can use NTP for example. 
 
 ### 8.2.2. Replication Per Suffix
 
-The primary unit of replication is the suffix, specified by a base DN such as `dc=example,dc=com`.[[[13]]] Replication also depends on the directory schema, defined on `cn=schema`, and the `cn=admin data` suffix with administrative identities and certificates for protecting communications. Thus that content gets replicated as well.
+The primary unit of replication is the suffix, specified by a base DN such as `dc=example,dc=com`.[[13]](#Chapter-9-Backing-Up-and-Restoring-Data) Replication also depends on the directory schema, defined on `cn=schema`, and the `cn=admin data` suffix with administrative identities and certificates for protecting communications. Thus that content gets replicated as well.
 
 The set of OpenDJ servers replicating data for a given suffix is called a replication topology. You can have more than one replication topology. For example, one topology could be devoted to `dc=example,dc=com`, and another to `dc=example,dc=org`. OpenDJ servers serve more than one suffix, and participate in more than one replication topology.
 
@@ -5099,7 +5099,7 @@ The directory server regularly updates the list of replication servers in case i
 
 ## 8.3. Configuring Replication
 
-This section shows how to configure replication with command-line tools, such as the **`dsreplication`** command, described in [[dsreplication(1)]] in the _Reference_.
+This section shows how to configure replication with command-line tools, such as the **`dsreplication`** command, described in [dsreplication](Reference#dsreplication-manage-OpenDJ-directory-data-replication) in the _Reference_.
 
 ### 8.3.1. Enabling Replication
 
@@ -5169,13 +5169,13 @@ You can initialize replication between servers by performing initialization over
 
 The alternatives are described step-by-step in the following procedures:
 
-* [[To Initialize Replication Over the Network]]
+* [To Initialize Replication Over the Network](#To-Initialize-Replication-Over-the-Network)
 
-* [[To Initialize All Servers From the Same LDIF]]
+* [To Initialize All Servers From the Same LDIF](#To-Initialize-All-Servers-From-the-Same-LDIF)
 
-* [[To Create a New Replica From an Existing Backup]]
+* [To Create a New Replica From an Existing Backup](#To-Create-a-New-Replica-From-an-Existing-Backup)
 
-* [[To Restore All Replicas to a Known State]]
+* [To Restore All Replicas to a Known State](#To-Restore-All-Replicas-to-a-Known-State)
 
 ### To Initialize Replication Over the Network
 
@@ -5183,7 +5183,7 @@ Initialization over the network while the server is online works well when you h
 
 1. Enable replication on all servers.
 
-See [[Enabling Replication]] for instructions.
+See [Enabling Replication](#831-Enabling-Replication) for instructions.
 
 2. Start replication with the **`dsreplication initialize-all`** command:
 
@@ -5218,15 +5218,15 @@ This procedure can be useful when you are starting with a large amount of direct
 
 > Once replication is enabled, however, the administrative data is also shared through replication. If you use data confidentiality to protect data stored on disk, then replication must be enabled before you import data to allow the replicas to share rather than overwrite each others' encryption keys.
 
-See [[Enabling Replication]] for instructions.
+See [Enabling Replication](#831-Enabling-Replication) for instructions.
 
-2. (Optional) If you have not already done so, enable data confidentiality as described in [[Encrypting Directory Data]] and [[To Encrypt External Change Log Data]].
+2. (Optional) If you have not already done so, enable data confidentiality as described in [Encrypting Directory Data](#46-Encrypting-Directory-Data) and [To Encrypt External Change Log Data](#814-To-Encrypt-External-Change-Log-Data).
 
-3. Import the same LDIF on all servers as described in [[To Import LDIF Data]].
+3. Import the same LDIF on all servers as described in [To Import LDIF Data](#To-Import-LDIF-Data).
 
-Do not yet accept updates to the directory data. [[Read-Only Replicas]] shows how to prevent replicas from accepting updates from clients.
+Do not yet accept updates to the directory data. [Read-Only Replicas](#837-Read-Only-Replicas) shows how to prevent replicas from accepting updates from clients.
 
-4. Allow updates to the directory data by setting `writability-mode:enabled` using a command like the one you found in [[Read-Only Replicas]].
+4. Allow updates to the directory data by setting `writability-mode:enabled` using a command like the one you found in [Read-Only Replicas](#837-Read-Only-Replicas).
 
 ### To Create a New Replica From an Existing Backup
 
@@ -5234,7 +5234,7 @@ You can create a new replica from a backup of a server in the existing topology.
 
 1. Install a new server to use as the new replica.
 
-2. Backup the database on an existing server as described in [[Backing Up Directory Data]].
+2. Backup the database on an existing server as described in [Backing Up Directory Data](#91-Backing-Up-Directory-Data).
 
 At this point, other servers in the topology can continue to process updates.
 
@@ -5296,7 +5296,7 @@ for a detailed log of this operation.
      
 Contrary to the message from the command, you do not need to use the **`dsreplication initialize`** command at this point.
 
-On the new server, restore the database from the backup archive as described in [[To Restore a Replica]].
+4. On the new server, restore the database from the backup archive as described in [To Restore a Replica](#95-To-Restore-a-Replica).
 
 As long as you restore the database on the new replica before the replication purge delay runs out, updates processed by other servers after you created the backup are replicated to the new server after you restore the data.
 
@@ -5319,11 +5319,11 @@ The **`dsreplication`** command has the following subcommands that let you reini
 * The **`dsreplication post-external-initialization`** command sets a new generation ID across the topology, effectively resuming replication.
 
 **Caution**
-> The steps in this procedure reinitialize the replication changelog, eliminating the history of changes that occurred before replication resumed. The replication changelog is described in [[Change Notification For Your Applications]]. Applications that depend on the changelog for change notifications must be reinitialized after this procedure is completed.
+> The steps in this procedure reinitialize the replication changelog, eliminating the history of changes that occurred before replication resumed. The replication changelog is described in [Change Notification For Your Applications](#84-Change-Notification-For-Your-Applications). Applications that depend on the changelog for change notifications must be reinitialized after this procedure is completed.
 
 1. (Optional) Prevent changes to the affected data during the procedure, as such changes are lost for the purposes of replication.
 
-For example, make each replica read-only as described in [[Read-Only Replicas]].
+For example, make each replica read-only as described in [Read-Only Replicas](#837-Read-Only-Replicas).
 
 2. On a single server in the topology, run the **`dsreplication pre-external-initialization`** command for the base DN holding the relevant data, as shown in the following example:
 
@@ -5355,9 +5355,9 @@ _Changes made at this time are not replicated, even after replication resumes._
 
 3. On each server in the topology, restore the data in the topology to the known state in one of the following ways:
 
-* Import the data from LDIF as described in [[To Import LDIF Data]].
+* Import the data from LDIF as described in [To Import LDIF Data](#To-Import-LDIF-Data).
 
-* Restore the data from backup as described [[To Restore a Stand-alone Server]].
+* Restore the data from backup as described [To Restore a Stand-alone Server](#94-To-Restore-a-Stand-alone-Server).
 
 4. On a single server in the topology, run the **`dsreplication post-external-initialization`** command for the base DN holding the relevant data, as shown in the following example:
 
