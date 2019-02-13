@@ -289,7 +289,7 @@ Directory Services Markup Language (DSMLv2) v2.0 became a standard in 2001. DSML
 
 OpenDJ provides support for DSMLv2 as a DSML gateway, which is a Servlet that connects to any standard LDAPv3 directory. DSMLv2 opens basic directory services to SOAP-based web services and service oriented architectures.
 
-To set up DSMLv2 access, see [[DSML Client Access]].
+To set up DSMLv2 access, see [DSML Client Access](#510-DSML-Client-Access).
 
 ## 1.10. About RESTful Access to Directory Services
 OpenDJ can expose directory data as JSON resources over HTTP to REST clients, providing easy access to directory data for developers who are not familiar with LDAP. RESTful access depends on a configuration that describes how the JSON representation maps to LDAP entries.
