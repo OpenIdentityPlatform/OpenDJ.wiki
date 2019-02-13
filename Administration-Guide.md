@@ -282,7 +282,7 @@ One perhaps counterintuitive aspect of replication is that although you do add d
 
 Another aspect of replication to keep in mind is that it is "loosely consistent." Loosely consistent means that directory data will eventually converge to be the same everywhere, but it will not necessarily be the same everywhere right away. Client applications sometimes get this wrong when they write to a pool of load-balanced directory servers, immediately read back what they wrote, and are surprised that it is not the same. If your users are complaining about this, either make sure their application always gets sent to the same server, or else ask that they adapt their application to work in a more realistic manner.
 
-To get started with replication, see [[Managing Data Replication]].
+To get started with replication, see [Managing Data Replication](#Chapter-8-Managing-Data-Replication).
 
 ## 1.9. About DSMLv2
 Directory Services Markup Language (DSMLv2) v2.0 became a standard in 2001. DSMLv2 describes directory data and basic directory operations in XML format, so they can be carried in Simple Object Access Protocol (SOAP) messages. DSMLv2 further allows clients to batch multiple operations together in a single request, to be processed either in sequential order or in parallel.
@@ -391,7 +391,7 @@ If you did not set appropriate JVM runtime options during the installation proce
 ***
 
 ## 2.2. Command-Line Tools
-Before you try the examples in this guide, set your PATH to include the OpenDJ directory server tools. The location of the tools depends on the operating environment and on the packages used to install OpenDJ. [[Table 2.1, "Paths To Administration Tools"]] indicates where to find the tools.
+Before you try the examples in this guide, set your PATH to include the OpenDJ directory server tools. The location of the tools depends on the operating environment and on the packages used to install OpenDJ. Table 2.1, "Paths To Administration Tools" indicates where to find the tools.
 
 **_[[Table 2.1. Paths To Administration Tools]]_**
 
@@ -403,7 +403,7 @@ Before you try the examples in this guide, set your PATH to include the OpenDJ d
 | Oracle Solaris |	SVR4 |	`/usr/opendj/bin` |
 
 
-You find the installation and upgrade tools, `**setup**`, `**upgrade**`, and `**uninstall**`, in the parent directory of the other tools, as these tools are not used for everyday administration. For example, if the path to most tools is `/path/to/opendj/bin` you can find these tools in `/path/to/opendj`. For instructions on how to use the installation and upgrade tools, see the [[Installation Guide]].
+You find the installation and upgrade tools, `**setup**`, `**upgrade**`, and `**uninstall**`, in the parent directory of the other tools, as these tools are not used for everyday administration. For example, if the path to most tools is `/path/to/opendj/bin` you can find these tools in `/path/to/opendj`. For instructions on how to use the installation and upgrade tools, see the [Installation Guide](Installation-Guide#Installing-OpenDJ-Servers).
 
 All OpenDJ command-line tools take the `--help` option.
 
