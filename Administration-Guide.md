@@ -2025,7 +2025,7 @@ $ dsconfig \
 ****
      
 ## 5.6. TLS Protocols and Cipher Suites
-By default OpenDJ supports the SSL and TLS protocols and the cipher suites supported by the underlying Java virtual machine. For details see the documentation for the Java virtual machine (JVM) in which you run OpenDJ. For Oracle Java, see the _Java Cryptography Architecture Oracle Providers Documentation_ for the [[The `SunJSSE` Provider]].
+By default OpenDJ supports the SSL and TLS protocols and the cipher suites supported by the underlying Java virtual machine. For details see the documentation for the Java virtual machine (JVM) in which you run OpenDJ. For Oracle Java, see the _Java Cryptography Architecture Oracle Providers Documentation_ for the [The `SunJSSE` Provider](#https://docs.oracle.com/javase/7/docs/technotes/guides/security/SunProviders.html#SunJSSEProvider).
 
 To list the available protocols and cipher suites, read the `supportedTLSProtocols` and `supportedTLSCiphers` attributes of the root DSE. Install unlimited strength Java cryptography extensions for stronger ciphers:
 
@@ -2091,9 +2091,9 @@ This section clarifies the roles that client applications' X.509 digital certifi
 
 When a client and a server negotiate a secure connection over LDAPS or HTTPS, they can use public key cryptography to authenticate each other. The server, client, or both present certificates to each other. By default, OpenDJ directory server LDAPS and HTTPS connection handlers are configured to present the server certificate, and to consider the client certificate optional. The connection handlers' `ssl-client-auth-policy` property makes the latter behavior configurable. For the DSML and REST to LDAP gateways, HTTPS negotiation is handled by the web application container where the gateway runs. See the web application container documentation for details on configuring how the container handles the client certificate.
 
-One step toward establishing a secure connection involves validating the certificate that was presented by the other party. Part of this is trusting the certificate. The certificate identifies the client or server and the CA certificate used to sign the client or server certificate. The validating party checks that the other party corresponds to the one identified by the certificate, and checks that the signature can be trusted. If the signature is valid, and the CA certificate used to sign the certificate can be trusted, then the certificate can be trusted. This part of the validation process is also described briefly in [[Preparing For Secure Communications]].
+One step toward establishing a secure connection involves validating the certificate that was presented by the other party. Part of this is trusting the certificate. The certificate identifies the client or server and the CA certificate used to sign the client or server certificate. The validating party checks that the other party corresponds to the one identified by the certificate, and checks that the signature can be trusted. If the signature is valid, and the CA certificate used to sign the certificate can be trusted, then the certificate can be trusted. This part of the validation process is also described briefly in [Preparing For Secure Communications](#52-Preparing-For-Secure-Communications).
 
-Certificates can be revoked after they are signed. Therefore, the validation process can involve checking whether the certificate is still valid. Two different methods for performing this validation use the Online Certificate Status Protocol (OCSP) or Certificate Revocation Lists (CRLs). OCSP is a newer solution that provides an online service to handle the revocation check for a specific certificate. CRLs are potentially large lists of user certificates that are no longer valid or that are on hold. A CRL is signed by the CA. The validating party obtains the CRL and checks that the certificate being validated is not listed. For a brief comparison, see [[OCSP: Comparison to CRLs]]. A certificate can include links to contact the OCSP responder or to the CRL distribution point. The validating party can use these links to check whether the the certificate is still valid.
+Certificates can be revoked after they are signed. Therefore, the validation process can involve checking whether the certificate is still valid. Two different methods for performing this validation use the Online Certificate Status Protocol (OCSP) or Certificate Revocation Lists (CRLs). OCSP is a newer solution that provides an online service to handle the revocation check for a specific certificate. CRLs are potentially large lists of user certificates that are no longer valid or that are on hold. A CRL is signed by the CA. The validating party obtains the CRL and checks that the certificate being validated is not listed. For a brief comparison, see [OCSP: Comparison to CRLs](#https://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol#Comparison_to_CRLs). A certificate can include links to contact the OCSP responder or to the CRL distribution point. The validating party can use these links to check whether the the certificate is still valid.
 
 In both cases, the CA who signed the certificate acts as the OCSP responder or publishes the CRLs. When establishing a secure connection with a client application, OpenDJ relies on the CA for OCSP and CRLs. This is the case even when OpenDJ is the repository for the CRLs.
 
@@ -2112,14 +2112,14 @@ certificateRevocationList;binary:: Base64-encoded CRL
   
 The CRL could then be replicated to other OpenDJ directory servers for high availability. (Notice the ARL in this entry. An ARL is like a CRL, but for CA certificates.)
 
-Again, despite being a repository for CRLs, OpenDJ does not use the CRLs directly when checking a client certificate. Instead, when negotiating a secure connection, OpenDJ depends on the JVM security configuration. The JVM configuration governs whether validation uses OCSP, CRLs, or both. As described in the _Java PKI Programmer's Guide_ under [[Support for the CRL Distribution Points Extension]], and [[Appendix C: On-Line Certificate Status Protocol (OCSP) Support]], the JVM relies on system properties that define whether to use the CRL distribution points defined in certificates, and how to handle OCSP requests. These system properties can be set system-wide in `$JAVA_HOME/lib/security/java.security` (`$JAVA_HOME/jre/lib/security/java.security` for the JDK). The JVM handles revocation checking without OpenDJ's involvement.
+Again, despite being a repository for CRLs, OpenDJ does not use the CRLs directly when checking a client certificate. Instead, when negotiating a secure connection, OpenDJ depends on the JVM security configuration. The JVM configuration governs whether validation uses OCSP, CRLs, or both. As described in the _Java PKI Programmer's Guide_ under [Support for the CRL Distribution Points Extension](#https://docs.oracle.com/javase/7/docs/technotes/guides/security/certpath/CertPathProgGuide.html#CRLDP), and [Appendix C: On-Line Certificate Status Protocol (OCSP) Support](#https://docs.oracle.com/javase/7/docs/technotes/guides/security/certpath/CertPathProgGuide.html#AppC), the JVM relies on system properties that define whether to use the CRL distribution points defined in certificates, and how to handle OCSP requests. These system properties can be set system-wide in `$JAVA_HOME/lib/security/java.security` (`$JAVA_HOME/jre/lib/security/java.security` for the JDK). The JVM handles revocation checking without OpenDJ's involvement.
 
-After a connection is negotiated, OpenDJ directory server can authenticate a client application at the LDAP level based on the certificate. For details, see [[Authenticating Using a Certificate]] in the _Directory Server Developer's Guide_.
+After a connection is negotiated, OpenDJ directory server can authenticate a client application at the LDAP level based on the certificate. For details, see [Authenticating Using a Certificate](Directory-Server-Developer's-Guide#39-Authenticating-Using-a-Certificate) in the _Directory Server Developer's Guide_.
 
 OCSP and obtaining CRLs depend on network access to the CA. If OpenDJ directory servers or the DSML or REST to LDAP gateways run on a network where the CA is not accessible, and the deployment nevertheless requires OSCP or checking CRLs for client application certificates, then you must provide some alternative means to handle OCSP or CRL requests. The JVM can be configured to use a locally available OCSP responder, for example, and that OCSP responder might depend on OpenDJ directory server. If the solution depends on CRLs, you could regularly update the CRLs in the directory with copies of the CA CRLs obtained by other means.
 
 ## 5.8. RESTful Client Access Over HTTP
-This section describes how to use functionality in OpenDJ 3.5 and later. If you are using OpenDJ 3.0, see [[RESTful Client Access (3.0)]].
+This section describes how to use functionality in OpenDJ 3.5 and later. If you are using OpenDJ 3.0, see [RESTful Client Access (3.0)](#59-RESTful-Client-Access-30).
 
 OpenDJ offers two ways to give RESTful client applications HTTP access to directory user data as JSON resources:
 
@@ -2129,19 +2129,19 @@ With this approach, you do not need to install additional software.
 
 For details, see the following procedures:
 
-[[To Set Up an HTTP Connection Handler]]
+[To Set Up an HTTP Connection Handler](#To-Set-Up-an-HTTP-Connection-Handler)
 
-[[To Set Up REST Access to User Data]]
+[To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data)
 
-[[To Set Up HTTP Authorization]]
+[To Set Up HTTP Authorization](#To-Set-Up-HTTP-Authorization)
 
 * Configure the external REST to LDAP gateway Servlet to access the directory service.
 
 With this approach, you must install the gateway separately.
 
-For details, see [[To Set Up OpenDJ REST to LDAP Gateway]].
+For details, see [To Set Up OpenDJ REST to LDAP Gateway](#To-Set-Up-OpenDJ-REST-to-LDAP-Gateway).
 
-OpenDJ directory server also exposes administrative data over HTTP. For details, see [[To Set Up REST Access to Administrative Data]].
+OpenDJ directory server also exposes administrative data over HTTP. For details, see [To Set Up REST Access to Administrative Data](#To-Set-Up-REST-Access-to-Administrative-Data).
 
 The REST to LDAP mappings follow these rules to determine JSON property types:
 
@@ -2152,11 +2152,11 @@ The REST to LDAP mappings follow these rules to determine JSON property types:
 * If the LDAP attribute has multiple values, then the values are returned in an array.
 
 ### To Set Up an HTTP Connection Handler
-OpenDJ directory server has a handler for HTTP connections. This handler exposes directory data over HTTP, including the RESTful API demonstrated in [[Performing RESTful Operations]] in the _Directory Server Developer's Guide_. The HTTP connection handler is not enabled by default.
+OpenDJ directory server has a handler for HTTP connections. This handler exposes directory data over HTTP, including the RESTful API demonstrated in [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations) in the _Directory Server Developer's Guide_. The HTTP connection handler is not enabled by default.
 
 Once you enable the HTTP connection handler and at least one HTTP endpoint, client applications can connect to OpenDJ directory server over HTTP. This procedure shows you how to enable the HTTP connection handler.
 
-After you set up the HTTP connection handler, make sure that at least one HTTP endpoint is enabled, for example by following the steps described in [[To Set Up REST Access to User Data]], or the steps described in [[To Set Up REST Access to Administrative Data]]. It is possible to enable multiple HTTP endpoints, as long as their base paths are different.
+After you set up the HTTP connection handler, make sure that at least one HTTP endpoint is enabled, for example by following the steps described in [To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data), or the steps described in [To Set Up REST Access to Administrative Data](#To-Set-Up-REST-Access-to-Administrative-Data). It is possible to enable multiple HTTP endpoints, as long as their base paths are different.
 
 **Note**
 
@@ -2192,11 +2192,11 @@ $ dsconfig \
  --trustAll
 ```
     
-This enables the HTTP access log, `opendj/logs/http-access`. For details on the format of the HTTP access log, see [[Server Logs]].
+This enables the HTTP access log, `opendj/logs/http-access`. For details on the format of the HTTP access log, see [Server Logs](#Server-Logs).
 
 3. (Optional) If necessary, change the connection handler configuration using the **`dsconfig`** command.
 
-The following example shows how to set the port to 8443, and to configure the connection handler to use transport layer security (using the default server certificate). If you did not generate a default, self-signed certificate when installing OpenDJ directory server, see [[To Create and Install a Self-Signed Certificate]], and more generally see [[Preparing For Secure Communications]] for additional instructions including how to import a CA-signed certificate:
+The following example shows how to set the port to 8443, and to configure the connection handler to use transport layer security (using the default server certificate). If you did not generate a default, self-signed certificate when installing OpenDJ directory server, see [To Create and Install a Self-Signed Certificate](#To-Create-and-Install-a-Self-Signed-Certificate), and more generally see [Preparing For Secure Communications](#52-Preparing-For-Secure-Communications) for additional instructions including how to import a CA-signed certificate:
 
 ```bash
 $ dsconfig \
@@ -2230,13 +2230,13 @@ Stopping Server...
 ```
     
 ### To Set Up REST Access to User Data
-The way directory data appears to client applications is configurable. You can configure one or more Rest2ldap endpoints to expose user directory data over HTTP. The mapping defined for the Rest2ldap endpoint defines a mapping between JSON resources and LDAP entries. The mapping is expressed in a configuration file, by default `/path/to/opendj/config/rest2ldap/endpoints/api/example-v1.json`. The configuration is described in [[REST to LDAP Configuration]].
+The way directory data appears to client applications is configurable. You can configure one or more Rest2ldap endpoints to expose user directory data over HTTP. The mapping defined for the Rest2ldap endpoint defines a mapping between JSON resources and LDAP entries. The mapping is expressed in a configuration file, by default `/path/to/opendj/config/rest2ldap/endpoints/api/example-v1.json`. The configuration is described in [REST to LDAP Configuration](Reference#Appendix-A-REST-to-LDAP-Configuration).
 
 **Note**
 
 > The HTTP endpoint configuration is new in OpenDJ 3.5.
 
-The default Rest2ldap endpoint exposes the RESTful API demonstrated in [[Performing RESTful Operations]] in the _Directory Server Developer's Guide_. The default mapping works out of the box with Example.com data generated as part of the setup process and with example data imported from [[Example.ldif]]:
+The default Rest2ldap endpoint exposes the RESTful API demonstrated in [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations) in the _Directory Server Developer's Guide_. The default mapping works out of the box with Example.com data generated as part of the setup process and with example data imported from [[Example.ldif]]:
 
 1. (Optional) If necessary, change the properties of the default Rest2ldap endpoint, or create a new endpoint.
 
@@ -2279,7 +2279,7 @@ $ dsconfig \
     
 2. (Optional) If necessary, adjust the endpoint configuration to use an alternative HTTP authorization mechanism.
 
-By default, the Rest2ldap endpoint maps HTTP Basic authentication to LDAP authentication to set the authorization identity for operations. You can change the `authorization-mechanism` setting to use a different HTTP authorization mechanism as described in [[To Set Up HTTP Authorization]].
+By default, the Rest2ldap endpoint maps HTTP Basic authentication to LDAP authentication to set the authorization identity for operations. You can change the `authorization-mechanism` setting to use a different HTTP authorization mechanism as described in [To Set Up HTTP Authorization](#To-Set-Up-HTTP-Authorization).
 
 3. (Optional) Try reading a resource.
 
@@ -2360,15 +2360,15 @@ $ curl \
 Notice the `--cacert server-cert.pem` option used with the **`curl`** command. This is the way to specify a self-signed server certificate when using HTTPS.
 
 ### To Set Up HTTP Authorization
-HTTP authorization mechanisms define how OpenDJ directory server authorizes client HTTP requests to directory data. Authorization mechanisms map credentials from an HTTP-based protocol, such as [[HTTP Basic authentication]] or [[OAuth 2.0]], to LDAP credentials.
+HTTP authorization mechanisms define how OpenDJ directory server authorizes client HTTP requests to directory data. Authorization mechanisms map credentials from an HTTP-based protocol, such as [HTTP Basic authentication](#https://tools.ietf.org/html/rfc7235) or [OAuth 2.0](#https://tools.ietf.org/html/rfc6749), to LDAP credentials.
 
 **Note**
 
 > The HTTP authentication mechanism configuration is new in OpenDJ 3.5.
 
-Multiple HTTP authorization mechanisms can be enabled simultaneously, and assigned to HTTP endpoints, such as Rest2ldap endpoints described in [[To Set Up REST Access to User Data]] or the Admin endpoint described in [[To Set Up REST Access to Administrative Data]].
+Multiple HTTP authorization mechanisms can be enabled simultaneously, and assigned to HTTP endpoints, such as Rest2ldap endpoints described in [To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data) or the Admin endpoint described in [To Set Up REST Access to Administrative Data](#To-Set-Up-REST-Access-to-Administrative-Data).
 
-By default, these HTTP authorization mechanisms are supported: [[[10]]]
+By default, these HTTP authorization mechanisms are supported: [[10]](#513-SNMP-Access)
 ****
 
 **HTTP Anonymous (enabled by default)**
@@ -2409,7 +2409,7 @@ As access token resolution requests ought to be sent over HTTPS, you can configu
 
 Handle OAuth 2.0 requests as an OAuth 2.0 resource server, where OpenDJ directory server sends requests to an RFC 7662-compliant authorization server for access token resolution.
 
-RFC 7662, [[OAuth 2.0 Token Introspection]], defines a standard method for resolving access tokens. OpenDJ directory server must be registered as a client of the authorization server.
+RFC 7662, [OAuth 2.0 Token Introspection](#https://tools.ietf.org/html/rfc7662), defines a standard method for resolving access tokens. OpenDJ directory server must be registered as a client of the authorization server.
 
 When the client bearing an OAuth 2.0 access token presents the token to access the JSON resource, OpenDJ directory server requests token introspection from the authorization server. If the access token is valid, OpenDJ directory server extracts the user identity and OAuth 2.0 scopes. If the required scopes are present, it maps the user identity to a user's directory account for the underlying LDAP operation.
 
@@ -2438,7 +2438,7 @@ The example that follows demonstrates an OpenDJ directory server configured for 
 |OAuth 2.0 client ID |	`myClientID`
 |OAuth 2.0 client secret |	`password`
 |OAuth 2.0 client scopes |	`read, uid, write`
-|Rest2ldap configuration |	Default settings. [[To Set Up REST Access to User Data]].
+|Rest2ldap configuration |	Default settings. [To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data).
 
 Read the OpenAM documentation if necessary to install and configure OpenAM. Then follow these steps to try the demonstration:
 
@@ -2564,7 +2564,7 @@ Processing MODIFY request for uid=kvaughan,ou=People,dc=example,dc=com
 MODIFY operation successful for DN uid=kvaughan,ou=People,dc=example,dc=com
 ```
       
-For more detail, see [[Configuring Privileges]].
+For more detail, see [Configuring Privileges](#63-Configuring-Privileges).
 
 * For access to `/admin/monitor`, authenticated users can read information.
 
@@ -2580,9 +2580,9 @@ By default, the Admin endpoint uses the HTTP Basic authorization mechanism. The 
 
 In other words, in LDAP terms, it searches under all user data base DNs for `(uid=http-username)`. The username `kvaughan` maps to the example entry with DN `uid=kvaughan,ou=People,dc=example,dc=com`.
 
-For details on configuring HTTP authorization mechanisms, see [[To Set Up HTTP Authorization]].
+For details on configuring HTTP authorization mechanisms, see [To Set Up HTTP Authorization](#To-Set-Up-HTTP-Authorization).
 
-3. (Optional) Consider protecting traffic to the Admin endpoint by using HTTPS as described in [[To Set Up an HTTP Connection Handler]].
+3. (Optional) Consider protecting traffic to the Admin endpoint by using HTTPS as described in [To Set Up an HTTP Connection Handler](#To-Set-Up-an-HTTP-Connection-Handler).
 
 4. Test access to the endpoint as an authorized user.
 
@@ -2639,15 +2639,15 @@ $ curl \
 ### To Set Up OpenDJ REST to LDAP Gateway
 Follow these steps to set up OpenDJ REST to LDAP gateway Servlet to access your directory service.
 
-1. Download and install the gateway as described in [[To Install OpenDJ REST to LDAP Gateway]] in the _Installation Guide_.
+1. Download and install the gateway as described in [To Install OpenDJ REST to LDAP Gateway](Installation-Guide#To-Install-OpenDJ-REST-to-LDAP-Gateway) in the _Installation Guide_.
 
-2. Adjust the configuration for your directory service as described in [[REST to LDAP Configuration]].
+2. Adjust the configuration for your directory service as described in [REST to LDAP Configuration](Reference#Appendix-A-REST-to-LDAP-Configuration).
 
 ## 5.9. RESTful Client Access (3.0)
 
 **Note**
 
-> This section applies to OpenDJ 3.0. For the version that applies to OpenDJ 3.5 and later, see [[RESTful Client Access Over HTTP]].
+> This section applies to OpenDJ 3.0. For the version that applies to OpenDJ 3.5 and later, see [RESTful Client Access Over HTTP](#58-RESTful-Client-Access-Over-HTTP).
 
 OpenDJ offers two ways to give RESTful client applications HTTP access to directory data as JSON resources:
 
@@ -2660,9 +2660,9 @@ With this approach, you do not need to install additional software.
 With this approach, you must install the gateway separately.
 
 ### To Set Up REST Access to OpenDJ Directory Server
-OpenDJ directory server has a handler for HTTP connections where it exposes the RESTful API demonstrated in [[Performing RESTful Operations]] in the _Directory Server Developer's Guide_. The HTTP connection handler is not enabled by default.
+OpenDJ directory server has a handler for HTTP connections where it exposes the RESTful API demonstrated in [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations) in the _Directory Server Developer's Guide_. The HTTP connection handler is not enabled by default.
 
-You configure the mapping between JSON resources and LDAP entries by editing the configuration file for the HTTP connection handler, by default `/path/to/opendj/config/http-config.json`. The configuration is described in [[REST to LDAP Configuration (3.0)]]. The default mapping works out of the box with Example.com data generated as part of the setup process and with Example.ldif:
+You configure the mapping between JSON resources and LDAP entries by editing the configuration file for the HTTP connection handler, by default `/path/to/opendj/config/http-config.json`. The configuration is described in [REST to LDAP Configuration (3.0)](Reference#Appendix-B-REST-to-LDAP-Configuration-30). The default mapping works out of the box with Example.com data generated as part of the setup process and with Example.ldif:
 
 1. Enable the connection handler:
 
@@ -2694,7 +2694,7 @@ $ dsconfig \
  --trustAll
 ```
     
-This enables the HTTP access log, `opendj/logs/http-access`. For details on the format of the HTTP access log, see [[Server Logs]].
+This enables the HTTP access log, `opendj/logs/http-access`. For details on the format of the HTTP access log, see [Server Logs](#175-Server-Logs).
 
 3. (Optional) Try reading a resource.
 
@@ -2725,7 +2725,7 @@ $ curl http://bjensen:hifalutin@opendj.example.com:8080/users/bjensen
     
 4. (Optional) If necessary, change the connection handler configuration using the **`dsconfig`** command.
 
-The following example shows how to set the port to 8443, and to configure the connection handler to use transport layer security (using the default server certificate). If you did not generate a default, self-signed certificate when installing OpenDJ directory server, see [[To Create and Install a Self-Signed Certificate]], and more generally see [[Preparing For Secure Communications]] for additional instructions including how to import a CA-signed certificate:
+The following example shows how to set the port to 8443, and to configure the connection handler to use transport layer security (using the default server certificate). If you did not generate a default, self-signed certificate when installing OpenDJ directory server, see [To Create and Install a Self-Signed Certificate](#To-Create-and-Install-a-Self-Signed-Certificate), and more generally see [Preparing For Secure Communications](#52-Preparing-For-Secure-Communications) for additional instructions including how to import a CA-signed certificate:
 
 ```bash
 $ dsconfig \
@@ -2855,7 +2855,7 @@ Optional parameter indicating the truststore used to verify certificates when us
 Optional parameter indicating the truststore password. If you set up and configure a truststore, then you need to set this as well. Not used by default.
 ****
 
-The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [[JXplorer]], where DSML Service: _/webapp-dir/_ DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, [[JXplorer Accessing OpenDJ Directory Server]] shows the result.
+The DSML servlet translates between DSML and LDAP, and passes requests to the directory server. For initial testing purposes, you might try [JXplorer](#http://jxplorer.org/), where DSML Service: _/webapp-dir/_ DSMLServlet. Here, _webapp-dir_ refers to the name of the directory in which you unpacked the DSML `.war`. Figure 5.1, JXplorer Accessing OpenDJ Directory Server shows the result.
 
 **_Figure 5.1. JXplorer Accessing OpenDJ Directory Server_**
 
@@ -2893,7 +2893,7 @@ $ stop-ds --restart
 
 After you set up OpenDJ directory server to listen for JMX connections, you must assign privileges in order to allow a user to connect over protocol:
 
-1. Assign the privileges, `jmx-notify, jmx-read`, and `jmx-write` as necessary to the user who connects over JMX. For details see [[Configuring Privileges]].
+1. Assign the privileges, `jmx-notify, jmx-read`, and `jmx-write` as necessary to the user who connects over JMX. For details see [Configuring Privileges](#63-Configuring-Privileges).
 
 2. Connect using the service URI, user name, and password:
 ****
@@ -2946,13 +2946,13 @@ $ mkdir /path/to/opendj/config/auto-process-ldif
 This example uses the default value of the `ldif-directory` property for the LDIF connection handler.
 
 ## 5.13. SNMP Access
-For instructions on setting up the SNMP connection handler, see [[SNMP-Based Monitoring]].
+For instructions on setting up the SNMP connection handler, see [SNMP-Based Monitoring](#172-SNMP-Based-Monitoring).
 
 *****
 
-[[[8]]] Unless you use the Blind Trust Manager Provider, which is recommended only for test purposes.
+[8] Unless you use the Blind Trust Manager Provider, which is recommended only for test purposes.
 
-[[[9]]] `$JAVA_HOME/jre/lib/security/cacerts` holds the CA certificates. To read the full list, use the following command:
+[9] `$JAVA_HOME/jre/lib/security/cacerts` holds the CA certificates. To read the full list, use the following command:
 
 ```bash
 $ keytool \
@@ -2962,7 +2962,7 @@ $ keytool \
  -storepass changeit
 ```
    
-[[[10]]] The HTTP OAuth2 File mechanism is an internal interface intended for testing and not supported for production use.
+[10] The HTTP OAuth2 File mechanism is an internal interface intended for testing and not supported for production use.
 
 # Chapter 6. Configuring Privileges and Access Control
 
@@ -3307,7 +3307,7 @@ aci: (version 3.0;acl "Add entry"; allow (add)(userdn =
       
 **Bind**
 
-Because this is used to establish the user's identity and derived authorizations, ACI is irrelevant for this operation and is not checked. To prevent authentication, disable the account instead. For details see [[Managing Accounts Manually]].
+Because this is used to establish the user's identity and derived authorizations, ACI is irrelevant for this operation and is not checked. To prevent authentication, disable the account instead. For details see [Managing Accounts Manually](#112-Managing-Accounts-Manually).
 ****
 
 **Compare**
@@ -3678,9 +3678,9 @@ The LDAP password modify operation was successful
     
 ### To Limit Inherited Privileges
 
-When privileges are set as described in [[To Add Privileges For a Group of Administrators]], the same list of privileges is applied to every target account. OpenDJ also assigns default directory root user privileges. In some cases the list of inherited privileges can be too broad. OpenDJ has a mechanism to limit the privileges assigned by preceding the privilege attribute value with a -.
+When privileges are set as described in [To Add Privileges For a Group of Administrators](#To-Add-Privileges-For-a-Group-of-Administrators), the same list of privileges is applied to every target account. OpenDJ also assigns default directory root user privileges. In some cases the list of inherited privileges can be too broad. OpenDJ has a mechanism to limit the privileges assigned by preceding the privilege attribute value with a -.
 
-The following steps show how to prevent Kirsten Vaughan from resetting passwords when the privilege is assigned as in [[To Add Privileges For a Group of Administrators]]:
+The following steps show how to prevent Kirsten Vaughan from resetting passwords when the privilege is assigned as in [To Add Privileges For a Group of Administrators](#To-Add-Privileges-For-a-Group-of-Administrators):
 
 1. Check the privilege settings for the account:
 
@@ -3735,7 +3735,7 @@ reset operations
 
 Access control instructions are defined in the data as values for `aci` attributes. They can be imported in LDIF and modified over LDAP. Yet in order to make changes to ACIs users first need the `modify-acl` privilege described previously. By default, only the root DN user has the `modify-acl` privilege.
 
-Global ACIs on `cn=Access Control Handler,cn=config` can be set using the **`dsconfig`** command. Global ACIs have attribute type `ds-cfg-global-aci`. For a list, see [[Table 6.1, "Default Global ACIs"]].
+Global ACIs on `cn=Access Control Handler,cn=config` can be set using the **`dsconfig`** command. Global ACIs have attribute type `ds-cfg-global-aci`. For a list, see Table 6.1, "Default Global ACIs".
 
 You can modify global ACIs from the Access Control Handler menu in **`dsconfig`**. Modifying and removing global ACIs can have deleterious effects. Generally the impact depends on your deployment requirements.
 
