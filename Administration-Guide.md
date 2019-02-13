@@ -308,7 +308,7 @@ This chapter is meant to serve as an introduction, and so does not even cover ev
 When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [[Tuning Servers For Performance]] for a look at how to meet the service levels that directory clients expect.
 
 ***
-[1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
+### [1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
 
 [2] Attribute values do not have to be strings. Some attribute values are pure binary like certificates and photos.
 
