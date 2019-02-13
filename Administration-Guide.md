@@ -251,7 +251,7 @@ As mentioned early in this chapter, directories have indexes for multiple attrib
 
 As directory administrator, part of your responsibility is making sure directory data is properly indexed. OpenDJ provides tools for building and rebuilding indexes, for verifying indexes, and also for evaluating how well they are working.
 
-For help better understanding and managing indexes, read [[Indexing Attribute Values]].
+For help better understanding and managing indexes, read [Indexing Attribute Values](#Chapter-7-Indexing-Attribute-Values)
 
 ## 1.6. About LDAP Schema
 Some databases are designed to hold huge amounts of data for a particular application. Although such databases might support multiple applications, how their data is organized depends a lot on the particular applications served.
