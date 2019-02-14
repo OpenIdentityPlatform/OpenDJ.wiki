@@ -229,7 +229,7 @@ The standard operations are as follows:
 
 * Abandon. When a request seems to be taking too long to complete, or when a search request returns many more matches than desired, the client can send an abandon request to the server to drop the operation in progress.
 
-For practical examples showing how to perform the key operations using the command-line tools delivered with OpenDJ directory server, read [[Performing LDAP Operations]].
+For practical examples showing how to perform the key operations using the command-line tools delivered with OpenDJ directory server, read [Performing LDAP Operations](Directory-Server-Developer's-Guide#Chapter-3-Performing-LDAP-Operations).
 
 ## 1.4. About LDAP Controls and Extensions
 LDAP has standardized two mechanisms for extending the operations directory servers can perform beyond the basic operations listed above. One mechanism involves using LDAP controls. The other mechanism involves using LDAP extended operations.
@@ -240,11 +240,11 @@ One special search operation that OpenDJ supports is Persistent Search. The clie
 
 The directory server can also send response controls in some cases to indicate that the response contains special information. Examples include responses for entry change notification, password policy, and paged results.
 
-For the list of supported LDAP controls, see [[LDAP Controls]].
+For the list of supported LDAP controls, see [LDAP Controls](Reference#Appendix-G-LDAP-Controls).
 
 LDAP extended operations are additional LDAP operations not included in the original standard list. For example, the Cancel Extended Operation works like an abandon operation, but finishes with a response from the server after the cancel is complete. The StartTLS Extended Operation allows a client to connect to a server on an unsecure port, but then starts Transport Layer Security negotiations to protect communications.
 
-For the list of supported LDAP extended operations, see [[LDAP Extended Operations]].
+For the list of supported LDAP extended operations, see [LDAP Extended Operations](Reference#Appendix-H-LDAP-Extended-Operations).
 
 ## 1.5. About Indexes
 As mentioned early in this chapter, directories have indexes for multiple attributes. In fact, by default OpenDJ does not let normal users perform searches that are not indexed, because such searches mean OpenDJ has to scan the entire directory looking for matches.
@@ -262,7 +262,7 @@ Part of what makes this possible is the shared model of directory user informati
 
 At the same time, unlike some databases, LDAP schema and the data it defines can be extended on the fly while the service is running. LDAP schema is also accessible over LDAP. One attribute of every entry is its set of `objectClass` values. This gives you as administrator great flexibility in adapting your directory service to store new data without losing or changing the structure of existing data, and also without ever stopping your directory service.
 
-For a closer look, see [[Managing Schema]].
+For a closer look, see [Managing Schema](#Chapter-14-Managing-Schema).
 
 ## 1.7. About Access Control
 In addition to directory schema, another feature of directory services that enables sharing is fine-grained access control.
@@ -428,14 +428,14 @@ The following list uses the UNIX names for the commands. On Windows all command-
 
 Debug databases for pluggable backends.
 
-For details see [[backendstat]].
+For details see [backendstat](Reference#backendstat-gather-OpenDJ-backend-debugging-information).
 ****
 
 **`backup`**
 
 Back up or schedule backup of directory data.
 
-For details see [[backup]].
+For details see [backup](Reference#backup-back-up-OpenDJ-directory-data).
 ****
 
 **`base64`**
@@ -444,14 +444,14 @@ Encode and decode data in base64 format.
 
 Base64-encoding represents binary data in ASCII, and can be used to encode character strings in LDIF, for example.
 
-For details see [[base64]].
+For details see [base64](Reference#base64-encode-and-decode-base64-strings).
 ****
 
 **`create-rc-script`** **(UNIX)**
 
 Generate a script you can use to start, stop, and restart the server either directly or at system boot and shutdown. Use `create-rc-script -f` _`script-file`_.
 
-For details see [[create-rc-script]].
+For details see [create-rc-script](Reference#create-rc-script-script-to-manage-OpenDJ-as-a-service-on-UNIX).
 ****
 
 **`dsconfig`**
@@ -464,56 +464,56 @@ You can prepare **`dsconfig`** batch scripts by running the command with the `--
 
 Alternatively, you can read commands from standard input by using the `--batch` option.
 
-For details see [[dsconfig]].
+For details see [dsconfig](Reference#dsconfig-manage-OpenDJ-directory-server-configuration).
 ****
 
 **`dsjavaproperties`**
 
 Apply changes you make to `opendj/config/java.properties`, which sets Java runtime options.
 
-For details see [[dsjavaproperties]].
+For details see [dsjavaproperties](Reference#dsjavaproperties-apply-OpenDJ-Java-home-and-JVM-settings).
 ****
 
 **`dsreplication`**
 
 Configure data replication between directory servers to keep their contents in sync.
 
-For details see [[dsreplication]].
+For details see [dsreplication](Reference#dsreplication-manage-OpenDJ-directory-data-replication).
 ****
 
 **`encode-password`**
 
 Encode a cleartext password according to one of the available storage schemes.
 
-For details see [[encode-password]].
+For details see [encode-password](Reference#encode-password-encode-a-password-with-an-OpenDJ-storage-scheme).
 ****
 
 **`export-ldif`**
 
 Export directory data to LDIF, the standard, portable, text-based representation of directory content.
 
-For details see [[export-ldif]].
+For details see [export-ldif](Reference#export-ldif-export-OpenDJ-directory-data-in-LDIF).
 ****
 
 **`import-ldif`**
 
 Load LDIF content into the directory, overwriting existing data. It cannot be used to append data to the backend database.
 
-For details see [[import-ldif]].
+For details see [import-ldif](Reference#import-ldif-import-OpenDJ-directory-data-from-LDIF).
 ****
 
 **`ldapcompare`**
 
 Compare the attribute values you specify with those stored on entries in the directory.
 
-For details see [[ldapcompare]].
+For details see [ldapcompare](Reference#ldapcompare-perform-LDAP-compare-operations).
 ****
 
 **`ldapdelete`**
 
 Delete one entry or an entire branch of subordinate entries in the directory.
 
-For details see [[ldapdelete]].
+For details see [ldapdelete](Reference#ldapdelete-perform-LDAP-delete-operations).
 ****
 
 **`ldapmodify`**
@@ -522,14 +522,14 @@ Modify the specified attribute values for the specified entries.
 
 Use the **`ldapmodify`** command with the `-a` option to add new entries.
 
-For details see [[ldapmodify]].
+For details see [ldapmodify](Reference#ldapmodify-perform-LDAP-modify-add-delete-mod-DN-operations).
 ****
 
 **`ldappasswordmodify`**
 
 Modify user passwords.
 
-For details see [[ldappasswordmodify]].
+For details see [ldappasswordmodify](Reference#ldappasswordmodify-perform-LDAP-password-modifications).
 ****
 
 **`ldapsearch`**
@@ -543,28 +543,28 @@ For details see [[ldapsearch]].
 
 Display differences between two LDIF files, with the resulting output having LDIF format.
 
-For details see [[ldif-diff]].
+For details see [ldif-diff](Reference#ldif-diff-compare-small-LDIF files).
 ****
 
 **`ldifmodify`**
 
 Similar to the **`ldapmodify`** command, modify specified attribute values for specified entries in an LDIF file.
 
-For details see [[ldifmodify]].
+For details see [ldifmodify](Reference#ldifmodify-apply-LDIF-changes-to-LDIF).
 ****
 
 **`ldifsearch`**
 
 Similar to the **`ldapsearch`** command, search a branch of data in LDIF for entries matching the LDAP filter you specify.
 
-For details see [[ldifsearch]] in the Reference.
+For details see [ldifsearch](Reference#ldifsearch-search-LDIF-with-LDAP-filters) in the Reference.
 ****
 
 **`list-backends`**
 
 List backends and base DNs served by OpenDJ directory server.
 
-For details see [[list-backends]].
+For details see [list-backends](Reference#list-backends-list-OpenDJ-backends-and-base-DNs).
 ****
 
 **`make-ldif`**
@@ -573,70 +573,70 @@ Generate directory data in LDIF based on templates that define how the data shou
 
 The **`make-ldif`** command is designed to help generate test data that mimics data expected in production, but without compromising real, potentially private information.
 
-For details see [[make-ldif]].
+For details see [make-ldif](Reference#make-ldif-generate-test-LDIF).
 ****
 
 **`manage-account`**
 
 Lock and unlock user accounts, and view and manipulate password policy state information.
 
-For details see [[manage-account]].
+For details see [manage-account](Reference#manage-account-manage-state-of-OpenDJ-server-accounts).
 ****
 
 **`manage-tasks`**
 
 View information about tasks scheduled to run in the server, and cancel specified tasks.
 
-For details see [[manage-tasks]].
+For details see [manage-tasks](Reference#manage-tasks-manage-OpenDJ-server-administration-tasks).
 ****
 
 **`rebuild-index`**
 
 Rebuild an index stored in an indexed backend.
 
-For details see [[rebuild-index]].
+For details see [rebuild-index](Reference#rebuild-index-rebuild-index-after-configuration-change).
 ****
 
 **`restore`**
 
 Restore data from backup.
 
-For details see [[restore]].
+For details see [restore](Reference#restore-restore-OpenDJ-directory-data-backups).
 ****
 
 **`start-ds`**
 
 Start OpenDJ directory server.
 
-For details see [[start-ds]].
+For details see [start-ds](Reference#start-ds-start-OpenDJ-directory-server).
 ****
 
 **`status`**
 
 Display information about the server.
 
-For details see [[status]].
+For details see [status](Reference#status-display-basic-OpenDJ-server-information).
 ****
 
 **`stop-ds`**
 
 Stop OpenDJ directory server.
 
-For details see [[stop-ds]].
+For details see [stop-ds](Reference#stop-ds-stop-OpenDJ-directory-server).
 ****
 
 **`verify-index`**
 
 Verify that an index stored in an indexed backend is not corrupt.
 
-For details see [[verify-index]].
+For details see [verify-index](Reference#stop-ds-stop-OpenDJ-directory-server).
 ****
 
 **`windows-service`** **(Windows)**
 
 Register OpenDJ as a Windows Service.
 
-For details see [[windows-service]].
+For details see [windows-service](Reference#windows-service-register-OpenDJ-as-a-Windows-Service).
 ****
 
 # Chapter 3. Managing Server Processes
