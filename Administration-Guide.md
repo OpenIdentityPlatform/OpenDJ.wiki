@@ -20,7 +20,7 @@
 [Chapter 8. Managing Data Replication](#Chapter-8-Managing-Data-Replication)
 
 
-# Preface
+# Preface (Chapter 0)
 **This guide shows you how to configure, maintain, and troubleshoot OpenDJ directory services. OpenDJ directory services allow applications to access directory data:**
 
 * Over Lightweight Directory Access Protocol (LDAP)
