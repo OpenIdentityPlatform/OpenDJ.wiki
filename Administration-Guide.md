@@ -4826,7 +4826,7 @@ OpenDJ directory server therefore defines an _index entry limit_. When the numbe
 
 Figure 7.3, Index Entry Limit Exceeded For a Single Key shows a fragment from a substring index for the `mail` attribute. The number of email addresses ending in `.com` has exceeded the index entry limit. For the other substring keys, the entry ID lists are still maintained, but to save space the entry IDs are not shown in the diagram.
 
-[[Figure 7.3. Index Entry Limit Exceeded For a Single Key]]
+Figure 7.3. Index Entry Limit Exceeded For a Single Key
 
 ![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
