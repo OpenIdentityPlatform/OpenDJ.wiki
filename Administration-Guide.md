@@ -4,12 +4,19 @@
 
 # Contents
 [Chapter 1. Understanding Directory Services](#Chapter-1-Understanding-Directory-Services)
+
 [Chapter 2. Administration Interfaces and Tools](#Chapter-2-Administration-Interfaces-and-Tools)
+
 [Chapter 3. Managing Server Processes](#Chapter-3-Managing-Server-Processes)
+
 [Chapter 4. Managing Directory Data](#Chapter-4-Managing-Directory-Data)
+
 [Chapter 5. Configuring Connection Handlers](#Chapter-5-Configuring-Connection-Handlers)
+
 [Chapter 6. Configuring Privileges and Access Control](#Chapter-6-Configuring-Privileges-and-Access-Control)
+
 [Chapter 7. Indexing Attribute Values](#Chapter-7-Indexing-Attribute-Values)
+
 [Chapter 8. Managing Data Replication](#Chapter-8-Managing-Data-Replication)
 
 
