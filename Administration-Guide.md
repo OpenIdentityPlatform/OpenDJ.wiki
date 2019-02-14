@@ -536,7 +536,7 @@ For details see [ldappasswordmodify](Reference#ldappasswordmodify-perform-LDAP-p
 
 Search a branch of directory data for entries that match the LDAP filter you specify.
 
-For details see [[ldapsearch]].
+For details see [ldapsearch](Reference#ldapsearch-perform-LDAP-search-operations).
 ****
 
 **`ldif-diff`**
