@@ -61,7 +61,7 @@ In reading and following the instructions in this guide, you will learn how to:
 
 * Troubleshoot directory server issues
 
-## 1. Using This Guide
+## 0.1 Using This Guide
 This guide is intended for system administrators who build, deploy, and maintain OpenDJ directory services for their organizations.
 
 This guide starts with an introduction to directory services. The rest of this guide is written with the assumption that you have basic familiarity with the following topics:
@@ -88,7 +88,7 @@ Depending on the features you use, you should also have basic familiarity with t
 
 * Simple Network Management Protocol (SNMP) for monitoring services
 
-## 2. Formatting Conventions
+## 0.2 Formatting Conventions
 Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in `/path/to/server`, even if the text applies to `C:\path\to\server` as well.
 
 Absolute path names usually begin with the placeholder `/path/to/`. This path might translate to `/opt/`, `C:\Program Files\`, or somewhere else on your system.
@@ -110,7 +110,7 @@ class Test {
 }
 ```
 
-## 3. Accessing Documentation Online
+## 0.3 Accessing Documentation Online
 Open Identity Community publishes comprehensive documentation online:
 
 * Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage Open Identity Platform Community Software.
@@ -119,7 +119,7 @@ Open Identity Community publishes comprehensive documentation online:
 
 * Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
 
-## 4. Using Open Identity Platform Community site
+## 0.4 Using Open Identity Platform Community site
 [[Open Identity Platform Community site]] has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
 
 If you are a _Open Identity Community customer_, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
