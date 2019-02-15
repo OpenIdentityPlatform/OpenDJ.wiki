@@ -6830,7 +6830,7 @@ This section includes the following procedures:
 
 * [To Schedule Data Backup](#To-Schedule-Data-Backup)
 
-* [To Schedule Incremental Data Backup(#To-Schedule-Incremental-Data-Backup)
+* [To Schedule Incremental Data Backup](#To-Schedule-Incremental-Data-Backup)
 
 ### To Back Up Data Immediately
 
