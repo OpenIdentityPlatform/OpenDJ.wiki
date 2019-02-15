@@ -626,7 +626,7 @@ For details see [restore](Reference#restore-restore-OpenDJ-directory-data-backup
 
 Start OpenDJ directory server.
 
-For details see [start-ds](Reference#start-ds-start-OpenDJ-directory-server).
+For details see [start-ds](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/start-ds-1.html).
 ****
 
 **`status`**
@@ -669,7 +669,7 @@ This chapter covers starting and stopping OpenDJ directory server. In this chapt
 ## 3.1. Starting a Server
 Use one of the following techniques:
 
-* Use the **`start-ds`** command, described in [start-ds](Reference#start-ds-start-OpenDJ-directory-server):
+* Use the **`start-ds`** command, described in [start-ds](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/start-ds-1.html):
 
 ```bash
 $ start-ds
