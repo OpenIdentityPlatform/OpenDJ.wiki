@@ -6509,3 +6509,288 @@ modifyTimestamp: 20110613071210Z
 ```
     
 3. If for some reason you lose the cookie, you can start over from the earliest available change by sending a search request with no value for the cookie.
+
+### To Allow a User to Read the Change Log
+
+For a user to read the changelog, the user must have access to read, search, and compare changelog attributes, might have access to use the control to read the external changelog, and must have the `changelog-read` privilege.
+
+1. Give the user access to read and search the changelog.
+
+The following example adds a global ACI to give `My App` access to the changelog:
+
+```bash
+$ dsconfig \
+ set-access-control-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --add global-aci:"(target=\"ldap:///cn=changelog\")(targetattr=\"*||+\")\
+(version 3.0; acl \"My App can access cn=changelog\"; \
+allow (read,search,compare) \
+userdn=\"ldap:///cn=My App,ou=Apps,dc=example,dc=com\";)" \
+ --trustAll \
+ --no-prompt
+```
+    
+2. (Optional) Give the user access to use the control.
+
+The following example adds a global ACI to give `My App` access to use the control:
+
+```bash
+$ dsconfig \
+ set-access-control-handler-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --add global-aci:"(targetcontrol=\"1.3.6.1.4.1.26027.1.5.4\")\
+(version 3.0; acl \"My App control access\"; \
+allow (read) \
+userdn=\"ldap:///cn=My App,ou=Apps,dc=example,dc=com\";)" \
+ --trustAll \
+ --no-prompt
+```
+    
+3. Give the user the `changelog-read` privilege:
+
+```bash
+$ ldapmodify \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password
+dn: cn=My App,ou=Apps,dc=example,dc=com
+changetype: modify
+add: ds-privilege-name
+ds-privilege-name: changelog-read
+
+Processing MODIFY request for cn=My App,ou=Apps,dc=example,dc=com
+MODIFY operation successful for DN cn=My App,ou=Apps,dc=example,dc=com
+```
+    
+4. Test that the user can read the changelog:
+
+```bash
+$ ldapsearch \
+ --baseDN cn=changelog \
+ --port 1389 \
+ --bindDN "cn=My App,ou=Apps,dc=example,dc=com" \
+ --bindPassword password \
+ --control "1.3.6.1.4.1.26027.1.5.4:false" \
+ "(objectclass=*)" \
+ \* +
+dn: cn=changelog
+objectClass: top
+objectClass: container
+cn: changelog
+subschemaSubentry: cn=schema
+hasSubordinates: true
+entryDN: cn=changelog
+
+# Public changelog exchange control(1.3.6.1.4.1.26027.1.5.4): dc=example,dc=com:...;
+dn: replicationCSN=0000015530c8479f20d800000001,dc=example,dc=com,cn=changelog
+objectClass: top
+objectClass: changeLogEntry
+...
+```
+    
+### To Include Unchanged Attributes in the External Change Log
+
+As shown above, the changes returned from a search on the external change log include only what was actually changed. If you have applications that need additional attributes published with every change log entry, regardless of whether or not the attribute itself has changed, then specify those using `ecl-include` and `ecl-include-for-deletes`.
+
+1. Set the attributes to include for all update operations with `ecl-include`:
+
+```bash
+$ dsconfig \
+ set-external-changelog-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name dc=example,dc=com \
+ --set ecl-include:"@person" \
+ --trustAll \
+ --no-prompt
+```
+    
+2. Set the attributes to include for deletes with `ecl-include-for-deletes`:
+
+$ dsconfig \
+ set-external-changelog-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name dc=example,dc=com \
+ --add ecl-include-for-deletes:"*" \
+ --add ecl-include-for-deletes:"+" \
+ --trustAll \
+ --no-prompt
+```
+    
+### To Limit External Change Log Content
+
+You can limit external change log content by disabling the domain for a base DN. By default, `cn=schema` and `cn=admin data` are not enabled.
+
+* Prevent OpenDJ from logging changes by disabling the domain:
+
+```bash
+$ dsconfig \
+ set-external-changelog-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name dc=example,dc=com \
+ --set enabled:false \
+ --trustAll \
+ --no-prompt
+```
+    
+### To Align Draft Change Numbers
+
+The external change log can be used by applications that follow the [_Internet-Draft: Definition of an Object Class to Hold LDAP Change Records_](#https://tools.ietf.org/html/draft-good-ldap-changelog-04), and that cannot use change log cookies shared across the replication topology. Nothing special is required to get the objects specified for this legacy format, but there are steps you must perform to align change numbers across replicas.
+
+Change numbers described in the Internet-Draft are simple numbers, not cookies. When change log numbers are aligned across replicas, applications fail over from one replica to another when necessary.
+
+If you do not align the change numbers, each server keeps its own count. The same change numbers can refer to different changes on different replicas.
+
+For example, if you install a new replica and initialize replication from an existing server, the last change numbers are likely to differ. The following example shows different last change numbers for an existing server and for a new replica that has just been initialized from the existing replica:
+
+```bash
+$ ldapsearch \
+ --hostname existing.example.com \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN "" \
+ --searchScope base \
+ "(&)" lastChangeNumber
+dn:
+lastChangeNumber: 285924
+
+
+Result Code:  0 (Success)
+
+$ ldapsearch \
+ --hostname new.example.com \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --baseDN "" \
+ --searchScope base \
+ "(&)" lastChangeNumber
+dn:
+lastChangeNumber: 198643
+
+
+Result Code:  0 (Success)
+```
+   
+When you add a new replica to an existing topology, follow these steps to align the change numbers with those of an existing server.
+
+These steps can also be used at any time to align the change numbers:
+
+1. Make sure that the new replica has the same replication configuration as the existing replica.
+
+Specifically, both replicas must replicate the same suffixes in order for the change number calculations to be the same on both replicas. If the suffix configurations differ, the change numbers cannot be aligned.
+
+2. (Optional) If you must start the new replica's change numbering from a specific change, determine the `changeNumber` to use.
+
+The `changeNumber` must be from a change that has not yet been purged according to the replication purge delay, which by default is three days.
+
+3. Using the **`dsreplication`** command installed with the new replica, reset the change number on the new replica to the change number from the existing replica.
+
+The following example does not specify the change number to use. By default, the new replica uses the last change number from the existing replica:
+
+```bash
+$ dsreplication \
+ reset-change-number \
+ --adminUID admin \
+ --adminPassword password \
+ --hostSource existing.example.com \
+ --portSource 4444 \
+ --hostDestination new.example.com \
+ --portDestination 4444 \
+ --trustAll \
+ --no-prompt
+
+Change-log change number reset task has finished successfully.
+
+See /path/to/opendj-replication-....log
+for a detailed log of this operation.
+```
+    
+At this point, the new replica's change log starts with the last change number from the existing replica. Earlier change numbers are no longer present in the new replica's change log.
+
+## 8.5. Recovering From User Error
+
+Changes to a replicated OpenDJ directory service are similar to those made with the Unix `rm` command, but with a twist. With the `rm` command, if you make a mistake you can restore your files from backup, and lose only the work done since the last backup. If you make a mistake with a update to the directory service however, then after you restore a server from backup, replication efficiently replays your mistake to the server you restored.
+
+There is more than one way to recover from user error. None of the ways involve simply changing OpenDJ settings. All of the ways instead involve manually fixing mistakes.
+
+Consider these alternatives:
+
+* Encourage client applications to provide end users with undo capability if necessary. In this case, client applications take responsibility for keeping an undo history.
+
+* Maintain a record of each update to the service, so that you can manually "undo" mistakes.
+
+You can use the external change log. A primary advantage to the external change log is that the change log is enabled with replication, and so it does not use additional space.
+
+See [Change Notification For Your Applications](#84-Change-Notification-For-Your-Applications) for instructions on enabling, using, and configuring the external change log. In particular, see [To Include Unchanged Attributes in the External Change Log](#To-Include-Unchanged-Attributes-in-the-External-Change-Log) for instructions on saving not only what is changed, but also all attributes when an entry is deleted.
+
+OpenDJ also provides a file-based audit log, but the audit log does not help with a general solution in this case. The OpenDJ audit log records changes to the data. When you delete an entry however, the audit log does not record the entry before deletion. The following example shows the audit log records of some changes made to Barbara Jensen's entry:
+
+```bash
+# 30/Apr/2014:16:23:29 +0200; conn=7; op=10
+dn: uid=bjensen,ou=People,dc=example,dc=com
+changetype: modify
+replace: description
+description: This is the description I want.
+-
+replace: modifiersName
+modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
+-
+replace: modifyTimestamp
+modifyTimestamp: 20140430142329Z
+
+# 30/Apr/2014:16:23:46 +0200; conn=7; op=14
+dn: uid=bjensen,ou=People,dc=example,dc=com
+changetype: modify
+replace: description
+description: I never should have changed this!
+-
+replace: modifiersName
+modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
+-
+replace: modifyTimestamp
+modifyTimestamp: 20140430142346Z
+
+# 30/Apr/2014:16:24:53 +0200; conn=7; op=27
+dn: uid=bjensen,ou=People,dc=example,dc=com
+changetype: delete
+```
+    
+You can use these records to fix the mistaken update to the description, but the audit log lacks the information needed to restore Barbara Jensen's deleted entry.
+
+* For administrative errors that involve directory data, if you have properly configured the external change log, then use it.
+
+If not, an alternative technique consists of restoring backup to a separate server not connected to the replication topology. (Do not connect the server to the topology as replication replays mistakes, too.) Compare data on the separate restored server to the live servers in the topology, and then fix the mistakes manually.
+
+A more drastic alternative consists of rebuilding the entire service from backup, by disabling replication and restoring all servers from backup (or restoring one server and initializing all servers from that one). This alternative is only recommended in the case of a major error where you have a very fresh backup (taken immediately before the error), and no client applications are affected.
+
+* For administrative configuration errors that prevent servers from starting, know that OpenDJ keeps a copy of the last configuration that OpenDJ could use to start the server in the file `/path/to/opendj/config/config.ldif.startok`.
+
+OpenDJ also backs up earlier versions of the configuration under /path/to/opendj/config/archived-configs/.
+
+You can therefore compare the current configuration with the earlier configurations, and repair mistakes manually (avoiding trailing white space at the end of LDIF lines) while the server is down.
+****
+
+[12] Assured replication can require, however, that the convergence happen before the client application is notified that the operation was successful.
+
+[13] When you configure partial and fractional replication, however, you can replicate only part of a suffix, or only certain attributes on entries. Also, if you split your suffix across multiple backends, then you need to set up replication separately for each part of suffix in a different backend.
+
+[14] In practice, "standalone" technically usually refers only to the role with respect to replication of user data. In fact standalone servers generally continue to play both roles for server configuration data under `cn=admin data` and `cn=schema`. The update traffic to these suffixes is, however, generally orders of magnitude lower than update traffic for user data.
