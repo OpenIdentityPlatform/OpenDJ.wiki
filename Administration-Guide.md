@@ -5708,7 +5708,7 @@ for a detailed log of this operation.
      
 Here the existing server is both directory server and replication server. If the existing server is a standalone replication server, then also use the appropriate `--onlyReplicationServer` option.
 
-1. Initialize data on the new directory server replica:
+4. Initialize data on the new directory server replica:
 
 ```bash
 $ dsreplication \
@@ -5734,4 +5734,74 @@ See
 for a detailed log of this operation.
 ```
      
-1. If you want to make the directory server replica read-only for client application traffic, see [Read-Only Replicas](#837-Read-Only-Replicas).
+5. If you want to make the directory server replica read-only for client application traffic, see [Read-Only Replicas](#837-Read-Only-Replicas).
+
+### 8.3.6. Replication Groups
+
+Replication lets you define groups so that replicas communicate first with replication servers in the group before going to replication servers outside the group. Groups are identified with unique numeric group IDs.
+
+Replication groups are designed for deployments across multiple data centers, where you aim to focus replication traffic on the LAN rather than the WAN. In multi-data center deployments, group nearby servers together.
+
+### To Set Up Replication Groups
+
+For each group, set the appropriate group ID for the topology on both the replication servers and the directory servers.
+
+The example commands in this procedure set up two replication groups, each with a replication server and a directory server. The directory servers are `opendj.example.com` and `opendj2.example.com`. The replication servers are `rs.example.com` and `rs2.example.com`. In a full-scale deployment, you would have multiple servers of each type in each group, such as all the replicas and replication servers in each data center being in the same group.
+
+1. Pick a group ID for each group.
+
+The default group ID is 1.
+
+1. Set the group ID for each group by replication domain on the directory servers:
+
+```bash
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set group-id:1 \
+ --trustAll \
+ --no-prompt
+
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj2.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set group-id:2 \
+ --trustAll \
+ --no-prompt
+```
+     
+3. Set the group ID for each group on the replication servers:
+
+```bash
+$ dsconfig \
+ set-replication-server-prop \
+ --port 4444 \
+ --hostname rs.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --set group-id:1 \
+ --trustAll \
+ --no-prompt
+
+$ dsconfig \
+ set-replication-server-prop \
+ --port 4444 \
+ --hostname rs2.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --set group-id:2 \
+ --trustAll \
+ --no-prompt
+```
