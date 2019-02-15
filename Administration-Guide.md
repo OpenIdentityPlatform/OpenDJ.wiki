@@ -5633,3 +5633,11 @@ See
 /var/.../opends-replication-7677303986403997574.log
 for a detailed log of this operation.
 ```
+
+### 8.3.5. Standalone Directory Server Replicas
+
+When you configure replication for an OpenDJ directory server, you can give the directory server the capability to handle replication traffic as well. As described in [Standalone Replication Servers](#834-Standalone-Replication-Servers), OpenDJ servers can also be configured to handle only replication traffic.
+
+Alternatively you can configure an OpenDJ directory server to connect to a remote replication server of either variety, but to remain only a directory server itself. This sort of standalone directory server replica is shown in [Figure 8.1, Deployment For Multiple Data Centers](#834-Standalone-Replication-Servers).
+
+Furthermore, you can make this standalone directory server replica read-only for client applications, accepting only replication updates.
