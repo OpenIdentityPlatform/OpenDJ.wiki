@@ -446,14 +446,14 @@ The following list uses the UNIX names for the commands. On Windows all command-
 
 Debug databases for pluggable backends.
 
-For details see [backendstat](Reference#backendstat-gather-OpenDJ-backend-debugging-information).
+For details see [backendstat](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/backendstat-1.html).
 ****
 
 **`backup`**
 
 Back up or schedule backup of directory data.
 
-For details see [backup](Reference#backup-back-up-OpenDJ-directory-data).
+For details see [backup](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/backup-1.html).
 ****
 
 **`base64`**
@@ -462,14 +462,14 @@ Encode and decode data in base64 format.
 
 Base64-encoding represents binary data in ASCII, and can be used to encode character strings in LDIF, for example.
 
-For details see [base64](Reference#base64-encode-and-decode-base64-strings).
+For details see [base64](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/base64-1.html).
 ****
 
 **`create-rc-script`** **(UNIX)**
 
 Generate a script you can use to start, stop, and restart the server either directly or at system boot and shutdown. Use `create-rc-script -f` _`script-file`_.
 
-For details see [create-rc-script](Reference#create-rc-script-script-to-manage-OpenDJ-as-a-service-on-UNIX).
+For details see [create-rc-script](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/create-rc-script-1.html).
 ****
 
 **`dsconfig`**
@@ -482,7 +482,7 @@ You can prepare **`dsconfig`** batch scripts by running the command with the `--
 
 Alternatively, you can read commands from standard input by using the `--batch` option.
 
-For details see [dsconfig](Reference#dsconfig-manage-OpenDJ-directory-server-configuration).
+For details see [dsconfig](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/dsconfig-1.html).
 ****
 
 **`dsjavaproperties`**
@@ -496,7 +496,7 @@ For details see [dsjavaproperties](Reference#dsjavaproperties-apply-OpenDJ-Java-
 
 Configure data replication between directory servers to keep their contents in sync.
 
-For details see [dsreplication](Reference#dsreplication-manage-OpenDJ-directory-data-replication).
+For details see [dsreplication](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/dsreplication-1.html).
 ****
 
 **`encode-password`**
