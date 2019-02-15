@@ -5752,7 +5752,7 @@ The example commands in this procedure set up two replication groups, each with 
 
 The default group ID is 1.
 
-1. Set the group ID for each group by replication domain on the directory servers:
+2. Set the group ID for each group by replication domain on the directory servers:
 
 ```bash
 $ dsconfig \
@@ -5805,3 +5805,441 @@ $ dsconfig \
  --trustAll \
  --no-prompt
 ```
+
+### 8.3.7. Read-Only Replicas
+
+By default all directory servers in a replication topology are read-write. You can, however, choose to make replicas take updates only from the replication protocol, and refuse updates from client applications:
+
+```bash
+$ dsconfig \
+ set-global-configuration-prop \
+ --port 4444 \
+ --hostname opendj2.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set writability-mode:internal-only \
+ --trustAll \
+ --no-prompt
+```
+   
+### 8.3.8. Assured Replication
+
+In standard replication, when a client requests an update operation the directory server performs the update and, if the update is successful, sends information about the update to the replication service, and sends a result code to the client application right away. As a result, the client application can conclude that the update was successful, _but only on the replica that handled the update_.
+
+Assured replication lets you force the replica performing the initial update to wait for confirmation that the update has been received elsewhere in the topology before sending a result code to the client application. You can configure assured replication either to wait for one or more replication servers to acknowledge having received the update, or to wait for all directory servers to have replayed the update.
+
+As you might imagine, assured replication is theoretically safer than standard replication, yet it is also slower, potentially waiting for a timeout before failing when the network or other servers are down.
+
+### To Ensure Updates Reach Replication Servers
+
+Safe data mode requires the update be sent to `assured-sd-level` replication servers before acknowledgement is returned to the client application.
+
+* For each directory server, set safe data mode for the replication domain, and also set the safe data level:
+
+```bash
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set assured-type:safe-data \
+ --set assured-sd-level:1 \
+ --trustAll \
+ --no-prompt
+
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj2.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set assured-type:safe-data \
+ --set assured-sd-level:1 \
+ --trustAll \
+ --no-prompt
+```
+     
+### To Ensure Updates Are Replayed Everywhere
+
+Safe read mode requires the update be replayed on all directory servers before acknowledgement is returned to the client application.
+
+* For each directory server, set safe read mode for the replication domain:
+
+```bash
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set assured-type:safe-read \
+ --trustAll \
+ --no-prompt
+
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj2.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set assured-type:safe-read \
+ --trustAll \
+ --no-prompt
+```
+     
+When working with assured replication, the replication server property `degraded-status-threshold` (default: 5000), sets the number of operations allowed to build up in the replication queue before the server is assigned degraded status. When a replication server has degraded status, assured replication ceases to have an effect.
+
+### 8.3.9. Subtree Replication
+
+OpenDJ can perform subtree replication, for example, replicating `ou=People,dc=example,dc=com`, but not the rest of `dc=example,dc=com`, by putting the subtree in a separate backend from the rest of the suffix.
+
+For example, in this case you might have a `userRoot` backend containing everything in `dc=example,dc=com` except `ou=People,dc=example,dc=com`, and a separate `peopleRoot` backend for `ou=People,dc=example,dc=com`. Then you replicate `ou=People,dc=example,dc=com` in its own topology.
+
+### 8.3.10. Fractional Replication
+
+OpenDJ can perform fractional replication, whereby you specify the attributes to include in or to exclude from the replication process.
+
+You set fractional replication configuration as `fractional-include` or `fractional-exclude` properties for a replication domain. When you include attributes, the attributes that are required on the relevant object classes are also included, whether you specify them or not. When you exclude attributes, the excluded attributes must be optional attributes for the relevant object classes. Fractional replicas still respect schema definitions.
+
+Fractional replication filters objects at the replication server level. Each attribute must remain available on at least one replica in the topology. Fractional replication is not designed to exclude the same attribute on every replica in a topology. When you configure a replica to exclude an attribute, OpenDJ directory server checks that the attribute is never added to the replica as part of any LDAP operation. As a result, if you exclude the attribute everywhere, it can never be added anywhere.
+
+When using fractional replication, initialize replication as you would normally. You cannot create a full replica, however, from a replica with only a subset of the data. If you must prevent data from being replicated across a national boundary, for example, split the replication server that handles updates from the directory servers as described in [To Set Up a Standalone Replication Server](#To-Set-Up-a-Standalone-Replication-Server).
+
+For example, you might configure an externally facing fractional replica to include only some `inetOrgPerson` attributes:
+
+```bash
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --trustAll \
+ --no-prompt \
+ --set \
+ fractional-include:inetorgperson:cn,givenname,mail,mobile,sn,telephonenumber
+```
+   
+As another example, you might exclude a custom attribute called `sessionToken` from being replicated:
+
+```bash
+$ dsconfig \
+ set-replication-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name "dc=example,dc=com" \
+ --set fractional-exclude:*:sessionToken \
+ --trustAll \
+ --no-prompt
+```
+   
+This last example only works if you first define a `sessionToken` attribute in the directory server schema.
+
+### 8.3.11. Breaking a Multi-Role Server Into Standalone Components
+
+As described in [About Replication](#82-About-Replication), a replication topology is made up of servers playing the role of directory server, and servers playing the role of replication server. By default, each replicated OpenDJ server plays both roles. Some deployments call for standalone directory servers and standalone replication servers, however.[[14]](#Chapter-9-Backing-Up-and-Restoring-Data)
+
+If possible avoid breaking apart an existing multi-role server. Instead, set up standalone servers as described in [Standalone Replication Servers](#834-Standalone-Replication-Servers) and [Standalone Directory Server Replicas](#835-Standalone-Directory-Server-Replicas).
+
+The following procedure breaks a multi-role server into two standalone servers while preserving existing data. It does require disk space initially to hold copies of existing data.
+
+### To Break a Multi-Role Server Into Standalone Components
+
+The following steps show how to break a multi-role OpenDJ server into a standalone directory server and a standalone replication server.
+
+While you carry out this procedure, do not allow any client traffic to the servers you modify.
+
+1. Make sure you have already set up at least a couple of OpenDJ servers that replicate user data.
+
+This example starts with the following multi-role servers:
+
+* `/path/to/dsrs1` (ports: 1389, 1636, 4444, 8989; replicating user data for `dc=example,dc=com`)
+
+* `/path/to/dsrs2` (ports: 2389, 2636, 5444, 9989; replicating user data for `dc=example,dc=com`)
+
+`/path/to/dsrs1` is the target server to be broken into standalone components.
+
+When you begin, the target server has both directory server and replication server components.
+
+Before you proceed:
+
+* Read the rest of the procedure, and make sure you understand the steps.
+
+* Direct client traffic away from the target server.
+
+* Back up the target server.
+
+2. Run the **`dsreplication status`** command before making changes:
+
+```bash
+$ dsreplication \
+ status \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --adminUID admin \
+ --adminPassword password \
+ --baseDN "cn=admin data" \
+ --baseDN cn=schema \
+ --baseDN dc=example,dc=com \
+ --trustAll \
+ --no-prompt
+
+Suffix DN         :...: DS ID : RS ID :...
+------------------:...:-------:-------:...
+cn=admin data     :...: 29388 : 32560 :...
+cn=admin data     :...: 7044  : 29137 :...
+cn=schema         :...: 24612 : 32560 :...
+cn=schema         :...: 22295 : 29137 :...
+dc=example,dc=com :...: 20360 : 32560 :...
+dc=example,dc=com :...: 12164 : 29137 :...
+...
+```
+     
+Keep the output of the command for the IDs shown. The information is used later in this procedure.
+
+3. Temporarily disable the multimaster synchronization provider on the target server:
+
+```bash
+$ dsconfig \
+ set-synchronization-provider-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --set enabled:false \
+ --trustAll \
+ --no-prompt
+```
+     
+This step is also shown in [To Stop Replication Temporarily For a Replica](#To-Stop-Replication-Temporarily-For-a-Replica).
+
+4. Temporarily disable the backend holding the replicated data:
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set enabled:false \
+ --trustAll \
+ --no-prompt
+```
+     
+5. Stop the target server:
+
+```bash
+$ stop-ds
+Stopping Server...
+... msg=The Directory Server is now stopped
+```
+     
+6. Make two copies of the server files:
+
+```bash
+$ cd /path/to/
+```
+     
+One copy will be the standalone directory server:
+
+```bash
+$ cp -r dsrs1 ds
+```
+     
+The other copy will the standalone replication server:
+
+```bash
+$ cp -r dsrs1 rs
+```
+     
+7. Start the copy that will become the standalone directory server, remove the replication server and changelog configuration, enable the user data backend, and then enable the multimaster synchronization provider on the directory server:
+
+```bash
+# The following command removes the replication server configuration.
+
+dsconfig \
+ delete-replication-server \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --trustAll \
+ --no-prompt
+
+# The following command disables the changelog for the user data
+# in dc=example,dc=com.
+
+dsconfig \
+ set-external-changelog-domain-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name dc=example,dc=com
+ --set enabled:false
+ --trustAll \
+ --no-prompt
+
+# The following command enables the user data backend.
+
+dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+
+# The following command enables the multimaster synchronization provider.
+
+dsconfig \
+ set-synchronization-provider-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+```
+     
+You can then remove the files for the changelog on the directory server:
+
+```bash
+$ rm /path/to/ds/changelogDb/*
+```
+     
+8. If the replication server is on the same host as the directory server, carefully change the connection handler port numbers and the administration port number in the configuration file before starting the replication server. Before making any changes, make sure that the new port numbers you use are available, and not in use by any other services on the system.
+
+Change the port numbers for the LDAP and LDAPS connection handlers as described in [To Change the LDAP Port Number](#To-Change-the-LDAP-Port-Number).
+
+The following example changes the administration port to 6444. After this command succeeds, you must restart the server in order to use the **`dsconfig`** command again:
+
+```bash
+$ dsconfig \
+ set-administration-connector-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set listen-port:6444 \
+ --trustAll \
+ --no-prompt
+```
+     
+Restart the server to be able to connect on the new administration port:
+
+```bash
+$ stop-ds --restart
+Stopping Server...
+...
+...The Directory Server has started successfully
+```
+     
+9. Change the server ID values for the `cn=admin data` and `cn=schema` replication domains on the copy that is to become the standalone replication server.
+
+Replication uses unique server IDs to distinguish between different directory server replicas. When you make identical copies of the original multi-role server, the server IDs on the new standalone directory server and on the new standalone replication server are identical.
+
+For the user data replication domains, such as `dc=example,dc=com`, you are going to fix the duplicate server ID problem as part of this procedure. When you remove the replication domain configuration information from the new standalone replication server for user data, part of the configuration information that you remove is the server ID. For the administrative data and directory schema, however, the new standalone replication server must maintain its administrative and schema data in sync with other servers, so it still holds that data like any other directory server. The server IDs for the `cn=admin data` and `cn=schema` replication domains must therefore be changed so as not to conflict with other existing server IDs.
+
+If you try to edit server IDs by using the **`dsconfig`** command, you encounter an error:
+
+```bash
+The Replication Domain property "server-id" is read-only and cannot be modified
+```
+
+You must instead edit the server ID values directly in the configuration file while the new standalone replication server is stopped.
+
+Before editing the configuration file, refer to the information you gather in [Step 2](#To-Break-a-Multi-Role-Server-Into-Standalone-Components) for the list of IDs that are in use in the replication topology. You must choose server ID values that are unique, and that are between 0 and 65535 inclusive.
+
+After choosing two valid, unused server ID values, carefully edit the configuration file, `/path/to/rs/config/config.ldif`, to change the `ds-cfg-server-id` values for the entries with DNs `cn=cn=admin data,cn=domains,cn=Multimaster Synchronization,cn=Synchronization Providers,cn=config` and `cn=cn=schema,cn=domains,cn=Multimaster Synchronization,cn=Synchronization Providers,cn=config`.
+
+For example, if the duplicate server IDs were 29388 and 24612, and you edited the configuration file to use 12345 and 23456 instead, the result might appear as follows:
+
+```bash
+$ grep -B 1 ds-cfg-server-id /path/to/rs/config/config.ldif
+cn: cn=admin data
+#ds-cfg-server-id: 29388
+ds-cfg-server-id: 12345
+--
+cn: cn=schema
+#ds-cfg-server-id: 24612
+ds-cfg-server-id: 23456
+```
+     
+10. Start the copy that is to become the standalone replication server, remove the user data backend configuration, remove the replication domain for the user data, and then enable the multimaster synchronization provider on the directory server:
+
+```bash
+# The following command removes the user data backend configuration.
+
+dsconfig \
+ delete-backend \
+ --port 6444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --trustAll \
+ --no-prompt
+
+# The following command removes the replication domain for the user data.
+
+dsconfig \
+ delete-replication-domain \
+ --port 6444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --domain-name dc=example,dc=com \
+ --trustAll \
+ --no-prompt
+
+# The following command enables the multimaster synchronization provider.
+
+dsconfig \
+ set-synchronization-provider-prop \
+ --port 6444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --provider-name "Multimaster Synchronization" \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+```
+     
+You can then remove the files for the user data backend on the replication server:
+
+```bash
+$ rm -rf /path/to/rs/db/userRoot
+```
+     
+11. If you have moved servers with secure ports configured, the host names in the server certificates might no longer correspond to the new host names.
+
+For details see [Changing Server Certificates](#Chapter-20-Changing-Server-Certificates).
+
+12. After testing that everything is working to your satisfaction, you can allow normal client traffic to the new directory server, and retire the old multi-role server (**`rm -rf /path/to/dsrs1`** in this example).
