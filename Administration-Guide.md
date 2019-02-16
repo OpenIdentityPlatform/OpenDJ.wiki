@@ -7638,4 +7638,232 @@ dn: uid=alutz,ou=People,dc=example,dc=com
 pwdPolicySubentry: cn=People Password Policy,dc=example,dc=com
 ```
     
-If everything is correctly configured, then the password policy should be assigned to users whose entries are under `ou=People,dc=example,dc=com`.    
+If everything is correctly configured, then the password policy should be assigned to users whose entries are under `ou=People,dc=example,dc=com`. 
+
+## 10.4. Configuring Password Generation
+
+Password generators are used by OpenDJ during the [LDAP Password Modify extended operation](#https://tools.ietf.org/html/rfc3062) to construct a new password for the user. In other words, a directory administrator resetting a user's password can have OpenDJ directory server generate the new password by using the **`ldappasswordmodify`** command, described in [ldappasswordmodify](Reference#ldappasswordmodify-perform-LDAP-password-modifications) in the _Reference_:
+
+```bash
+$ ldappasswordmodify \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --authzID "u:bjensen"
+The LDAP password modify operation was successful
+Generated Password:  eak77qdi
+```
+  
+The default password policy shown in [To Adjust the Default Password Policy](#To-Adjust-the-Default-Password-Policy) uses the Random Password Generator, described in [Random Password Generator](Reference#Random-Password-Generator) in the _Reference_:
+
+```bash
+$ dsconfig \
+ get-password-policy-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Default Password Policy" \
+ --property password-generator
+Property           : Value(s)
+-------------------:--------------------------
+password-generator : Random Password Generator
+
+$ dsconfig \
+ get-password-generator-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --generator-name "Random Password Generator" \
+ --property password-generator
+ Property               : Value(s)
+-----------------------:-----------------------------------------------------
+enabled                : true
+password-character-set : alpha:abcdefghijklmnopqrstuvwxyz, numeric:0123456789
+password-format        : "alpha:3,numeric:2,alpha:3"
+```
+  
+Notice that the default configuration for the Random Password Generator defines two `password-character-set` values, and then uses those definitions in the `password-format` so that generated passwords have eight characters: three from the `alpha` set, followed by two from the `numeric` set, followed by three from the `alpha` set. The `password-character-set` name must be ASCII.
+
+To set the password generator that OpenDJ employs when constructing a new password for a user, set the `password-generator` property for the password policy that applies to the user.
+
+The following example does not change the password policy, but instead changes the Random Password Generator configuration, and then demonstrates a password being generated upon reset:
+
+```bash
+$ dsconfig \
+ set-password-generator-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --generator-name "Random Password Generator" \
+ --remove password-character-set:alpha:abcdefghijklmnopqrstuvwxyz \
+ --add \
+  password-character-set:alpha:ABCDEFGHIJKLMNOPQRSTUVWabcdefghijklmnopqrstuvwxyz \
+ --add password-character-set:punct:,./\`!@#\$%^&*:\;[]\"\'\(\)+=-_~\\ \
+ --set \
+  password-format:alpha:3,punct:1,numeric:2,punct:2,numeric:3,alpha:3,punct:2 \
+ --no-prompt
+
+$ ldappasswordmodify \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --authzID "u:bjensen"
+The LDAP password modify operation was successful
+Generated Password:  pld^06:)529HTq$'
+```
+  
+If you also set up a password validator in the password policy as shown in [To Adjust the Default Password Policy](#To-Adjust-the-Default-Password-Policy) and further described in [Configuring Password Validation](#106-Configuring-Password-Validation), make sure the generated passwords are acceptable to the validator.
+
+## 10.5. Configuring Password Storage
+
+Password storage schemes, described in dsconfig [create-password-storage-scheme](Reference#dsconfig-create-password-storage-scheme-Creates-Password-Storage-Schemes) in the _Reference_, encode new passwords provided by users so that they are stored in an encoded manner. This makes it difficult or impossible to determine the cleartext passwords from the encoded values. Password storage schemes also determine whether a cleartext password provided by a client matches the encoded value stored by the server.
+
+OpenDJ offers a variety of both reversible and one-way password storage schemes. Some schemes make it easy to recover the cleartext password, whereas others aim to make it computationally hard to do so:
+
+```bash
+$ dsconfig \
+ list-password-storage-schemes \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password
+
+Password Storage Scheme : Type          : enabled
+------------------------:---------------:--------
+3DES                    : triple-des    : true
+AES                     : aes           : true
+Base64                  : base64        : true
+Bcrypt                  : bcrypt        : true
+Blowfish                : blowfish      : true
+Clear                   : clear         : true
+CRYPT                   : crypt         : true
+MD5                     : md5           : true
+PBKDF2                  : pbkdf2        : true
+PKCS5S2                 : pkcs5s2       : true
+RC4                     : rc4           : true
+Salted MD5              : salted-md5    : true
+Salted SHA-1            : salted-sha1   : true
+Salted SHA-256          : salted-sha256 : true
+Salted SHA-384          : salted-sha384 : true
+Salted SHA-512          : salted-sha512 : true
+SHA-1                   : sha1          : true
+```
+  
+As shown in [To Adjust the Default Password Policy](#To-Adjust-the-Default-Password-Policy), the default password storage scheme for users in Salted SHA-1. When you add users or import user entries with `userPassword values` in cleartext, OpenDJ hashes them with the default password storage scheme. Root DN users have a different password policy by default, shown in [To Assign a Password Policy to a Group](#To-Assign-a-Password-Policy-to-a-Group). The Root Password Policy uses Salted SHA-512 by default.
+
+The password storage schemes listed in Table 10.1, "Additional Password Storage Scheme Settings" have additional configuration settings.
+
+**Table 10.1. Additional Password Storage Scheme Settings**
+
+|Scheme|	Setting|	Description|
+|:-----|:--------|:--------|
+Bcrypt|`bcrypt-cost`|The cost parameter specifies a key expansion iteration count as a power of two.
+A default value of 12 (212 iterations) is considered in 2016 as a reasonable balance between responsiveness and security for regular users.|
+|Crypt|`crypt-password-storage-encryption-algorithm`|Specifies the crypt algorithm to use to encrypt new passwords.
+The following values are supported:
+****
+`unix`
+The password is encrypted with the weak Unix crypt algorithm.
+This is the default setting.
+****
+`md5`
+The password is encrypted with the BSD MD5 algorithm and has a `$1$` prefix.
+****
+`sha256`
+The password is encrypted with the SHA256 algorithm and has a `$5$` prefix.
+****
+`sha512`
+The password is encrypted with the SHA512 algorithm and has a `$6$` prefix.|
+
+|PBKDF2|`pbkdf2-iterations`|The number of algorithm iterations. NIST recommends at least 1000.
+The default is 10000.|
+
+
+You change the default password policy storage scheme for users by changing the applicable password policy, as shown in the following example:
+
+```bash
+$ dsconfig \
+ set-password-policy-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Default Password Policy" \
+ --set default-password-storage-scheme:pbkdf2 \
+ --no-prompt
+```
+  
+Notice that the change in default password storage scheme does not cause OpenDJ to update any stored password values. By default, OpenDJ only stores a password with the new storage scheme the next time that the password is changed.
+
+OpenDJ prefixes passwords with the scheme used to encode them, which means it is straightforward to see which password storage scheme is in use. After the default password storage scheme is changed to PBKDF2, old user passwords remain encoded with Salted SHA-1:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --bindDN uid=bjensen,ou=people,dc=example,dc=com \
+ --bindPassword hifalutin \
+ --baseDN dc=example,dc=com \
+ "(uid=bjensen)" userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userPassword: {SSHA}Rc3tkAj1qP5zGiRkwDIWDFxrxpGgO8Fwh3aibg==
+```
+   
+When the password is changed, the new default password storage scheme takes effect, as shown in the following example:
+
+```bash
+$ ldappasswordmodify \
+ --port 1389 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --authzID "u:bjensen" \
+ --newPassword changeit
+The LDAP password modify operation was successful
+
+$ ldapsearch \
+ --port 1389 \
+ --bindDN uid=bjensen,ou=people,dc=example,dc=com \
+ --bindPassword changeit \
+ --baseDN dc=example,dc=com \
+ "(uid=bjensen)" userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userPassword: {PBKDF2}10000:O3V6G7y7n7AefOkRGNKQ5ukrMuO5uf+iEQ9ZLg==
+```
+   
+When you change the password storage scheme for users, realize that the user passwords must change in order for OpenDJ to encode them with the chosen storage scheme. If you are changing the storage scheme because the old scheme was too weak, then you no doubt want users to change their passwords anyway.
+
+If, however, the storage scheme change is not related to vulnerability, you can use the `deprecated-password-storage-scheme` property of the password policy to have OpenDJ store the password in the new format after successful authentication. This makes it possible to do password migration for active users without forcing users to change their passwords:
+
+```bash
+$ ldapsearch \
+ --port 1389 \
+ --bindDN uid=kvaughan,ou=people,dc=example,dc=com \
+ --bindPassword bribery \
+ --baseDN dc=example,dc=com \
+ "(uid=kvaughan)" userPassword
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+userPassword: {SSHA}hDgK44F2GhIIZj913b+29Ak7phb9oU3Lz4ogkg==
+
+$ dsconfig \
+ set-password-policy-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Default Password Policy" \
+ --set deprecated-password-storage-scheme:"Salted SHA-1" \
+ --no-prompt
+
+$ ldapsearch \
+ --port 1389 \
+ --bindDN uid=kvaughan,ou=people,dc=example,dc=com \
+ --bindPassword bribery \
+ --baseDN dc=example,dc=com \
+ "(uid=kvaughan)" userPassword
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+userPassword: {PBKDF2}10000:L4dCYqSsNnf47YZ3a6aC8K2E3DChhHHhpcoUzg==
+```
+   
+Notice that with `deprecated-password-storage-scheme` set appropriately, Kirsten Vaughan's password was hashed again after she authenticated successfully.   
