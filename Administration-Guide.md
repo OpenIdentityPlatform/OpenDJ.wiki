@@ -7945,3 +7945,186 @@ in the server:  The provided password did not contain characters from at least
 Validation does not affect existing passwords, but only takes effect when the password is updated.
 
 You can reference password validators from subentry password policies. See [Subentry-Based Password Policies](#1012-Subentry-Based-Password-Policies) for an example.
+
+## 10.7. Sample Password Policies
+
+The sample password policies in this section demonstrate OpenDJ server-based password policies for several common cases:
+
+* [Example 10.1, "Enforce Regular Password Changes"](#Example-101-Enforce-Regular-Password-Changes)
+
+* [Example 10.2, "Track Last Login Time"](#Example-102-Track-Last-Login-Time)
+
+* [Example 10.3, "Deprecate a Password Storage Scheme"](#Example-103-Deprecate-a-Password-Storage-Scheme)
+
+* [Example 10.4, "Lock Idle Accounts"](#Example-104-Lock-Idle-Accounts)
+
+* [Example 10.5, "Allow Grace Log In to Change Expired Password"](#Example-105-Allow-Grace-Log-In-to-Change-Expired-Password)
+
+* [Example 10.6, "Require Password Change on Add or Reset"](#Example-106-Require-Password-Change-on-Add-or-Reset)
+
+### Example 10.1. Enforce Regular Password Changes
+
+The following commands configure an OpenDJ server-based password policy that sets age limits on passwords, requiring that they change periodically. It also sets the number of passwords to keep in the password history of the entry, thereby preventing users from reusing the same password on consecutive changes:
+
+```bash
+$ dsconfig  \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Enforce Regular Password Changes" \
+ --type password-policy \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set max-password-age:13w \
+ --set min-password-age:4w \
+ --set password-history-count:7 \
+ --trustAll \
+ --no-prompt
+```  
+ 
+See also [Assigning Password Policies](#103-Assigning-Password-Policies) for instructions on using the policy.
+
+### Example 10.2. Track Last Login Time
+The following commands configure an OpenDJ server-based password policy that keeps track of the last successful login.
+
+First, set up an attribute to which OpenDJ directory server can write a timestamp value on successful login. For additional information also see [Example 3.7, "Search: Listing Active Accounts"](Directory-Server-Developer's-Guide#Example-37-Search-Listing-Active-Accounts) in the _Directory Server Developer's Guide_:
+
+```bash
+$ ldapmodify \
+ --port 1389 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password
+dn: cn=schema
+changetype: modify
+add: attributeTypes
+attributeTypes: ( lastLoginTime-oid
+  NAME 'lastLoginTime'
+  DESC 'Last time the user logged in'
+  EQUALITY generalizedTimeMatch
+  ORDERING generalizedTimeOrderingMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.24
+  SINGLE-VALUE
+  NO-USER-MODIFICATION
+  USAGE directoryOperation
+  X-ORIGIN 'OpenDJ example documentation' )
+
+Processing MODIFY request for cn=schema
+MODIFY operation successful for DN cn=schema
+```
+   
+Next, create the password policy that causes OpenDJ directory server to write the timestamp to the attribute on successful login:
+
+```bash
+$ dsconfig \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Track Last Login Time" \
+ --type password-policy \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set last-login-time-attribute:lastLoginTime \
+ --set last-login-time-format:"yyyyMMddHH'Z'" \
+ --trustAll \
+ --no-prompt
+```
+   
+See also [Assigning Password Policies](#103-Assigning-Password-Policies) for instructions on using the policy.
+
+### Example 10.3. Deprecate a Password Storage Scheme
+
+The following commands configure an OpenDJ server-based password policy that you can use when deprecating a password storage scheme. This policy uses elements from [Example 10.1, "Enforce Regular Password Changes"](#Example-101-Enforce-Regular-Password-Changes), as OpenDJ directory server only employs the new password storage scheme to hash or to encrypt passwords when a password changes:
+
+```bash
+$ dsconfig \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Deprecate a Password Storage Scheme" \
+ --type password-policy \
+ --set deprecated-password-storage-scheme:Crypt \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set max-password-age:13w \
+ --set min-password-age:4w \
+ --set password-history-count:7 \
+ --trustAll \
+ --no-prompt
+```
+   
+See also [Assigning Password Policies](#103-Assigning-Password-Policies) for instructions on using the policy.
+
+### Example 10.4. Lock Idle Accounts
+
+The following commands configure an OpenDJ server-based password policy that locks idle accounts. This policy extends the example from [Example 10.2, "Track Last Login Time"](#Example-102-Track-Last-Login-Time) as OpenDJ directory server must track last successful login time in order to calculate how long the account has been idle. You must first add the `lastLoginTime` attribute type in order for OpenDJ directory server to accept this new password policy:
+
+```bash
+$ dsconfig \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Lock Idle Accounts" \
+ --type password-policy \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set last-login-time-attribute:lastLoginTime \
+ --set last-login-time-format:"yyyyMMddHH'Z'" \
+ --set idle-lockout-interval:13w \
+ --trustAll \
+ --no-prompt
+```
+   
+See also [Assigning Password Policies](#103-Assigning-Password-Policies), and [Configuring Account Lockout](#111-Configuring-Account-Lockout).
+
+### Example 10.5. Allow Grace Log In to Change Expired Password
+
+The following commands configure an OpenDJ server-based password policy that allows users to log in after their password has expired in order to choose a new password:
+
+```bash
+$ dsconfig \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Allow Grace Login" \
+ --type password-policy \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set grace-login-count:2 \
+ --trustAll \
+ --no-prompt
+```   
+See also [Assigning Password Policies](#103-Assigning-Password-Policies) for instructions on using the policy.
+
+### Example 10.6. Require Password Change on Add or Reset
+
+The following commands configure an OpenDJ server-based password policy that requires new users to change their password after logging in for the first time, and also requires users to change their password after their password is reset:
+
+```bash
+$ dsconfig \
+ create-password-policy \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --policy-name "Require Password Change on Add or Reset" \
+ --type password-policy \
+ --set default-password-storage-scheme:"Salted SHA-1" \
+ --set password-attribute:userPassword \
+ --set force-change-on-add:true \
+ --set force-change-on-reset:true \
+ --trustAll \
+ --no-prompt
+```
+   
+See also [Assigning Password Policies](#103-Assigning-Password-Policies) for instructions on using the policy.
