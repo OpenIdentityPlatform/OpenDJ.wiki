@@ -8367,12 +8367,12 @@ This token is replaced with the message for the account status notification.
 This token is replaced with the string representation of the DN for the user who is the target of the account status notification.
 ****
 
-**`%%notification-user-attr:_attrname_%%`**
+**`%%notification-user-attr:attrname%%`**
 
 This token is replaced with the value of the attribute specified by _attrname_ from the user's entry. If the specified attribute has multiple values, then OpenDJ uses the first value encountered. If the specified attribute does not have any values, then OpenDJ replaces it with an emtpy string.
 ***
 
-**`%%notification-property:_propname_%%`**
+**`%%notification-property:propname%%`**
 This token is replaced with the value of the specified notification property from the account status notification. If the specified property has multiple values, then OpenDJ uses the first value encountered. If the specified property does not have any values, then OpenDJ replaces it with an empty string. Valid _propname_ values include the following:
 
 * `account-unlock-time`
