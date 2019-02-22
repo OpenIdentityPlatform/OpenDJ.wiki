@@ -18,6 +18,10 @@ For stress performance test used single node with [apache-jmeter-5.0](https://jm
 * Add without Delete (accumulation of records)
 * Unbind
 
+# Results Summary
+
+OpenDJ responded with approximately twice the number of operations per second, after initial warmup.
+
 # LDAP Server Benchmark
 
 ## OpenLDAP
