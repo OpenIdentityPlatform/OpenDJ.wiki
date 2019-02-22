@@ -1,7 +1,12 @@
 # Contents
 [Chapter 1. Understanding Directory Services](#Chapter-1-Understanding-Directory-Services)
 
+Chapter 1. [[Administration-Directory-Concepts]]
+
 [Chapter 2. Administration Interfaces and Tools](#Chapter-2-Administration-Interfaces-and-Tools)
+
+Chapter 2. [[Administration-Interfaces]]
+
 
 [Chapter 3. Managing Server Processes](#Chapter-3-Managing-Server-Processes)
 
