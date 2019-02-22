@@ -1,210 +1,319 @@
-# Chapter 14. Managing Schema
+# Preface (Chapter 0)
+**This guide shows you how to configure, maintain, and troubleshoot OpenDJ directory services. OpenDJ directory services allow applications to access directory data:**
 
-This chapter describes how to manage Lightweight Directory Access Protocol (LDAP) schema definitions for directory data. In this chapter you will learn to:
+* Over Lightweight Directory Access Protocol (LDAP)
 
-* Understand LDAP schemas including the schema definitions delivered with OpenDJ directory server
+* Using Directory Services Markup Language (DSML)
 
-* Change and extend OpenDJ LDAP schemas
+* Over Hypertext Transfer Protocol (HTTP) by using HTTP methods in the Representational State Transfer (REST) style
 
-* Relax schema checking when troubleshooting data that does not conform to schema definitions
+In reading and following the instructions in this guide, you will learn how to:
 
-Schema definitions describe the data, and especially the object classes and attribute types that can be stored in the directory. By default OpenDJ conforms strictly to LDAPv3 standards pertaining to schema definitions and attribute syntax checking, ensuring that data stored is valid and properly formed. Unless your data uses only standard schema present in OpenDJ when you install, then you must add additional schema definitions to account for the data your applications stored.
+* Use OpenDJ administration tools
 
-OpenDJ comes with many standard schema definitions out of the box. In addition you can update and extend schema definitions while OpenDJ is online. As a result you can add new applications requiring additional data without stopping your directory service.
+* Manage OpenDJ server processes
 
-## 14.1. About Directory Schema
+* Import, export, backup, and restore directory data
 
-Directory schema, described in [RFC 4512](#https://tools.ietf.org/html/rfc4512), defines the kinds of information you find in the directory, and can define how the information are related. This chapter focuses primarily on the following types of directory schema definitions:
+* Configure OpenDJ server connection handlers for all supported protocols
 
-* _Attribute type_ definitions describe attributes of directory entries, such as `givenName` or `mail`.
+* Configure administrative privileges and fine-grained access control
 
-Here is an example of an attribute type definition:
+* Index directory data, manage schemas for directory data, and enforce uniqueness of directory data attribute values
+
+* Configure data replication between OpenDJ directory servers
+
+* Implement password policies, pass-through authentication to another directory, password synchronization with Samba, account lockout, and account status notification
+
+* Set resource limits to prevent unfair use of directory server resources
+
+* Monitor directory servers through logs and alerts and over JMX
+
+* Tune directory servers for best performance
+
+* Secure directory server deployments
+
+* Change directory server key pairs and public key certificates
+
+* Move a directory server to a different system
+
+* Troubleshoot directory server issues
+
+## 0.1 Using This Guide
+This guide is intended for system administrators who build, deploy, and maintain OpenDJ directory services for their organizations.
+
+This guide starts with an introduction to directory services. The rest of this guide is written with the assumption that you have basic familiarity with the following topics:
+
+* The client-server model of distributed computing
+
+* Lightweight Directory Access Protocol (LDAP), including how clients and servers exchange messages
+
+* Managing Java-based services on operating systems and application servers
+
+* Using command-line tools and reading command-line examples written for UNIX/Linux systems
+
+* Configuring network connections on operating systems
+
+* Managing Public Key Infrastructure (PKI) used to establish secure connections
+
+Depending on the features you use, you should also have basic familiarity with the following topics:
+
+* Directory Services Markup Language (DSML), including how clients and servers exchange messages
+
+* Hypertext Transfer Protocol (HTTP), including how clients and servers exchange messages
+
+* Java Management Extensions (JMX) for monitoring services
+
+* Simple Network Management Protocol (SNMP) for monitoring services
+
+## 0.2 Formatting Conventions
+Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in `/path/to/server`, even if the text applies to `C:\path\to\server` as well.
+
+Absolute path names usually begin with the placeholder `/path/to/`. This path might translate to `/opt/`, `C:\Program Files\`, or somewhere else on your system.
+
+Command-line, terminal sessions are formatted as follows:
 
 ```bash
-# Attribute type definition
-attributeTypes: ( 0.9.2342.19200300.100.1.3 NAME ( 'mail' 'rfc822Mailbox' )
-  EQUALITY caseIgnoreIA5Match SUBSTR caseIgnoreIA5SubstringsMatch
-  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{256} X-ORIGIN 'RFC 4524' )
+$ echo $JAVA_HOME
+/path/to/jdk
 ```
-    
-Attribute type definitions start with an OID, and generally a short name or names that are easier to remember than the OID. The attribute type definition can specify how attribute values should be collated for sorting, and what syntax they use. The X-ORIGIN is an extension to identify where the definition originated. When you define your own schema, you likely want to provide an X-ORIGIN to help you to track versions of definitions, and where the definitions came from.
+Command output is sometimes formatted for narrower, more readable output even though formatting parameters are not shown in the command.
 
-* _Object class_ definitions identify the attribute types that an entry must have, and may have. Examples of object classes include `person` and `organizationalUnit`.
-
-Here is an example of an object class definition:
-
+Program listings are formatted as follows:
 ```bash
-# Object class definition
-objectClasses: ( 2.5.6.6 NAME 'person' SUP top STRUCTURAL MUST ( sn $ cn )
-  MAY ( userPassword $ telephoneNumber $ seeAlso $ description )
-  X-ORIGIN 'RFC 4519' )
+class Test {
+    public static void main(String [] args)  {
+        System.out.println("This is a program listing.");
+    }
+}
 ```
-    
-Entries all have an attribute identifying their object classes, called `objectClass`.
 
-Object class definitions start with an object identifier (OID), and generally a short name that is easier to remember than the OID. The definition here says that the person object class inherits from the top object class, which is the top-level parent of all object classes. An entry's `objectclass` attribute lists the entry's object classes. An entry can have one STRUCTURAL object class inheritance branch, such as `top - person - organizationalPerson - inetOrgPerson`. Yet entries can have multiple AUXILIARY object classes. The object class then defines the attribute types that must be included, and the attribute types that may be included on entries having the object class.
+## 0.3 Accessing Documentation Online
+Open Identity Community publishes comprehensive documentation online:
 
-* An _attribute syntax_ constrains what directory clients can store as attribute values.
+* Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage Open Identity Platform Community Software.
 
-An attribute syntax is identified in an attribute type definition by its OID. String-based syntax OIDs are optionally followed by a number set between braces that represents a minimum upper bound on the number of characters in the attribute value. For example, in the attribute type definition shown above, the syntax is `1.3.6.1.4.1.1466.115.121.1.26{256}`. The syntax is an IA5 string (composed of characters from the international version of the ASCII character set) that can contain at least 256 characters.
+* While many articles are visible to community members, Open Identity Community customers have access to much more, including advanced information for customers using Open Identity Platform Community Software in a mission-critical capacity.
 
-You can find a table matching attribute syntax OIDs with their human-readable names in RFC 4517, [Appendix A. Summary of Syntax Object Identifiers](#https://tools.ietf.org/html/rfc4517#appendix-A). The RFC describes attribute syntaxes in detail. Alternatively, you can see the attribute syntaxes that OpenDJ supports by opening the OpenDJ control panel and browsing to Schema > Manage Schema > Attribute Syntaxes. You can also list them by using the **`dsconfig`** command.
+* Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
 
-Although attribute syntaxes are often specified in attribute type definitions, directory servers do not always check that attribute values comply with attribute syntaxes. OpenDJ directory server does tend to enforce compliance by default, in particular for certificates, country strings, directory strings, JPEG photos, and telephone numbers. The aim is to avoid accumulating garbage in your directory data.
+## 0.4 Using Open Identity Platform Community site
+[[Open Identity Platform Community site]] has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
 
-If you are trying unsuccessfully to import non-compliant data from a more lenient directory server, you can either clean the data before importing it, or if cleaning the data is not an option, read [Relaxing Schema Checking to Import Legacy Data](#143-Relaxing-Schema-Checking-to-Import-Legacy-Data).
+If you are a _Open Identity Community customer_, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
 
-When creating your own attribute type definitions, use existing attribute syntaxes where possible. If you must create your own attribute syntax, then consider the extensions in [Extensions for Attribute Syntax Descriptions](#Extensions-for-Attribute-Syntax-Descriptions).
+# Chapter 1. Understanding Directory Services
+This chapter introduces directory concepts and directory server features. In this chapter you will learn:
 
-* Matching rules determine how the directory server compares attribute values to assertion values for LDAP search and LDAP compare operations.
+* Why directory services exist and what they do well
 
-For example, suppose you search with the filter `(uid=bjensen)`. The assertion value in this case is `bjensen`.
+* How data is arranged in directories that support Lightweight Directory Access Protocol (LDAP)
 
-OpenDJ has the following schema definition for the user ID attribute:
+* How clients and servers communicate in LDAP
 
-```bash
-attributeTypes: ( 0.9.2342.19200300.100.1.1 NAME ( 'uid' 'userid' )
- EQUALITY caseIgnoreMatch SUBSTR caseIgnoreSubstringsMatch
- SYNTAX 1.3.6.1.4.1.1466.115.121.1.15{256} X-ORIGIN 'RFC 4519' )
-```
-    
-When finding an equality match for your search, OpenDJ uses the `caseIgnoreMatch` matching rule to check for user ID attribute values that equal `bjensen` without regard to case.
+* What operations are standard according to LDAP and how standard extensions to the protocol work
 
-You can see the matching rules that OpenDJ supports by opening the OpenDJ control panel and browsing to Schema > Manage Schema > Matching Rules. Notice that many matching rules support string collation in languages other than English. You can also list matching rules by using the **`dsconfig`** command.
+* Why directory servers index directory data
 
-As you can read in examples such as [Search: Listing Active Accounts](Directory-Server-Developer's-Guide#Example-37-Search-Listing-Active-Accounts) in the _Directory Server Developer's Guide_, OpenDJ matching rules enable directory clients to compare other values besides strings, for example.
+* What LDAP schemas are for
 
-OpenDJ exposes schema over protocol through the `cn=schema` entry. OpenDJ stores the schema definitions corresponding to the entry in LDIF under the `config/schema/` directory. Many standard definitions and definitions pertaining to the server configuration are included at installation time.
+* What LDAP directories provide to control access to directory data
 
-## 14.2. Updating Directory Schema
+* Why LDAP directory data is replicated and what replication does
 
-OpenDJ directory server is designed to permit updating the list of directory schema definitions while the server is running. As a result you can add support for new applications that require new attributes or new kinds of entries without interrupting the directory service. OpenDJ also replicates schema definitions, so the schema you add on one replica is propagated to other replicas without the need for manual intervention.
+* What Directory Services Markup Language (DSML) is for
 
-As it is easy to introduce typos into schema definitions, the best way to start defining your own schema is with the OpenDJ Control Panel. Open the control panel > Schema > Manage Schema window to get started creating your custom object classes and attribute types.
+* How HTTP applications can access directory data in the Representation State Transfer (REST) style
 
-### Figure 14.1. Manage Schema Window
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+A directory resembles a dictionary or a phone book. If you know a word, you can look it up its entry in the dictionary to learn its definition or its pronunciation. If you know a name, you can look it up its entry in the phone book to find the telephone number and street address associated with the name. If you are bored, curious, or have lots of time, you can also read through the dictionary, phone book, or directory, entry after entry.
 
-As object classes reference attribute types, you first create custom attribute types, and then create the object class that references the attribute types.
+Where a directory differs from a paper dictionary or phone book is in how entries are indexed. Dictionaries typically have one index—words in alphabetical order. Phone books, too—names in alphabetical order. Directories' entries on the other hand are often indexed for multiple attributes, names, user identifiers, email addresses, and telephone numbers. This means you can look up a directory entry by the name of the user the entry belongs to, but also by their user identifier, their email address, or their telephone number, for example.
 
-Create a custom attribute type through the New Attribute window.
+OpenDJ directory services are based on the Lightweight Directory Access Protocol (LDAP). Much of this chapter serves therefore as an introduction to LDAP. OpenDJ directory services also provide RESTful access to directory data, yet, as directory administrator, you will find it useful to understand the underlying model even if most users are accessing the directory over HTTP rather than LDAP.
 
-### Figure 14.2. New Attribute Window
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+## 1.1. How Directories and LDAP Evolved
+Phone companies have been managing directories for many decades. The Internet itself has relied on distributed directory services like DNS since the mid 1980s.
 
-Using the New Object Class window, create an auxiliary object class that allows your new custom attribute type. You set the type to Auxiliary under Extra Options.
+It was not until the late 1980s, however, that experts from what is now the International Telecommunications Union published the X.500 set of international standards, including Directory Access Protocol. The X.500 standards specify Open Systems Interconnect (OSI) protocols and data definitions for general purpose directory services. The X.500 standards were designed to meet the needs of systems built according to the X.400 standards, covering electronic mail services.
 
-### Figure 14.3. New Object Class Window
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+Lightweight Directory Access Protocol has been around since the early 1990s. LDAP was originally developed as an alternative protocol that would allow directory access over Internet protocols rather than OSI protocols, and be lightweight enough for desktop implementations. By the mid-1990s, LDAP directory servers became generally available and widely used.
 
-When you finish, the schema changes show up by default in the file `config/schema/99-user.ldif`. Notice that the file name starts with a number, 99. This number is larger than the numbers prefixing other schema file names. In fact, OpenDJ reads the schema files in sorted order, reading schema definitions as they occur. If OpenDJ reads a schema definition for an object class before it has read the definitions of the attribute types mentioned in the object class definition, then it displays an error. Therefore, when naming your schema file, make sure the name appears in the sorted list of file names _after_ all the schema files containing definitions that your schema definitions depends on. The default file name for your schema, `99-user.ldif`, ensures that your definitions load only after all of the schema files installed by default.
+Until the late 1990s, LDAP directory servers were designed primarily with quick lookups and high availability for lookups in mind. LDAP directory servers replicate data, so when an update is made, that update is applied to other peer directory servers. Thus, if one directory server goes down, lookups can continue on other servers. Furthermore, if a directory service needs to support more lookups, the administrator can simply add another directory server to replicate with its peers.
 
-You can create this file in the lab using the control panel, and then apply the definitions in production by adapting the content for use with the **`ldapmodify`** command, for example:
+As organizations rolled out larger and larger directories serving more and more applications, they discovered that they needed high availability not only for lookups, but also for updates. Around the year 2000, directories began to support multi-master replication; that is, replication with multiple read-write servers. Soon thereafter, the organizations with the very largest directories started to need higher update performance as well as availability.
+
+The OpenDJ code base began in the mid-2000s, when engineers solving the update performance issue decided the cost of adapting the existing C-based directory technology for high-performance updates would be higher than the cost of building a next generation, high performance directory using Java technology.
+
+## 1.2. About Data In LDAP Directories
+LDAP directory data is organized into entries, similar to the entries for words in the dictionary, or for subscriber names in the phone book. A sample entry follows:
 
 ```bash
-$ cat config/schema/99-user.ldif
-dn: cn=schema
+dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen
+cn: Babs Jensen
+cn: Barbara Jensen
+facsimileTelephoneNumber: +1 408 555 1992
+gidNumber: 1000
+givenName: Barbara
+homeDirectory: /home/bjensen
+l: San Francisco
+mail: bjensen@example.com
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: posixAccount
 objectClass: top
-objectClass: ldapSubentry
-objectClass: subschema
-cn: schema
-attributeTypes: ( temporary-fake-attr-id NAME 'myCustomAttribute' EQUALITY case
- IgnoreMatch ORDERING caseIgnoreOrderingMatch SUBSTR caseIgnoreSubstrings
- Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 USAGE userApplications )
-objectClasses: ( temporary-fake-oc-id NAME 'myCustomObjClass
- ' SUP top AUXILIARY MAY myCustomAttribute )
-modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
-modifyTimestamp: 20110620095948Z
-```
-
-To test your schema definition, add the object class and attribute to an entry:
-
-```bash
-$ cat custom-attr.ldif
-dn: uid=bjensen,ou=People,dc=example,dc=com
-changetype: modify
-add: objectClass
-objectClass: myCustomObjClass
--
-add: myCustomAttribute
-myCustomAttribute: Testing 1, 2, 3...
-
-$ ldapmodify \
- --port 1389 \
- --bindDN "cn=Directory Manager" \
- --bindPassword password \
- --filename custom-attr.ldif
-Processing MODIFY request for uid=bjensen,ou=People,dc=example,dc=com
-MODIFY operation successful for DN uid=bjensen,ou=People,dc=example,dc=com
-
-$ ldapsearch \
- --port 1389 \
- --baseDN dc=example,dc=com \
- uid=bjensen \
- myCustomAttribute
-dn: uid=bjensen,ou=People,dc=example,dc=com
-myCustomAttribute: Testing 1, 2, 3...
+ou: People
+ou: Product Development
+roomNumber: 0209
+sn: Jensen
+telephoneNumber: +1 408 555 1862
+uidNumber: 1076
 ```
   
-In addition to supporting the standard schema definitions that are described in [RFC 4512, section 4.1](#https://tools.ietf.org/html/rfc4512#section-4.1), OpenDJ also supports the following extensions that you can use when adding your own definitions:
+Barbara Jensen's entry has a number of attributes, such as `uid: bjensen, telephoneNumber: +1 408 555 1862`, and `objectClass: posixAccount`[[1]](#111-About-Building-Directory-Services). When you look up her entry in the directory, you specify one or more attributes and values to match. The directory server then returns entries with attribute values that match what you specified.
 
-### Extensions for All Schema Definitions
-****
+The attributes you search for are indexed in the directory, so the directory server can retrieve them more quickly.[[2]](#111-About-Building-Directory-Services)
 
-**`X-ORIGIN`**
+The entry also has a unique identifier, shown at the top of the entry, `dn: uid=bjensen,ou=People,dc=example,dc=com`. DN is an acronym for distinguished name. No two entries in the directory have the same distinguished name. Yet, DNs are typically composed of case-insensitive attributes.
 
-Used to specify the origin of a schema element. Examples include `X-ORIGIN`
-
-```bash
-'RFC 4519', X-ORIGIN
-'draft-ietf-ldup-subentry', and X-ORIGIN
-'OpenDJ Directory Server'.
-```
-****
-
-**`X-SCHEMA-FILE`**
-
-Used to specify the relative path to the schema file containing the schema element such as 
-```bash
-X-SCHEMA-FILE '00-core.ldif'. 
-```
-Schema definitions are located by default in `/path/to/opendj/config/schema/*.ldif` files.
-****
-
-### Extensions for Attribute Syntax Descriptions
-****
-
-**`X-ENUM`**
-
-Used to define a syntax that is an enumeration of values. The following attribute syntax description defines a syntax allowing four possible attribute values, for example:
+Sometimes distinguished names include characters that you must escape. The following example shows an entry that includes escaped characters in the DN:
 
 ```bash
-ldapSyntaxes: ( security-label-syntax-oid DESC 'Security Label'
- X-ENUM ( 'top-secret' 'secret' 'confidential' 'unclassified' ) )
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=escape)"
+dn: cn=\" # \+ \, \; \< = \> \\ DN Escape Characters,dc=example,dc=com
+objectClass: person
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: top
+givenName: " # + , ; < = > \
+uid: escape
+cn: " # + , ; < = > \ DN Escape Characters
+sn: DN Escape Characters
+mail: escape@example.com
 ```
-*****
-     
-**`X-PATTERN`**
-Used to define a syntax based on a regular expression pattern, where valid regular expressions are those defined for [`java.util.regex.Pattern`](#https://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html). The following attribute syntax description defines a simple, lenient SIP phone URI syntax check:
+  
+LDAP entries are arranged hierarchically in the directory. The hierarchical organization resembles a file system on a PC or a web server, often imagined as an upside-down tree structure, looking similar to a pyramid. [[3]](#111-About-Building-Directory-Services) The distinguished name consists of components separated by commas, `uid=bjensen,ou=People,dc=example,dc=com`. The names are little-endian. The components reflect the hierarchy of directory entries.
 
-```bash
-ldapSyntaxes: ( simple-sip-uri-syntax-oid DESC 'Lenient SIP URI Syntax'
- X-PATTERN '^sip:[a-zA-Z0-9.]+@[a-zA-Z0-9.]+(:[0-9]+)?$' )
-```
-****
-     
-**`X-SUBST`**
-Used as a fallback to substitute a defined syntax for one that OpenDJ does not implement. The following example substitutes Directory String syntax, which has OID 1.3.6.1.4.1.1466.115.121.1.15, for a syntax that OpenDJ does not implement:
+**_Figure 1.1. Directory Data_**
+![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
 
-```bash
-ldapSyntaxes: ( non-implemented-syntax-oid DESC 'Not Implemented in OpenDJ'
- X-SUBST '1.3.6.1.4.1.1466.115.121.1.15' )
-```
-     
-### Extension for Attribute Type Descriptions
-****
+Barbara Jensen's entry is located under an entry with DN `ou=People,dc=example,dc=com`, an organization unit and parent entry for the people at Example.com. The `ou=People` entry is located under the entry with DN `dc=example,dc=com`, the base entry for Example.com. DC is an acronym for domain component. The directory has other base entries, such as `cn=config`, under which the configuration is accessible through LDAP. A directory can serve multiple organizations, too. You might find `dc=example,dc=com, dc=mycompany,dc=com`, and `o=myOrganization` in the same LDAP directory. Therefore, when you look up entries, you specify the base DN to look under in the same way you need to know whether to look in the New York, Paris, or Tokyo phone book to find a telephone number.[[4]](#111-About-Building-Directory-Services)
 
-**`X-APPROX`**
+A directory server stores two kinds of attributes in a directory entry: _user attributes_ and _operational attributes_. User attributes hold the information for users of the directory. All of the attributes shown in the entry at the outset of this section are user attributes. Operational attributes hold information used by the directory itself. Examples of operational attributes include `entryUUID, modifyTimestamp,` and `subschemaSubentry`. When an LDAP search operation finds an entry in the directory, the directory server returns all the visible user attributes unless the search request restricts the list of attributes by specifying those attributes explicitly. The directory server does not, however, return any operational attributes unless the search request specifically asks for them. Generally speaking, applications should change only user attributes, and leave updates of operational attributes to the server, relying on public directory server interfaces to change server behavior. An exception is access control instruction (`aci`) attributes, which are operational attributes used to control access to directory data.
 
-`X-APPROX` is used to specify the approximate matching rule to use for a given attribute type when not using the default, which is the [double metaphone approximate match](#http://aspell.net/metaphone/).
-****
+## 1.3. About LDAP Client and Server Communication
+In some client server communication, like web browsing, a connection is set up and then torn down for each client request to the server. LDAP has a different model. In LDAP the client application connects to the server and authenticates, then requests any number of operations, perhaps processing results in between requests, and finally disconnects when done.
+
+The standard operations are as follows:
+
+* Bind (authenticate). The first operation in an LDAP session usually involves the client binding to the LDAP server, with the server authenticating the client.[[5]](#111-About-Building-Directory-Services) Authentication identifies the client's identity in LDAP terms, the identity which is later used by the server to authorize (or not) access to directory data that the client wants to lookup or change.
+
+* Search (lookup). After binding, the client can request that the server return entries based on an LDAP filter, which is an expression that the server uses to find entries that match the request, and a base DN under which to search. For example, to look up all entries for people with the email address `bjensen@example.com` in data for Example.com, you would specify a base DN such as `ou=People,dc=example,dc=com` and the filter `(mail=bjensen@example.com)`.
+
+* Compare. After binding, the client can request that the server compare an attribute value the client specifies with the value stored on an entry in the directory.
+
+* Modify. After binding, the client can request that the server change one or more attribute values on an entry. Often administrators do not allow clients to change directory data, so allow appropriate access for client application if they have the right to update data.
+
+* Add. After binding, the client can request to add one or more new LDAP entries to the server.
+
+* Delete. After binding, the client can request that the server delete one or more entries. To delete an entry with other entries underneath, first delete the children, then the parent.
+
+* Modify DN. After binding, the client can request that the server change the distinguished name of the entry. In other words, this renames the entry or moves it to another location. For example, if Barbara changes her unique identifier from `bjensen` to something else, her DN would have to change. For another example, if you decide to consolidate `ou=Customers` and `ou=Employees` under `ou=People` instead, all the entries underneath must change distinguished names. [[6]](#111-About-Building-Directory-Services)
+
+* Unbind. When done making requests, the client can request an unbind operation to end the LDAP session.
+
+* Abandon. When a request seems to be taking too long to complete, or when a search request returns many more matches than desired, the client can send an abandon request to the server to drop the operation in progress.
+
+For practical examples showing how to perform the key operations using the command-line tools delivered with OpenDJ directory server, read [Performing LDAP Operations](Directory-Server-Developer's-Guide#Chapter-3-Performing-LDAP-Operations).
+
+## 1.4. About LDAP Controls and Extensions
+LDAP has standardized two mechanisms for extending the operations directory servers can perform beyond the basic operations listed above. One mechanism involves using LDAP controls. The other mechanism involves using LDAP extended operations.
+
+LDAP controls are information added to an LDAP message to further specify how an LDAP operation should be processed. For example, the Server-Side Sort request control modifies a search to request that the directory server return entries to the client in sorted order. The Subtree Delete request control modifies a delete to request that the server also remove child entries of the entry targeted for deletion.
+
+One special search operation that OpenDJ supports is Persistent Search. The client application sets up a Persistent Search to continue receiving new results whenever changes are made to data that is in the scope of the search, thus using the search as a form of change notification. Persistent Searches are intended to remain connected permanently, though they can be idle for long periods of time.
+
+The directory server can also send response controls in some cases to indicate that the response contains special information. Examples include responses for entry change notification, password policy, and paged results.
+
+For the list of supported LDAP controls, see [LDAP Controls](Reference#Appendix-G-LDAP-Controls).
+
+LDAP extended operations are additional LDAP operations not included in the original standard list. For example, the Cancel Extended Operation works like an abandon operation, but finishes with a response from the server after the cancel is complete. The StartTLS Extended Operation allows a client to connect to a server on an unsecure port, but then starts Transport Layer Security negotiations to protect communications.
+
+For the list of supported LDAP extended operations, see [LDAP Extended Operations](Reference#Appendix-H-LDAP-Extended-Operations).
+
+## 1.5. About Indexes
+As mentioned early in this chapter, directories have indexes for multiple attributes. In fact, by default OpenDJ does not let normal users perform searches that are not indexed, because such searches mean OpenDJ has to scan the entire directory looking for matches.
+
+As directory administrator, part of your responsibility is making sure directory data is properly indexed. OpenDJ provides tools for building and rebuilding indexes, for verifying indexes, and also for evaluating how well they are working.
+
+For help better understanding and managing indexes, read [Indexing Attribute Values](#Chapter-7-Indexing-Attribute-Values)
+
+## 1.6. About LDAP Schema
+Some databases are designed to hold huge amounts of data for a particular application. Although such databases might support multiple applications, how their data is organized depends a lot on the particular applications served.
+
+In contrast, directories are designed for shared, centralized services. Although the first guides to deploying directory services suggested taking inventory of all the applications that would access the directory, many current directory administrators do not even know how many applications use their services. The shared, centralized nature of directory services fosters interoperability in practice, and has helped directory services be successful in the long term.
+
+Part of what makes this possible is the shared model of directory user information, and in particular the LDAP schema. LDAP schema defines what the directory can contain. This means that directory entries are not arbitrary data, but instead tightly codified objects whose attributes are completely predictable from publicly readable definitions. Many schema definitions are in fact standard. They are the same not just across a directory service but across different directory services.
+
+At the same time, unlike some databases, LDAP schema and the data it defines can be extended on the fly while the service is running. LDAP schema is also accessible over LDAP. One attribute of every entry is its set of `objectClass` values. This gives you as administrator great flexibility in adapting your directory service to store new data without losing or changing the structure of existing data, and also without ever stopping your directory service.
+
+For a closer look, see [Managing Schema](#Chapter-14-Managing-Schema).
+
+## 1.7. About Access Control
+In addition to directory schema, another feature of directory services that enables sharing is fine-grained access control.
+
+As directory administrator, you can control who has access to what data when, how, where and under what conditions by using access control instructions (ACI). You can allow some directory operations and not others. You can scope access control from the whole directory service down to individual attributes on directory entries. You can specify when, from what host or IP address, and what strength of encryption is needed in order to perform a particular operation.
+
+As ACIs are stored on entries in the directory, you can furthermore update access controls while the service is running, and even delegate that control to client applications. OpenDJ combines the strengths of ACIs with separate administrative privileges to help you secure access to directory data.
+
+For more information, read [Configuring Privileges and Access Control](#Chapter-6-Configuring-Privileges-and-Access-Control).
+
+## 1.8. About Replication
+Replication in OpenDJ consists of copying each update to the directory service to multiple directory servers. This brings both redundancy, in the case of network partitions or of crashes, and also scalability for read operations. Most directory deployments involve multiple servers replicating together.
+
+When you have replicated servers, all of which are writable, you can have replication conflicts. What if, for example, there is a network outage between two replicas, and meanwhile two different values are written to the same attribute on the same entry on the two replicas? In nearly all cases, OpenDJ replication can resolve these situations automatically without involving you, the directory administrator. This makes your directory service resilient and safe even in the unpredictable real world.
+
+One perhaps counterintuitive aspect of replication is that although you do add directory _read_ capacity by adding replicas to your deployment, you do not add directory _write_ capacity by adding replicas. As each write operation must be replayed everywhere, the result is that if you have N servers, you have N write operations to replay.
+
+Another aspect of replication to keep in mind is that it is "loosely consistent." Loosely consistent means that directory data will eventually converge to be the same everywhere, but it will not necessarily be the same everywhere right away. Client applications sometimes get this wrong when they write to a pool of load-balanced directory servers, immediately read back what they wrote, and are surprised that it is not the same. If your users are complaining about this, either make sure their application always gets sent to the same server, or else ask that they adapt their application to work in a more realistic manner.
+
+To get started with replication, see [Managing Data Replication](#Chapter-8-Managing-Data-Replication).
+
+## 1.9. About DSMLv2
+Directory Services Markup Language (DSMLv2) v2.0 became a standard in 2001. DSMLv2 describes directory data and basic directory operations in XML format, so they can be carried in Simple Object Access Protocol (SOAP) messages. DSMLv2 further allows clients to batch multiple operations together in a single request, to be processed either in sequential order or in parallel.
+
+OpenDJ provides support for DSMLv2 as a DSML gateway, which is a Servlet that connects to any standard LDAPv3 directory. DSMLv2 opens basic directory services to SOAP-based web services and service oriented architectures.
+
+To set up DSMLv2 access, see [DSML Client Access](#510-DSML-Client-Access).
+
+## 1.10. About RESTful Access to Directory Services
+OpenDJ can expose directory data as JSON resources over HTTP to REST clients, providing easy access to directory data for developers who are not familiar with LDAP. RESTful access depends on a configuration that describes how the JSON representation maps to LDAP entries.
+
+Although client applications have no need to understand LDAP, OpenDJ's underlying implementation still uses the LDAP model for its operations. The mapping adds some overhead. Furthermore, depending on the configuration, individual JSON resources can require multiple LDAP operations. For example, an LDAP user entry represents `manager` as a DN (of the manager's entry). The same manager might be represented in JSON as an object holding the manager's user ID and full name, in which case OpenDJ must look up the manager's entry to resolve the mapping for the manager portion of the JSON resource, in addition to looking up the user's entry. As another example, suppose a large group is represented in LDAP as a set of 100,000 DNs. If the JSON resource is configured so that a member is represented by its name, then listing that resource would involve 100,000 LDAP searches to translate DNs to names.
+
+A primary distinction between LDAP entries and JSON resources is that LDAP entries hold sets of attributes and their values, whereas JSON resources are documents containing arbitrarily nested objects. As LDAP data is governed by schema, almost no LDAP objects are arbitrary collections of data. [[7]](#111-About-Building-Directory-Services) Furthermore, JSON resources can hold arrays, ordered collections that can contain duplicates, whereas LDAP attributes are sets, unordered collections without duplicates. For most directory and identity data, these distinctions do not matter. You are likely to run into them, however, if you try to turn your directory into a document store for arbitrary JSON resources.
+
+Despite some extra cost in terms of system resources, exposing directory data over HTTP can unlock your directory services for a new generation of applications. The configuration provides flexible mapping, so that you can configure views that correspond to how client applications need to see directory data. OpenDJ also gives you a deployment choice for HTTP access. You can deploy the REST to LDAP gateway, which is a Servlet that connects to any standard LDAPv3 directory, or you can activate the HTTP connection handler on OpenDJ itself to allow direct and more efficient HTTP and HTTPS access.
+
+For examples showing how to use RESTful access, see [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations).
+
+## 1.11. About Building Directory Services
+This chapter is meant to serve as an introduction, and so does not even cover everything in this guide, let alone everything you might want to know about directory services.
+
+When you have understood enough of the concepts to build the directory services that you want to deploy, you must still build a prototype and test it before you roll out shared, centralized services for your organization. Read [Tuning Servers For Performance](#Chapter-18-Tuning-Servers-For-Performance) for a look at how to meet the service levels that directory clients expect.
+
+***
+[1] The `objectClass` attribute type indicates which types of attributes are allowed and optional for the entry. As the entries object classes can be updated online, and even the definitions of object classes and attributes are expressed as entries that can be updated online, directory data is extensible on the fly.
+
+[2] Attribute values do not have to be strings. Some attribute values are pure binary like certificates and photos.
+
+[3] Hence pyramid icons are associated with directory servers.
+
+[4] The root entry for the directory, technically the entry with DN "" (the empty string), is called the root DSE, and contains information about what the server supports, including the other base DNs it serves.
+
+[5] If the client does not bind explicitly, the server treats the client as an anonymous client. An anonymous client is allowed to do anything that can be done anonymously. What can be done anonymously depends on access control and configuration settings. The client can also bind again on the same connection.
+
+[6] Renaming entire branches of entries can be a major operation for the directory, so avoid moving entire branches if you can.
+
+[7] LDAP has the object class `extensibleObject`, but its use should be the exception rather than the rule.
