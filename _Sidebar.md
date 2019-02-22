@@ -3,5 +3,5 @@
 * [Downloads](https://github.com/OpenIdentityPlatform/OpenDJ#downloads)
 * [[Documentation]]
   * [[Installation Guide]]
-  * [[Administration Guide]]
+  * [[Administration guide|Administration]]
   * [[Developers Guide]]
