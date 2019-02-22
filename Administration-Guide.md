@@ -2,4 +2,4 @@
 
 > _**Hands-on guide to configuring and using OpenDJ features. The OpenDJ project offers open source LDAP directory services in Java.**_
 
-See the new multi-page [[Administration]] guide
+See the new multi-page [[Administration guide|Administration]] 
