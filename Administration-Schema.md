@@ -208,3 +208,140 @@ ldapSyntaxes: ( non-implemented-syntax-oid DESC 'Not Implemented in OpenDJ'
 
 `X-APPROX` is used to specify the approximate matching rule to use for a given attribute type when not using the default, which is the [double metaphone approximate match](#http://aspell.net/metaphone/).
 ****
+
+## 14.3. Relaxing Schema Checking to Import Legacy Data
+
+By default, OpenDJ accepts data that follows the schema for allowable and rejected data. You might have legacy data from a directory service that is more lenient, allowing non-standard constructions such as multiple structural object classes per entry, not checking attribute value syntax, or even not respecting schema definitions.
+
+For example, when importing data with multiple structural object classes defined per entry, you can relax schema checking to warn rather than reject entries having this issue:
+
+```bash
+$ dsconfig \
+ set-global-configuration-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set single-structural-objectclass-behavior:warn \
+ --trustAll \
+ --no-prompt
+```
+  
+You can allow attribute values that do not respect the defined syntax with the **`dsconfig`** command as well:
+
+```bash
+$ dsconfig \
+ set-global-configuration-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set invalid-attribute-syntax-behavior:warn \
+ --trustAll \
+ --no-prompt
+```
+  
+You can even turn off schema checking altogether, although turning off schema checking only really makes sense when you are absolutely sure that the entries and attribute values respect the schema definitions, and you simply want to turn off schema checking temporarily to speed up import processing:
+
+```bash
+$ dsconfig \
+ set-global-configuration-prop \
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set check-schema:false \
+ --trustAll \
+ --no-prompt
+```
+  
+## 14.4. Standard Schema Included With OpenDJ Server
+
+OpenDJ directory server provides many standard schema definitions in these LDIF files under `/path/to/opendj/config/schema:`
+****
+
+ `00-core.ldif`
+This file contains a core set of attribute type and object class definitions from the following Internet-Drafts, RFCs, and standards:
+
+[draft-ietf-boreham-numsubordinates](#https://tools.ietf.org/html/draft-ietf-boreham-numsubordinates)
+[draft-findlay-ldap-groupofentries](#https://tools.ietf.org/html/draft-findlay-ldap-groupofentries-00)
+[draft-furuseth-ldap-untypedobject](#https://tools.ietf.org/html/draft-furuseth-ldap-untypedobject-02)
+[draft-good-ldap-changelog](#https://tools.ietf.org/html/draft-good-ldap-changelog-04)
+[draft-ietf-ldup-subentry](#https://tools.ietf.org/html/draft-ietf-ldup-subentry-08)
+[draft-wahl-ldap-adminaddr](#https://tools.ietf.org/html/draft-wahl-ldap-adminaddr-05)
+[RFC 1274](#https://tools.ietf.org/html/rfc1274)
+[RFC 2079](#https://tools.ietf.org/html/rfc2079)
+[RFC 2256](#https://tools.ietf.org/html/rfc2256)
+[RFC 2798](#https://tools.ietf.org/html/rfc2798)
+[RFC 3045](#https://tools.ietf.org/html/rfc3045)
+[RFC 3296](#https://tools.ietf.org/html/rfc3296)
+[RFC 3671](#https://tools.ietf.org/html/rfc3671)
+[RFC 3672](#https://tools.ietf.org/html/rfc3672)
+[RFC 4512](#https://tools.ietf.org/html/rfc4512)
+[RFC 4519](#https://tools.ietf.org/html/rfc4519)
+[RFC 4523](#https://tools.ietf.org/html/rfc4523)
+[RFC 4524](#https://tools.ietf.org/html/rfc4524)
+[RFC 4530](#https://tools.ietf.org/html/rfc4530)
+[RFC 5020](#https://tools.ietf.org/html/rfc5020)
+[X.501](#https://www.itu.int/rec/T-REC-X.501)
+****
+
+ `01-pwpolicy.ldif`
+This file contains schema definitions from [draft-behera-ldap-password-policy](#https://tools.ietf.org/html/draft-behera-ldap-password-policy-09) (Draft 09), which defines a mechanism for storing password policy information in an LDAP directory server.
+***
+
+ `02-config.ldif`
+This file contains the attribute type and objectclass definitions for use with the directory server configuration.
+****
+
+ `03-changelog.ldif`
+This file contains schema definitions from [draft-good-ldap-changelog](#https://tools.ietf.org/html/draft-good-ldap-changelog-04), which defines a mechanism for storing information about changes to directory server data.
+****
+
+ `03-rfc2713.ldif`
+This file contains schema definitions from [RFC 2713](#https://tools.ietf.org/html/rfc2713), which defines a mechanism for storing serialized Java objects in the directory server.
+****
+
+ `03-rfc2714.ldif`
+This file contains schema definitions from [RFC 2714](#https://tools.ietf.org/html/rfc2714), which defines a mechanism for storing CORBA objects in the directory server.
+****
+
+ `03-rfc2739.ldif`
+This file contains schema definitions from [RFC 2739](#https://tools.ietf.org/html/rfc2739), which defines a mechanism for storing calendar and vCard objects in the directory server. Note that the definition in RFC 2739 contains a number of errors, and this schema file has been altered from the standard definition in order to fix a number of those problems.
+****
+
+ `03-rfc2926.ldif`
+This file contains schema definitions from [RFC 2926](#https://tools.ietf.org/html/rfc2926), which defines a mechanism for mapping between Service Location Protocol (SLP) advertisements and LDAP.
+****
+
+ `03-rfc3112.ldif`
+This file contains schema definitions from [RFC 3112](#https://tools.ietf.org/html/rfc3112), which defines the authentication password schema.
+****
+
+ `03-rfc3712.ldif`
+This file contains schema definitions from [RFC 3712](#https://tools.ietf.org/html/rfc3712), which defines a mechanism for storing printer information in the directory server.
+****
+
+ `03-uddiv3.ldif`
+This file contains schema definitions from [RFC 4403](#https://tools.ietf.org/html/rfc4403), which defines a mechanism for storing UDDIv3 information in the directory server.
+****
+
+ `04-rfc2307bis.ldif`
+This file contains schema definitions from [draft-howard-rfc2307bis](#https://tools.ietf.org/html/draft-howard-rfc2307bis-02), which defines a mechanism for storing naming service information in the directory server.
+****
+
+ `05-rfc4876.ldif`
+This file contains schema definitions from [RFC 4876](#https://tools.ietf.org/html/rfc4876), which defines a schema for storing Directory User Agent (DUA) profiles and preferences in the directory server.
+****
+
+ `05-samba.ldif`
+This file contains schema definitions required when storing Samba user accounts in the directory server.
+****
+
+ `05-solaris.ldif`
+This file contains schema definitions required for Solaris and OpenSolaris LDAP naming services.
+****
+
+ `06-compat.ldif`
+This file contains the attribute type and objectclass definitions for use with the directory server configuration.
+****
