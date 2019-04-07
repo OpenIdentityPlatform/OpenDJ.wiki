@@ -298,6 +298,7 @@ Notice that to complete the search, the user authenticated with a password to Ac
 You assign authentication policies in the same way as you assign password policies, by using the `ds-pwp-password-policy-dn` attribute.
 
 > **Note**
+
 > Although you assign the pass-through authentication policy using the same attribute as for password policy, the authentication policy is not in fact a password policy. Therefore, the user with a pass-through authentication policy does not have a value for the operational attribute `pwdPolicySubentry`:
 
 ```bash
