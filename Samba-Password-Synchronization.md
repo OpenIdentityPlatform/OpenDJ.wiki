@@ -1,3 +1,5 @@
+# Chapter 16. Samba Password Synchronization
+
 This chapter covers synchronization between directory passwords and Samba passwords. In this chapter you will learn to:
 
 * Configure Samba for use with OpenDJ directory server
