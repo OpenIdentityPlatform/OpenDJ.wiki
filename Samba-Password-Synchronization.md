@@ -6,7 +6,7 @@ This chapter covers synchronization between directory passwords and Samba passwo
 
 * Set up the OpenDJ directory sever Samba password plugin for synchronization
 
-[Samba](#https://www.samba.org/), the Windows interoperability suite for Linux and UNIX, stores accounts because UNIX and Windows password storage management is not interoperable. The default account storage mechanism is designed to work well with relatively small numbers of accounts and configurations with one domain controller. For larger installations, you can configure Samba to use OpenDJ for storing Samba accounts. See the Samba documentation for your platform for instructions on how to configure an LDAP directory server such as OpenDJ as a Samba passdb backend.
+[Samba](https://www.samba.org/), the Windows interoperability suite for Linux and UNIX, stores accounts because UNIX and Windows password storage management is not interoperable. The default account storage mechanism is designed to work well with relatively small numbers of accounts and configurations with one domain controller. For larger installations, you can configure Samba to use OpenDJ for storing Samba accounts. See the Samba documentation for your platform for instructions on how to configure an LDAP directory server such as OpenDJ as a Samba passdb backend.
 
 The rest of this chapter focuses on how you keep passwords in sync when using OpenDJ for Samba account storage.
 
