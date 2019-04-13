@@ -96,7 +96,7 @@ In addition, users can change their passwords provided you have granted them acc
 
 You manage subentry password policies by adding the subentries alongside the user data. Thus, OpenDJ can replicate subentry password policies across servers.
 
-Subentry password policies support the Internet-Draft [Password Policy for LDAP Directories](#https://tools.ietf.org/html/draft-behera-ldap-password-policy-09) (version 09). A subentry password policy effectively overrides settings in the default password policy defined in the OpenDJ configuration. Settings not supported or not included in the subentry password policy are thus inherited from the default password policy.
+Subentry password policies support the Internet-Draft [Password Policy for LDAP Directories](https://tools.ietf.org/html/draft-behera-ldap-password-policy-09) (version 09). A subentry password policy effectively overrides settings in the default password policy defined in the OpenDJ configuration. Settings not supported or not included in the subentry password policy are thus inherited from the default password policy.
 
 As a result, the following Internet-Draft password policy attributes override the default password policy when you set them in the subentry:
 
@@ -605,7 +605,7 @@ If everything is correctly configured, then the password policy should be assign
 
 ## 10.4. Configuring Password Generation
 
-Password generators are used by OpenDJ during the [LDAP Password Modify extended operation](#https://tools.ietf.org/html/rfc3062) to construct a new password for the user. In other words, a directory administrator resetting a user's password can have OpenDJ directory server generate the new password by using the **`ldappasswordmodify`** command, described in [ldappasswordmodify](Reference#ldappasswordmodify-perform-LDAP-password-modifications) in the _Reference_:
+Password generators are used by OpenDJ during the [LDAP Password Modify extended operation](https://tools.ietf.org/html/rfc3062) to construct a new password for the user. In other words, a directory administrator resetting a user's password can have OpenDJ directory server generate the new password by using the **`ldappasswordmodify`** command, described in [ldappasswordmodify](Reference#ldappasswordmodify-perform-LDAP-password-modifications) in the _Reference_:
 
 ```bash
 $ ldappasswordmodify \
