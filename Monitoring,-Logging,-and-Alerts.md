@@ -16,7 +16,7 @@ OpenDJ control panel provides basic monitoring capabilities under Monitoring > G
 
 OpenDJ exposes monitoring information over LDAP under the entry `cn=monitor`. Many different types of information are exposed. The following example shows monitoring information about the `userRoot` backend holding Example.com data:
 
-Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J.2. ForgeRock Product Interface Stability) in the _Reference_)
+Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Product-Interface-Stability) in the _Reference_)
 
 $ ldapsearch --port 1389 --baseDN cn=monitor "(cn=userRoot backend)"
 dn: cn=userRoot backend,cn=Disk Space Monitor,cn=monitor
