@@ -132,8 +132,9 @@ SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
 ...
 ```
 
-17.3. JMX-Based Monitoring
-OpenDJ provides JMX-based monitoring. A number of tools support JMX, including jconsole and jvisualvm, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the dsconfig command to configure the JMX connection handler:
+## 17.3. JMX-Based Monitoring
+
+OpenDJ provides JMX-based monitoring. A number of tools support JMX, including `**jconsole**` and jvisualvm, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the dsconfig command to configure the JMX connection handler:
 
 Interface stability: Evolving (See Section J.2, "ForgeRock Product Interface Stability" in the Reference)
 
