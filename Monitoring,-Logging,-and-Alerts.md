@@ -234,7 +234,7 @@ example-20110623030000000  Backup  Waiting on start time
 
 By default OpenDJ stores access and errors logs, and a server process ID file under the `logs/` directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the **`dsconfig`** command.
 
-Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2 Common Open Identity Community Access Logs](Administration-Guide#17-5-2-Common-Open-Identity-Community-Access-Logs). The framework makes it possible to plug in additional handlers as well.
+Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2 Common Open Identity Community Access Logs](#17-5-2-Common-Open-Identity-Community-Access-Logs). The framework makes it possible to plug in additional handlers as well.
 
 ### 17.5.1. Access Logs
 
@@ -253,7 +253,7 @@ The following access log excerpt shows a search operation from the local host, w
 [21/Jun/2011:08:01:53 +0200] DISCONNECT conn=4 reason="Client Unbind"
 ```
    
-Notice that by default OpenDJ directory server logs a message for the search request, and a message for the search response.[15](Administration-Guide#Chapter-18-Tuning-Servers-For-Performance) The server also logs request and response messages for other operations that have responses, such as bind and modify operations. The server does not log response messages for all operations, as some operations, such as persistent searches, abandon operations, unbind operations, and abandoned operations, do not have responses. In the preceding excerpt, notice that the log message for the unbind request is followed by a log message for the disconnection.
+Notice that by default OpenDJ directory server logs a message for the search request, and a message for the search response.[15](#Chapter-18-Tuning-Servers-For-Performance) The server also logs request and response messages for other operations that have responses, such as bind and modify operations. The server does not log response messages for all operations, as some operations, such as persistent searches, abandon operations, unbind operations, and abandoned operations, do not have responses. In the preceding excerpt, notice that the log message for the unbind request is followed by a log message for the disconnection.
 
 ### 17.5.2. Common Open Identity Community Access Logs
 
@@ -287,15 +287,15 @@ To enable common audit-based logging, follow one of these procedures:
 
 * [To Enable LDAP CSV Access Logs](#To-Enable-LDAP-CSV-Access-Logs)
 
-* [To Enable HTTP CSV Access Logs](Administration-Guide#To-Enable-HTTP-CSV-Access-Logs)
+* [To Enable HTTP CSV Access Logs](#To-Enable-HTTP-CSV-Access-Logs)
 
-* [To Enable External LDAP or HTTP Access Logging](Administration-Guide#To-Enable-External-LDAP-or-HTTP-Access-Logging)
+* [To Enable External LDAP or HTTP Access Logging](#To-Enable-External-LDAP-or-HTTP-Access-Logging)
 
 ### To Enable LDAP CSV Access Logs
 
 After you complete the following steps, OpenDJ directory server records LDAP access event messages in files named like `logs/ldap-access.csv`:
 
-1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](#To-Trust-Transaction-IDs).
 
 2. Create an enabled CSV File Access Log Publisher with optional rotation and retention policies as in the following example:
 
@@ -345,7 +345,7 @@ tamper-evident     : false
      
 Notice that when setting the CSV File Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains `ldap-access`.
 
-3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](Administration-Guide#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
+3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
 
 ```bash
 $ dsconfig \
@@ -368,11 +368,11 @@ Make certain that you test the performance impact of tamper-evident logging with
 
 ### To Enable HTTP CSV Access Logs
 
-If you have enabled the HTTP connection handler as described in [To Set Up REST Access to User Data](Administration-Guide#To-Set-Up-REST-Access-to-User-Data), you might want to enable CSV-format HTTP access logs.
+If you have enabled the HTTP connection handler as described in [To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data), you might want to enable CSV-format HTTP access logs.
 
 After you complete the following steps, OpenDJ directory server records HTTP access event messages in files named like `logs/http-access.csv`:
 
-1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](#To-Trust-Transaction-IDs).
 
 2. Create an enabled CSV File HTTP Access Log Publisher with optional rotation and retention policies as in the following example:
 
@@ -420,7 +420,7 @@ tamper-evident     : false
      
 Notice that when setting the CSV File HTTP Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains `http-access`.
 
-3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](Administration-Guide#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
+3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
 
 ```bash
 $ dsconfig \
@@ -516,13 +516,13 @@ External LDAP or HTTP access event logging lets you use an Elasticsearch handler
 
 Follow these steps:
 
-1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](#To-Trust-Transaction-IDs).
 
 2. If necessary, prepare the data store:
 
 * For an Elasticsearch server, create a mapping in the index for the messages.
 
-See [Example 17.1 Using an Elasticsearch Audit Log Handler](Administration-Guide#Example-17-1-Using-an-Elasticsearch-Audit-Log-Handler).
+See [Example 17.1 Using an Elasticsearch Audit Log Handler](#Example-17-1-Using-an-Elasticsearch-Audit-Log-Handler).
 
 * For the relational database that the JDBC handler connects to, create the necessary schema and tables.
 
@@ -532,7 +532,7 @@ The columns and fields of the audit event messages correspond to the fields in t
 
 3. Create the JSON configuration file for the external handler, and copy it to the `config` directory for the OpenDJ directory server.
 
-For details, see [17.5.2.2 JDBC Audit Event Handler Configuration](Administration-Guide#17-5-2-2-JDBC-Audit-Event-Handler-Configuration) and [17.5.2.3 Syslog Audit Event Handler Configuration](Administration-Guide#17-5-2-3-Syslog-Audit-Event-Handler-Configuration).
+For details, see [17.5.2.2 JDBC Audit Event Handler Configuration](#17-5-2-2-JDBC-Audit-Event-Handler-Configuration) and [17.5.2.3 Syslog Audit Event Handler Configuration](#17-5-2-3-Syslog-Audit-Event-Handler-Configuration).
 
 4. (Optional) For LDAP access logging, create an External Access Log Publisher
 
@@ -945,7 +945,7 @@ $ curl --request POST --header "Content-Type: application/json" --data '{
 {"acknowledged":true}
 ```
        
-3. Configure OpenDJ directory server to enable HTTP access as described in [To Set Up REST Access to User Data](Administration-Guide#To-Set-Up-REST-Access-to-User-Data).
+3. Configure OpenDJ directory server to enable HTTP access as described in [To Set Up REST Access to User Data](#To-Set-Up-REST-Access-to-User-Data).
 
 4. Add a JSON configuration file under for the handler:
 
