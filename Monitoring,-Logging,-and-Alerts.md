@@ -18,6 +18,7 @@ OpenDJ exposes monitoring information over LDAP under the entry `cn=monitor`. Ma
 
 Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Product-Interface-Stability) in the _Reference_)
 
+```bash
 $ ldapsearch --port 1389 --baseDN cn=monitor "(cn=userRoot backend)"
 dn: cn=userRoot backend,cn=Disk Space Monitor,cn=monitor
 disk-state: normal
@@ -39,27 +40,32 @@ ds-backend-is-private: FALSE
 ds-backend-entry-count: 176
 ds-base-dn-entry-count: 176 dc=example,dc=com
 ds-backend-writability-mode: enabled
+```
   
-You can set global ACIs on the Access Control Handler if you want to limit read access under cn=monitor.
+You can set global ACIs on the Access Control Handler if you want to limit read access under `cn=monitor`.
 
-17.2. SNMP-Based Monitoring
-OpenDJ lets you monitor the server over SNMP with support for the Management Information Base described in RFC 2605: Directory Server Monitoring MIB.
+## 17.2. SNMP-Based Monitoring
+
+OpenDJ lets you monitor the server over SNMP with support for the Management Information Base described in [RFC 2605: Directory Server Monitoring MIB](https://tools.ietf.org/html/rfc2605).
 
 SNMP is not enabled by default. SNMP-based monitoring depends on OpenDMK, which you must download and install separately. This requires that you accept the Binary License for Project OpenDMK.
 
-To run the OpenDMK installer, use the self-extracting .jar: To obtain the OpenDMK self-extracting .jar file, download and unpack the ForgeRock Directory Services 5.5 .zip distribution from ForgeRock BackStage.
+To run the OpenDMK installer, use the self-extracting .jar: To obtain the OpenDMK self-extracting .jar file, download and unpack the Open Identity Community Directory Services x.y .zip distribution from Open Identity Community [[BackStage]].
 
-To run the OpenDMK installer, use the self-extracting .jar file that is part of the unpacked download. The following example unpacks the ForgeRock Directory Services 5.5 files into the default opendj directory, and then starts the OpenDMK installer:
+To run the OpenDMK installer, use the self-extracting .jar file that is part of the unpacked download. The following example unpacks the Open Identity Community Directory Services x.y files into the default `opendj` directory, and then starts the OpenDMK installer:
 
+```bash
 $ java -jar ~/Downloads/opendmk-1.0-b02-*.jar
 $ cd ~/Downloads/
 $ unzip DS-5.5.0.zip
 $ java -jar opendj/snmp/opendmk.jar
+```
   
-If you install under /path/to, then the runtime library needed for SNMP is /path/to/OpenDMK-bin/lib/jdmkrt.jar.
+If you install under `/path/to`, then the runtime library needed for SNMP is `/path/to/OpenDMK-bin/lib/jdmkrt.jar`.
 
-Once you have installed OpenDMK, you can set up a connection handler for SNMP by enabling the connection handler, and pointing OpenDJ to your installation of the OpenDMK jdmkrt.jar library:
+Once you have installed OpenDMK, you can set up a connection handler for SNMP by enabling the connection handler, and pointing OpenDJ to your installation of the OpenDMK `jdmkrt.jar` library:
 
+```bash
 $ dsconfig \
  set-connection-handler-prop \
  --port 4444 \
@@ -71,9 +77,11 @@ $ dsconfig \
  --set opendmk-jarfile:/path/to/OpenDMK-bin/lib/jdmkrt.jar \
  --trustAll \
  --no-prompt
+```
   
 By default, the SNMP connection handler listens on port 161 and uses port 162 for traps. On UNIX and Linux systems, only root can normally open these ports. Therefore if you install as a normal user, you might want to change the listen and trap ports:
 
+```bash
 $ dsconfig \
  set-connection-handler-prop \
  --port 4444 \
@@ -85,11 +93,13 @@ $ dsconfig \
  --set trap-port:11162 \
  --trustAll \
  --no-prompt
+```
   
 Restart the SNMP connection handler to take the port number changes into account.
 
 To restart the connection handler, you disable it, then enable it again:
 
+```bash
 $ dsconfig \
  set-connection-handler-prop \
  --port 4444 \
@@ -111,13 +121,17 @@ $ dsconfig \
  --set enabled:true \
  --trustAll \
  --no-prompt
+```
   
 Use a command such as snmpwalk to check that the SNMP listen port works:
 
+```bash
 $ snmpwalk -v 2c -c OpenDJ@OpenDJ localhost:11161
 SNMPv2-SMI::mib-2.66.1.1.1.1 = STRING: "OpenDJ 3.5.3..."
 SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
 ...
+```
+
 17.3. JMX-Based Monitoring
 OpenDJ provides JMX-based monitoring. A number of tools support JMX, including jconsole and jvisualvm, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the dsconfig command to configure the JMX connection handler:
 
