@@ -232,15 +232,17 @@ example-20110623030000000  Backup  Waiting on start time
   
 ## 17.5. Server Logs
 
-By default OpenDJ stores access and errors logs, and a server process ID file under the logs/ directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the dsconfig command.
+By default OpenDJ stores access and errors logs, and a server process ID file under the `logs/` directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the **`dsconfig`** command.
 
-Each log depends on a log publisher, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the ForgeRock common audit event framework, sometimes referred to as Common Audit. The ForgeRock common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in Section 17.5.2, "Common ForgeRock Access Logs". The framework makes it possible to plug in additional handlers as well.
+Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2 Common Open Identity Community Access Logs](Administration-Guide#17-5-2-Common-Open-Identity-Community-Access-Logs). The framework makes it possible to plug in additional handlers as well.
 
-17.5.1. Access Logs
-The access log traces the operations the server processes including timestamps, connection information, and information about the operation itself. The access log can grow quickly, as each client request results in at least one new log message.
+### 17.5.1. Access Logs
+
+The _access log_ traces the operations the server processes including timestamps, connection information, and information about the operation itself. The access log can grow quickly, as each client request results in at least one new log message.
 
 The following access log excerpt shows a search operation from the local host, with the first three lines wrapped for readability:
 
+```bash
 [21/Jun/2011:08:01:53 +0200] CONNECT conn=4 from=127.0.0.1:49708
  to=127.0.0.1:1389 protocol=LDAP
 [21/Jun/2011:08:01:53 +0200] SEARCH REQ conn=4 op=0 msgID=1
@@ -249,51 +251,55 @@ The following access log excerpt shows a search operation from the local host, w
  result=0 nentries=1 etime=3
 [21/Jun/2011:08:01:53 +0200] UNBIND REQ conn=4 op=1 msgID=2
 [21/Jun/2011:08:01:53 +0200] DISCONNECT conn=4 reason="Client Unbind"
+```
    
-Notice that by default OpenDJ directory server logs a message for the search request, and a message for the search response.[15] The server also logs request and response messages for other operations that have responses, such as bind and modify operations. The server does not log response messages for all operations, as some operations, such as persistent searches, abandon operations, unbind operations, and abandoned operations, do not have responses. In the preceding excerpt, notice that the log message for the unbind request is followed by a log message for the disconnection.
+Notice that by default OpenDJ directory server logs a message for the search request, and a message for the search response.[15](Administration-Guide#Chapter-18-Tuning-Servers-For-Performance) The server also logs request and response messages for other operations that have responses, such as bind and modify operations. The server does not log response messages for all operations, as some operations, such as persistent searches, abandon operations, unbind operations, and abandoned operations, do not have responses. In the preceding excerpt, notice that the log message for the unbind request is followed by a log message for the disconnection.
 
-17.5.2. Common ForgeRock Access Logs
-In addition to the default file-based access log formats, OpenDJ directory server supports the ForgeRock common audit event framework. OpenDJ uses the framework to write access logs in formats that are compatible with all products using the framework. The framework uses transaction IDs that make it easy to correlate requests as they traverse the platform. This makes it easier to monitor activity and to enrich reports.
+### 17.5.2. Common Open Identity Community Access Logs
 
-Interface stability: Evolving (See Section J.2, "ForgeRock Product Interface Stability" in the Reference)
+In addition to the default file-based access log formats, OpenDJ directory server supports the Open Identity Community common audit event framework. OpenDJ uses the framework to write access logs in formats that are compatible with all products using the framework. The framework uses transaction IDs that make it easy to correlate requests as they traverse the platform. This makes it easier to monitor activity and to enrich reports.
 
-The ForgeRock common audit event framework is built around audit event handlers. Audit event handlers can encapsulate their own configurations. Audit event handlers are the same in each product in the ForgeRock platform. As a result, you can plug in custom handlers that comply with the framework without having to upgrade OpenDJ directory server.
+Interface stability: Evolving (See [Section J.2 Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
 
-The ForgeRock common audit event framework includes handlers for logging audit event messages to local files and facilities, as well as to remote systems. Handlers for the following are supported:
+The Open Identity Community common audit event framework is built around audit event handlers. Audit event handlers can encapsulate their own configurations. Audit event handlers are the same in each product in the Open Identity Community platform. As a result, you can plug in custom handlers that comply with the framework without having to upgrade OpenDJ directory server.
 
-CSV files, with support for tamper-evident logs.
+The Open Identity Community common audit event framework includes handlers for logging audit event messages to local files and facilities, as well as to remote systems. Handlers for the following are supported:
+
+* CSV files, with support for tamper-evident logs.
 
 OpenDJ supports LDAP and HTTP CSV access logs, which you must configure in order to use.
 
-Elasticsearch server.
+* Elasticsearch server.
 
 You configure the Elasticsearch handler as an external log publisher that logs access messages to Elasticsearch.
 
-Relational database using JDBC.
+* Relational database using JDBC.
 
 You configure the JDBC handler as an external log publisher that logs access messages to a relational database.
 
-The UNIX system log facility.
+* The UNIX system log facility.
 
 Although it is rarely used for access events, you can configure the Syslog handler as an external log publisher that logs access messages to the UNIX Syslog facility.
 
-The ForgeRock common audit event framework supports a variety of audit event topics. OpenDJ currently supports handling for access events, which are system boundary events such as the initial request and final response to that request. In other words, the implementation in OpenDJ is focused only on access logging. Based on the connection handler for the request, OpenDJ divides access events into ldap-access events and http-access events.
+The Open Identity Community common audit event framework supports a variety of audit event topics. OpenDJ currently supports handling for access events, which are system boundary events such as the initial request and final response to that request. In other words, the implementation in OpenDJ is focused only on access logging. Based on the connection handler for the request, OpenDJ divides access events into `ldap-access` events and `http-access` events.
 
 To enable common audit-based logging, follow one of these procedures:
 
-Procedure 17.1, "To Enable LDAP CSV Access Logs"
+* [To Enable LDAP CSV Access Logs](Administration-Guide#To-Enable-LDAP-CSV-Access-Logs)
 
-Procedure 17.2, "To Enable HTTP CSV Access Logs"
+* [To Enable HTTP CSV Access Logs](Administration-Guide#To-Enable-HTTP-CSV-Access-Logs)
 
-Procedure 17.4, "To Enable External LDAP or HTTP Access Logging"
+* [To Enable External LDAP or HTTP Access Logging](Administration-Guide#To-Enable-External-LDAP-or-HTTP-Access-Logging)
 
-Procedure 17.1. To Enable LDAP CSV Access Logs
-After you complete the following steps, OpenDJ directory server records LDAP access event messages in files named like logs/ldap-access.csv:
+### To Enable LDAP CSV Access Logs
 
-(Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in Procedure 17.5, "To Trust Transaction IDs".
+After you complete the following steps, OpenDJ directory server records LDAP access event messages in files named like `logs/ldap-access.csv`:
 
-Create an enabled CSV File Access Log Publisher with optional rotation and retention policies as in the following example:
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
 
+2. Create an enabled CSV File Access Log Publisher with optional rotation and retention policies as in the following example:
+
+```bash
 $ dsconfig \
  create-log-publisher \
  --port 4444 \
@@ -308,9 +314,11 @@ $ dsconfig \
  --set "retention-policy:File Count Retention Policy" \
  --trustAll \
  --no-prompt
+```
      
 You can view the log publisher properties to check your work as in the following example:
 
+```bash
 $ dsconfig \
  get-log-publisher-prop \
  --port 4444 \
@@ -333,11 +341,13 @@ retention-policy   : File Count Retention Policy
 rotation-policy    : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
                    : Policy
 tamper-evident     : false
+```
      
-Notice that when setting the CSV File Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains ldap-access.
+Notice that when setting the CSV File Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains `ldap-access`.
 
-(Optional) If you require tamper-evident logs, prepare a keystore as described in Procedure 17.3, "To Prepare a Keystore for Tamper-Evident Logs". Then enable tamper-evident capability as in the following example:
+3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](Administration-Guide#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
 
+```bash
 $ dsconfig \
  set-log-publisher-prop \
  --port 4444 \
@@ -350,20 +360,23 @@ $ dsconfig \
  --set key-store-pin-file:config/audit-keystore.pin \
  --trustAll \
  --no-prompt
+```
      
 Tamper-evident logging relies on digital signatures and regularly flushing messages to the log system. In high-volume directory deployments with heavy access patterns, signing log messages has a severe negative impact on server performance, reducing throughput by orders of magnitude.
 
 Make certain that you test the performance impact of tamper-evident logging with realistic access patterns for your deployment before enabling the feature in production.
 
-Procedure 17.2. To Enable HTTP CSV Access Logs
-If you have enabled the HTTP connection handler as described in Procedure 5.8, "To Set Up REST Access to User Data", you might want to enable CSV-format HTTP access logs.
+### To Enable HTTP CSV Access Logs
 
-After you complete the following steps, OpenDJ directory server records HTTP access event messages in files named like logs/http-access.csv:
+If you have enabled the HTTP connection handler as described in [To Set Up REST Access to User Data](Administration-Guide#To-Set-Up-REST-Access-to-User-Data), you might want to enable CSV-format HTTP access logs.
 
-(Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in Procedure 17.5, "To Trust Transaction IDs".
+After you complete the following steps, OpenDJ directory server records HTTP access event messages in files named like `logs/http-access.csv`:
 
-Create an enabled CSV File HTTP Access Log Publisher with optional rotation and retention policies as in the following example:
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
 
+2. Create an enabled CSV File HTTP Access Log Publisher with optional rotation and retention policies as in the following example:
+
+```bash
 $ dsconfig \
  create-log-publisher \
  --port 4444 \
@@ -378,9 +391,11 @@ $ dsconfig \
  --set "retention-policy:File Count Retention Policy" \
  --trustAll \
  --no-prompt
+```
      
 You can view the log publisher properties to check your work as in the following example:
 
+```bash
 $ dsconfig \
  get-log-publisher-prop \
  --port 4444 \
@@ -401,11 +416,13 @@ retention-policy   : File Count Retention Policy
 rotation-policy    : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
                    : Policy
 tamper-evident     : false
+```
      
-Notice that when setting the CSV File HTTP Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains http-access.
+Notice that when setting the CSV File HTTP Access Log Publisher properties, you can set the log directory, but you cannot change the log file name, which contains `http-access`.
 
-(Optional) If you require tamper-evident logs, prepare a keystore as described in Procedure 17.3, "To Prepare a Keystore for Tamper-Evident Logs". Then enable tamper-evident capability as in the following example:
+3. (Optional) If you require tamper-evident logs, prepare a keystore as described in [To Prepare a Keystore for Tamper-Evident Logs](Administration-Guide#To-Prepare-a-Keystore-for-Tamper-Evident-Logs). Then enable tamper-evident capability as in the following example:
 
+```bash
 $ dsconfig \
  set-log-publisher-prop \
  --port 4444 \
@@ -418,27 +435,32 @@ $ dsconfig \
  --set key-store-pin-file:config/audit-keystore.pin \
  --trustAll \
  --no-prompt
+```
      
 Tamper-evident logging relies on digital signatures and regularly flushing messages to the log system. In high-volume directory deployments with heavy access patterns, signing log messages has a severe negative impact on server performance, reducing throughput by orders of magnitude.
 
 Make certain that you test the performance impact of tamper-evident logging with realistic access patterns for your deployment before enabling the feature in production.
 
-Procedure 17.3. To Prepare a Keystore for Tamper-Evident Logs
+### To Prepare a Keystore for Tamper-Evident Logs
+
 Tamper-evident logging depends on a public key/private key pair and on a secret key that are stored together in a JCEKS keystore. Follow these steps to prepare the keystore:
 
-Create a password for the keystore.
+1. Create a password for the keystore.
 
-The following example uses the default file name. If you use a different filename, then you must edit key-store-pin-file property when configuring the log publisher:
+The following example uses the default file name. If you use a different filename, then you must edit `key-store-pin-file` property when configuring the log publisher:
 
+```bash
 $ echo password > /path/to/opendj/config/audit-keystore.pin
 $ chmod 400 /path/to/opendj/config/audit-keystore.pin
+```
      
-Generate a key pair in the keystore.
+2. Generate a key pair in the keystore.
 
-The CSV event handler expects a JCEKS-type keystore with a key alias of Signature for the signing key, where the key is generated with the RSA key algorithm and the SHA256withRSA signature algorithm.
+The CSV event handler expects a JCEKS-type keystore with a key alias of `Signature` for the signing key, where the key is generated with the `RSA` key algorithm and the `SHA256withRSA` signature algorithm.
 
-The following example uses the default file name. If you use a different filename, then you must edit key-store-file property when configuring the log publisher:
+The following example uses the default file name. If you use a different filename, then you must edit `key-store-file` property when configuring the log publisher:
 
+```bash
 $ keytool \
  -genkeypair \
  -keyalg RSA \
@@ -449,13 +471,15 @@ $ keytool \
  -storetype JCEKS \
  -storepass `cat /path/to/opendj/config/audit-keystore.pin` \
  -keypass `cat /path/to/opendj/config/audit-keystore.pin`
+```
      
-Generate a secret key in the keystore.
+3. Generate a secret key in the keystore.
 
-The CSV event handler expects a JCEKS-type keystore with a key alias of Password for the symmetric key, where the key is generated with the HmacSHA256 key algorithm and 256-bit key size.
+The CSV event handler expects a JCEKS-type keystore with a key alias of `Password` for the symmetric key, where the key is generated with the `HmacSHA256` key algorithm and 256-bit key size.
 
-The following example uses the default file name. If you use a different filename, then you must edit key-store-file property when configuring the log publisher:
+The following example uses the default file name. If you use a different filename, then you must edit `key-store-file` property when configuring the log publisher:
 
+```bash
 $ keytool \
  -genseckey \
  -keyalg HmacSHA256 \
@@ -465,9 +489,11 @@ $ keytool \
  -storetype JCEKS \
  -storepass `cat /path/to/opendj/config/audit-keystore.pin` \
  -keypass `cat /path/to/opendj/config/audit-keystore.pin`
+```
      
-Verify the contents of the keystore:
+4. Verify the contents of the keystore:
 
+```bash
 $ keytool \
  -list \
  -keystore /path/to/opendj/config/audit-keystore \
@@ -482,35 +508,37 @@ Your keystore contains 2 entries
 signature, Nov 27, 2015, PrivateKeyEntry,
 Certificate fingerprint (SHA1): 4D:CF:CC:29:...:8B:6E:68:D1
 password, Nov 27, 2015, SecretKeyEntry,
-
+```
      
-Procedure 17.4. To Enable External LDAP or HTTP Access Logging
+### To Enable External LDAP or HTTP Access Logging
+
 External LDAP or HTTP access event logging lets you use an Elasticsearch handler to log to an Elasticsearch server, a JDBC handler to log to a relational database, a Syslog handler to log to the UNIX Syslog facility, or a custom handler to consume the events in some other way. The configuration depends on the handler, and is provided as a JSON file that corresponds to the handler.
 
 Follow these steps:
 
-(Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in Procedure 17.5, "To Trust Transaction IDs".
+1. (Optional) If you trust transaction IDs sent by client applications, and want monitoring and reporting systems consuming the logs to allow correlation of requests as they traverse multiple servers, update the global server configuration as described in [To Trust Transaction IDs](Administration-Guide#To-Trust-Transaction-IDs).
 
-If necessary, prepare the data store:
+2. If necessary, prepare the data store:
 
-For an Elasticsearch server, create a mapping in the index for the messages.
+* For an Elasticsearch server, create a mapping in the index for the messages.
 
-See Example 17.1, "Using an Elasticsearch Audit Log Handler".
+See [Example 17.1 Using an Elasticsearch Audit Log Handler](Administration-Guide#Example-17-1-Using-an-Elasticsearch-Audit-Log-Handler).
 
-For the relational database that the JDBC handler connects to, create the necessary schema and tables.
+* For the relational database that the JDBC handler connects to, create the necessary schema and tables.
 
-See the examples in the db directory inside the opendj/lib/forgerock-audit-handler-jdbc.jar file.
+See the examples in the `db` directory inside the `opendj/lib/forgerock-audit-handler-jdbc.jar` file.
 
 The columns and fields of the audit event messages correspond to the fields in the logs generated by the CSV audit handler.
 
-Create the JSON configuration file for the external handler, and copy it to the config directory for the OpenDJ directory server.
+3. Create the JSON configuration file for the external handler, and copy it to the `config` directory for the OpenDJ directory server.
 
-For details, see Section 17.5.2.2, "JDBC Audit Event Handler Configuration" and Section 17.5.2.3, "Syslog Audit Event Handler Configuration".
+For details, see [17.5.2.2 JDBC Audit Event Handler Configuration](Administration-Guide#17-5-2-2-JDBC-Audit-Event-Handler-Configuration) and [17.5.2.3 Syslog Audit Event Handler Configuration](Administration-Guide#17-5-2-3-Syslog-Audit-Event-Handler-Configuration).
 
-(Optional) For LDAP access logging, create an External Access Log Publisher
+4. (Optional) For LDAP access logging, create an External Access Log Publisher
 
 The following example creates a JDBC LDAP access log publisher:
 
+```bash
 $ dsconfig \
  create-log-publisher \
  --port 4444 \
@@ -523,11 +551,13 @@ $ dsconfig \
  --set config-file:config/jdbc-handler.json \
  --trustAll \
  --no-prompt
+```
      
-(Optional) For HTTP access logging, create an External HTTP Access Log Publisher
+5. (Optional) For HTTP access logging, create an External HTTP Access Log Publisher
 
 The following example creates a JDBC HTTP access log publisher:
 
+```bash
 $ dsconfig \
  create-log-publisher \
  --port 4444 \
@@ -540,24 +570,27 @@ $ dsconfig \
  --set config-file:config/jdbc-handler.json \
  --trustAll \
  --no-prompt
+```
      
-(Optional) For a custom access logger, follow these general steps:
+6. (Optional) For a custom access logger, follow these general steps:
 
-Copy the .jar file for the custom audit event handler to /path/to/opendj/lib/extensions.
+a. Copy the .jar file for the custom audit event handler to `/path/to/opendj/lib/extensions`.
 
-Prepare the JSON configuration file for the custom handler.
+b. Prepare the JSON configuration file for the custom handler.
 
-Create an External Access Log Publisher or External HTTP Access Log Publisher configuration as appropriate for the custom access logger.
+c. Create an External Access Log Publisher or External HTTP Access Log Publisher configuration as appropriate for the custom access logger.
 
-Procedure 17.5. To Trust Transaction IDs
-Client applications using the ForgeRock common audit event framework send transaction IDs with their requests. The transaction IDs are used to correlate audit events for monitoring and reporting that trace the request through multiple applications.
+### To Trust Transaction IDs
+
+Client applications using the Open Identity Community common audit event framework send transaction IDs with their requests. The transaction IDs are used to correlate audit events for monitoring and reporting that trace the request through multiple applications.
 
 Transaction IDs are sent over LDAP using an internal OpenDJ request control. They are sent over HTTP in an HTTP header.
 
-By default, OpenDJ directory server is configured not to trust transaction IDs sent with client application requests. The default transaction ID is used instead. The default transaction ID is zero: 0.
+By default, OpenDJ directory server is configured not to trust transaction IDs sent with client application requests. The default transaction ID is used instead. The default transaction ID is zero: `0`.
 
-Set the advanced global server property, trust-transaction-ids, to true:
+* Set the advanced global server property, `trust-transaction-ids`, to `true`:
 
+```bash
 $ dsconfig \
  set-global-configuration-prop \
  --advanced \
@@ -568,14 +601,16 @@ $ dsconfig \
  --set trust-transaction-ids:true \
  --trustAll \
  --no-prompt
+```
      
 At this point transaction IDs are trusted, and can be written to the logs.
 
-17.5.2.1. Elasticsearch Audit Event Handler Configuration
+### 17.5.2.1. Elasticsearch Audit Event Handler Configuration
 An Elasticsearch audit event handler logs audit event messages to an Elasticsearch server. This section briefly describes the JSON configuration file for the handler.
 
 The JSON file has the following format:
 
+```bash
 {
   "class": "org.forgerock.audit.handlers.elasticsearch.ElasticsearchAuditEventHandler",
   "config": {
@@ -599,16 +634,19 @@ The JSON file has the following format:
     }
   }
 }
+```
     
-Example 17.1. Using an Elasticsearch Audit Log Handler
+### Example 17.1. Using an Elasticsearch Audit Log Handler
+
 This example demonstrates logging an HTTP audit event message to a local Elasticsearch server.
 
 To prepare the example, complete these steps:
 
-Install and run an Elasticsearch server on localhost:9200.
+1. Install and run an Elasticsearch server on localhost:9200.
 
-Create an audit index in the Elasticsearch server for OpenDJ HTTP audit event messages:
+2. Create an `audit` index in the Elasticsearch server for OpenDJ HTTP audit event messages:
 
+```bash
 $ curl --request POST --header "Content-Type: application/json" --data '{
   "settings": {},
   "mappings": {
@@ -905,11 +943,13 @@ $ curl --request POST --header "Content-Type: application/json" --data '{
   }
 }' http://localhost:9200/audit
 {"acknowledged":true}
+```
        
-Configure OpenDJ directory server to enable HTTP access as described in Procedure 5.8, "To Set Up REST Access to User Data".
+3. Configure OpenDJ directory server to enable HTTP access as described in [To Set Up REST Access to User Data](Administration-Guide#To-Set-Up-REST-Access-to-User-Data).
 
-Add a JSON configuration file under for the handler:
+4. Add a JSON configuration file under for the handler:
 
+```bash
 $ cat /path/to/opendj/config/elasticsearch-handler.json
 {
   "class": "org.forgerock.audit.handlers.elasticsearch.ElasticsearchAuditEventHandler",
@@ -932,9 +972,11 @@ $ cat /path/to/opendj/config/elasticsearch-handler.json
     }
   }
 }
+```
        
-Configure OpenDJ directory server to use the Elasticsearch audit handler:
+5. Configure OpenDJ directory server to use the Elasticsearch audit handler:
 
+```bash
  $ dsconfig \
  create-log-publisher \
  --port 4444 \
@@ -947,12 +989,13 @@ Configure OpenDJ directory server to use the Elasticsearch audit handler:
  --set config-file:config/elasticsearch-handler.json \
  --trustAll \
  --no-prompt
-
+```
        
 With Elasticsearch and OpenDJ diretory server running, audit event messages for HTTP requests to OpenDJ directory server are sent to Elasticsearch.
 
 The following example requests Babs Jensen's entry:
 
+```bash
 $ curl --user bjensen:hifalutin http://opendj.example.com:8080/api/users/bjensen
 {
   "_id": "bjensen",
@@ -974,9 +1017,11 @@ $ curl --user bjensen:hifalutin http://opendj.example.com:8080/api/users/bjensen
     "displayName": "Torrey Rigden"
   }]
 }
+```
      
 A search request to Elasticsearch shows the resulting audit event content:
 
+```bash
 $ curl 'localhost:9200/audit/_search?q=*&pretty'
 {
   "took" : 31,
@@ -1032,6 +1077,7 @@ $ curl 'localhost:9200/audit/_search?q=*&pretty'
     } ]
   }
 }
+```
      
 See the Elasticsearch documentation for details on searching and search results.
 
