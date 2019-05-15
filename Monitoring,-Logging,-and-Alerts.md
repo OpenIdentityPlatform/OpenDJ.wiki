@@ -134,10 +134,11 @@ SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
 
 ## 17.3. JMX-Based Monitoring
 
-OpenDJ provides JMX-based monitoring. A number of tools support JMX, including `**jconsole**` and jvisualvm, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the dsconfig command to configure the JMX connection handler:
+OpenDJ provides JMX-based monitoring. A number of tools support JMX, including **`jconsole`** and **`jvisualvm`**, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the **`dsconfig`** command to configure the JMX connection handler:
 
-Interface stability: Evolving (See Section J.2, "ForgeRock Product Interface Stability" in the Reference)
+Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
 
+```bash
 $ dsconfig \
  set-connection-handler-prop \
  --port 4444 \
@@ -148,9 +149,11 @@ $ dsconfig \
  --set enabled:true \
  --trustAll \
  --no-prompt
+```
   
 By default, no users have privileges to access the JMX connection. The following command adds JMX privileges for Directory Manager:
 
+```bash
 $ dsconfig \
  set-root-dn-prop \
  --port 4444 \
@@ -162,20 +165,25 @@ $ dsconfig \
  --add default-root-privilege-name:jmx-write \
  --trustAll \
  --no-prompt
+```
   
-You must also configure security to login remotely. See the section on Using SSL in Monitoring and Management Using JMX for hints.
+You must also configure security to login remotely. See the section on _Using SSL_ in [Monitoring and Management Using JMX](https://docs.oracle.com/javase/1.5.0/docs/guide/management/agent.html#SSL_enabled) for hints.
 
 Alternatively, you can connect to a local server process by using the server process identifier:
 
+```bash
 $ cat ../logs/server.pid
 3363
 $ jvisualvm --openpid 3363 &
+```
   
-17.4. Server Operation and Tasks
-OpenDJ comes with two commands for monitoring server processes and tasks. The status command, described in status(1) in the Reference, displays basic information about the local server, similar to what is seen in the default window of the control panel. The manage-tasks command, described in manage-tasks(1) in the Reference, lets you manage tasks scheduled on a server, such as nightly backup.
+## 17.4. Server Operation and Tasks
 
-The status command takes administrative credentials to read the configuration, as does the control panel:
+OpenDJ comes with two commands for monitoring server processes and tasks. The **`status`** command, described in [status](Reference#status-display-basic-OpenDJ-server-information) in the _Reference_, displays basic information about the local server, similar to what is seen in the default window of the control panel. The **`manage-tasks`** command, described in [manage-tasks](Reference#manage-tasks-manage-OpenDJ-server-administration-tasks) in the _Reference_, lets you manage tasks scheduled on a server, such as nightly backup.
 
+The **`status`** command takes administrative credentials to read the configuration, as does the control panel:
+
+```bash
 $ status --bindDN "cn=Directory Manager" --bindPassword password
 
           --- Server Status ---
@@ -203,9 +211,11 @@ Base DN:     dc=example,dc=com
 Backend ID:  userRoot
 Entries:     163
 Replication: Disabled
+```
   
-The manage-tasks command connects over the administration port, and so can connect to both local and remote servers:
+The **`manage-tasks`** command connects over the administration port, and so can connect to both local and remote servers:
 
+```bash
 $ manage-tasks \
  --hostname opendj.example.com \
  --port 4444 \
@@ -218,8 +228,10 @@ ID                         Type    Status
 --------------------------------------------------------
 example                    Backup  Recurring
 example-20110623030000000  Backup  Waiting on start time
+```
   
-17.5. Server Logs
+## 17.5. Server Logs
+
 By default OpenDJ stores access and errors logs, and a server process ID file under the logs/ directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the dsconfig command.
 
 Each log depends on a log publisher, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the ForgeRock common audit event framework, sometimes referred to as Common Audit. The ForgeRock common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in Section 17.5.2, "Common ForgeRock Access Logs". The framework makes it possible to plug in additional handlers as well.
