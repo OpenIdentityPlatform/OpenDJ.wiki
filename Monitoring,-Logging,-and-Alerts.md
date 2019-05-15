@@ -285,7 +285,7 @@ The Open Identity Community common audit event framework supports a variety of a
 
 To enable common audit-based logging, follow one of these procedures:
 
-* [To Enable LDAP CSV Access Logs](Administration-Guide#To-Enable-LDAP-CSV-Access-Logs)
+* [To Enable LDAP CSV Access Logs](#To-Enable-LDAP-CSV-Access-Logs)
 
 * [To Enable HTTP CSV Access Logs](Administration-Guide#To-Enable-HTTP-CSV-Access-Logs)
 
