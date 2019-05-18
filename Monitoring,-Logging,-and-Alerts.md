@@ -234,7 +234,7 @@ example-20110623030000000  Backup  Waiting on start time
 
 By default OpenDJ stores access and errors logs, and a server process ID file under the `logs/` directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the **`dsconfig`** command.
 
-Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2. Common Open Identity Community Access Logs](#Common-Open-Identity-Community-Access-Logs). The framework makes it possible to plug in additional handlers as well.
+Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2. Common Open Identity Community Access Logs](#17-5-2-common-open-identity-community-access-logs). The framework makes it possible to plug in additional handlers as well.
 
 ### 17.5.1. Access Logs
 
