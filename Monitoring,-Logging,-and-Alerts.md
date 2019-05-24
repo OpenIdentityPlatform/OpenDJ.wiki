@@ -1082,7 +1082,8 @@ $ curl 'localhost:9200/audit/_search?q=*&pretty'
 See the Elasticsearch documentation for details on searching and search results.
 
 
-17.5.2.2. JDBC Audit Event Handler Configuration
+### 17.5.2.2. JDBC Audit Event Handler Configuration
+
 The JDBC audit event handler that responds to events by logging messages to an appropriately configured relational database table. This section briefly describes the JSON configuration file for the handler.
 
 The JSON file has the following format:
@@ -1248,72 +1249,103 @@ The connection pool object has the following fields:
 **`"dataSourceClassName"`**: **_string, optional_**
 
 The class name of the data source for the database.
+****
 
-"jdbcUrl": string, required
+**`"jdbcUrl"`**: **_string, required_**
+
 The JDBC URL to connect to the database.
+****
 
-"username": string, required
+**`"username"`**: **_string, required_**
+
 The username identifier for the database user with access to write the messages.
+****
 
-"password": number, optional
+**`"password"`**: **_number, optional_**
+
 The password for the database user with access to write the messages.
+****
 
-"autoCommit": boolean, optional
+**`"autoCommit"`**: **_boolean, optional_**
+
 Whether to commit transactions automatically when writing messages.
 
 Default: true.
+****
 
-"connectionTimeout": number, optional
+**`"connectionTimeout"`**: **_number, optional_**
+
 The number of milliseconds to wait for a connection from the pool before timing out.
 
 Default: 30000.
+****
 
-"idleTimeout": number, optional
+**`"idleTimeout"`**: **_number, optional_**
+
 The number of milliseconds to allow a database connection to remain idle before timing out.
 
 Default: 600000.
+****
 
-"maxLifetime": number, optional
+**`"maxLifetime"`**: **_number, optional_**
+
 The number of milliseconds to allow a database connection to remain in the pool.
 
 Default: 1800000.
+****
 
-"minIdle": number, optional
+**`"minIdle"`**: **_number, optional_**
+
 The minimum number of idle connections in the pool.
 
 Default: 10.
+****
 
-"maxPoolSize": number, optional
+**`"maxPoolSize"`**: **_number, optional_**
+
 The maximum number of connections in the pool.
 
 Default: 10.
+****
 
-"poolName": string, optional
+**`"poolName"`**: **_string, optional_**
+
 The name of the connection pool.
+****
 
-"tableMappings": array of objects, required
+**`"tableMappings"`**: **_array of objects, required_**
+
 Table mappings for directing event content to database table columns.
 
 A table mappings object has the following fields:
+****
 
-"event": string, required
+**`"event"`**: **_string, required_**
+
 The audit event that the table mapping is for.
 
-Set this to access.
+Set this to `access`.
+****
 
-"table": string, required
+**`"table"`**: **_string, required_**
+
 The name of the database table that corresponds to the mapping.
+****
 
-"fieldToColumn": object, required
+**`"fieldToColumn"`**: **_object, required_**
+
 This object maps the names of audit event fields to database columns, where the keys and values are both strings.
 
 Audit event fields use JSON pointer notation, and are taken from the JSON schema for the audit event content.
+****
 
-17.5.2.3. Syslog Audit Event Handler Configuration
-The Syslog audit event handler that responds to events by logging messages to the UNIX system log as governed by RFC 5424, The Syslog Protocol. This section briefly describes the JSON configuration file for the handler.
+### 17.5.2.3. Syslog Audit Event Handler Configuration
+
+The Syslog audit event handler that responds to events by logging messages to the UNIX system log as governed by RFC 5424, [The Syslog Protocol](https://tools.ietf.org/html/rfc5424). This section briefly describes the JSON configuration file for the handler.
 
 The JSON file has the following format:
 
+```bash
 {
     "class": "org.forgerock.audit.handlers.syslog.SyslogAuditEventHandler",
     "config": {
@@ -1339,177 +1371,274 @@ The JSON file has the following format:
         ]
     }
 }
+```
      
-The class field identifies the handler.
+The `class` field identifies the handler.
 
-The "config" object has the following properties:
+The `"config"` object has the following properties:
+****
 
-"name": string, required
+**`"name"`**: **_string, required_**
+
 The name of the event handler.
+****
 
-"topics": array of strings, required
+**`"topics"`**: **_array of strings, required_**
+
 The topics that this event handler intercepts.
 
 OpenDJ supports handling access events that occur at the system boundary, such as arrival of the initial request and departure of the final response.
 
-Set this to "topics": [ "http-access" ] or "topics": [ "ldap-access" ].
+Set this to `"topics": [ "http-access" ]` or `"topics": [ "ldap-access" ]`.
+****
 
-"protocol": string, required
+**`"protocol"`**: **_string, required_**
+
 The transport protocol used to send event messages to the Syslog daemon.
 
-Set this to TCP for Transmission Control Protocol, or to UDP for User Datagram Protocol.
+Set this to `TCP` for Transmission Control Protocol, or to `UDP` for User Datagram Protocol.
+****
 
-"host": string, required
+**`"host"`**: **_string, required_**
+
 The hostname of the Syslog daemon to which to send event messages. The hostname must resolve to an IP address.
+****
 
-"port": number, required
+**`"port"`**: **_number, required_**
+
 The port of the Syslog daemon to which to send event messages.
 
 The value must be between 0 and 65535.
+****
 
-"connectTimeout": number, required when using TCP
+**`"connectTimeout"`**: **_number, required when using TCP_**
+
 The number of milliseconds to wait for a connection before timing out.
+****
 
-"facility": string, required
+**`"facility"`**: **_string, required_**
+
 The Syslog facility to use for event messages.
 
 Set this to one of the following values:
+****
 
-kern
+**`kern`**
+
 Kernel messages
+****
 
-user
+**`user`**
+
 User-level messages
+****
 
-mail
+**`mail`**
+
 Mail system
+****
 
-daemon
+**`daemon`**
+
 System daemons
+****
 
-auth
+**`auth`**
+
 Security/authorization messages
+****
 
-syslog
-Messages generated internally by syslogd
+**`syslog`**
 
-lpr
+Messages generated internally by `syslogd`
+****
+
+**`lpr`**
+
 Line printer subsystem
+****
 
-news
+**`news`**
+
 Network news subsystem
+****
 
-uucp
+**`uucp`**
+
 UUCP subsystem
+****
 
-cron
+**`cron`**
+
 Clock daemon
+****
 
-authpriv
+**`authpriv`**
+
 Security/authorization messages
+****
 
-ftp
+**`ftp`**
+
 FTP daemon
+****
 
-ntp
+**`ntp`**
+
 NTP subsystem
+****
 
-logaudit
+**`logaudit`**
+
 Log audit
+****
 
-logalert
+**`logalert`**
+
 Log alert
+****
 
-clockd
+**`clockd`**
+
 Clock daemon
+****
 
-local0
+**`local0`**
+
 Local use 0
+****
 
-local1
+**`local1`**
+
 Local use 1
+****
 
-local2
+**`local2`**
+
 Local use 2
+****
 
-local3
+**`local3`**
+
 Local use 3
+****
 
-local4
+**`local4`**
+
 Local use 4
+****
 
-local5
+**`local5`**
+
 Local use 5
+****
 
-local6
+**`local6`**
+
 Local use 6
+****
 
-local7
+**`local7`**
+
 Local use 7
+****
 
-"buffering": object, optional
+**`"buffering"`**: **_object, optional_**
+
 Buffering settings for writing to the system log facility. The default is for messages to be written to the log for each event.
 
 The buffering object has the following fields:
+****
 
-"enabled": boolean, optional
+**`"enabled"`**: **_boolean, optional_**
+
 Whether log buffering is enabled.
 
 Default: false.
+****
 
-"maxSize": number, optional
+**`"maxSize"`**: **_number, optional_**
+
 The maximum number of buffered event messages.
 
 Default: 5000.
+****
 
-"severityFieldMappings": object, optional
+**`"severityFieldMappings"`**: **_object, optional_**
+
 Severity field mappings set the correspondence between audit event fields and Syslog severity values.
 
 The severity field mappings object has the following fields:
+****
 
-"topic": string, required
+**`"topic"`**: **_string, required_**
+
 The audit event topic to which the mapping applies.
 
-Set this to access.
+Set this to `access`.
+****
 
-"field": string, required
+**`"field"`**: **_string, required_**
+
 The audit event field to which the mapping applies.
 
 Audit event fields use JSON pointer notation, and are taken from the JSON schema for the audit event content.
+****
 
-"valueMappings": object, required
+**`"valueMappings"`**: **_object, required_**
+
 The map of audit event values to Syslog severities, where both the keys and the values are strings.
 
 Syslog severities are one of the following values:
+****
 
-emergency
+**`emergency`**
+
 System is unusable.
+****
 
-alert
+**`alert`**
+
 Action must be taken immediately.
+****
 
-critical
+**`critical`**
+
 Critical conditions.
+****
 
-error
+**`error`**
+
 Error conditions.
+****
 
-warning
+**`warning`**
+
 Warning conditions.
+****
 
-notice
+**`notice`**
+
 Normal but significant condition.
+****
 
-informational
+**`informational`**
+
 Informational messages.
+****
 
-debug
+**`debug`**
+
 Debug-level messages.
+****
 
-17.5.3. Error Logs
-The errors log traces server events, error conditions, and warnings, categorized and identified by severity.
+### 17.5.3. Error Logs
 
-The following errors log excerpt shows log entries for a backup task, with lines wrapped for readability:
+The _errors log_ traces server events, error conditions, and warnings, categorized and identified by severity.
+
+The following `errors` log excerpt shows log entries for a backup task, with lines wrapped for readability:
+
+```bash
 
 [06/Oct/2015:16:58:15 +0200] category=... severity=NOTICE msgID=...
  msg=Backup task 20151006165815904 started execution
@@ -1525,8 +1654,10 @@ The following errors log excerpt shows log entries for a backup task, with lines
 [06/Oct/2015:16:58:16 +0200] category=... severity=NOTICE msgID=...
  msg=Backup task 20151006165815904 finished execution in the state
      Completed successfully
+```
    
-17.5.4. HTTP Access Logs
+### 17.5.4. HTTP Access Logs
+
 For the HTTP Connection Handler, OpenDJ maintains a separate access log in logs/http-access. This access log, by default configured as the File Based HTTP Access Log Publisher, uses a different format than the LDAP access log. This HTTP access log uses Extended Log File Format with fields described in Microsoft's implementation as well.
 
 Interface stability: Evolving (See Section J.2, "ForgeRock Product Interface Stability" in the Reference)
