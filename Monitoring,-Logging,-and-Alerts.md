@@ -1087,6 +1087,8 @@ The JDBC audit event handler that responds to events by logging messages to an a
 
 The JSON file has the following format:
 
+```bash
+
 {
     "class": "org.forgerock.audit.handlers.jdbc.JdbcAuditEventHandler",
     "config": {
@@ -1126,47 +1128,62 @@ The JSON file has the following format:
         ]
     }
 }
+```
      
-The class field identifies the handler.
+The `class` field identifies the handler.
 
-The "config" object has the following properties:
+The `"config"` object has the following properties:
+****
 
-"name": string, required
+**`"name"`**: **_string, required_**
+
 The name of the event handler.
+****
 
-"topics": array of strings, required
+**`"topics"`**: **_array of strings, required_**
+
 The topics that this event handler intercepts.
 
 OpenDJ supports handling access events that occur at the system boundary, such as arrival of the initial request and departure of the final response.
 
-Set this to "topics": [ "http-access" ] or "topics": [ "ldap-access" ].
+Set this to `"topics": [ "http-access" ]` or `"topics": [ "ldap-access" ]`.
+****
 
-"databaseType": string, required
+**`"databaseType"`**: **_string, required_**
+
 The database type name.
 
-Built-in support is provided for oracle, mysql, and h2. Unrecognized database types rely on a GenericDatabaseStatementProvider.
+Built-in support is provided for `oracle, mysql`, and `h2`. Unrecognized database types rely on a `GenericDatabaseStatementProvider`.
+****
 
-"enabled": boolean, optional
+**`"enabled"`**: **_boolean, optional_**
+
 Whether this event handler is active.
 
 Default: true.
+****
 
-"buffering": object, optional
+**`"buffering"`**: **_object, optional_**
+
 Buffering settings for sending messages to the database. The default is for messages to be written to the log file for each event.
 
 The buffering object has the following fields:
+****
 
-"enabled": boolean, optional
+**`"enabled"`**: **_boolean, optional_**
+
 Whether log buffering is enabled.
 
 Default: false.
+****
 
-"writeInterval": duration, required
+**`"writeInterval"`**: **_duration, required_**
+
 The interval at which to send buffered event messages to the database.
 
 This interval must be greater than 0 if buffering is enabled.
 
-A duration is a lapse of time expressed in English, such as 23 hours 59 minutes and 59 seconds.
+A duration is a lapse of time expressed in English, such as `23 hours 59 minutes and 59 seconds`.
 
 Durations are not case sensitive.
 
@@ -1174,50 +1191,62 @@ Negative durations are not supported.
 
 The following units can be used in durations:
 
-indefinite, infinity, undefined, unlimited: unlimited duration
+* `indefinite, infinity, undefined, unlimited`: unlimited duration
 
-zero, disabled: zero-length duration
+* `zero, disabled`: zero-length duration
 
-days, day, d: days
+* `days, day, d`: days
 
-hours, hour, h: hours
+* `hours, hour, h`: hours
 
-minutes, minute, min, m: minutes
+* `minutes, minute, min, m`: minutes
 
-seconds, second, sec, s: seconds
+* `seconds, second, sec, s`: seconds
 
-milliseconds, millisecond, millisec, millis, milli, ms: milliseconds
+* `milliseconds, millisecond, millisec, millis, milli, ms`: milliseconds
 
-microseconds, microsecond, microsec, micros, micro, us: microseconds
+* `microseconds, microsecond, microsec, micros, micro, us`: microseconds
 
-nanoseconds, nanosecond, nanosec, nanos, nano, ns: nanoseconds
+`nanoseconds, nanosecond, nanosec, nanos, nano, ns`: nanoseconds
+****
 
-"autoFlush": boolean, optional
+**`"autoFlush"`**: **_boolean, optional_**
+
 Whether the events are automatically flushed after being written.
 
 Default: true.
+****
 
-"maxBatchedEvents": number, optional
-The maximum number of event messages batched into a PreparedStatement.
+**`"maxBatchedEvents"`**: **_number, optional_**
+
+The maximum number of event messages batched into a [PreparedStatement](https://docs.oracle.com/javase/7/docs/api/java/sql/PreparedStatement.html).
 
 Default: 100.
+****
 
-"maxSize": number, optional
+**`"maxSize"`**: **_number, optional_**
+
 The maximum size of the queue of buffered event messages.
 
 Default: 5000.
+****
 
-"writerThreads": number, optional
+**`"writerThreads"`**: **_number, optional_**
+
 The number of threads to write buffered event messages to the database.
 
 Default: 1.
+****
 
-"connectionPool": object, required
+**`"connectionPool"`**: **_object, required_**
+
 Connection pool settings for sending messages to the database.
 
 The connection pool object has the following fields:
+****
 
-"dataSourceClassName": string, optional
+**`"dataSourceClassName"`**: **_string, optional_**
+
 The class name of the data source for the database.
 
 "jdbcUrl": string, required
