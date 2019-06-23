@@ -1658,66 +1658,95 @@ The following `errors` log excerpt shows log entries for a backup task, with lin
    
 ### 17.5.4. HTTP Access Logs
 
-For the HTTP Connection Handler, OpenDJ maintains a separate access log in logs/http-access. This access log, by default configured as the File Based HTTP Access Log Publisher, uses a different format than the LDAP access log. This HTTP access log uses Extended Log File Format with fields described in Microsoft's implementation as well.
+For the HTTP Connection Handler, OpenDJ maintains a separate access log in `logs/http-access`. This access log, by default configured as the File Based HTTP Access Log Publisher, uses a different format than the LDAP access log. This HTTP access log uses [Extended Log File Format](#https://www.w3.org/TR/WD-logfile.html) with fields described in [Microsoft's implementation](#https://docs.microsoft.com/ru-ru/?mfr=true) as well.
 
-Interface stability: Evolving (See Section J.2, "ForgeRock Product Interface Stability" in the Reference)
+Interface stability: Evolving (See [Open Identity Community Product Interface Stability](reference#J2-ForgeRock-Product-Interface-Stability) in the _Reference_)
 
 The following default fields are shown here in the order they occur in the log file:
+****
 
-cs-host
+**`cs-host`**
+
 Client host name
+****
 
-c-ip
+**`c-ip`**
+
 Client IP address
+****
 
-cs-username
+**`cs-username`**
+
 Username used to authenticate
+****
 
-x-datetime
-Completion timestamp for the HTTP request, which you can configure using the log-record-time-format property
+**`x-datetime`**
 
-cs-method
+Completion timestamp for the HTTP request, which you can configure using the `log-record-time-format` property
+****
+
+**`cs-method`**
 HTTP method requested by the client
+****
 
-cs-uri
+**`cs-uri`**
+
 URI requested by the client
 
-This field is new in 3.5.
+This field is new in x.y.
+****
 
-cs-uri-stem
+**`cs-uri-stem`**
+
 URL-encoded path requested by the client
 
-This field is new in 3.5.
+This field is new in x.y.
+****
 
-cs-uri-query
+**`cs-uri-query`**
+
 URL-encoded query parameter string requested by the client
+****
 
-cs-version
+**`cs-version`**
+
 HTTP version requested by the client
+****
 
-sc-status
+**`sc-status`**
+
 HTTP status code for the operation
+****
 
-cs(User-Agent)
+**`cs(User-Agent)`**
+
 User-Agent identifier
+****
 
-x-connection-id
+**`x-connection-id`**
+
 Connection ID used for OpenDJ internal operations
 
-When using this field to match HTTP requests with internal operations in the LDAP access log, first set the access log advanced property, suppress-internal-operations, to false. By default, internal operations do not appear in the LDAP access log.
+When using this field to match HTTP requests with internal operations in the LDAP access log, first set the access log advanced property, `suppress-internal-operations`, to `false`. By default, internal operations do not appear in the LDAP access log.
+****
 
-x-etime
+**`x-etime`**
+
 Execution time in milliseconds needed by OpenDJ to service the HTTP request
+****
 
-x-transaction-id
-ForgeRock common audit event framework transaction ID for the request
+**`x-transaction-id`**
 
-This defaults to 0 unless you configure OpenDJ to trust transaction IDs as described in Procedure 17.5, "To Trust Transaction IDs".
+Open Identity Community common audit event framework transaction ID for the request
 
-Missing values are replaced with -. Tabs separate the fields, and if a field contains a tab character, then the field is surrounded with double quotes. OpenDJ then doubles double quotes in the field to escape them.
+This defaults to 0 unless you configure OpenDJ to trust transaction IDs as described in [To Trust Transaction IDs](#To-Trust-Transaction-IDs).
+****
+
+Missing values are replaced with `-`. Tabs separate the fields, and if a field contains a tab character, then the field is surrounded with double quotes. OpenDJ then doubles double quotes in the field to escape them.
 
 The following example shows an excerpt of an HTTP access log with the default configuration. Lines are folded and space reformatted for the printed page:
 
+```bash
 -  192.168.0.15  bjensen   22/May/2013:10:06:18 +0200
   GET  /users/bjensen?_prettyPrint=true                      HTTP/1.1    200
   curl/7.21.4  3    40
@@ -1733,26 +1762,38 @@ The following example shows an excerpt of an HTTP access log with the default co
 -  192.168.0.15  kvaughan  22/May/2013:10:09:10 +0200
   POST /users?_action=create&_prettyPrint=true           HTTP/1.1    200
   curl/7.21.4  7   120
+```
    
-You can configure the log-format for the access log using the dsconfig command.
+You can configure the `log-format` for the access log using the **`dsconfig`** command.
 
 In addition to the default fields, the following standard fields are supported:
+****
 
-c-port
+**`c-port`**
+
 Client port number
+****
 
-s-computername
+**`s-computername`**
+
 Server name where the access log was written
+****
 
-s-ip
+**`s-ip`**
+
 Server IP address
+****
 
-s-port
+**`s-port`**
+
 Server port number
+****
 
-17.5.5. Replication Logs
-The replication log traces replication events, with entries similar to the errors log. The following excerpt has lines wrapped for readability:
+### 17.5.5. Replication Logs
 
+The _replication log_ traces replication events, with entries similar to the errors log. The following excerpt has lines wrapped for readability:
+
+```bash
 [22/Jun/2011:14:37:34 +0200] category=SYNC severity=NOTICE msgID=15139026
 msg=Finished total update: exported domain "dc=example,dc=com" from this
 directory server DS(24065) to all remote directory servers.
@@ -1763,21 +1804,25 @@ server will now try to connect to another replication server in order to
 receive changes for the domain "dc=example,dc=com"
 [22/Jun/2011:14:37:35 +0200] category=SYNC severity=NOTICE msgID=15138894
 msg=The generation ID for domain "dc=example,dc=com" has been reset to 3679640
+```
    
 Notice that the replication log does not trace replication operations. Use the external change log instead to get notifications about changes to directory data over protocol. You can alternatively configure an audit log, which is a type of access log that dumps changes in LDIF.
 
-17.5.6. Debug Logs
-A debug log traces details needed to troubleshoot a problem in the server. Debug logs can grow large quickly, and therefore no debug logs are enabled by default.
+### 17.5.6. Debug Logs
 
-For debug logging, you must set a debug target to control what gets logged.
+A _debug log_ traces details needed to troubleshoot a problem in the server. Debug logs can grow large quickly, and therefore no debug logs are enabled by default.
 
-17.5.7. Log Rotation and Retention
-Each file-based log can be associated with a log rotation policy, and a log retention policy. The former can specify when, after how much time, or at what maximum size a log is rotated. The latter can specify a maximum number or size of logs to retain, or an amount of free disk space to maintain. The design allows for custom policies as well.
+For debug logging, you must set a _debug target_ to control what gets logged.
 
-By default the file-based logs are subject to rotation and retention policies that you can list with dsconfig list-log-rotation-policies and dsconfig list-log-retention-policies.
+### 17.5.7. Log Rotation and Retention
+
+Each file-based log can be associated with a _log rotation policy_, and a _log retention policy_. The former can specify when, after how much time, or at what maximum size a log is rotated. The latter can specify a maximum number or size of logs to retain, or an amount of free disk space to maintain. The design allows for custom policies as well.
+
+By default the file-based logs are subject to rotation and retention policies that you can list with **`dsconfig list-log-rotation-policies`** and **`dsconfig list-log-retention-policies`**.
 
 For example, view the log rotation policies with the following command:
 
+```bash
 $ dsconfig \
  list-log-rotation-policies \
  --port 4444 \
@@ -1792,9 +1837,11 @@ Log Rotation Policy                 : Type       : file-size-limit : rotation-in
 7 Days Time Limit Rotation Policy   : time-limit : -               : 1 w               : -
 Fixed Time Rotation Policy          : fixed-time : -               : -                 : 2359
 Size Limit Rotation Policy          : size-limit : 100 mb          : -                 : -
+```
    
 View the log retention policies with the following command:
 
+```bash
 $ dsconfig \
  list-log-retention-policies \
  --port 4444 \
@@ -1808,9 +1855,11 @@ Log Retention Policy             : Type            : disk-space-used : free-disk
 File Count Retention Policy      : file-count      : -               : -               : 10
 Free Disk Space Retention Policy : free-disk-space : -               : 500 mb          : -
 Size Limit Retention Policy      : size-limit      : 500 mb          : -               : -
+```
    
-Use the dsconfig get-log-publisher-prop command to examine the policies that apply to a particular logger:
+Use the **`dsconfig get-log-publisher-prop`** command to examine the policies that apply to a particular logger:
 
+```bash
 $ dsconfig \
  get-log-publisher-prop \
  --port 4444 \
@@ -1825,12 +1874,14 @@ Property         : Value(s)
 retention-policy : File Count Retention Policy
 rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
                  : Policy
+```
    
 In other words, by default OpenDJ keeps 10 access log files, rotating the access log each day, or when the log size reaches 100 MB.
 
-The dsconfig command offers a number of subcommands for creating and deleting log rotation and retention policies, and for setting policy properties. You can update which policies apply to a logger by using the dsconfig set-log-publisher-prop command.
+The **`dsconfig`** command offers a number of subcommands for creating and deleting log rotation and retention policies, and for setting policy properties. You can update which policies apply to a logger by using the **`dsconfig set-log-publisher-prop`** command.
 
-17.5.8. Log Filtering
+### 17.5.8. Log Filtering
+
 Each time a client application sends a request to OpenDJ, the server writes to its access log. As shown above, a simple search operation results in five messages written to the access log. This volume of logging gives you the information to analyze overall access patterns, or to audit access when you do not know in advance what you are looking for.
 
 When you do know what you are looking for, log filtering lets you limit what the server logs, and focus on what you want to see. You define the filter criteria, and also set the filtering policy.
@@ -1839,34 +1890,39 @@ You can filter both access and also audit logs.
 
 Log filtering lets you define rules based these criteria:
 
-Client IP address, bind DN, group membership
+* Client IP address, bind DN, group membership
 
-Port number
+* Port number
 
-Protocol used (such as LDAP, LDAPS, JMX)
+* Protocol used (such as LDAP, LDAPS, JMX)
 
-Response times
+* Response times
 
-Result codes (only log error results, for example)
+* Result codes (only log error results, for example)
 
-Search response criteria (number of entries returned, whether the search was indexed)
+* Search response criteria (number of entries returned, whether the search was indexed)
 
-Target DN
+* Target DN
 
-Type of operation (connect, bind, add, delete, modify, rename, search, etc.)
+* Type of operation (connect, bind, add, delete, modify, rename, search, etc.)
 
 The filtering policy in the log publisher configuration specifies whether to include or exclude log messages that match the criteria you define. OpenDJ does not filter logs until you update the log publisher configuration.
 
-Example 17.2. Example: Exclude Control Panel-Related Messages
+### Example 17.2. Example: Exclude Control Panel-Related Messages
+
 A common development troubleshooting technique consists of sending client requests while tailing the access log:
 
+```bash
 $ tail -f /path/to/opendj/logs/access
-The trouble is, when OpenDJ control panel is running, or when you are also adapting your configuration using the dsconfig command, OpenDJ writes access log messages related to administration. These might prevent you from noticing the messages that interest you.
+```
+
+The trouble is, when OpenDJ control panel is running, or when you are also adapting your configuration using the **`dsconfig`** command, OpenDJ writes access log messages related to administration. These might prevent you from noticing the messages that interest you.
 
 This example demonstrates how to filter out access log messages due to administrative connections over LDAPS on ports 1636 and 4444.
 
 Create access log filtering criteria rules:
 
+```bash
 $ dsconfig \
  create-access-log-filtering-criteria \
  --port 4444 \
@@ -1881,9 +1937,11 @@ $ dsconfig \
  --set connection-protocol-equal-to:ldaps \
  --trustAll \
  --no-prompt
+```
     
 Activate filtering to exclude messages from the default access log according to the criteria you specified:
 
+```bash
 $ dsconfig \
  set-log-publisher-prop \
  --port 4444 \
@@ -1894,9 +1952,11 @@ $ dsconfig \
  --set filtering-policy:exclusive \
  --trustAll \
  --no-prompt
+```
     
-At this point, OpenDJ filters out connections over LDAPS to ports 1636 and 4444. While performing operations in OpenDJ control panel, if you perform a simple ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen cn, then all you see in the access log is the effect of the ldapsearch command:
+At this point, OpenDJ filters out connections over LDAPS to ports 1636 and 4444. While performing operations in OpenDJ control panel, if you perform a simple **`ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen cn`**, then all you see in the access log is the effect of the **`ldapsearch`** command:
 
+```bash
 $ tail -f /path/to/opendj/logs/access
 [19/Oct/2011:16:37:16 +0200] CONNECT conn=8 from=127.0.0.1:54165
  to=127.0.0.1:1389 protocol=LDAP
@@ -1906,13 +1966,15 @@ $ tail -f /path/to/opendj/logs/access
  etime=14
 [19/Oct/2011:16:37:16 +0200] UNBIND REQ conn=8 op=1 msgID=2
 [19/Oct/2011:16:37:16 +0200] DISCONNECT conn=8 reason="Client Unbind"
-    
+```    
 
-In addition to the filtering policy, you can also adjust how OpenDJ writes log messages. By default, OpenDJ writes one log message for a request, and another for a response. You can set the log publisher property log-format to combined to have OpenDJ write a single message per operation. This can be helpful, for example, when evaluating response times. In addition, you can change the log message time stamps with log-record-time-format, and specify whether to log LDAP control OIDs for operations by setting log-control-oids to true.
+In addition to the filtering policy, you can also adjust how OpenDJ writes log messages. By default, OpenDJ writes one log message for a request, and another for a response. You can set the log publisher property `log-format` to `combined` to have OpenDJ write a single message per operation. This can be helpful, for example, when evaluating response times. In addition, you can change the log message time stamps with `log-record-time-format`, and specify whether to log LDAP control OIDs for operations by setting `log-control-oids` to `true`.
 
-17.6. Alert Notifications
-OpenDJ can send alerts to provide notifications of significant server events. Yet alert notifications are not enabled by default. You can use the dsconfig command to enable alert notifications:
+## 17.6. Alert Notifications
 
+OpenDJ can send alerts to provide notifications of significant server events. Yet alert notifications are not enabled by default. You can use the **`dsconfig`** command to enable alert notifications:
+
+```bash
 $ dsconfig \
  set-alert-handler-prop \
  --port 4444 \
@@ -1923,9 +1985,11 @@ $ dsconfig \
  --set enabled:true \
  --trustAll \
  --no-prompt
+```
   
 OpenDJ can also send mail over SMTP instead of JMX notifications. Before you set up the SMTP-based alert handler, you must identify an SMTP server to which OpenDJ sends messages:
 
+```bash
 $ dsconfig \
  set-global-configuration-prop \
  --port 4444 \
@@ -1951,97 +2015,154 @@ $ dsconfig \
  --set sender-address:opendj@example.com \
  --trustAll \
  --no-prompt
+```
   
-Alert Types
-OpenDJ directory server uses the following types when sending alerts. For alert types that indicate server problems, check OpenDJ/logs/errors for details.
+**Alert Types**
+OpenDJ directory server uses the following types when sending alerts. For alert types that indicate server problems, check `OpenDJ/logs/errors` for details.
+****
 
-org.opends.server.AccessControlDisabled
+**`org.opends.server.AccessControlDisabled`**
+
 The access control handler has been disabled.
+****
 
-org.opends.server.AccessControlEnabled
+**`org.opends.server.AccessControlEnabled`**
+
 The access control handler has been enabled.
+****
 
-org.opends.server.authentiation.dseecompat.ACIParseFailed
+**`org.opends.server.authentiation.dseecompat.ACIParseFailed`**
+
 The dseecompat access control subsystem failed to correctly parse one or more ACI rules when the server first started.
+****
 
-org.opends.server.BackendRunRecovery
-The pluggable backend has thrown a RunRecoveryException. The directory server needs to be restarted.
+**`org.opends.server.BackendRunRecovery`**
 
-org.opends.server.CannotCopySchemaFiles
+The pluggable backend has thrown a `RunRecoveryException`. The directory server needs to be restarted.
+****
+
+**`org.opends.server.CannotCopySchemaFiles`**
+
 A problem has occurred while attempting to create copies of the existing schema configuration files before making a schema update, and the schema configuration has been left in a potentially inconsistent state.
+****
 
-org.opends.server.CannotRenameCurrentTaskFile
+**`org.opends.server.CannotRenameCurrentTaskFile`**
+
 The directory server is unable to rename the current tasks backing file in the process of trying to write an updated version.
+****
 
-org.opends.server.CannotRenameNewTaskFile
+**`org.opends.server.CannotRenameNewTaskFile`**
+
 The directory server is unable to rename the new tasks backing file into place.
+****
 
-org.opends.server.CannotScheduleRecurringIteration
+**`org.opends.server.CannotScheduleRecurringIteration`**
+
 The directory server is unable to schedule an iteration of a recurring task.
+****
 
-org.opends.server.CannotWriteConfig
+**`org.opends.server.CannotWriteConfig`**
+
 The directory server is unable to write its updated configuration for some reason and therefore the server may not exhibit the new configuration if it is restarted.
+****
 
-org.opends.server.CannotWriteNewSchemaFiles
+**`org.opends.server.CannotWriteNewSchemaFiles`**
+
 A problem has occurred while attempting to write new versions of the server schema configuration files, and the schema configuration has been left in a potentially inconsistent state.
+****
 
-org.opends.server.CannotWriteTaskFile
+**`org.opends.server.CannotWriteTaskFile`**
+
 The directory server is unable to write an updated tasks backing file for some reason.
+****
 
-org.opends.server.DirectoryServerShutdown
+**`org.opends.server.DirectoryServerShutdown`**
+
 The directory server has begun the process of shutting down.
+****
 
-org.opends.server.DirectoryServerStarted
+**`org.opends.server.DirectoryServerStarted`**
+
 The directory server has completed its startup process.
+****
 
-org.opends.server.DiskFull
+**`org.opends.server.DiskFull`**
+
 Free disk space has reached the full threshold.
 
 Default is 20 MB.
+****
 
-org.opends.server.DiskSpaceLow
+**`org.opends.server.DiskSpaceLow`**
+
 Free disk space has reached the low threshold.
 
 Default is 100 MB.
+****
 
-org.opends.server.EnteringLockdownMode
+**`org.opends.server.EnteringLockdownMode`**
+
 The directory server is entering lockdown mode, wherein only root users are allowed to perform operations and only over the loopback address.
+****
 
-org.opends.server.LDAPHandlerDisabledByConsecutiveFailures
+**`org.opends.server.LDAPHandlerDisabledByConsecutiveFailures`**
+
 Consecutive failures have occurred in the LDAP connection handler and have caused it to become disabled.
+****
 
-org.opends.server.LDAPHandlerUncaughtError
+**`org.opends.server.LDAPHandlerUncaughtError`**
+
 Uncaught errors in the LDAP connection handler that have caused it to become disabled.
+****
 
-org.opends.server.LDIFBackendCannotWriteUpdate
+**`org.opends.server.LDIFBackendCannotWriteUpdate`**
+
 An LDIF backend was unable to store an updated copy of the LDIF file after processing a write operation.
+****
 
-org.opends.server.LDIFConnectionHandlerIOError
+**`org.opends.server.LDIFConnectionHandlerIOError`**
+
 The LDIF connection handler encountered an I/O error that prevented it from completing its processing.
+****
 
-org.opends.server.LDIFConnectionHandlerParseError
+**`org.opends.server.LDIFConnectionHandlerParseError`**
+
 The LDIF connection handler encountered an unrecoverable error while attempting to parse an LDIF file.
+****
 
-org.opends.server.LeavingLockdownMode
+**`org.opends.server.LeavingLockdownMode`**
+
 The directory server is leaving lockdown mode.
+****
 
-org.opends.server.ManualConfigEditHandled
+**`org.opends.server.ManualConfigEditHandled`**
+
 The directory server detects that its configuration has been manually edited with the server online and those changes were overwritten by another change made through the server. The manually edited configuration will be copied to another location.
+****
 
-org.opends.server.ManualConfigEditLost
+**`org.opends.server.ManualConfigEditLost`**
+
 The directory server detects that its configuration has been manually edited with the server online and those changes were overwritten by another change made through the server. The manually edited configuration could not be preserved due to an unexpected error.
+****
 
-org.opends.server.replication.UnresolvedConflict
+**`org.opends.server.replication.UnresolvedConflict`**
+
 Multimaster replication cannot resolve a conflict automatically.
+****
 
-org.opends.server.UncaughtException
+**`org.opends.server.UncaughtException`**
+
 A directory server thread has encountered an uncaught exception that caused that thread to terminate abnormally. The impact that this problem has on the server depends on which thread was impacted and the nature of the exception.
+****
 
-org.opends.server.UniqueAttributeSynchronizationConflict
+**`org.opends.server.UniqueAttributeSynchronizationConflict`**
+
 A unique attribute conflict has been detected during synchronization processing.
+****
 
-org.opends.server.UniqueAttributeSynchronizationError
+**`org.opends.server.UniqueAttributeSynchronizationError`**
+
 An error occurred while attempting to perform unique attribute conflict detection during synchronization processing.
+****
 
-
-[15] You can also configure the access logger to combine log messages by setting the property log-format:combined. The setting is useful when filtering messages based on response criteria. It causes the server to log one message per operation, rather than one message for the request and another for the response.
+[15](#1752-Common-Open-Identity-Community-Access-Logs) You can also configure the access logger to combine log messages by setting the property log-format:combined. The setting is useful when filtering messages based on response criteria. It causes the server to log one message per operation, rather than one message for the request and another for the response.
