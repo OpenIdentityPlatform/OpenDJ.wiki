@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ldapsearch</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="ldapsearch-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ldapsearch — perform LDAP search operations</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldapsearch</code>   filter [attributes ...] </p></div></div><div class="refsect1"><a id="ldapsearch-description"/><h2>Description</h2><p>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ldapsearch</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="ldapsearch-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ldapsearch — perform LDAP search operations</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldapsearch</code>   filter [attributes ...] </p></div></div><div class="refsect1"><a id="ldapsearch-description"/><h2>Description</h2><p>
      This utility can be used to perform LDAP search operations in the Directory Server.
    </p></div><div class="refsect1"><a id="ldapsearch-options"/><h2>Options</h2><p>
    The <span class="command"><strong>ldapsearch</strong></span> command takes the following options:
@@ -218,12 +218,12 @@
             Display this usage information.
           </p><p>
               Default: false
-            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7839"/><h2>Filters</h2><p>
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7848"/><h2>Filters</h2><p>
   The filter argument is a string representation of an LDAP search filter
   as in <code class="literal">(cn=Babs Jensen)</code>,
   <code class="literal">(&amp;(objectClass=Person)(|(sn=Jensen)(cn=Babs J*)))</code>,
   or <code class="literal">(cn:caseExactMatch:=Fred Flintstone)</code>.
- </p></div><div xml:lang="en" class="refsect1"><a id="d0e7854"/><h2>Attributes</h2><p>
+ </p></div><div xml:lang="en" class="refsect1"><a id="d0e7863"/><h2>Attributes</h2><p>
   The optional attribute list specifies the attributes to return
   in the entries found by the search.
   In addition to identifying attributes by name
@@ -241,7 +241,7 @@
      on the entries returned by the search.
     </p></dd><dt><span class="term"><code class="literal">1.1</code></span></dt><dd><p>
      Return no attributes, only the DNs of matching entries.
-    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7912"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7921"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
      The command completed successfully.
     </p></dd><dt><span class="term"><em class="replaceable"><code>ldap-error</code></em></span></dt><dd><p>
      An LDAP error occurred while processing the operation.
@@ -251,7 +251,7 @@
      Also see the additional information for details.
     </p></dd><dt><span class="term">89</span></dt><dd><p>
      An error occurred while parsing the command-line arguments.
-    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7941"/><h2>Files</h2><p>
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e7950"/><h2>Files</h2><p>
   You can use <code class="filename">~/.opendj/tools.properties</code>
   to set the defaults for bind DN, host name, and port number
   as in the following example.
@@ -265,7 +265,7 @@ ldapdelete.port=1389
 ldapmodify.port=1389
 ldappasswordmodify.port=1389
 ldapsearch.port=1389
- </pre></div><div xml:lang="en" class="refsect1"><a id="d0e7953"/><h2>Examples</h2><p>
+ </pre></div><div xml:lang="en" class="refsect1"><a id="d0e7962"/><h2>Examples</h2><p>
   The following example searches for entries
   with UID containing <code class="literal">jensen</code>,
   returning only DNs and uid values:

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>makeldif.template</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="makeldif-template-5"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>makeldif.template — template file for the makeldif command</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis"># Comment lines start with #.
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>makeldif.template</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="makeldif-template-5"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>makeldif.template — template file for the makeldif command</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis"># Comment lines start with #.
 #
 # Notice that this synopsis includes blank lines after entries.
 # In the same way you would use blank lines after entries in normal LDIF,
@@ -58,7 +58,7 @@ rdnAttr: <em class="replaceable"><code>attribute</code></em>[+<em class="replace
 ...]
 
 ...
-</pre></div><div class="refsect1"><a id="d0e8914"/><h2>Description</h2><p>
+</pre></div><div class="refsect1"><a id="d0e8923"/><h2>Description</h2><p>
    Template files specify how to build LDIF.
    They allow you to define variables, insert random values from other files,
    and generally build arbitrarily large LDIF files for testing purposes.
@@ -239,7 +239,7 @@ xml: \&lt;id&gt;{uid}\&lt;/id&gt;</pre><p>
      underscores in the place of commas.</p></dd><dt><span class="term">&lt;_ParentDN&gt;</span></dt><dd><p>
       The _ParentDN tag is replaced
       by the DN the parent entry with underscores in the place of commas.
-     </p></dd></dl></div></div><div class="refsect1"><a id="d0e9339"/><h2>Examples</h2><p>
+     </p></dd></dl></div></div><div class="refsect1"><a id="d0e9348"/><h2>Examples</h2><p>
    The following example generates 10 organization units,
    each containing 50 entries.
    Add it next to the supporting files,
@@ -292,7 +292,7 @@ l: &lt;file:cities&gt;
 st: &lt;file:states&gt;
 postalCode: &lt;random:numeric:5&gt;
 postalAddress: {cn}${street}${l}, {st}  {postalCode}
-description: This is the description for {cn}.</pre></div><div class="refsect1"><a id="d0e9353"/><h2>See Also</h2><p>
+description: This is the description for {cn}.</pre></div><div class="refsect1"><a id="d0e9362"/><h2>See Also</h2><p>
    <a class="xref" href="rn01re20.html" title="makeldif"><span class="refentrytitle">makeldif</span>(1)</a>,
    the server template file <code class="filename">config/MakeLDIF/example.template</code>
   </p></div></div></body></html>

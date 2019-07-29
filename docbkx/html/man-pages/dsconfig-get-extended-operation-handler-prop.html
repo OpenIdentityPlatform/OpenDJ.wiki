@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>dsconfig get-extended-operation-handler-prop</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="dsconfig-subcommands-ref.html" title="dsconfig Subcommands Reference"><link rel="prev" href="dsconfig-get-entry-cache-prop.html" title="dsconfig get-entry-cache-prop"><link rel="next" href="dsconfig-get-external-changelog-domain-prop.html" title="dsconfig get-external-changelog-domain-prop"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">dsconfig get-extended-operation-handler-prop</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="dsconfig-get-entry-cache-prop.html">Prev</a>&nbsp;</td><th width="60%" align="center">dsconfig Subcommands Reference</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="dsconfig-get-external-changelog-domain-prop.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="dsconfig-get-extended-operation-handler-prop"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>dsconfig get-extended-operation-handler-prop &#8212; Shows Extended Operation Handler properties</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig get-extended-operation-handler-prop</code>   {options} </p></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-description"></a><h2>Description</h2><p>
+   Shows Extended Operation Handler properties.
+  </p></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-options"></a><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig get-extended-operation-handler-prop</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--handler-name {name}</code></span></dt><dd><p>
+      The name of the Extended Operation Handler.
+     </p><div class="variablelist"><p>
+   Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Extended Operation Handler types:
+ </p><dl class="variablelist"><dt><span class="term">cancel-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Cancel Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler" title="Cancel Extended Operation Handler">the section called &#8220;Cancel Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-connection-id-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Get Connection Id Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler" title="Get Connection Id Extended Operation Handler">the section called &#8220;Get Connection Id Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-symmetric-key-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Get Symmetric Key Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler" title="Get Symmetric Key Extended Operation Handler">the section called &#8220;Get Symmetric Key Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-modify-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Password Modify Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler" title="Password Modify Extended Operation Handler">the section called &#8220;Password Modify Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-policy-state-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Password Policy State Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler" title="Password Policy State Extended Operation Handler">the section called &#8220;Password Policy State Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">start-tls-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Start TLS Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler" title="Start TLS Extended Operation Handler">the section called &#8220;Start TLS Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">who-am-i-extended-operation-handler</span></dt><dd><p>
+         Default {name}: Who Am I Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler" title="Who Am I Extended Operation Handler">the section called &#8220;Who Am I Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--property {property}</code></span></dt><dd><p>
+      The name of a property to be displayed.
+     </p><div class="variablelist"><p>
+   Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {property} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Extended Operation Handler types:
+ </p><dl class="variablelist"><dt><span class="term">cancel-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Cancel Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler" title="Cancel Extended Operation Handler">the section called &#8220;Cancel Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-connection-id-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Get Connection Id Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler" title="Get Connection Id Extended Operation Handler">the section called &#8220;Get Connection Id Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-symmetric-key-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Get Symmetric Key Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler" title="Get Symmetric Key Extended Operation Handler">the section called &#8220;Get Symmetric Key Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-modify-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Password Modify Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler" title="Password Modify Extended Operation Handler">the section called &#8220;Password Modify Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-policy-state-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Password Policy State Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler" title="Password Policy State Extended Operation Handler">the section called &#8220;Password Policy State Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">start-tls-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Start TLS Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler" title="Start TLS Extended Operation Handler">the section called &#8220;Start TLS Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">who-am-i-extended-operation-handler</span></dt><dd><p>
+         Default {property}: Who Am I Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler" title="Who Am I Extended Operation Handler">the section called &#8220;Who Am I Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-E | --record</code></span></dt><dd><p>
+      Modifies the display output to show one property value per line.
+     </p><div class="variablelist"><p>
+   Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Extended Operation Handler types:
+ </p><dl class="variablelist"><dt><span class="term">cancel-extended-operation-handler</span></dt><dd><p>
+         Default null: Cancel Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler" title="Cancel Extended Operation Handler">the section called &#8220;Cancel Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-connection-id-extended-operation-handler</span></dt><dd><p>
+         Default null: Get Connection Id Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler" title="Get Connection Id Extended Operation Handler">the section called &#8220;Get Connection Id Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-symmetric-key-extended-operation-handler</span></dt><dd><p>
+         Default null: Get Symmetric Key Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler" title="Get Symmetric Key Extended Operation Handler">the section called &#8220;Get Symmetric Key Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-modify-extended-operation-handler</span></dt><dd><p>
+         Default null: Password Modify Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler" title="Password Modify Extended Operation Handler">the section called &#8220;Password Modify Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-policy-state-extended-operation-handler</span></dt><dd><p>
+         Default null: Password Policy State Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler" title="Password Policy State Extended Operation Handler">the section called &#8220;Password Policy State Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">start-tls-extended-operation-handler</span></dt><dd><p>
+         Default null: Start TLS Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler" title="Start TLS Extended Operation Handler">the section called &#8220;Start TLS Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">who-am-i-extended-operation-handler</span></dt><dd><p>
+         Default null: Who Am I Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler" title="Who Am I Extended Operation Handler">the section called &#8220;Who Am I Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-z | --unit-size {unit}</code></span></dt><dd><p>
+      Display size data using the specified unit. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes).
+     </p><div class="variablelist"><p>
+   Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Extended Operation Handler types:
+ </p><dl class="variablelist"><dt><span class="term">cancel-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Cancel Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler" title="Cancel Extended Operation Handler">the section called &#8220;Cancel Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-connection-id-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Get Connection Id Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler" title="Get Connection Id Extended Operation Handler">the section called &#8220;Get Connection Id Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-symmetric-key-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Get Symmetric Key Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler" title="Get Symmetric Key Extended Operation Handler">the section called &#8220;Get Symmetric Key Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-modify-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Password Modify Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler" title="Password Modify Extended Operation Handler">the section called &#8220;Password Modify Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-policy-state-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Password Policy State Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler" title="Password Policy State Extended Operation Handler">the section called &#8220;Password Policy State Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">start-tls-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Start TLS Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler" title="Start TLS Extended Operation Handler">the section called &#8220;Start TLS Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">who-am-i-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Who Am I Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler" title="Who Am I Extended Operation Handler">the section called &#8220;Who Am I Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-m | --unit-time {unit}</code></span></dt><dd><p>
+      Display time data using the specified unit. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks).
+     </p><div class="variablelist"><p>
+   Extended Operation Handler properties depend on the Extended Operation Handler type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Extended Operation Handler types:
+ </p><dl class="variablelist"><dt><span class="term">cancel-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Cancel Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler" title="Cancel Extended Operation Handler">the section called &#8220;Cancel Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-connection-id-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Get Connection Id Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler" title="Get Connection Id Extended Operation Handler">the section called &#8220;Get Connection Id Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">get-symmetric-key-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Get Symmetric Key Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler" title="Get Symmetric Key Extended Operation Handler">the section called &#8220;Get Symmetric Key Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-modify-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Password Modify Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler" title="Password Modify Extended Operation Handler">the section called &#8220;Password Modify Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">password-policy-state-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Password Policy State Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler" title="Password Policy State Extended Operation Handler">the section called &#8220;Password Policy State Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">start-tls-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Start TLS Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler" title="Start TLS Extended Operation Handler">the section called &#8220;Start TLS Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd><dt><span class="term">who-am-i-extended-operation-handler</span></dt><dd><p>
+         Default {unit}: Who Am I Extended Operation Handler
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-extended-operation-handler-prop.html#dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler" title="Who Am I Extended Operation Handler">the section called &#8220;Who Am I Extended Operation Handler&#8221;</a> for the properties of this Extended Operation Handler type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-cancel-extended-operation-handler"></a><h2>Cancel Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type cancel-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Cancel Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.CancelExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-get-connection-id-extended-operation-handler"></a><h2>Get Connection Id Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type get-connection-id-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Get Connection Id Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.GetConnectionIDExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-get-symmetric-key-extended-operation-handler"></a><h2>Get Symmetric Key Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type get-symmetric-key-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Get Symmetric Key Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.crypto.GetSymmetricKeyExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-password-modify-extended-operation-handler"></a><h2>Password Modify Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type password-modify-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">identity-mapper</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the name of the identity mapper that should be used in conjunction with the password modify extended operation. This property is used to identify a user based on an authorization ID in the 'u:' form. Changes to this property take effect immediately.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>The DN of any Identity Mapper. The referenced identity mapper must be enabled when the Password Modify Extended Operation Handler is enabled.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Password Modify Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.PasswordModifyExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-password-policy-state-extended-operation-handler"></a><h2>Password Policy State Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type password-policy-state-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Password Policy State Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.PasswordPolicyStateExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-start-tls-extended-operation-handler"></a><h2>Start TLS Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type start-tls-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Start TLS Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.StartTLSExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-extended-operation-handler-prop-who-am-i-extended-operation-handler"></a><h2>Who Am I Extended Operation Handler</h2><p>
+   Extended Operation Handlers of type who-am-i-extended-operation-handler have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Extended Operation Handler is enabled (that is, whether the types of extended operations are allowed in the server). 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Who Am I Extended Operation Handler implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.WhoAmIExtendedOperation</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.ExtendedOperationHandler</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>The Extended Operation Handler must be disabled and re-enabled for changes to this setting to take effect</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="dsconfig-get-entry-cache-prop.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="dsconfig-subcommands-ref.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="dsconfig-get-external-changelog-domain-prop.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">dsconfig get-entry-cache-prop&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;dsconfig get-external-changelog-domain-prop</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

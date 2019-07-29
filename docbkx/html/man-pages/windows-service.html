@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>windows-service</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="rn01.html" title="Directory Server Tools"><link rel="prev" href="verify-index-1.html" title="verify-index"><link rel="next" href="dsconfig-subcommands-ref.html" title="dsconfig Subcommands Reference"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">windows-service</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="verify-index-1.html">Prev</a>&nbsp;</td><th width="60%" align="center">Directory Server Tools</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="dsconfig-subcommands-ref.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="windows-service"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>windows-service &#8212; register OpenDJ as a Windows Service</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">windows-service</code>  {options}</p></div></div><div class="refsect1"><a name="d0e12463"></a><h2>Description</h2><p>
+   This utility can be used to run OpenDJ directory server as a Windows Service.
+  </p></div><div class="refsect1"><a name="d0e12468"></a><h2>Service Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-c, --cleanupService <em class="replaceable"><code>serviceName</code></em></code></span></dt><dd><p>
+      Disable the service and clean up the windows registry information
+      associated with the provided service name
+     </p></dd><dt><span class="term"><code class="option">-d, --disableService</code></span></dt><dd><p>
+      Disable the server as a Windows service and stop the server
+     </p></dd><dt><span class="term"><code class="option">-e, --enableService</code></span></dt><dd><p>
+      Enable the server as a Windows service
+     </p></dd><dt><span class="term"><code class="option">-s, --serviceState</code></span></dt><dd><p>
+      Provide information about the state of the server as a Windows service
+     </p></dd></dl></div></div><div class="refsect1"><a name="d0e12502"></a><h2>General Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-V, --version</code></span></dt><dd><p>
+      Display version information
+     </p></dd><dt><span class="term"><code class="option">-?, -H, --help</code></span></dt><dd><p>
+      Display usage information
+     </p></dd></dl></div></div><div class="refsect1"><a name="d0e12520"></a><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+       The command completed successfully.
+      </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+       An error occurred.
+      </p></dd></dl></div></div><div class="refsect1"><a name="d0e12536"></a><h2>Example</h2><p>
+   The following command registers OpenDJ directory server as a Windows Service.
+  </p><div class="screen"><pre>
+C:\path\to\opendj\bat&gt; <strong>windows-service.bat --enableService</strong>
+  </pre></div><p>
+   After running this command,
+   you can manage the service using Windows administration tools.
+  </p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="verify-index-1.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="rn01.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="dsconfig-subcommands-ref.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">verify-index&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;dsconfig Subcommands Reference</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

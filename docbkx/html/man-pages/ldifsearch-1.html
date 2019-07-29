@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>ldifsearch</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="rn01.html" title="Directory Server Tools"><link rel="prev" href="ldifmodify-1.html" title="ldifmodify"><link rel="next" href="list-backends-1.html" title="list-backends"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">ldifsearch</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ldifmodify-1.html">Prev</a>&nbsp;</td><th width="60%" align="center">Directory Server Tools</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="list-backends-1.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="ldifsearch-1"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>ldifsearch &#8212; search LDIF with LDAP filters</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldifsearch</code>   source filter [attributes ...] </p></div></div><div class="refsect1"><a name="ldifsearch-description"></a><h2>Description</h2><p>
+     This utility can be used to perform search operations against entries contained in an LDIF file.</p><p> If standard input is used to specify source, end your input with EOF (Ctrl+D on UNIX, Ctrl+Z on Windows).
+   </p></div><div class="refsect1"><a name="ldifsearch-options"></a><h2>Options</h2><p>
+   The <span class="command"><strong>ldifsearch</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-A | --typesOnly</code></span></dt><dd><p>
+            Only retrieve attribute names but not their values.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+            The base DN for the search. If no base DN is provided, then the root DSE will be used.
+          </p><p>
+              Default: 
+            </p></dd><dt><span class="term"><code class="option">-l | --timeLimit {timeLimit}</code></span></dt><dd><p>
+            Maximum length of time in seconds to allow for the search.
+          </p><p>
+              Default: 0
+            </p></dd><dt><span class="term"><code class="option">-o | --outputLDIF {file}</code></span></dt><dd><p>
+            Write search results to {file} instead of stdout.
+          </p><p>
+              Default: stdout
+            </p></dd><dt><span class="term"><code class="option">-s | --searchScope {searchScope}</code></span></dt><dd><p>
+            Search scope ('base', 'one', 'sub', or 'subordinates'). Note: 'subordinates' is an LDAP extension that might not work with all LDAP servers.
+          </p><p>
+              Default: sub
+            </p></dd><dt><span class="term"><code class="option">-z | --sizeLimit {sizeLimit}</code></span></dt><dd><p>
+            Maximum number of entries to return from the search.
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-t | --wrapColumn {wrapColumn}</code></span></dt><dd><p>
+            Maximum length of an output line (0 for no wrapping).
+          </p><p>
+              Default: 0
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e8434"></a><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e8451"></a><h2>Examples</h2><p>
+  The following example demonstrates use of the command.
+ </p><div class="screen"><pre>
+$ <strong>ldifsearch -b dc=example,dc=com Example.ldif uid=bjensen</strong>
+<em>dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+facsimiletelephonenumber: +1 408 555 1992
+givenname: Barbara
+cn: Barbara Jensen
+cn: Babs Jensen
+telephonenumber: +1 408 555 1862
+sn: Jensen
+roomnumber: 0209
+homeDirectory: /home/bjensen
+mail: bjensen@example.com
+l: San Francisco
+ou: Product Development
+ou: People
+uidNumber: 1076
+gidNumber: 1000</em>
+ </pre></div><p>
+  You can also use <code class="literal">@<em class="replaceable"><code>objectclass</code></em></code>
+  notation in the attribute list to return the attributes
+  of a particular object class.
+  The following example shows how to return attributes
+  of the <code class="literal">posixAccount</code> object class.
+ </p><div class="screen"><pre>
+$ <strong>ldifsearch -b dc=example,dc=com Example.ldif "(uid=bjensen)" @posixaccount</strong>
+<em>dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+cn: Barbara Jensen
+cn: Babs Jensen
+homeDirectory: /home/bjensen
+uidNumber: 1076
+gidNumber: 1000</em>
+ </pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ldifmodify-1.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="rn01.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="list-backends-1.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">ldifmodify&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;list-backends</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

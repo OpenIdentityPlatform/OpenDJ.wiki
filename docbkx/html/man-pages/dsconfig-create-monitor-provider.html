@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>dsconfig create-monitor-provider</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="dsconfig-subcommands-ref.html" title="dsconfig Subcommands Reference"><link rel="prev" href="dsconfig-create-log-rotation-policy.html" title="dsconfig create-log-rotation-policy"><link rel="next" href="dsconfig-create-password-generator.html" title="dsconfig create-password-generator"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">dsconfig create-monitor-provider</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="dsconfig-create-log-rotation-policy.html">Prev</a>&nbsp;</td><th width="60%" align="center">dsconfig Subcommands Reference</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="dsconfig-create-password-generator.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="dsconfig-create-monitor-provider"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>dsconfig create-monitor-provider &#8212; Creates Monitor Providers</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig create-monitor-provider</code>   {options} </p></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-description"></a><h2>Description</h2><p>
+   Creates Monitor Providers.
+  </p></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-options"></a><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig create-monitor-provider</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--provider-name {name}</code></span></dt><dd><p>
+      The name of the new Monitor Provider.
+     </p><div class="variablelist"><p>
+   Monitor Provider properties depend on the Monitor Provider type, which depends on the {name} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Monitor Provider types:
+ </p><dl class="variablelist"><dt><span class="term">client-connection-monitor-provider</span></dt><dd><p>
+         Default {name}: Client Connection Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-client-connection-monitor-provider" title="Client Connection Monitor Provider">the section called &#8220;Client Connection Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">entry-cache-monitor-provider</span></dt><dd><p>
+         Default {name}: Entry Cache Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-entry-cache-monitor-provider" title="Entry Cache Monitor Provider">the section called &#8220;Entry Cache Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">memory-usage-monitor-provider</span></dt><dd><p>
+         Default {name}: Memory Usage Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-memory-usage-monitor-provider" title="Memory Usage Monitor Provider">the section called &#8220;Memory Usage Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">stack-trace-monitor-provider</span></dt><dd><p>
+         Default {name}: Stack Trace Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-stack-trace-monitor-provider" title="Stack Trace Monitor Provider">the section called &#8220;Stack Trace Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">system-info-monitor-provider</span></dt><dd><p>
+         Default {name}: System Info Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-system-info-monitor-provider" title="System Info Monitor Provider">the section called &#8220;System Info Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">version-monitor-provider</span></dt><dd><p>
+         Default {name}: Version Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-version-monitor-provider" title="Version Monitor Provider">the section called &#8220;Version Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">--set {PROP:VALUE}</code></span></dt><dd><p>
+      Assigns a value to a property where PROP is the name of the property and VALUE is the single value to be assigned. Specify the same property multiple times in order to assign more than one value to it.
+     </p><p>Monitor Provider properties depend on the Monitor Provider type, which depends on the <code class="option">--provider-name {name}</code> option.</p></dd><dt><span class="term"><code class="option">-t | --type {type}</code></span></dt><dd><p>
+      The type of Monitor Provider which should be created. The value for TYPE can be one of: client-connection | custom | entry-cache | memory-usage | stack-trace | system-info | version.
+     </p><div class="variablelist"><p>
+   Monitor Provider properties depend on the Monitor Provider type, which depends on the {type} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Monitor Provider types:
+ </p><dl class="variablelist"><dt><span class="term">client-connection-monitor-provider</span></dt><dd><p>
+         Default {type}: Client Connection Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-client-connection-monitor-provider" title="Client Connection Monitor Provider">the section called &#8220;Client Connection Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">entry-cache-monitor-provider</span></dt><dd><p>
+         Default {type}: Entry Cache Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-entry-cache-monitor-provider" title="Entry Cache Monitor Provider">the section called &#8220;Entry Cache Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">memory-usage-monitor-provider</span></dt><dd><p>
+         Default {type}: Memory Usage Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-memory-usage-monitor-provider" title="Memory Usage Monitor Provider">the section called &#8220;Memory Usage Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">stack-trace-monitor-provider</span></dt><dd><p>
+         Default {type}: Stack Trace Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-stack-trace-monitor-provider" title="Stack Trace Monitor Provider">the section called &#8220;Stack Trace Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">system-info-monitor-provider</span></dt><dd><p>
+         Default {type}: System Info Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-system-info-monitor-provider" title="System Info Monitor Provider">the section called &#8220;System Info Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd><dt><span class="term">version-monitor-provider</span></dt><dd><p>
+         Default {type}: Version Monitor Provider
+       </p><p>
+         Enabled by default: true
+       </p><p>
+         See  <a class="xref" href="dsconfig-create-monitor-provider.html#dsconfig-create-monitor-provider-version-monitor-provider" title="Version Monitor Provider">the section called &#8220;Version Monitor Provider&#8221;</a> for the properties of this Monitor Provider type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-client-connection-monitor-provider"></a><h2>Client Connection Monitor Provider</h2><p>
+   Monitor Providers of type client-connection-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Client Connection Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.ClientConnectionMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-entry-cache-monitor-provider"></a><h2>Entry Cache Monitor Provider</h2><p>
+   Monitor Providers of type entry-cache-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Entry Cache Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.EntryCacheMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-memory-usage-monitor-provider"></a><h2>Memory Usage Monitor Provider</h2><p>
+   Monitor Providers of type memory-usage-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Memory Usage Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.MemoryUsageMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-stack-trace-monitor-provider"></a><h2>Stack Trace Monitor Provider</h2><p>
+   Monitor Providers of type stack-trace-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Stack Trace Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.StackTraceMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-system-info-monitor-provider"></a><h2>System Info Monitor Provider</h2><p>
+   Monitor Providers of type system-info-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the System Info Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.SystemInfoMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-create-monitor-provider-version-monitor-provider"></a><h2>Version Monitor Provider</h2><p>
+   Monitor Providers of type version-monitor-provider have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Indicates whether the Monitor Provider is enabled for use. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>None</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>true</p><p>false</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Version Monitor Provider implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.monitors.VersionMonitorProvider</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.MonitorProvider</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="dsconfig-create-log-rotation-policy.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="dsconfig-subcommands-ref.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="dsconfig-create-password-generator.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">dsconfig create-log-rotation-policy&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;dsconfig create-password-generator</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

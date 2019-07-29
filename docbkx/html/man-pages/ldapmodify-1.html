@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>ldapmodify</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="rn01.html" title="Directory Server Tools"><link rel="prev" href="ldapdelete-1.html" title="ldapdelete"><link rel="next" href="ldappasswordmodify-1.html" title="ldappasswordmodify"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">ldapmodify</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ldapdelete-1.html">Prev</a>&nbsp;</td><th width="60%" align="center">Directory Server Tools</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="ldappasswordmodify-1.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="ldapmodify-1"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>ldapmodify &#8212; perform LDAP modify, add, delete, mod DN operations</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldapmodify</code>   [changes_files ...] </p></div></div><div class="refsect1"><a name="ldapmodify-description"></a><h2>Description</h2><p>
+     This utility can be used to perform LDAP modify, add, delete, and modify DN operations in the Directory Server. When not using file(s) to specify modifications, end your input with EOF (Ctrl+D on UNIX, Ctrl+Z on Windows).
+   </p></div><div class="refsect1"><a name="ldapmodify-options"></a><h2>Options</h2><p>
+   The <span class="command"><strong>ldapmodify</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-a | --defaultAdd</code></span></dt><dd><p>
+            Legacy argument for ForgeRock OpenDJ compatibility.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--assertionFilter {filter}</code></span></dt><dd><p>
+            Use the LDAP assertion control with the provided filter.
+          </p></dd><dt><span class="term"><code class="option">-c | --continueOnError</code></span></dt><dd><p>
+            Continue processing even if there are errors.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--connectTimeout {timeout}</code></span></dt><dd><p>
+            Maximum length of time (in milliseconds) that can be taken to establish a connection.  Use '0' to specify no time out.
+          </p><p>
+              Default: 30000
+            </p></dd><dt><span class="term"><code class="option">-J | --control {controloid[:criticality[:value|::b64value|:&lt;filePath]]}</code></span></dt><dd><p>
+            Use a request control with the provided information.
+          </p><div lang="en" class="variablelist"><p>
+  For some <em class="replaceable"><code>controloid</code></em> values,
+  you can replace object identifiers with user-friendly strings.
+  The strings are listed here in lower case, but the case is not important.
+  You can use camelCase if you prefer, for example.
+ </p><dl class="variablelist"><dt><span class="term"><code class="literal">accountusable</code>, </span><span class="term"><code class="literal">accountusability</code></span></dt><dd><p>
+    Account Usability Control, Object Identifier: 1.3.6.1.4.1.42.2.27.9.5.8
+   </p></dd><dt><span class="term"><code class="literal">authzid</code>, </span><span class="term"><code class="literal">authorizationidentity</code></span></dt><dd><p>
+    Authorization Identity Request Control, Object Identifier: 2.16.840.1.113730.3.4.16
+   </p></dd><dt><span class="term"><code class="literal">effectiverights</code>, </span><span class="term"><code class="literal">geteffectiverights</code></span></dt><dd><p>
+    Get Effective Rights Request Control, Object Identifier: 1.3.6.1.4.1.42.2.27.9.5.2
+   </p></dd><dt><span class="term"><code class="literal">managedsait</code></span></dt><dd><p>
+    Manage DSAIT Request Control, Object Identifier: 2.16.840.1.113730.3.4.2
+   </p></dd><dt><span class="term"><code class="literal">noop</code>, </span><span class="term"><code class="literal">no-op</code></span></dt><dd><p>
+    No-Op Control, Object Identifier: 1.3.6.1.4.1.4203.1.10.2
+   </p></dd><dt><span class="term"><code class="literal">pwpolicy</code>, </span><span class="term"><code class="literal">passwordpolicy</code></span></dt><dd><p>
+    Password Policy Control, Object Identifier: 1.3.6.1.4.1.42.2.27.8.5.1
+   </p></dd><dt><span class="term"><code class="literal">realattrsonly</code>, </span><span class="term"><code class="literal">realattributesonly</code></span></dt><dd><p>
+    Real Attributes Only Request Control, Object Identifier: 2.16.840.1.113730.3.4.17
+   </p></dd><dt><span class="term"><code class="literal">subtreedelete</code>, </span><span class="term"><code class="literal">treedelete</code></span></dt><dd><p>
+    Subtree Delete Request Control, Object Identifier: 1.2.840.113556.1.4.805
+   </p></dd><dt><span class="term"><code class="literal">virtualattrsonly</code>, </span><span class="term"><code class="literal">virtualattributesonly</code></span></dt><dd><p>
+    Virtual Attributes Only Request Control, Object Identifier: 2.16.840.1.113730.3.4.19
+   </p></dd></dl></div></dd><dt><span class="term"><code class="option">-n | --dry-run</code></span></dt><dd><p>
+            Show what would be done but do not perform any operation.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--postReadAttributes {attrList}</code></span></dt><dd><p>
+            Use the LDAP ReadEntry post-read control.
+          </p></dd><dt><span class="term"><code class="option">--preReadAttributes {attrList}</code></span></dt><dd><p>
+            Use the LDAP ReadEntry pre-read control.
+          </p></dd><dt><span class="term"><code class="option">-Y | --proxyAs {authzID}</code></span></dt><dd><p>
+            Use the proxied authorization control with the given authorization ID.
+          </p></dd></dl></div><div class="variablelist"><p>
+       LDAP connection options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-D | --bindDN {bindDN}</code></span></dt><dd><p>
+            DN to use to bind to the server.
+          </p><p>
+              Default: 
+            </p></dd><dt><span class="term"><code class="option">-E | --reportAuthzID</code></span></dt><dd><p>
+            Use the authorization identity control.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-h | --hostname {host}</code></span></dt><dd><p>
+            The fully-qualified directory server host name that will be used when generating self-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication.
+          </p><p>
+              Default: localhost.localdomain
+            </p></dd><dt><span class="term"><code class="option">-j | --bindPasswordFile {bindPasswordFile}</code></span></dt><dd><p>
+            Bind password file.
+          </p></dd><dt><span class="term"><code class="option">-K | --keyStorePath {keyStorePath}</code></span></dt><dd><p>
+            Certificate key store path.
+          </p></dd><dt><span class="term"><code class="option">-N | --certNickname {nickname}</code></span></dt><dd><p>
+            Nickname of the certificate that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
+          </p></dd><dt><span class="term"><code class="option">-o | --saslOption {name=value}</code></span></dt><dd><p>
+            SASL bind options.
+          </p></dd><dt><span class="term"><code class="option">-p | --port {port}</code></span></dt><dd><p>
+            Directory server port number.
+          </p><p>
+              Default: 389
+            </p></dd><dt><span class="term"><code class="option">-P | --trustStorePath {trustStorePath}</code></span></dt><dd><p>
+            Certificate trust store path.
+          </p></dd><dt><span class="term"><code class="option">-q | --useStartTLS</code></span></dt><dd><p>
+            Use StartTLS to secure communication with the server.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-T | --trustStorePassword {trustStorePassword}</code></span></dt><dd><p>
+            Certificate trust store PIN.
+          </p></dd><dt><span class="term"><code class="option">-u | --keyStorePasswordFile {keyStorePasswordFile}</code></span></dt><dd><p>
+            Certificate key store PIN file.  A PIN is required when you specify to use an existing certificate as server certificate.
+          </p></dd><dt><span class="term"><code class="option">-U | --trustStorePasswordFile {path}</code></span></dt><dd><p>
+            Certificate trust store PIN file.
+          </p></dd><dt><span class="term"><code class="option">--usePasswordPolicyControl</code></span></dt><dd><p>
+            Use the password policy request control.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-w | --bindPassword {bindPassword}</code></span></dt><dd><p>
+            Password to use to bind to the server. Use -w - to ensure that the command prompts for the password, rather than entering the password as a command argument.
+          </p></dd><dt><span class="term"><code class="option">-W | --keyStorePassword {keyStorePassword}</code></span></dt><dd><p>
+            Certificate key store PIN.  A PIN is required when you specify to use an existing certificate as server certificate.
+          </p></dd><dt><span class="term"><code class="option">-X | --trustAll</code></span></dt><dd><p>
+            Trust all server SSL certificates.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-Z | --useSSL</code></span></dt><dd><p>
+            Use SSL for secure communication with the server.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">--noPropertiesFile</code></span></dt><dd><p>
+            No properties file will be used to get default command line argument values.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--propertiesFilePath {propertiesFilePath}</code></span></dt><dd><p>
+            Path to the file containing default property values used for command line arguments.
+          </p></dd><dt><span class="term"><code class="option">-v | --verbose</code></span></dt><dd><p>
+            Use verbose mode.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e6665"></a><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term"><em class="replaceable"><code>ldap-error</code></em></span></dt><dd><p>
+     An LDAP error occurred while processing the operation.
+    </p><p>
+     LDAP result codes are described in
+     <a class="link" href="http://tools.ietf.org/html/rfc4511#appendix-A" target="_blank">RFC 4511</a>.
+     Also see the additional information for details.
+    </p></dd><dt><span class="term">89</span></dt><dd><p>
+     An error occurred while parsing the command-line arguments.
+    </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e6694"></a><h2>Files</h2><p>
+  You can use <code class="filename">~/.opendj/tools.properties</code>
+  to set the defaults for bind DN, host name, and port number
+  as in the following example.
+ </p><pre class="brush: plain;">
+hostname=directory.example.com
+port=1389
+bindDN=uid=kvaughan,ou=People,dc=example,dc=com
+
+ldapcompare.port=1389
+ldapdelete.port=1389
+ldapmodify.port=1389
+ldappasswordmodify.port=1389
+ldapsearch.port=1389
+ </pre></div><div lang="en" class="refsect1"><a name="d0e6706"></a><h2>Examples</h2><p>
+  The following example demonstrates use of the command
+  to add an entry to the directory:
+ </p><div class="screen"><pre>
+$ <strong>cat newuser.ldif</strong>
+<em>dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+facsimileTelephoneNumber: +1 408 555 1213
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+givenName: New
+cn: New User
+cn: Real Name
+telephoneNumber: +1 408 555 1212
+sn: Jensen
+roomNumber: 1234
+homeDirectory: /home/newuser
+uidNumber: 10389
+mail: newuser@example.com
+l: South Pole
+ou: Product Development
+ou: People
+gidNumber: 10636</em>
+
+$ <strong>ldapmodify -p 1389 -D uid=kvaughan,ou=people,dc=example,dc=com -w bribery newuser.ldif</strong>
+<em>Processing ADD request for uid=newuser,ou=People,dc=example,dc=com
+ADD operation successful for DN uid=newuser,ou=People,dc=example,dc=com</em>
+ </pre></div><p>
+  The following listing shows a UNIX shell script that adds a user entry:
+ </p><pre class="brush: plain;">
+#!/bin/sh
+#
+# Add a new user with the ldapmodify utility.
+#
+
+usage(){
+        echo "Usage: $0 uid firstname lastname"
+        exit 1
+}
+[[ $# -lt 3 ]] &amp;&amp; usage
+
+LDAPMODIFY=/path/to/opendj/bin/ldapmodify
+HOST=opendj.example.com
+PORT=1389
+ADMIN=uid=kvaughan,ou=people,dc=example,dc=com
+PWD=bribery
+
+$LDAPMODIFY -h $HOST -p $PORT -D $ADMIN -w $PWD &lt;&lt;EOF
+dn: uid=$1,ou=people,dc=example,dc=com
+uid: $1
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+cn: $2 $3
+givenName: $2
+sn: $3
+mail: $1@example.com
+EOF
+ </pre><p>
+  The following example demonstrates adding a Description attribute
+  to the new user's entry:
+ </p><div class="screen"><pre>
+$ <strong>cat newdesc.ldif</strong>
+<em>dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: modify
+add: description
+description: A new user's entry</em>
+
+$ <strong>ldapmodify -p 1389 -D uid=kvaughan,ou=people,dc=example,dc=com -w bribery newdesc.ldif</strong>
+<em>Processing MODIFY request for uid=newuser,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=newuser,ou=People,dc=example,dc=com</em>
+ </pre></div><p>
+  The following example demonstrates changing the Description attribute
+  for the new user's entry:
+ </p><div class="screen"><pre>
+$ <strong>cat moddesc.ldif</strong>
+<em>dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: modify
+replace: description
+description: Another description</em>
+
+$ <strong>ldapmodify -p 1389 -D uid=kvaughan,ou=people,dc=example,dc=com -w bribery moddesc.ldif</strong>
+<em>Processing MODIFY request for uid=newuser,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=newuser,ou=People,dc=example,dc=com</em>
+ </pre></div><p>
+  The following example demonstrates deleting the new user's entry:
+ </p><div class="screen"><pre>
+$ <strong>cat deluser.ldif</strong>
+<em>dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: delete</em>
+
+$ <strong>ldapmodify -p 1389 -D uid=kvaughan,ou=people,dc=example,dc=com -w bribery deluser.ldif</strong>
+<em>Processing DELETE request for uid=newuser,ou=People,dc=example,dc=com
+DELETE operation successful for DN uid=newuser,ou=People,dc=example,dc=com</em>
+ </pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ldapdelete-1.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="rn01.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="ldappasswordmodify-1.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">ldapdelete&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;ldappasswordmodify</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

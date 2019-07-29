@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>stop-ds</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="stop-ds-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>stop-ds — stop OpenDJ directory server</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">stop-ds</code> </p></div></div><div class="refsect1"><a id="stop-ds-description"/><h2>Description</h2><p>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>stop-ds</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="stop-ds-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>stop-ds — stop OpenDJ directory server</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">stop-ds</code> </p></div></div><div class="refsect1"><a id="stop-ds-description"/><h2>Description</h2><p>
      This utility can be used to request that the Directory Server stop running or perform a restart. When run without connection options, this utility sends a signal to the OpenDJ process to stop the server. When run with connection options, this utility connects to the OpenDJ administration port and creates a shutdown task to stop the server.
    </p></div><div class="refsect1"><a id="stop-ds-options"/><h2>Options</h2><p>
    The <span class="command"><strong>stop-ds</strong></span> command takes the following options:
@@ -75,11 +75,11 @@
             Display this usage information.
           </p><p>
               Default: false
-            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11707"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11716"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
      The command completed successfully.
     </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
      An error occurred.
-    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11724"/><h2>Examples</h2><p>
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11733"/><h2>Examples</h2><p>
   The following example restarts OpenDJ directory server.
  </p><pre class="screen">
 $ <strong class="userinput"><code>stop-ds --restart</code></strong>

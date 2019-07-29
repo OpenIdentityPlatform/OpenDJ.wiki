@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>windows-service</title><meta name="generator" content="DocBook XSL Stylesheets V1.78.1"/></head><body><div xml:lang="en" class="refentry"><a id="windows-service"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>windows-service — register OpenDJ as a Windows Service</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">windows-service</code>  {options}</p></div></div><div class="refsect1"><a id="d0e12454"/><h2>Description</h2><p>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>windows-service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="windows-service"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>windows-service — register OpenDJ as a Windows Service</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">windows-service</code>  {options}</p></div></div><div class="refsect1"><a id="d0e12463"/><h2>Description</h2><p>
    This utility can be used to run OpenDJ directory server as a Windows Service.
-  </p></div><div class="refsect1"><a id="d0e12459"/><h2>Service Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-c, --cleanupService <em class="replaceable"><code>serviceName</code></em></code></span></dt><dd><p>
+  </p></div><div class="refsect1"><a id="d0e12468"/><h2>Service Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-c, --cleanupService <em class="replaceable"><code>serviceName</code></em></code></span></dt><dd><p>
       Disable the service and clean up the windows registry information
       associated with the provided service name
      </p></dd><dt><span class="term"><code class="option">-d, --disableService</code></span></dt><dd><p>
@@ -12,15 +12,15 @@
       Enable the server as a Windows service
      </p></dd><dt><span class="term"><code class="option">-s, --serviceState</code></span></dt><dd><p>
       Provide information about the state of the server as a Windows service
-     </p></dd></dl></div></div><div class="refsect1"><a id="d0e12493"/><h2>General Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-V, --version</code></span></dt><dd><p>
+     </p></dd></dl></div></div><div class="refsect1"><a id="d0e12502"/><h2>General Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-V, --version</code></span></dt><dd><p>
       Display version information
      </p></dd><dt><span class="term"><code class="option">-?, -H, --help</code></span></dt><dd><p>
       Display usage information
-     </p></dd></dl></div></div><div class="refsect1"><a id="d0e12511"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     </p></dd></dl></div></div><div class="refsect1"><a id="d0e12520"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
        The command completed successfully.
       </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
        An error occurred.
-      </p></dd></dl></div></div><div class="refsect1"><a id="d0e12527"/><h2>Example</h2><p>
+      </p></dd></dl></div></div><div class="refsect1"><a id="d0e12536"/><h2>Example</h2><p>
    The following command registers OpenDJ directory server as a Windows Service.
   </p><pre class="screen">
 C:\path\to\opendj\bat&gt; <strong class="userinput"><code>windows-service.bat --enableService</code></strong>

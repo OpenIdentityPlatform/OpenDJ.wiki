@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>dsconfig get-work-queue-prop</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="dsconfig-subcommands-ref.html" title="dsconfig Subcommands Reference"><link rel="prev" href="dsconfig-get-virtual-attribute-prop.html" title="dsconfig get-virtual-attribute-prop"><link rel="next" href="dsconfig-list-access-log-filtering-criteria.html" title="dsconfig list-access-log-filtering-criteria"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">dsconfig get-work-queue-prop</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="dsconfig-get-virtual-attribute-prop.html">Prev</a>&nbsp;</td><th width="60%" align="center">dsconfig Subcommands Reference</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="dsconfig-list-access-log-filtering-criteria.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="dsconfig-get-work-queue-prop"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>dsconfig get-work-queue-prop &#8212; Shows Work Queue properties</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">dsconfig get-work-queue-prop</code>   {options} </p></div></div><div class="refsect1"><a name="dsconfig-get-work-queue-prop-description"></a><h2>Description</h2><p>
+   Shows Work Queue properties.
+  </p></div><div class="refsect1"><a name="dsconfig-get-work-queue-prop-options"></a><h2>Options</h2><div class="variablelist"><p>
+    The <span class="command"><strong>dsconfig get-work-queue-prop</strong></span> command takes the following options:
+   </p><dl class="variablelist"><dt><span class="term"><code class="option">--property {property}</code></span></dt><dd><p>
+      The name of a property to be displayed.
+     </p><div class="variablelist"><p>
+   Work Queue properties depend on the Work Queue type, which depends on the {property} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Work Queue types:
+ </p><dl class="variablelist"><dt><span class="term">parallel-work-queue</span></dt><dd><p>
+         Default {property}: Parallel Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-parallel-work-queue" title="Parallel Work Queue">the section called &#8220;Parallel Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd><dt><span class="term">traditional-work-queue</span></dt><dd><p>
+         Default {property}: Traditional Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-traditional-work-queue" title="Traditional Work Queue">the section called &#8220;Traditional Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-E | --record</code></span></dt><dd><p>
+      Modifies the display output to show one property value per line.
+     </p><div class="variablelist"><p>
+   Work Queue properties depend on the Work Queue type, which depends on the null you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Work Queue types:
+ </p><dl class="variablelist"><dt><span class="term">parallel-work-queue</span></dt><dd><p>
+         Default null: Parallel Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-parallel-work-queue" title="Parallel Work Queue">the section called &#8220;Parallel Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd><dt><span class="term">traditional-work-queue</span></dt><dd><p>
+         Default null: Traditional Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-traditional-work-queue" title="Traditional Work Queue">the section called &#8220;Traditional Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-z | --unit-size {unit}</code></span></dt><dd><p>
+      Display size data using the specified unit. The value for UNIT can be one of b, kb, mb, gb, or tb (bytes, kilobytes, megabytes, gigabytes, or terabytes).
+     </p><div class="variablelist"><p>
+   Work Queue properties depend on the Work Queue type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Work Queue types:
+ </p><dl class="variablelist"><dt><span class="term">parallel-work-queue</span></dt><dd><p>
+         Default {unit}: Parallel Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-parallel-work-queue" title="Parallel Work Queue">the section called &#8220;Parallel Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd><dt><span class="term">traditional-work-queue</span></dt><dd><p>
+         Default {unit}: Traditional Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-traditional-work-queue" title="Traditional Work Queue">the section called &#8220;Traditional Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd></dl></div></dd><dt><span class="term"><code class="option">-m | --unit-time {unit}</code></span></dt><dd><p>
+      Display time data using the specified unit. The value for UNIT can be one of ms, s, m, h, d, or w (milliseconds, seconds, minutes, hours, days, or weeks).
+     </p><div class="variablelist"><p>
+   Work Queue properties depend on the Work Queue type, which depends on the {unit} you provide.
+ </p><p>
+   By default, OpenDJ directory server supports the following Work Queue types:
+ </p><dl class="variablelist"><dt><span class="term">parallel-work-queue</span></dt><dd><p>
+         Default {unit}: Parallel Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-parallel-work-queue" title="Parallel Work Queue">the section called &#8220;Parallel Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd><dt><span class="term">traditional-work-queue</span></dt><dd><p>
+         Default {unit}: Traditional Work Queue
+       </p><p>
+         Enabled by default: false
+       </p><p>
+         See  <a class="xref" href="dsconfig-get-work-queue-prop.html#dsconfig-get-work-queue-prop-traditional-work-queue" title="Traditional Work Queue">the section called &#8220;Traditional Work Queue&#8221;</a> for the properties of this Work Queue type.
+       </p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-work-queue-prop-parallel-work-queue"></a><h2>Parallel Work Queue</h2><p>
+   Work Queues of type parallel-work-queue have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Parallel Work Queue implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.ParallelWorkQueue</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.WorkQueue</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>Restart the server</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">num-worker-threads</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the number of worker threads to be used for processing operations placed in the queue. If the value is increased, the additional worker threads are created immediately. If the value is reduced, the appropriate number of threads are destroyed as operations complete processing.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>Let the server decide.</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 1. Upper value is 2147483647.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div><div class="refsect1"><a name="dsconfig-get-work-queue-prop-traditional-work-queue"></a><h2>Traditional Work Queue</h2><p>
+   Work Queues of type traditional-work-queue have the following properties:
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">java-class</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the fully-qualified name of the Java class that provides the Traditional Work Queue implementation. 
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>org.opends.server.extensions.TraditionalWorkQueue</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>A Java class that implements or extends the class(es): org.opends.server.api.WorkQueue</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>Yes</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>Restart the server</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>Yes (Use --advanced in interactive mode.)</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">max-work-queue-capacity</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the maximum number of queued operations that can be in the work queue at any given time. If the work queue is already full and additional requests are received by the server, then the server front end, and possibly the client, will be blocked until the work queue has available capacity.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>1000</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 1. Upper value is 2147483647.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd><dt><span class="term">num-worker-threads</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Description</span></dt><dd><p>
+              Specifies the number of worker threads to be used for processing operations placed in the queue. If the value is increased, the additional worker threads are created immediately. If the value is reduced, the appropriate number of threads are destroyed as operations complete processing.
+            </p></dd><dt><span class="term">Default Value</span></dt><dd><p>Let the server decide.</p></dd><dt><span class="term">Allowed Values</span></dt><dd><p>An integer value. Lower value is 1. Upper value is 2147483647.</p></dd><dt><span class="term">Multi-valued</span></dt><dd><p>No</p></dd><dt><span class="term">Required</span></dt><dd><p>No</p></dd><dt><span class="term">Admin Action Required</span></dt><dd><p>None</p></dd><dt><span class="term">Advanced Property</span></dt><dd><p>No</p></dd><dt><span class="term">Read-only</span></dt><dd><p>No</p></dd></dl></div></dd></dl></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="dsconfig-get-virtual-attribute-prop.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="dsconfig-subcommands-ref.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="dsconfig-list-access-log-filtering-criteria.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">dsconfig get-virtual-attribute-prop&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;dsconfig list-access-log-filtering-criteria</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

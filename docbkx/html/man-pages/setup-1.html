@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>setup</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="rn01.html" title="Directory Server Tools"><link rel="prev" href="restore-1.html" title="restore"><link rel="next" href="start-ds-1.html" title="start-ds"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">setup</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="restore-1.html">Prev</a>&nbsp;</td><th width="60%" align="center">Directory Server Tools</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="start-ds-1.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="setup-1"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>setup &#8212; install OpenDJ directory server</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">setup</code> </p></div></div><div class="refsect1"><a name="setup-description"></a><h2>Description</h2><p>
+     This utility can be used to setup the Directory Server.
+   </p></div><div class="refsect1"><a name="setup-options"></a><h2>Options</h2><p>
+   The <span class="command"><strong>setup</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-a | --addBaseEntry</code></span></dt><dd><p>
+            Indicates whether to create the base entry in the Directory Server database.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--acceptLicense</code></span></dt><dd><p>
+            Automatically accepts the product license (if present).
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--adminConnectorPort {port}</code></span></dt><dd><p>
+            Port on which the Administration Connector should listen for communication.
+          </p><p>
+              Default: 4444
+            </p></dd><dt><span class="term"><code class="option">-b | --baseDN {baseDN}</code></span></dt><dd><p>
+            Base DN for user information in the Directory Server.  Multiple base DNs may be provided by using this option multiple times.
+          </p></dd><dt><span class="term"><code class="option">--connectTimeout {timeout}</code></span></dt><dd><p>
+            Maximum length of time (in milliseconds) that can be taken to establish a connection.  Use '0' to specify no time out.
+          </p><p>
+              Default: 30000
+            </p></dd><dt><span class="term"><code class="option">-d | --sampleData {numEntries}</code></span></dt><dd><p>
+            Specifies that the database should be populated with the specified number of sample entries.
+          </p><p>
+              Default: 0
+            </p></dd><dt><span class="term"><code class="option">-D | --rootUserDN {rootUserDN}</code></span></dt><dd><p>
+            DN for the initial root user for the Directory Server.
+          </p><p>
+              Default: cn=Directory Manager
+            </p></dd><dt><span class="term"><code class="option">--generateSelfSignedCertificate</code></span></dt><dd><p>
+            Generate a self-signed certificate that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-h | --hostname {host}</code></span></dt><dd><p>
+            The fully-qualified directory server host name that will be used when generating self-signed certificates for LDAP SSL/StartTLS, the administration connector, and replication.
+          </p><p>
+              Default: localhost.localdomain
+            </p></dd><dt><span class="term"><code class="option">-i | --cli</code></span></dt><dd><p>
+            Use the command line install. If not specified the graphical interface will be launched.  The rest of the options (excluding help and version) will only be taken into account if this option is specified.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-j | --rootUserPasswordFile {rootUserPasswordFile}</code></span></dt><dd><p>
+            Path to a file containing the password for the initial root user for the Directory Server.
+          </p></dd><dt><span class="term"><code class="option">-l | --ldifFile {ldifFile}</code></span></dt><dd><p>
+            Path to an LDIF file containing data that should be added to the Directory Server database. Multiple LDIF files may be provided by using this option multiple times.
+          </p></dd><dt><span class="term"><code class="option">-N | --certNickname {nickname}</code></span></dt><dd><p>
+            Nickname of the certificate that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
+          </p></dd><dt><span class="term"><code class="option">-O | --doNotStart</code></span></dt><dd><p>
+            Do not start the server when the configuration is completed.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-p | --ldapPort {port}</code></span></dt><dd><p>
+            Port on which the Directory Server should listen for LDAP communication.
+          </p><p>
+              Default: 1389
+            </p></dd><dt><span class="term"><code class="option">-q | --enableStartTLS</code></span></dt><dd><p>
+            Enable StartTLS to allow secure communication with the server using the LDAP port.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-R | --rejectFile {rejectFile}</code></span></dt><dd><p>
+            Write rejected entries to the specified file.
+          </p></dd><dt><span class="term"><code class="option">-S | --skipPortCheck</code></span></dt><dd><p>
+            Skip the check to determine whether the specified ports are usable.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--skipFile {skipFile}</code></span></dt><dd><p>
+            Write skipped entries to the specified file.
+          </p></dd><dt><span class="term"><code class="option">-t | --backendType {backendType}</code></span></dt><dd><p>
+            The type of the userRoot backend.
+          </p><p>
+              Default: <code class="literal">je</code> for standard edition, <code class="literal">pdb</code> for OEM edition.
+            </p></dd><dt><span class="term"><code class="option">-u | --keyStorePasswordFile {keyStorePasswordFile}</code></span></dt><dd><p>
+            Certificate key store PIN file.  A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate.
+          </p></dd><dt><span class="term"><code class="option">--useJavaKeystore {keyStorePath}</code></span></dt><dd><p>
+            Path of a Java Key Store (JKS) containing a certificate to be used as the server certificate. This does not apply to the administration connector, which uses its own key store and certificate (default: config/admin-keystore and admin-cert).
+          </p></dd><dt><span class="term"><code class="option">--useJCEKS {keyStorePath}</code></span></dt><dd><p>
+            Path of a JCEKS containing a certificate to be used as the server certificate.
+          </p></dd><dt><span class="term"><code class="option">--usePkcs11Keystore</code></span></dt><dd><p>
+            Use a certificate in a PKCS#11 token that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--usePkcs12keyStore {keyStorePath}</code></span></dt><dd><p>
+            Path of a PKCS#12 key store containing the certificate that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
+          </p></dd><dt><span class="term"><code class="option">-w | --rootUserPassword {rootUserPassword}</code></span></dt><dd><p>
+            Password for the initial root user for the Directory Server.
+          </p></dd><dt><span class="term"><code class="option">-W | --keyStorePassword {keyStorePassword}</code></span></dt><dd><p>
+            Certificate key store PIN.  A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate.
+          </p></dd><dt><span class="term"><code class="option">-x | --jmxPort {jmxPort}</code></span></dt><dd><p>
+            Port on which the Directory Server should listen for JMX communication.
+          </p><p>
+              Default: 1689
+            </p></dd><dt><span class="term"><code class="option">-Z | --ldapsPort {port}</code></span></dt><dd><p>
+            Port on which the Directory Server should listen for LDAPS communication.  The LDAPS port will be configured and SSL will be enabled only if this argument is explicitly specified.
+          </p><p>
+              Default: 1636
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-n | --no-prompt</code></span></dt><dd><p>
+            Use non-interactive mode.  If data in the command is missing, the user is not prompted and the tool will fail.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--noPropertiesFile</code></span></dt><dd><p>
+            No properties file will be used to get default command line argument values.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">--propertiesFilePath {propertiesFilePath}</code></span></dt><dd><p>
+            Path to the file containing default property values used for command line arguments.
+          </p></dd><dt><span class="term"><code class="option">-Q | --quiet</code></span></dt><dd><p>
+            Use quiet mode.
+          </p><p>
+              Default: false
+            </p></dd><dt><span class="term"><code class="option">-v | --verbose</code></span></dt><dd><p>
+            Use verbose mode.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e11062"></a><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
+     An error occurred.
+    </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e11079"></a><h2>Examples</h2><p>
+  The following command installs OpenDJ directory server,
+  enabling StartTLS and importing 100 example entries without interaction.
+ </p><div class="screen"><pre>
+<strong>$ /path/to/opendj/setup --cli -b dc=example,dc=com -d 100 \
+ -D "cn=Directory Manager" -w password -h opendj.example.com -p 1389 \
+ --generateSelfSignedCertificate --enableStartTLS -n</strong>
+
+<em>OpenDJ <em><strong>version</strong></em>
+ Please wait while the setup program initializes...
+
+See /var/.../opends-setup-484...561.log for a detailed log of this operation.
+
+Configuring Directory Server ..... Done.
+Configuring Certificates ..... Done.
+Importing Automatically-Generated Data (100 Entries) ......... Done.
+Starting Directory Server .......... Done.
+
+To see basic server configuration status and configuration, you can launch
+ /path/to/opendj/bin/status</em>
+ </pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="restore-1.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="rn01.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="start-ds-1.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">restore&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;start-ds</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

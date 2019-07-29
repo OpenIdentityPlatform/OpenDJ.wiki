@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>manage-account</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Man Pages"><link rel="up" href="rn01.html" title="Directory Server Tools"><link rel="prev" href="makeldif-template-5.html" title="makeldif.template"><link rel="next" href="manage-tasks-1.html" title="manage-tasks"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">manage-account</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="makeldif-template-5.html">Prev</a>&nbsp;</td><th width="60%" align="center">Directory Server Tools</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="manage-tasks-1.html">Next</a></td></tr></table><hr></div><div lang="en" class="refentry"><a name="manage-account-1"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>manage-account &#8212; manage state of OpenDJ server accounts</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">manage-account</code>   {subcommand} {options} </p></div></div><div class="refsect1"><a name="manage-account-description"></a><h2>Description</h2><p>
+     This utility can be used to retrieve and manipulate the values of password policy state variables.
+   </p></div><div class="refsect1"><a name="manage-account-options"></a><h2>Options</h2><p>
+   The <span class="command"><strong>manage-account</strong></span> command takes the following options:
+  </p><div class="variablelist"><p>
+       Command options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-b | --targetDN {targetDN}</code></span></dt><dd><p>
+            The DN of the user entry for which to get and set password policy state information.
+          </p></dd></dl></div><div class="variablelist"><p>
+       LDAP connection options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-D | --bindDN {bindDN}</code></span></dt><dd><p>
+            The DN to use to bind to the server.
+          </p></dd><dt><span class="term"><code class="option">-h | --hostname {host}</code></span></dt><dd><p>
+            Directory server hostname or IP address.
+          </p><p>
+              Default: localhost.localdomain
+            </p></dd><dt><span class="term"><code class="option">-j | --bindPasswordFile {bindPasswordFile}</code></span></dt><dd><p>
+            The path to the file containing the bind password.
+          </p></dd><dt><span class="term"><code class="option">-K | --keyStorePath {keyStorePath}</code></span></dt><dd><p>
+            Certificate key store path.
+          </p></dd><dt><span class="term"><code class="option">-N | --certNickname {nickname}</code></span></dt><dd><p>
+            Nickname of certificate for SSL client authentication.
+          </p></dd><dt><span class="term"><code class="option">-o | --saslOption {name=value}</code></span></dt><dd><p>
+            SASL bind options.
+          </p></dd><dt><span class="term"><code class="option">-p | --port {port}</code></span></dt><dd><p>
+            Directory server administration port number.
+          </p><p>
+              Default: 4444
+            </p></dd><dt><span class="term"><code class="option">-P | --trustStorePath {trustStorePath}</code></span></dt><dd><p>
+            Certificate trust store path.
+          </p></dd><dt><span class="term"><code class="option">-T | --trustStorePassword {trustStorePassword}</code></span></dt><dd><p>
+            Certificate trust store PIN.
+          </p></dd><dt><span class="term"><code class="option">-u | --keyStorePasswordFile {keyStorePasswordFile}</code></span></dt><dd><p>
+            Certificate key store PIN file.
+          </p></dd><dt><span class="term"><code class="option">-U | --trustStorePasswordFile {path}</code></span></dt><dd><p>
+            Certificate trust store PIN file.
+          </p></dd><dt><span class="term"><code class="option">-w | --bindPassword {bindPassword}</code></span></dt><dd><p>
+            The password to use to bind to the server.
+          </p></dd><dt><span class="term"><code class="option">-W | --keyStorePassword {keyStorePassword}</code></span></dt><dd><p>
+            Certificate key store PIN.
+          </p></dd><dt><span class="term"><code class="option">-X | --trustAll</code></span></dt><dd><p>
+            Trust all server SSL certificates.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><p>
+       Utility input/output options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-v | --verbose</code></span></dt><dd><p>
+            Use verbose mode.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><p>
+       General options:
+      </p><dl class="variablelist"><dt><span class="term"><code class="option">-V | --version</code></span></dt><dd><p>
+            Display Directory Server version information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-H | --help</code></span></dt><dd><p>
+            Display this usage information.
+          </p><p>
+              Default: false
+            </p></dd></dl></div></div><div class="refsect1"><a name="manage-account-subcommands"></a><h2>Subcommands</h2><p>
+   The <span class="command"><strong>manage-account</strong></span> command supports the following subcommands:
+  </p><div class="refsect2"><a name="manage-account-clear-account-is-disabled"></a><h3>manage-account clear-account-is-disabled</h3><p>
+   Clear account disabled state information from the user account.
+  </p></div><div class="refsect2"><a name="manage-account-get-account-expiration-time"></a><h3>manage-account get-account-expiration-time</h3><p>
+   Display when the user account will expire.
+  </p></div><div class="refsect2"><a name="manage-account-get-account-is-disabled"></a><h3>manage-account get-account-is-disabled</h3><p>
+   Display information about whether the user account has been administratively disabled.
+  </p></div><div class="refsect2"><a name="manage-account-get-all"></a><h3>manage-account get-all</h3><p>
+   Display all password policy state information for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-authentication-failure-times"></a><h3>manage-account get-authentication-failure-times</h3><p>
+   Display the authentication failure times for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-grace-login-use-times"></a><h3>manage-account get-grace-login-use-times</h3><p>
+   Display the grace login use times for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-last-login-time"></a><h3>manage-account get-last-login-time</h3><p>
+   Display the time that the user last authenticated to the server.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-changed-by-required-time"></a><h3>manage-account get-password-changed-by-required-time</h3><p>
+   Display the required password change time with which the user last complied.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-changed-time"></a><h3>manage-account get-password-changed-time</h3><p>
+   Display the time that the user's password was last changed.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-expiration-warned-time"></a><h3>manage-account get-password-expiration-warned-time</h3><p>
+   Display the time that the user first received an expiration warning notice.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-history"></a><h3>manage-account get-password-history</h3><p>
+   Display password history state values for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-is-reset"></a><h3>manage-account get-password-is-reset</h3><p>
+   Display information about whether the user will be required to change his or her password on the next successful authentication.
+  </p></div><div class="refsect2"><a name="manage-account-get-password-policy-dn"></a><h3>manage-account get-password-policy-dn</h3><p>
+   Display the DN of the password policy for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-remaining-authentication-failure-count"></a><h3>manage-account get-remaining-authentication-failure-count</h3><p>
+   Display the number of remaining authentication failures until the user's account is locked.
+  </p></div><div class="refsect2"><a name="manage-account-get-remaining-grace-login-count"></a><h3>manage-account get-remaining-grace-login-count</h3><p>
+   Display the number of grace logins remaining for the user.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-account-expiration"></a><h3>manage-account get-seconds-until-account-expiration</h3><p>
+   Display the length of time in seconds until the user account expires.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-authentication-failure-unlock"></a><h3>manage-account get-seconds-until-authentication-failure-unlock</h3><p>
+   Display the length of time in seconds until the authentication failure lockout expires.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-idle-lockout"></a><h3>manage-account get-seconds-until-idle-lockout</h3><p>
+   Display the length of time in seconds until user's account is locked because it has remained idle for too long.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-password-expiration"></a><h3>manage-account get-seconds-until-password-expiration</h3><p>
+   Display length of time in seconds until the user's password expires.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-password-expiration-warning"></a><h3>manage-account get-seconds-until-password-expiration-warning</h3><p>
+   Display the length of time in seconds until the user should start receiving password expiration warning notices.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-password-reset-lockout"></a><h3>manage-account get-seconds-until-password-reset-lockout</h3><p>
+   Display the length of time in seconds until user's account is locked because the user failed to change the password in a timely manner after an administrative reset.
+  </p></div><div class="refsect2"><a name="manage-account-get-seconds-until-required-change-time"></a><h3>manage-account get-seconds-until-required-change-time</h3><p>
+   Display the length of time in seconds that the user has remaining to change his or her password before the account becomes locked due to the required change time.
+  </p></div><div class="refsect2"><a name="manage-account-set-account-is-disabled"></a><h3>manage-account set-account-is-disabled</h3><p>
+   Specify whether the user account has been administratively disabled.
+  </p><div class="refsect3"><a name="manage-account-set-account-is-disabled-options"></a><h4>Options</h4><div class="variablelist"><p>
+         The <span class="command"><strong>manage-account set-account-is-disabled</strong></span> command takes the following options:
+        </p><dl class="variablelist"><dt><span class="term"><code class="option">-O | --operationValue {true|false}</code></span></dt><dd><p>
+               'true' to indicate that the account is disabled, or 'false' to indicate that it is not disabled.
+             </p></dd></dl></div></div></div></div><div lang="en" class="refsect1"><a name="d0e9704"></a><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+     The command completed successfully.
+    </p></dd><dt><span class="term">89</span></dt><dd><p>
+     An error occurred while parsing the command-line arguments.
+    </p></dd></dl></div></div><div lang="en" class="refsect1"><a name="d0e9721"></a><h2>Examples</h2><p>
+  For the following examples the directory admin user, Kirsten Vaughan,
+  has <code class="literal">ds-privilege-name: password-reset</code>
+  and the following ACI on <code class="literal">ou=People,dc=example,dc=com</code>.
+ </p><pre class="brush: plain;">
+(target="ldap:///ou=People,dc=example,dc=com") (targetattr ="*||+")(
+ version 3.0;acl "Admins can run amok"; allow(all) groupdn =
+ "ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)
+ </pre><p>
+  The following command locks a user account.
+ </p><div class="screen"><pre>
+$ <strong>manage-account -p 4444 -D "uid=kvaughan,ou=people,dc=example,dc=com" \
+ -w bribery set-account-is-disabled -O true \
+ -b uid=bjensen,ou=people,dc=example,dc=com -X</strong>
+<em>Account Is Disabled:  true</em>
+ </pre></div><p>
+  The following command unlocks a user account.
+ </p><div class="screen"><pre>
+$ <strong>manage-account -p 4444 -D "uid=kvaughan,ou=people,dc=example,dc=com" \
+ -w bribery clear-account-is-disabled \
+ -b uid=bjensen,ou=people,dc=example,dc=com -X</strong>
+<em>Account Is Disabled:  false</em>
+ </pre></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="makeldif-template-5.html">Prev</a>&nbsp;</td><td width="20%" align="center"><a accesskey="u" href="rn01.html">Up</a></td><td width="40%" align="right">&nbsp;<a accesskey="n" href="manage-tasks-1.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">makeldif.template&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;manage-tasks</td></tr></table></div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-23412190-8']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body></html>

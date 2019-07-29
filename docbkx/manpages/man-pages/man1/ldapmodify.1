@@ -1,13 +1,13 @@
 '\" t
 .\"     Title: ldapmodify
 .\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
-.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
-.\"      Date: 04/29/2019
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 07/29/2019
 .\"    Manual: Directory Server Tools
-.\"    Source: OpenDJ 4.4.2
+.\"    Source: OpenDJ 4.4.3
 .\"  Language: English
 .\"
-.TH "LDAPMODIFY" "1" "04/29/2019" "OpenDJ 4\&.4\&.2" "Directory Server Tools"
+.TH "LDAPMODIFY" "1" "07/29/2019" "OpenDJ 4\&.4\&.3" "Directory Server Tools"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -42,6 +42,13 @@ The
 command takes the following options:
 .PP
 Command options:
+.PP
+\fB\-a | \-\-defaultAdd\fR
+.RS 4
+Legacy argument for ForgeRock OpenDJ compatibility\&.
+.sp
+Default: false
+.RE
 .PP
 \fB\-\-assertionFilter {filter}\fR
 .RS 4
@@ -293,7 +300,7 @@ The command completed successfully\&.
 An LDAP error occurred while processing the operation\&.
 .sp
 LDAP result codes are described in
-\m[blue]\fBRFC 4511\fR\m[]\&. Also see the additional information for details\&.
+\m[blue]\fBRFC 4511\fR\m[]\&\s-2\u[1]\d\s+2\&. Also see the additional information for details\&.
 .RE
 .PP
 89
@@ -469,3 +476,9 @@ DELETE operation successful for DN uid=newuser,ou=People,dc=example,dc=com
 .br
 Copyright \(co 2019 2011-2017 ForgeRock AS. 2017-2019 Open Identity Platform Community
 .br
+.SH "NOTES"
+.IP " 1." 4
+RFC 4511
+.RS 4
+\%http://tools.ietf.org/html/rfc4511#appendix-A
+.RE

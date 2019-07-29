@@ -10,14 +10,14 @@
       <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
       
       <title>ldapmodify -  - OpenDJ Man Pages</title>
-      <meta name="generator" content="DocBook XSL Stylesheets V1.78.1" />
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
       <link rel="home" href="index.html" title="OpenDJ Man Pages" />
       <link rel="up" href="rn01.html" title="Directory Server Tools" />
       <link rel="prev" href="ldapdelete-1.html" title="ldapdelete" />
       <link rel="next" href="ldappasswordmodify-1.html" title="ldappasswordmodify" />
       <meta xmlns="" name="Section-title" content="ldapmodify" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-370504";
+   var treeCookieId = "treeview-370498";
    var language = "en";
    var w = new Object();
    //Localization
@@ -176,7 +176,7 @@
       </div>
       <div id="content">
          <!---->
-         <div xml:lang="en" class="refentry"><a id="ldapmodify-1"></a><div xmlns="" class="titlepage"></div>
+         <div xml:lang="en" class="refentry"><a id="ldapmodify-1"></a><div class="titlepage"></div>
             <div class="refnamediv">
                <h2>Name</h2>
                <p>ldapmodify — perform LDAP modify, add, delete, mod DN operations</p>
@@ -206,6 +206,17 @@
                            
                   </p>
                   <dl class="variablelist">
+                     <dt><span class="term"><code class="option">-a | --defaultAdd</code></span></dt>
+                     <dd>
+                        <p>
+                                       Legacy argument for ForgeRock OpenDJ compatibility.
+                                     
+                        </p>
+                        <p>
+                                         Default: false
+                                       
+                        </p>
+                     </dd>
                      <dt><span class="term"><code class="option">--assertionFilter {filter}</code></span></dt>
                      <dd>
                         <p>
@@ -592,7 +603,7 @@
                   </dl>
                </div>
             </div>
-            <div xml:lang="en" class="refsect1"><a id="d0e6656"></a><h2>Exit Codes</h2>
+            <div xml:lang="en" class="refsect1"><a id="d0e6665"></a><h2>Exit Codes</h2>
                <div class="variablelist">
                   <dl class="variablelist">
                      <dt><span class="term">0</span></dt>
@@ -625,7 +636,7 @@
                   </dl>
                </div>
             </div>
-            <div xml:lang="en" class="refsect1"><a id="d0e6685"></a><h2>Files</h2>
+            <div xml:lang="en" class="refsect1"><a id="d0e6694"></a><h2>Files</h2>
                <p>
                     You can use <code class="filename">~/.opendj/tools.properties</code>
                     to set the defaults for bind DN, host name, and port number
@@ -642,7 +653,7 @@ ldapmodify.port=1389
 ldappasswordmodify.port=1389
 ldapsearch.port=1389
  </pre></div>
-            <div xml:lang="en" class="refsect1"><a id="d0e6697"></a><h2>Examples</h2>
+            <div xml:lang="en" class="refsect1"><a id="d0e6706"></a><h2>Examples</h2>
                <p>
                     The following example demonstrates use of the command
                     to add an entry to the directory:
