@@ -44,5 +44,7 @@ Chapter 16. [[Samba Password Synchronization]]
 
 Chapter 17. [[Monitoring, Logging, and Alerts]]
 
+Chapter 18. [[Tuning Servers For Performance]]
+
 # See Also
 * OpenDJ Command-line tool Man pages: ([webhelp](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/index.html), [html](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/html/man-pages/index.html), [xhtml](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/xhtml/man-pages/index.xhtml), [epub](docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](docbkx/pdf/OpenDJ-Man-Pages.pdf))
