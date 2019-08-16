@@ -73,3 +73,212 @@ High-performance storage is essential for handling high-write throughput. When t
 Regarding database size on disk, sustained write traffic can cause the database to grow to more than twice its initial size on disk. This is normal behavior. The size on disk does not impact the DB cache size requirements.
 
 In order to avoid directory database file corruption after crashes or power failures on Linux systems, enable file system write barriers and make sure that the file system journaling mode is ordered. For details on how to enable write barriers and how to set the journaling mode for data, see the options for your file system in the **`mount`** command manual page.
+
+## 18.2. Testing Performance
+
+Even if you do not need high availability, you still need two of everything, because your test environment needs to mimic your production environment as closely as possible if you want to avoid unwelcome surprises.
+
+In your test environment, you set up OpenDJ as you will later in production, and then conduct experiments to determine how best to meet the requirements defined in the SLA.
+
+Use the **`make-ldif`** command, described in [make-ldif(1)](Reference#make-ldif—generate-test-LDIF) in the _Reference_, to generate sample data that match what you expect to find in production.
+
+The OpenDJ LDAP Toolkit provides command-line tools to help with basic performance testing:
+
+* The **`addrate`** command measures add and delete throughput and response time.
+
+* The **`authrate`** command measures bind throughput and response time.
+
+* The **`modrate`** command measures modification throughput and response time.
+
+* The **`searchrate`** command measures search throughput and response time.
+
+All these commands show you information about the response time distributions, and allow you to perform tests at specific levels of throughput.
+
+If you need additional precision when evaluating response times, use the global configuration setting `etime-resolution`, to change elapsed processing time resolution from milliseconds (default) to nanoseconds:
+
+```bash
+$ dsconfig \
+ set-global-configuration-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --set etime-resolution:nanoseconds \
+ --trustAll \
+ --no-prompt
+```
+  
+## 18.3. Tweaking OpenDJ Performance
+
+When your tests show that OpenDJ performance is lacking even though you have the right underlying network, hardware, storage, and system resources in place, you can tweak OpenDJ performance in a number of ways. This section covers the most common tweaks.
+
+### 18.3.1. Maximum Open Files
+
+OpenDJ needs to be able to open many file descriptors, especially when handling thousands of client connections. Linux systems in particular often set a limit of 1024 per user, which is too low to handle many client connections to OpenDJ.
+
+When setting up OpenDJ for production use, make sure OpenDJ can use at least 64K (65536) file descriptors. For example, when running OpenDJ as user `opendj` on a Linux system that uses `/etc/security/limits.conf` to set user level limits, you can set soft and hard limits by adding these lines to the file:
+
+```bash
+opendj soft nofile 65536
+opendj hard nofile 131072
+```
+
+The example above assumes the system has enough file descriptors available overall. You can check the Linux system overall maximum as follows:
+
+```bash
+$ cat /proc/sys/fs/file-max
+204252
+```
+
+### 18.3.2. Java Settings
+
+Default Java settings let you evaluate OpenDJ using limited system resources. If you need high performance for production system, test with the following JVM options. These apply to the Sun/Oracle JVM.
+
+> **Tip**
+
+> To apply JVM settings for your server, edit `config/java.properties`, and apply the changes with the **`dsjavaproperties`** command, described in [dsjavaproperties(1)](Reference#dsjavaproperties-apply-OpenDJ-Java-home-and-JVM-settings) in the _Reference_:
+****
+
+**`-server`**
+
+Use the C2 compiler and optimizer (HotSpot Server VM).
+*****
+
+**`-d64`**
+
+Use this option on 64-bit systems for heaps larger than 3.5 GB.
+****
+
+**`-Xms, -Xmx`**
+
+Set both minimum and maximum heap size to the same value to avoid resizing. Leave space for the entire DB cache and more.
+
+Use at least a 2 GB heap `(-Xms2G -Xmx2G)` unless your data set is small.
+****
+
+**`-Xmn`**
+
+When using CMS garbage collection, consider using this option. Do not use it when using G1 garbage collection.
+
+If a server handles high throughput, set the new generation size large enough for the JVM to avoid promoting short-lived objects into the old generation space `(-Xmn512M)`.
+****
+
+**`-XX:MaxTenuringThreshold=1`**
+
+Force OpenDJ directory server to only create objects that have either a short lifetime, or a long lifetime.
+****
+
+**`-XX:+UseConcMarkSweepGC`**
+
+The CMS garbage collector tends to give the best performance characteristics with the lowest garbage collection pause times.
+
+Consider using the G1 garbage collector only if CMS performance characteristics do not fit your deployment, and testing shows G1 performs better.
+****
+
+**`-XX:+UseCompressedOops`**
+Set this option when you have a 64-bit JVM, and `-Xmx` less than 32 GB. Java object pointers normally have the same size as native machine pointers. If you run a small 64-bit JVM, then compressed object pointers can save space.
+****
+
+**`-XX:+PrintGCDetails, -XX:+PrintGCTimeStamps`**
+
+Use these options when diagnosing JVM tuning problems. You can turn them off when everything is running smoothly.
+****
+
+### 18.3.3. Data Storage Settings
+
+By default, OpenDJ compresses attribute descriptions and object class sets to reduce data size. This is called compact encoding.
+
+By default, OpenDJ does not, however, compress entries stored in its backend database. If your entries hold values that compress well—such as text— you can gain space by setting the backend property `entries-compressed`, to `true` before you (re-)import data from LDIF. With `entries-compressed: true` OpenDJ compresses entries before writing them to the database:[16](#1837-Logging-Settings)
+
+```bash
+$ dsconfig \
+ set-backend-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --backend-name userRoot \
+ --set entries-compressed:true \
+ --trustAll \
+ --no-prompt
+
+$ import-ldif \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --ldifFile /path/to/Example.ldif \
+ --backendID userRoot \
+ --includeBranch dc=example,dc=com \
+ --start 0
+Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST
+```
+   
+If write traffic to your directory service occurs in short bursts, and you use database backends of type `pdb`, you can potentially improve short-term performance during the bursts by increasing the `db-checkpointer-wakeup-interval` setting. This setting specifies the maximum length of time between attempts to write a checkpoint to the journal. Longer intervals allow more updates to accumulate in buffers before they are required to be written to disk. The transaction log is still written to disk, but the modified pages are kept in memory longer before being written. Longer intervals potentially cause recovery from an abrupt termination to take more time.
+
+### 18.3.4. LDIF Import Settings
+
+You can tweak OpenDJ to speed up import of large LDIF files.
+
+By default, the temporary directory used for scratch files is `import-tmp` under the directory where you installed OpenDJ. Use the **`import-ldif`** command, described in [import-ldif(1)](Reference#import-ldif-import-OpenDJ-directory-data-from-LDIF) in the _Reference_, with the `--tmpdirectory` option to set this directory to a `tmpfs` file system, such as `/tmp`.
+
+If you are certain your LDIF contains only valid entries with correct syntax, because the LDIF was exported from OpenDJ with all checks active, for example, you can skip schema validation. Use the `--skipSchemaValidation` option with the **`import-ldif`** command to skip validation.
+
+### 18.3.5. Database Cache Settings
+
+Database cache size is, by default, set as a percentage of the JVM heap by using the backend property `db-cache-percent`. Alternatively, you use the backend property `db-cache-size`, to set the size. If you set up multiple database backends, the total percent of JVM heap used must remain less than 100, and must leave space for other uses. Default settings work for servers with one user data backend JVM heaps up to 2 GB. For heaps larger than 2 GB, you can allocate a larger percentage of heap space to DB cache.
+
+Depending on the size of your database, you have a choice to make about database cache settings:
+
+* By caching the entire database in the JVM heap, you can get more deterministic response times and limit disk I/O. Yet, caching the whole DB can require a very large JVM. Database backends of type pdb allocate all of the cache memory at startup.
+
+* By allowing file system cache to hold the portion of database that does not fit in the DB cache, you trade less deterministic and slightly slower response times for a smaller JVM heap. How you configure the file system cache depends on your operating system.
+
+### 18.3.6. Caching Large, Frequently Used Entries
+
+OpenDJ implements an entry cache designed for deployments with a few large entries that are regularly updated or accessed. The common use case is a deployment with a few large static groups that are updated or accessed regularly. An entry cache is used to keep such groups in memory in a format that avoids the need to constantly read and deserialize the large entries.
+
+When configuring an entry cache, take care to include only the entries that need to be cached by using the configuration properties `include-filter` and `exclude-filter`. The memory devoted to the entry cache is not available for other purposes.
+
+The following example adds a Soft Reference entry cache to hold entries that match the filter `(ou=Large Static Groups)`. A Soft Reference entry cache allows cached entries to be released if the JVM is running low on memory. A Soft Reference entry cache has no maximum size setting, so the number of entries cached is limited only by the `include-filter` and `exclude-filter` settings:
+
+```bash
+$ dsconfig \
+ create-entry-cache \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --cache-name "Large Group Entry Cache" \
+ --type soft-reference \
+ --set cache-level:1 \
+ --set include-filter:"(ou=Large Static Groups)" \
+ --set enabled:true \
+ --trustAll \
+ --no-prompt
+```
+   
+The entry cache configuration takes effect when the entry cache is enabled.
+
+### 18.3.7. Logging Settings
+
+Debug logs trace the internal workings of OpenDJ, and therefore generally should be used sparingly, especially in high performance deployments.
+
+In general leave other logs active for production environments to help troubleshoot any issues that arise.
+
+For OpenDJ servers handling very high throughput, however, such as 100,000 operations per second or more, the access log constitute a performance bottleneck, as each client request results in multiple access log messages. Consider disabling the access log in such cases:
+
+```bash
+$ dsconfig \
+ set-log-publisher-prop \
+ --port 4444 \
+ --hostname opendj.example.com \
+ --bindDN "cn=Directory Manager" \
+ --bindPassword password \
+ --publisher-name "File-Based Access Logger" \
+ --set enabled:false \
+ --trustAll \
+ --no-prompt
+```   
+
+[16] OpenDJ does not proactively rewrite all entries in the database after you change the settings. Instead, to force OpenDJ to compress all entries, import the data from LDIF.
