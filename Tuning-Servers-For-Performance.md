@@ -65,7 +65,9 @@ OpenDJ runs on systems with Java support, and is therefore very portable. OpenDJ
 High-performance storage is essential for handling high-write throughput. When the database stays fully cached in memory, directory read operations do not result in disk I/O. Only writes result in disk I/O. You can further improve write performance by using solid-state disks for persistent storage, or for file system cache.
 
 > **Important**
+
 > OpenDJ directory server is designed to work with _local storage_ for database backends. _Do not use network file systems, such as NFS, where there is no guarantee that a single process has access to files_.
+
 > Storage area networks (SANs) and attached storage are fine for use with OpenDJ directory server.
 
 Regarding database size on disk, sustained write traffic can cause the database to grow to more than twice its initial size on disk. This is normal behavior. The size on disk does not impact the DB cache size requirements.
