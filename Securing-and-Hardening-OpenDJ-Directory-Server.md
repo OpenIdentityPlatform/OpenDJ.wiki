@@ -58,7 +58,7 @@ By default, OpenDJ directory server writes log messages to files when an error i
 
 The default OpenDJ directory server error log levels and log rotation and retention policies are set to prevent the logs from harming performance or filling up the disk while still making it possible to perform basic troubleshooting. If you must set a more verbose error log level or if you must activate debug logging on a production system for more advanced troubleshooting, be aware that extra logging can negatively impact performance and generate large files on heavily used servers. When finished troubleshooting, reset the log configuration for more conservative logging.
 
-The audit log in OpenDJ directory server is not for security audits. Instead it records changes in LDIF. The audit log is intended to help you as server administrator diagnose problems in the way applications change directory data. For change notification as a service use the external change log instead. For details about the external change log see [8.4, Change Notification For Your Applications](#8-4-Change-Notification-For-Your-Applications).
+The audit log in OpenDJ directory server is not for security audits. Instead it records changes in LDIF. The audit log is intended to help you as server administrator diagnose problems in the way applications change directory data. For change notification as a service use the external change log instead. For details about the external change log see [8.4, Change Notification For Your Applications](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Replication#84-change-notification-for-your-applications).
 
 ## 19.5. Limit Use of the cn=Directory Manager Account
 
