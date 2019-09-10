@@ -3,6 +3,13 @@
 ./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --addBaseEntry --cli --acceptLicense --no-prompt 
 ```
 
+# Clean and reinstall server 
+```bash
+bin/stop-ds 
+rm -rf config/ db/
+./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --addBaseEntry --cli --acceptLicense --no-prompt 
+```
+
 # Check server status 
 ```bash
 bin/status --bindDN "cn=Directory Manager" --bindPassword password
@@ -14,9 +21,7 @@ bin/dsreplication enable --host1 localhost --port1 4444 --bindDN1 "cn=Directory 
 bin/dsreplication initialize --baseDN dc=example,dc=com --adminUID admin --adminPassword password --hostSource localhost --portSource 4444 --hostDestination localhost --portDestination 4445 -X -n
 ```
 
-# Clean and reinstall server 
+#Disable replication 
 ```bash
-bin/stop-ds 
-rm -rf config/ db/
-./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --addBaseEntry --cli --acceptLicense --no-prompt 
+bin/dsreplication disable --disableAll --port 4444 --hostname localhost --bindDN "cn=Directory Manager" --adminPassword password --trustAll --no-prompt
 ```
