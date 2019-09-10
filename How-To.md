@@ -21,7 +21,7 @@ bin/dsreplication enable --host1 localhost --port1 4444 --bindDN1 "cn=Directory 
 bin/dsreplication initialize --baseDN dc=example,dc=com --adminUID admin --adminPassword password --hostSource localhost --portSource 4444 --hostDestination localhost --portDestination 4445 -X -n
 ```
 
-#Disable replication 
+# Disable replication on server
 ```bash
 bin/dsreplication disable --disableAll --port 4444 --hostname localhost --bindDN "cn=Directory Manager" --adminPassword password --trustAll --no-prompt
 ```
