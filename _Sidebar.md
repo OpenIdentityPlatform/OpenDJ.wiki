@@ -2,6 +2,7 @@
 * [License](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/LICENSE.md)
 * [Downloads](https://github.com/OpenIdentityPlatform/OpenDJ#downloads)
 * [[Documentation]]
+  * [[How-To]]
   * [[Installation Guide]]
   * [[Administration guide|Administration]]
   * [[Developers Guide]]
