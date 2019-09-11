@@ -7,6 +7,7 @@
 * [OpenDJ Contributing](https://github.com/OpenIdentityPlatform/OpenDJ/pulls)
 
 ### [[Documentation]]
+  * [[How-To]]
   * [[Installation Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/old/OpenDJ-3.5-Install-Guide.pdf))
   * [[Administration Guide|Administration]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/old/OpenDJ-3.5-Admin-Guide.pdf))
   * [[Developers Guide]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/old/OpenDJ-3.5-Server-Dev-Guide.pdf))
