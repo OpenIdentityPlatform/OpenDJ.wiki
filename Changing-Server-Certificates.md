@@ -149,7 +149,7 @@ $ keytool \
      
 * Create a certificate signing request, have it signed by a CA, and import the signed certificate from the CA reply.
 
-For examples of the **`keytool`** commands to use, see [To Request and Install a CA-Signed Certificate](#https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#to-request-and-install-a-ca-signed-certificate).
+For examples of the **`keytool`** commands to use, see [To Request and Install a CA-Signed Certificate](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#to-request-and-install-a-ca-signed-certificate).
 
 5. Export a copy of the certificate from the keystore:
 
@@ -357,7 +357,7 @@ MODIFY operation successful for DN cn=opendj.example.com:4444,cn=Servers,
      
 2. Force OpenDJ to reopen replication connections using the new key pair.
 
-Stop replication temporarily and then start it again as described in [Configuring Replication](#https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Replication#831-enabling-replication):
+Stop replication temporarily and then start it again as described in [Configuring Replication](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Replication#831-enabling-replication):
 
 ```bash
 $ dsconfig \
