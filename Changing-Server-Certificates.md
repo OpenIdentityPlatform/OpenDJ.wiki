@@ -357,7 +357,7 @@ MODIFY operation successful for DN cn=opendj.example.com:4444,cn=Servers,
      
 2. Force OpenDJ to reopen replication connections using the new key pair.
 
-Stop replication temporarily and then start it again as described in [Configuring Replication](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Replication#831-enabling-replication):
+Stop replication temporarily and then start it again as described in [Configuring Replication](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Replication#83-configuring-replication):
 
 ```bash
 $ dsconfig \
