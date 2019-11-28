@@ -31,7 +31,7 @@ bin/dsreplication disable --disableAll --port 4444 --hostname localhost --bindDN
 bin/backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com
 ```
 
-# Rebuild Degraded Indexes
+# Rebuild Degraded Indexes ONLINE
 ```bash
 bin/rebuild-index --hostname opendj.example.com --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
 ```
