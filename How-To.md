@@ -25,3 +25,13 @@ bin/dsreplication initialize --baseDN dc=example,dc=com --adminUID admin --admin
 ```bash
 bin/dsreplication disable --disableAll --port 4444 --hostname localhost --bindDN "cn=Directory Manager" --adminPassword password --trustAll --no-prompt
 ```
+
+# List all indexes
+```bash
+bin/backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com
+```
+
+# Rebuild Degraded Indexes
+```bash
+bin/rebuild-index --hostname opendj.example.com --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
+```
