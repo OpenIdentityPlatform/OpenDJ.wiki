@@ -117,7 +117,7 @@ You can also configure the unique attribute plugin for use with other attributes
 
 1. Before you set up the plugin, index the attribute for equality.
 
-See [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes) for instructions.
+See [Configuring and Rebuilding Indexes](/OpenIdentityPlatform/OpenDJ/wiki/Administration-Indexing#74-Configuring-and-Rebuilding-Indexes) for instructions.
 
 2. Set up the plugin configuration for your attribute.
 
@@ -194,7 +194,7 @@ In some cases you need attribute uniqueness separately for different base DNs in
 
 1. If the attribute you target is not indexed for equality by default, index the attribute for equality.
 
-See [Configuring and Rebuilding Indexes](#74-Configuring-and-Rebuilding-Indexes) for instructions.
+See [Configuring and Rebuilding Indexes](/OpenIdentityPlatform/OpenDJ/wiki/Administration-Indexing#74-Configuring-and-Rebuilding-Indexes) for instructions.
 
 The examples in this procedure target the user ID attribute, `uid`, which is indexed for equality by default.
 
