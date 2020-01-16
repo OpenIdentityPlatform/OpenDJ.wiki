@@ -293,7 +293,7 @@ for a detailed log of this operation.
      
 Contrary to the message from the command, you do not need to use the **`dsreplication initialize`** command at this point.
 
-4. On the new server, restore the database from the backup archive as described in [To Restore a Replica](#95-To-Restore-a-Replica).
+4. On the new server, restore the database from the backup archive as described in [To Restore a Replica](/OpenIdentityPlatform/OpenDJ/wiki/Administration-Backups#to-restore-a-replica).
 
 As long as you restore the database on the new replica before the replication purge delay runs out, updates processed by other servers after you created the backup are replicated to the new server after you restore the data.
 
