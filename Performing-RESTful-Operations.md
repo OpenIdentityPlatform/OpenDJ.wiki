@@ -32,7 +32,7 @@ Before trying the examples, enable HTTP access to OpenDJ directory server as des
 
 Interface stability: Evolving (See [[Section J.2, "Open Identity Community Product Interface Stability"]] in the _Reference_.)
 
-The OpenDJ REST API is built on a common ForgeRock HTTP-based REST API for interacting with JSON Resources. All APIs built on this common layer let you perform the following operations.
+The OpenDJ REST API is built on a common Open Identity Community HTTP-based REST API for interacting with JSON Resources. All APIs built on this common layer let you perform the following operations.
 
 ## 1.1. About ForgeRock Common REST
 
