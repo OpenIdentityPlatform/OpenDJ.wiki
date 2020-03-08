@@ -1,6 +1,6 @@
 * [Build OpenDJ from source](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/README.md#how-to-build)
 
-#Contents
+# Contents
 
 [[Preface]]
 
