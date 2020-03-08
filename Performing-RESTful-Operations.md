@@ -192,12 +192,12 @@ If you include the `If-None-Match` header, its value must be `*`. In this case, 
 You can use the following parameters:
 ***
 
-`**_prettyPrint=true**`
+**`_prettyPrint=true`**
 
 Format the body of the response.
 ***
 
-`**_fields=field[,field...]**`
+**`_fields=field[,field...]`**
 
 Return only the specified fields in the body of the response.
 
@@ -219,19 +219,19 @@ Accept: application/json
 You can use the following parameters:
 ***
 
-`**_prettyPrint=true**`
+**`_prettyPrint=true`**
 
 Format the body of the response.
 ***
 
-`**_fields=field[,field...]**`
+**`_fields=field[,field...]`**
 
 Return only the specified fields in the body of the response.
 
 The `field` values are JSON pointers. For example if the resource is `{"parent":{"child":"value"}}, parent/child` refers to the `"child":"value"`.
 ***
 
-`**_mimeType=mime-type**`
+**`_mimeType=mime-type`**
 
 Some resources have fields whose values are multi-media resources such as a profile photo for example.
 
