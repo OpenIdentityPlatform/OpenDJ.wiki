@@ -5,6 +5,7 @@ OpenDJ lets you access directory data as [JSON](https://www.json.org/json-en.htm
 This chapter demonstrates RESTful client operations by using the default configuration and sample directory data imported into OpenDJ directory server as described in ["To Import LDIF Data"](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Directory-Data#to-import-ldif-data) in the _Administration Guide_, from the LDIF file [[Example.ldif]].
 
 > **Note**
+
 > The default configuration has changed in OpenDJ 3.5. For details, [["Important Changes to Existing Functionality"]] in the _Release Notes_.
 
 > If you are using OpenDJ 3.0, see [["Performing RESTful Operations (3.0)"]] and [[Appendix B, "REST to LDAP Configuration (3.0)"]] in the _Reference_.
