@@ -1,4 +1,4 @@
-_> Hands-on guide to using OpenDJ directory server with an emphasis on command-line tools. The OpenDJ project offers open source LDAP directory services in Java._
+> _Hands-on guide to using OpenDJ directory server with an emphasis on command-line tools. The OpenDJ project offers open source LDAP directory services in Java._
 
 # Preface
 
@@ -30,44 +30,53 @@ This guide is written with the expectation that you already have basic familiari
 
 If you are not yet familiar with OpenDJ directory server installation, read the [Installation Guide](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Installation-Guide) first.
 
-Using command-line tools
+* Using command-line tools
 
-LDAP and directory services
+* LDAP and directory services
 
-Basic OpenDJ server configuration
+* Basic OpenDJ server configuration
 
 Some examples in this guide require OpenDJ configuration steps.
 
-HTTP, JavaScript Object Notation (JSON), and web applications
+* HTTP, JavaScript Object Notation (JSON), and web applications
 
-2. Formatting Conventions
-Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in /path/to/server, even if the text applies to C:\path\to\server as well.
+# 2. Formatting Conventions
 
-Absolute path names usually begin with the placeholder /path/to/. This path might translate to /opt/, C:\Program Files\, or somewhere else on your system.
+Most examples in the documentation are created in GNU/Linux or Mac OS X operating environments. If distinctions are necessary between operating environments, examples are labeled with the operating environment name in parentheses. To avoid repetition file system directory names are often given only in UNIX format as in `/path/to/server`, even if the text applies to `C:\path\to\server` as well.
+
+Absolute path names usually begin with the placeholder `/path/to/`. This path might translate to `/opt/, C:\Program Files\`, or somewhere else on your system.
 
 Command-line, terminal sessions are formatted as follows:
 
+```bash
 $ echo $JAVA_HOME
 /path/to/jdk
+```
+
 Command output is sometimes formatted for narrower, more readable output even though formatting parameters are not shown in the command.
 
 Program listings are formatted as follows:
 
+```bash
 class Test {
     public static void main(String [] args)  {
         System.out.println("This is a program listing.");
     }
 }
-3. Accessing Documentation Online
-ForgeRock publishes comprehensive documentation online:
+```
 
-The ForgeRock Knowledge Base offers a large and increasing number of up-to-date, practical articles that help you deploy and manage ForgeRock software.
+# 3. Accessing Documentation Online
 
-While many articles are visible to community members, ForgeRock customers have access to much more, including advanced information for customers using ForgeRock software in a mission-critical capacity.
+Open Identity Community publishes comprehensive documentation online:
 
-ForgeRock product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
+* The Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage ForgeRock software.
 
-4. Using the ForgeRock.org Site
-The ForgeRock.org site has links to source code for ForgeRock open source software, as well as links to the ForgeRock forums and technical blogs.
+* While many articles are visible to community members, Open Identity Community customers have access to much more, including advanced information for customers using Open Identity Community software in a mission-critical capacity.
 
-If you are a ForgeRock customer, raise a support ticket instead of using the forums. ForgeRock support professionals will get in touch to help you.
+* Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
+
+# 4. Using the ForgeRock.org Site
+
+The [[Open Identity Community]] site has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
+
+If you are a Open Identity Community customer, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
