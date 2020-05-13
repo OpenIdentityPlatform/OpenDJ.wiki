@@ -8,7 +8,7 @@ OpenDJ software consists of pure Java applications. OpenDJ servers and clients r
 
 OpenDJ software requires Java 7 or 8, specifically at least the Java Standard Edition runtime environment.
 
-> ## Note
+> Note
 
 > Open Identity Community validates OpenDJ software with OpenJDK and Oracle JDK, and does occasionally run sanity tests with other JDKs such as the IBM JDK and Azul's Zulu. Support for very specific Java and hardware combinations is best-effort. This means that if you encounter an issue when using a particular JVM/hardware combination, you must also demonstrate the problem on a system that is widespread and easily tested by any member of the community.
 
@@ -89,7 +89,7 @@ To estimate what network hardware you need, calculate the size of the data retur
 
 ### Storage Requirements
 
-> ## Note
+> Note
 
 > OpenDJ servers do not currently support network file systems such as NFS for database storage. Provide sufficient disk space on local storage such as internal disk or an attached disk array.
 
