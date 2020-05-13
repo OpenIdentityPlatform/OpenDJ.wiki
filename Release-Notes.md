@@ -14,44 +14,55 @@ OpenDJ software requires Java 7 or 8, specifically at least the Java Standard Ed
 
 Open Identity Community recommends that you keep your Java installation up-to-date with the latest security fixes.
 
-2.2. Maximum Open Files
+## Maximum Open Files
 OpenDJ needs to be able to open many file descriptors, especially when handling thousands of client connections. Linux systems in particular often set a limit of 1024 per user, which is too low to handle many client connections to OpenDJ.
 
-When setting up OpenDJ for production use, make sure OpenDJ can use at least 64K (65536) file descriptors. For example, when running OpenDJ as user opendj on a Linux system that uses /etc/security/limits.conf to set user level limits, you can set soft and hard limits by adding these lines to the file:
+When setting up OpenDJ for production use, make sure OpenDJ can use at least 64K (65536) file descriptors. For example, when running OpenDJ as user `opendj` on a Linux system that uses `/etc/security/limits.conf` to set user level limits, you can set soft and hard limits by adding these lines to the file:
 
+```bash
 opendj soft nofile 65536
 opendj hard nofile 131072
+```
+
 The example above assumes the system has enough file descriptors available overall. You can check the Linux system overall maximum as follows:
 
+```bash
 $ cat /proc/sys/fs/file-max
 204252
-2.3. Operating System
+```
+
+## Operating System
+
 OpenDJ server software 3.5 is supported on the following operating systems:
 
-Linux 2.6 and later
+* Linux 2.6 and later
 
-Microsoft Windows Server 2008, 2008 R2, 2012, and 2012 R2
+* Microsoft Windows Server 2008, 2008 R2, 2012, and 2012 R2
 
-Oracle Solaris 10, 11
+* Oracle Solaris 10, 11
 
-In order to avoid directory database file corruption after crashes or power failures on Linux systems, enable file system write barriers and make sure that the file system journaling mode is ordered. For details on how to enable write barriers and how to set the journaling mode for data, see the options for your file system in the mount command manual page.
+In order to avoid directory database file corruption after crashes or power failures on Linux systems, enable file system write barriers and make sure that the file system journaling mode is ordered. For details on how to enable write barriers and how to set the journaling mode for data, see the options for your file system in the **`mount`** command manual page.
 
-2.4. Application Servers
+## Application Servers
+
 OpenDJ directory server runs as a standalone Java service, and does not depend on an application server.
 
 OpenDJ REST to LDAP gateway, and OpenDJ DSML gateway run on Apache Tomcat and Jetty.
 
-ForgeRock supports only stable container releases. See the Tomcat and Jetty documentation for details on which container version supports the Java version used in your deployment.
+Open Identity Community supports only stable container releases. See the Tomcat and Jetty documentation for details on which container version supports the Java version used in your deployment.
 
-2.5. FQDNs For Replication
-OpenDJ replication requires that you use fully qualified domain names, such as opendj.example.com.
+## FQDNs For Replication
 
-Although you can use host names like my-laptop.local for evaluation, in production, and even in your lab, you must either ensure DNS is set up correctly to provide fully qualified domain names, or set up the hosts file (/etc/hosts or C:\Windows\System32\drivers\etc\hosts) to supply fully qualified domain names.
+OpenDJ replication requires that you use fully qualified domain names, such as `opendj.example.com`.
 
-2.6. Hardware
+Although you can use host names like `my-laptop.local` for evaluation, in production, and even in your lab, you must either ensure DNS is set up correctly to provide fully qualified domain names, or set up the hosts file (`/etc/hosts or C:\Windows\System32\drivers\etc\hosts`) to supply fully qualified domain names.
+
+## Hardware
+
 Thanks to the underlying Java platform, OpenDJ software runs well on a variety of processor architectures. Many directory service deployments meet their service-level agreements without the very latest or very fastest hardware.
 
-2.6.1. Memory Requirements
+### Memory Requirements
+
 For a server evaluation installation, you need 256 MB memory (32-bit) or 1 GB memory (64-bit) available, with 100 MB free disk space for the software and a small set of sample data.
 
 For installation in production, read the rest of this section. You need at least 2 GB memory for OpenDJ directory server and four times the disk space needed to house initial production data in LDIF format. OpenDJ directory server stores data, indexes for the data, operational attribute data, and historical information for replication. The server configuration trades disk space for performance and resilience, compacting and purging data for good performance and for protection against temporary outages. In addition, it makes sense to leave space for growth in database size as client applications modify and add entries over time.
@@ -64,19 +75,23 @@ For small data sets, you might not need extra memory.
 
 For large directories with millions of user directory entries, the system might not have enough slots to house sufficient memory to cache everything. To improve performance in such cases, one approach is to add solid state drives as an intermediate cache between memory and disk storage.
 
-2.6.2. Processor Alternatives
+### Processor Alternatives
+
 Processor architectures that provide fast single thread execution tend to help OpenDJ software deliver the lowest response times. For top-end performance in terms both of sub-millisecond response times and of throughput ranging from tens of thousands to hundreds of thousands of operations per second, the latest x86/x64 architecture chips tend to perform better than others.
 
 Chip multi-threading (CMT) processors can do very well on directory servers providing pure search throughput, though response times are higher. However, CMT processors are slow to absorb hundreds or thousands of write operations per second. Their slower threads get blocked waiting on resources, and thus are not optimal for deployments with high write throughput requirements.
 
-2.6.3. Network Requirements
+### Network Requirements
+
 On systems with fast processors and enough memory to cache directory data completely, the network can become a bottleneck. Even if a single 1 Gbit Ethernet interface offers plenty of bandwidth to handle your average traffic load, it can be too small for peak traffic loads. Consider using separate interfaces for administrative traffic and for application traffic.
 
 To estimate what network hardware you need, calculate the size of the data returned to applications during peak load. For example, if you expect to have a peak load of 100,000 searches per second, each returning a full 8 KB entry, you require a network that can handle 800 MB/sec (3.2 Gbit/sec) throughput, not counting any other operations such as writes that result in replication traffic.
 
-2.6.4. Storage Requirements
-Note
-OpenDJ servers do not currently support network file systems such as NFS for database storage. Provide sufficient disk space on local storage such as internal disk or an attached disk array.
+### Storage Requirements
+
+> ## Note
+
+> OpenDJ servers do not currently support network file systems such as NFS for database storage. Provide sufficient disk space on local storage such as internal disk or an attached disk array.
 
 Storage hardware must house not only directory data including historical data for replication, but also directory server logs. On a heavily used directory, access logs call for dedicated storage.
 
