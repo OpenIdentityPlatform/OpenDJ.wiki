@@ -15,7 +15,7 @@ This chapter covers installation of OpenDJ server software and includes the foll
 * [To Install OpenDJ DSML gateway](#to-install-opendj-dsml-gateway)
 
 ## To Prepare For Installation
-* Make sure you have a required Java environment installed as described in [[Java Environment]].
+* Make sure you have a required Java environment installed as described in [Java Environment](#https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Release-Notes#java-environment).
 
 If your default Java environment is not appropriate, set **OPENDJ_JAVA_HOME** to the path to the correct Java environment, or set **OPENDJ_JAVA_BIN** to the absolute path of the java command. The **OPENDJ_JAVA_BIN** environment variable is useful if you have both 32-bit and 64-bit versions of the Java environment installed, and want to make sure you use the 64-bit version.
 
