@@ -33,5 +33,5 @@ bin/backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=co
 
 # Rebuild Degraded Indexes ONLINE
 ```bash
-bin/rebuild-index --hostname opendj.example.com --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
+bin/rebuild-index --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
 ```
