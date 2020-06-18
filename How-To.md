@@ -36,12 +36,12 @@ bin/backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=co
 bin/rebuild-index --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
 ```
 
-#List the available protocols and cipher suites, read the supportedTLSProtocols and supportedTLSCiphers 
+# List the available protocols and cipher suites, read the supportedTLSProtocols and supportedTLSCiphers 
 ```bash
 bin/ldapsearch --hostname localhost --port 1636 --useSSL --trustAll --baseDN "" --searchScope base "(objectclass=*)" supportedTLSCiphers supportedTLSProtocols
 ```
 
-#Allow only TLSv1.2 ssl-protocol
+# Allow only TLSv1.2 ssl-protocol
 ```bash
 #LDAPS / LDAP / HTTP Connection Handlers
 bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password set-connection-handler-prop --handler-name "LDAPS Connection Handler" --add ssl-protocol:TLSv1.2 --trustAll --no-prompt
