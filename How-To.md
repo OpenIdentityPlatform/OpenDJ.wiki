@@ -41,6 +41,7 @@ bin/rebuild-index --hostname localhost --port 4444 --bindDN "cn=Directory Manage
 bin/ldapsearch --hostname localhost --port 1636 --useSSL --trustAll --baseDN "" --searchScope base "(objectclass=*)" supportedTLSCiphers supportedTLSProtocols
 ```
 
+#Allow only TLSv1.2 ssl-protocol
 ```bash
 #LDAPS / LDAP / HTTP Connection Handlers
 bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password set-connection-handler-prop --handler-name "LDAPS Connection Handler" --add ssl-protocol:TLSv1.2 --trustAll --no-prompt
