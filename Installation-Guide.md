@@ -57,7 +57,7 @@ For a list of supported application servers, see [[Java Environment]].
 
 To use the certificate during installation, the certificate must be located in a keystore provided with Java (JKS, JCEKS, PKCS#12), or on a PKCS#11 token. To import a signed certificate into a keystore, use the Java keytool command.
 
-For details see [[Preparing For Secure Communications]].
+For details see [Preparing For Secure Communications](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#52-preparing-for-secure-communications).
 
 ## To Install OpenDJ Directory Server With the GUI
 The OpenDJ setup command launches a wizard that lets you install OpenDJ directory server through a GUI.
@@ -908,7 +908,7 @@ The default sample configuration configuration is built to work with generated e
 
 For details regarding the configuration, see [[REST to LDAP Configuration]].
 
-When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [Preparing For Secure Communications](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#52-preparing-for-secure-communications) for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
 * (Optional) If necessary, adjust the log level.
 
@@ -984,7 +984,7 @@ At minimum adjust the following gateway configuration settings:
 
 For details on the configuration see [[REST to LDAP Configuration]].
 
-When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [[Preparing For Secure Communications]] for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
+When connecting to directory servers over LDAPS or LDAP and StartTLS, you can configure the trust manager to use a file-based truststore for server certificates that the gateway should trust. This allows the gateway to validate server certificates signed, for example, by a Certificate Authority not recognized by the Java environment when setting up LDAPS or StartTLS connections. See [Preparing For Secure Communications](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#52-preparing-for-secure-communications) for an example of how to use the Java **`keytool`** command to import a server certificate into a truststore file.
 
 * Restart the REST to LDAP gateway or the application server to make sure the configuration changes are taken into account.
 
