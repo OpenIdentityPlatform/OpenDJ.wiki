@@ -28,7 +28,7 @@ Start OpenDJ control panel by running the `**control-panel command**`, described
 
 When you log in to OpenDJ control panel, you authenticate over LDAP. This means that if users can run the control panel, they can use it to manage a running server. Yet, to start and stop the server process through OpenDJ control panel, you must start the control panel on the system where OpenDJ runs, as the user who owns the OpenDJ server files (such as the user who installed OpenDJ). In other words, the OpenDJ control panel does not do remote process management.
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/OpenDJ-Control-Panell.png)
 OpenDJ control panel displays key information about the server.
 
 Down the left side of OpenDJ control panel, notice what you can configure:
@@ -38,7 +38,7 @@ Down the left side of OpenDJ control panel, notice what you can configure:
 
 Directory data provisioning is typically not something you do by hand in most deployments. Usually entries are created, modified, and deleted through specific directory client applications. The Manage Entries window can be useful in the lab as you design and test directory data and if you modify individual ACIs or debug issues with particular entries.
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/Manage-Entries.png)
 The Manage Entries window can check that your changes are valid before sending the request to the directory.
 
 Additionally, the Directory Data list makes it easy to create a new base DN, and then import user data for the new base DN from LDAP Data Interchange Format (LDIF) files. You can also use the tools in the list to export user data to LDIF, and to backup and restore user data.

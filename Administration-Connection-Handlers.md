@@ -1524,7 +1524,7 @@ The DSML servlet translates between DSML and LDAP, and passes requests to the di
 
 **_Figure 5.1. JXplorer Accessing OpenDJ Directory Server_**
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/JXplorer-dsml.png)
 
 ## 5.11. JMX Client Access
 You configure Java Management Extensions (JMX) client access by using the command-line tool, **`dsconfig`**.

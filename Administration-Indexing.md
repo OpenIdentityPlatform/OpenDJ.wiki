@@ -38,7 +38,7 @@ An OpenDJ index is implemented as a tree of key-value pairs. The key is a form o
 
 **_Figure 7.1. An OpenDJ Equality Index_**
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/equality-index.png)
 
 This is how OpenDJ directory server uses indexes. When the search filter is `(cn=Babs Jensen)`, OpenDJ directory server retrieves the IDs for entries with a CN matching `Babs Jensen` from the equality index of the CN attribute. (For a complex filter, OpenDJ directory server might optimize the search by changing the order in which it uses the indexes.) A successful result is zero or more entry IDs. These are the candidate result entries.
 
@@ -630,7 +630,7 @@ In the OpenDJ control panel, select Manage Indexes > New VLV Index, and then set
 
 Figure 7.2. New VLV Index Window
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/create-vlv-index.png)
 
 After you finish configuring your index and click OK, the Control Panel prompts you to make the additional changes necessary to complete the VLV index configuration, and then to build the index.
 
@@ -773,7 +773,7 @@ Figure 7.3, Index Entry Limit Exceeded For a Single Key shows a fragment from a 
 
 Figure 7.3. Index Entry Limit Exceeded For a Single Key
 
-![OpenAM Configuration Start](images/quickstart/openam-conf-start.png)
+![OpenDJ Control Panel](images/index-entry-limit.png)
 
 Ideally, the limit is set at the point where it becomes more expensive to maintain the entry ID list for a key and to perform an indexed search than to perform an unindexed search. In practice, the limit is a trade off, with a default index entry limit value of 4000.
 
