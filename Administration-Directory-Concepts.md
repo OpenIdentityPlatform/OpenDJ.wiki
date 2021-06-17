@@ -297,7 +297,7 @@ A primary distinction between LDAP entries and JSON resources is that LDAP entri
 
 Despite some extra cost in terms of system resources, exposing directory data over HTTP can unlock your directory services for a new generation of applications. The configuration provides flexible mapping, so that you can configure views that correspond to how client applications need to see directory data. OpenDJ also gives you a deployment choice for HTTP access. You can deploy the REST to LDAP gateway, which is a Servlet that connects to any standard LDAPv3 directory, or you can activate the HTTP connection handler on OpenDJ itself to allow direct and more efficient HTTP and HTTPS access.
 
-For examples showing how to use RESTful access, see [Performing RESTful Operations](Directory-Server-Developer's-Guide#Chapter-1-Performing-RESTful-Operations).
+For examples showing how to use RESTful access, see [Performing RESTful Operations](Performing-RESTful-Operations).
 
 ## 1.11. About Building Directory Services
 This chapter is meant to serve as an introduction, and so does not even cover everything in this guide, let alone everything you might want to know about directory services.
