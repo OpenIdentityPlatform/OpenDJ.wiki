@@ -28,7 +28,7 @@ In this chapter, you will learn how to use the OpenDJ REST API that provides acc
 
 * Work with other [MIME types](#111-Working-With-Alternative-Content-Types) for resources like photos
 
-Before trying the examples, enable HTTP access to OpenDJ directory server as described in ["To Set Up REST Access to User Data"](#https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#to-set-up-rest-access-to-user-data) in the _Administration Guide_. (If you are using OpenDJ 3.0, see ["RESTful Client Access (3.0)"](#https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#59-restful-client-access-30) in the _Administration Guide_ instead.) The examples in this chapter use HTTP, but the procedure also shows how to set up HTTPS access to the server.
+Before trying the examples, enable HTTP access to OpenDJ directory server as described in ["To Set Up REST Access to User Data"](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#to-set-up-rest-access-to-user-data) in the _Administration Guide_. (If you are using OpenDJ 3.0, see ["RESTful Client Access (3.0)"](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/Administration-Connection-Handlers#59-restful-client-access-30) in the _Administration Guide_ instead.) The examples in this chapter use HTTP, but the procedure also shows how to set up HTTPS access to the server.
 
 Interface stability: Evolving (See [[Section J.2, "Open Identity Community Product Interface Stability"]] in the _Reference_.)
 
