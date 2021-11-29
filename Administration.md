@@ -55,4 +55,4 @@ Chapter 21. [[Moving Servers]]
 Chapter 22. [[Troubleshooting Server Problems]]
 
 # See Also
-* OpenDJ Command-line tool Man pages: ([webhelp](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/webhelp/man-pages/index.html), [html](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/html/man-pages/index.html), [xhtml](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenDJ/docbkx/xhtml/man-pages/index.xhtml), [epub](docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](docbkx/pdf/OpenDJ-Man-Pages.pdf))
+* OpenDJ Command-line tool Man pages: ([webhelp](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/webhelp/man-pages/index.html), [html](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/html/man-pages/index.html), [xhtml](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/xhtml/man-pages/index.xhtml), [epub](docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](docbkx/pdf/OpenDJ-Man-Pages.pdf))
