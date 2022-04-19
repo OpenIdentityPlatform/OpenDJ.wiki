@@ -2,12 +2,12 @@
 .\"     Title: dsconfig create-trust-manager-provider
 .\"    Author: [FIXME: author] [see http://docbook.sf.net/el/author]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/21/2021
+.\"      Date: 04/19/2022
 .\"    Manual: dsconfig Subcommands Reference
-.\"    Source: OpenDJ 4.4.11
+.\"    Source: OpenDJ 4.4.12-SNAPSHOT
 .\"  Language: English
 .\"
-.TH "DSCONFIG CREATE\-TRU" "1" "06/21/2021" "OpenDJ 4\&.4\&.11" "dsconfig Subcommands Reference"
+.TH "DSCONFIG CREATE\-TRU" "1" "04/19/2022" "OpenDJ 4\&.4\&.12\-SNAPSHOT" "dsconfig Subcommands Reference"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -80,6 +80,17 @@ See
 the section called \(lqLDAP TRUST MANAGER PROVIDER\(rq
 for the properties of this Trust Manager Provider type\&.
 .RE
+.PP
+pkcs11\-trust\-manager\-provider
+.RS 4
+Default {name}: PKCS11 Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPKCS11 TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
 .RE
 .PP
 \fB\-\-set {PROP:VALUE}\fR
@@ -93,7 +104,7 @@ option\&.
 .PP
 \fB\-t | \-\-type {type}\fR
 .RS 4
-The type of Trust Manager Provider which should be created\&. The value for TYPE can be one of: blind | custom | file\-based | ldap\&.
+The type of Trust Manager Provider which should be created\&. The value for TYPE can be one of: blind | custom | file\-based | ldap | pkcs11\&.
 Trust Manager Provider properties depend on the Trust Manager Provider type, which depends on the {type} you provide\&.
 .sp
 By default, OpenDJ directory server supports the following Trust Manager Provider types:
@@ -128,6 +139,17 @@ Enabled by default: true
 .sp
 See
 the section called \(lqLDAP TRUST MANAGER PROVIDER\(rq
+for the properties of this Trust Manager Provider type\&.
+.RE
+.PP
+pkcs11\-trust\-manager\-provider
+.RS 4
+Default {type}: PKCS11 Trust Manager Provider
+.sp
+Enabled by default: true
+.sp
+See
+the section called \(lqPKCS11 TRUST MANAGER PROVIDER\(rq
 for the properties of this Trust Manager Provider type\&.
 .RE
 .RE
@@ -910,7 +932,284 @@ Read\-only
 No
 .RE
 .RE
+.SH "PKCS11 TRUST MANAGER PROVIDER"
+.PP
+Trust Manager Providers of type pkcs11\-trust\-manager\-provider have the following properties:
+.PP
+enabled
+.RS 4
+.PP
+Description
+.RS 4
+Indicate whether the Trust Manager Provider is enabled for use\&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+true
+.sp
+false
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+java\-class
+.RS 4
+.PP
+Description
+.RS 4
+The fully\-qualified name of the Java class that provides the PKCS11 Trust Manager Provider implementation\&.
+.RE
+.PP
+Default Value
+.RS 4
+org\&.opends\&.server\&.extensions\&.PKCS11TrustManagerProvider
+.RE
+.PP
+Allowed Values
+.RS 4
+A Java class that implements or extends the class(es): org\&.opends\&.server\&.api\&.TrustManagerProvider
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+Yes
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.RE
+.PP
+Advanced Property
+.RS 4
+Yes (Use \-\-advanced in interactive mode\&.)
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the clear\-text PIN needed to access the PKCS11 Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-environment\-variable
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the environment variable that contains the clear\-text PIN needed to access the PKCS11 Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-file
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the path to the text file whose only contents should be a single line containing the clear\-text PIN needed to access the PKCS11 Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
+.PP
+trust\-store\-pin\-property
+.RS 4
+.PP
+Description
+.RS 4
+Specifies the name of the Java property that contains the clear\-text PIN needed to access the PKCS11 Trust Manager Provider \&.
+.RE
+.PP
+Default Value
+.RS 4
+None
+.RE
+.PP
+Allowed Values
+.RS 4
+A String
+.RE
+.PP
+Multi\-valued
+.RS 4
+No
+.RE
+.PP
+Required
+.RS 4
+No
+.RE
+.PP
+Admin Action Required
+.RS 4
+None
+.sp
+Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed\&.
+.RE
+.PP
+Advanced Property
+.RS 4
+No
+.RE
+.PP
+Read\-only
+.RS 4
+No
+.RE
+.RE
 .SH "COPYRIGHT"
 .br
-Copyright \(co 2021 2011-2017 ForgeRock AS. 2017-2021 Open Identity Platform Community
+Copyright \(co 2022 2011-2017 ForgeRock AS. 2017-2022 Open Identity Platform Community
 .br

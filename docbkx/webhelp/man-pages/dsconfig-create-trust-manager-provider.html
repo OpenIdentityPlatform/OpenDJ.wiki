@@ -17,7 +17,7 @@
       <link rel="next" href="dsconfig-create-virtual-attribute.html" title="dsconfig create-virtual-attribute" />
       <meta xmlns="" name="Section-title" content="dsconfig create-trust-manager-provider" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-370498";
+   var treeCookieId = "treeview-372324";
    var language = "en";
    var w = new Object();
    //Localization
@@ -262,6 +262,21 @@
                                            
                                  </p>
                               </dd>
+                              <dt><span class="term">pkcs11-trust-manager-provider</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {name}: PKCS11 Trust Manager Provider
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: true
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-create-trust-manager-provider.html#dsconfig-create-trust-manager-provider-pkcs11-trust-manager-provider" title="PKCS11 Trust Manager Provider">the section called “PKCS11 Trust Manager Provider”</a> for the properties of this Trust Manager Provider type.
+                                           
+                                 </p>
+                              </dd>
                            </dl>
                         </div>
                      </dd>
@@ -279,7 +294,7 @@
                      <dd>
                         <p>
                                  The type of Trust Manager Provider which should be created. The value for TYPE can be one of: blind | custom | file-based
-                           | ldap.
+                           | ldap | pkcs11.
                                 
                         </p>
                         <div class="variablelist">
@@ -334,6 +349,21 @@
                                  </p>
                                  <p>
                                              See  <a class="xref" href="dsconfig-create-trust-manager-provider.html#dsconfig-create-trust-manager-provider-ldap-trust-manager-provider" title="LDAP Trust Manager Provider">the section called “LDAP Trust Manager Provider”</a> for the properties of this Trust Manager Provider type.
+                                           
+                                 </p>
+                              </dd>
+                              <dt><span class="term">pkcs11-trust-manager-provider</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {type}: PKCS11 Trust Manager Provider
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: true
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-create-trust-manager-provider.html#dsconfig-create-trust-manager-provider-pkcs11-trust-manager-provider" title="PKCS11 Trust Manager Provider">the section called “PKCS11 Trust Manager Provider”</a> for the properties of this Trust Manager Provider type.
                                            
                                  </p>
                               </dd>
@@ -1096,6 +1126,276 @@
                               <dd>
                                  <p>None</p>
                                  <p>Changes to this property will take effect the next time that the LDAP Trust Manager Provider is accessed.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                  </dl>
+               </div>
+            </div>
+            <div class="refsect1"><a id="dsconfig-create-trust-manager-provider-pkcs11-trust-manager-provider"></a><h2>PKCS11 Trust Manager Provider</h2>
+               <p>
+                     Trust Manager Providers of type pkcs11-trust-manager-provider have the following properties:
+                    
+               </p>
+               <div class="variablelist">
+                  <dl class="variablelist">
+                     <dt><span class="term">enabled</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicate whether the Trust Manager Provider is enabled for use. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">java-class</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The fully-qualified name of the Java class that provides the PKCS11 Trust Manager Provider implementation. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>org.opends.server.extensions.PKCS11TrustManagerProvider</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A Java class that implements or extends the class(es): org.opends.server.api.TrustManagerProvider</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">trust-store-pin</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the clear-text PIN needed to access the PKCS11 Trust Manager Provider . 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">trust-store-pin-environment-variable</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the name of the environment variable that contains the clear-text PIN needed to access the PKCS11
+                                    Trust Manager Provider . 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">trust-store-pin-file</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the path to the text file whose only contents should be a single line containing the clear-text PIN
+                                    needed to access the PKCS11 Trust Manager Provider . 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">trust-store-pin-property</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the name of the Java property that contains the clear-text PIN needed to access the PKCS11 Trust Manager
+                                    Provider . 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property will take effect the next time that the PKCS11 Trust Manager Provider is accessed.</p>
                               </dd>
                               <dt><span class="term">Advanced Property</span></dt>
                               <dd>
