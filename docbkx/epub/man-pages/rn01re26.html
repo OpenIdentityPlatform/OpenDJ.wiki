@@ -77,6 +77,8 @@
               Default: <code class="literal">je</code> for standard edition, <code class="literal">pdb</code> for OEM edition.
             </p></dd><dt><span class="term"><code class="option">-u | --keyStorePasswordFile {keyStorePasswordFile}</code></span></dt><dd><p>
             Certificate key store PIN file.  A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate.
+          </p></dd><dt><span class="term"><code class="option">--useBcfksKeystore {keyStorePath}</code></span></dt><dd><p>
+            Path of a BCFKS key store containing the certificate that the server should use when accepting SSL-based connections or performing StartTLS negotiation.
           </p></dd><dt><span class="term"><code class="option">--useJavaKeystore {keyStorePath}</code></span></dt><dd><p>
             Path of a Java Key Store (JKS) containing a certificate to be used as the server certificate. This does not apply to the administration connector, which uses its own key store and certificate (default: config/admin-keystore and admin-cert).
           </p></dd><dt><span class="term"><code class="option">--useJCEKS {keyStorePath}</code></span></dt><dd><p>
@@ -129,11 +131,11 @@
             Display this usage information.
           </p><p>
               Default: false
-            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11062"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
+            </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11069"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>
      The command completed successfully.
     </p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>
      An error occurred.
-    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11079"/><h2>Examples</h2><p>
+    </p></dd></dl></div></div><div xml:lang="en" class="refsect1"><a id="d0e11086"/><h2>Examples</h2><p>
   The following command installs OpenDJ directory server,
   enabling StartTLS and importing 100 example entries without interaction.
  </p><pre class="screen">

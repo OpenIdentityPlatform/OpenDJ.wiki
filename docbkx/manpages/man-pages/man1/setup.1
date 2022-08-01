@@ -180,6 +180,11 @@ for OEM edition\&.
 Certificate key store PIN file\&. A PIN is required when you specify to use an existing certificate (JKS, JCEKS, PKCS#12 or PKCS#11) as server certificate\&.
 .RE
 .PP
+\fB\-\-useBcfksKeystore {keyStorePath}\fR
+.RS 4
+Path of a BCFKS key store containing the certificate that the server should use when accepting SSL\-based connections or performing StartTLS negotiation\&.
+.RE
+.PP
 \fB\-\-useJavaKeystore {keyStorePath}\fR
 .RS 4
 Path of a Java Key Store (JKS) containing a certificate to be used as the server certificate\&. This does not apply to the administration connector, which uses its own key store and certificate (default: config/admin\-keystore and admin\-cert)\&.
