@@ -1091,7 +1091,7 @@ When more than one authentication mechanism is specified, mechanisms are applied
 
 There are many possibilities when configuring HTTP authorization mechanisms. _This procedure shows only one OAuth 2.0 example_.
 
-The example that follows demonstrates an OpenDJ directory server configured for tests (insecure connections) to request OAuth 2.0 token information from OpenAM. Download Open Identity Community Access Management or OpenAM software from [[site]].
+The example that follows demonstrates an OpenDJ directory server configured for tests (insecure connections) to request OAuth 2.0 token information from OpenAM. Download Open Identity Platform Community Access Management or OpenAM software from [[site]].
 
 **_Table 5.1. Settings for OAuth 2.0 Example With OpenAM_**
 

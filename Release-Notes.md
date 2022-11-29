@@ -49,7 +49,7 @@ OpenDJ directory server runs as a standalone Java service, and does not depend o
 
 OpenDJ REST to LDAP gateway, and OpenDJ DSML gateway run on Apache Tomcat and Jetty.
 
-Open Identity Community supports only stable container releases. See the Tomcat and Jetty documentation for details on which container version supports the Java version used in your deployment.
+Open Identity Platform Community supports only stable container releases. See the Tomcat and Jetty documentation for details on which container version supports the Java version used in your deployment.
 
 ## FQDNs For Replication
 

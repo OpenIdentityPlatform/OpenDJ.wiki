@@ -16,7 +16,7 @@ OpenDJ control panel provides basic monitoring capabilities under Monitoring > G
 
 OpenDJ exposes monitoring information over LDAP under the entry `cn=monitor`. Many different types of information are exposed. The following example shows monitoring information about the `userRoot` backend holding Example.com data:
 
-Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Product-Interface-Stability) in the _Reference_)
+Interface stability: Evolving (See [Section J.2, Open Identity Platform Community Product Interface Stability](Reference#J-2-Open-Identity-Product-Interface-Stability) in the _Reference_)
 
 ```bash
 $ ldapsearch --port 1389 --baseDN cn=monitor "(cn=userRoot backend)"
@@ -50,9 +50,9 @@ OpenDJ lets you monitor the server over SNMP with support for the Management Inf
 
 SNMP is not enabled by default. SNMP-based monitoring depends on OpenDMK, which you must download and install separately. This requires that you accept the Binary License for Project OpenDMK.
 
-To run the OpenDMK installer, use the self-extracting .jar: To obtain the OpenDMK self-extracting .jar file, download and unpack the Open Identity Community Directory Services x.y .zip distribution from Open Identity Community [[BackStage]].
+To run the OpenDMK installer, use the self-extracting .jar: To obtain the OpenDMK self-extracting .jar file, download and unpack the Open Identity Platform Community Directory Services x.y .zip distribution from Open Identity Platform Community [[BackStage]].
 
-To run the OpenDMK installer, use the self-extracting .jar file that is part of the unpacked download. The following example unpacks the Open Identity Community Directory Services x.y files into the default `opendj` directory, and then starts the OpenDMK installer:
+To run the OpenDMK installer, use the self-extracting .jar file that is part of the unpacked download. The following example unpacks the Open Identity Platform Community Directory Services x.y files into the default `opendj` directory, and then starts the OpenDMK installer:
 
 ```bash
 $ java -jar ~/Downloads/opendmk-1.0-b02-*.jar
@@ -136,7 +136,7 @@ SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
 
 OpenDJ provides JMX-based monitoring. A number of tools support JMX, including **`jconsole`** and **`jvisualvm`**, which are bundled with the Sun/Oracle Java platform. JMX is not configured by default. Use the **`dsconfig`** command to configure the JMX connection handler:
 
-Interface stability: Evolving (See [Section J.2, Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
+Interface stability: Evolving (See [Section J.2, Open Identity Platform Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
 
 ```bash
 $ dsconfig \
@@ -234,7 +234,7 @@ example-20110623030000000  Backup  Waiting on start time
 
 By default OpenDJ stores access and errors logs, and a server process ID file under the `logs/` directory. For the replication service, OpenDJ also keeps a replication log there. You can also configure a debug log. You can also configure policies about how logs are rotated, and how they are retained. You configure logging using the **`dsconfig`** command.
 
-Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2. Common Open Identity Community Access Logs](#1752-common-open-identity-community-access-logs). The framework makes it possible to plug in additional handlers as well.
+Each log depends on a _log publisher_, whose type corresponds to the type of log. OpenDJ provides a number of file-based log publishers out of the box, and supports the Open Identity Platform Community common audit event framework, sometimes referred to as Common Audit. The Open Identity Platform Community common audit event framework provides log handlers for publishing to CSV files, relational databases, and the UNIX system log (Syslog) as described in [17.5.2. Common Open Identity Platform Community Access Logs](#1752-common-open-identity-community-access-logs). The framework makes it possible to plug in additional handlers as well.
 
 ### 17.5.1. Access Logs
 
@@ -255,15 +255,15 @@ The following access log excerpt shows a search operation from the local host, w
    
 Notice that by default OpenDJ directory server logs a message for the search request, and a message for the search response.[15](#Chapter-18-Tuning-Servers-For-Performance) The server also logs request and response messages for other operations that have responses, such as bind and modify operations. The server does not log response messages for all operations, as some operations, such as persistent searches, abandon operations, unbind operations, and abandoned operations, do not have responses. In the preceding excerpt, notice that the log message for the unbind request is followed by a log message for the disconnection.
 
-### 17.5.2. Common Open Identity Community Access Logs
+### 17.5.2. Common Open Identity Platform Community Access Logs
 
-In addition to the default file-based access log formats, OpenDJ directory server supports the Open Identity Community common audit event framework. OpenDJ uses the framework to write access logs in formats that are compatible with all products using the framework. The framework uses transaction IDs that make it easy to correlate requests as they traverse the platform. This makes it easier to monitor activity and to enrich reports.
+In addition to the default file-based access log formats, OpenDJ directory server supports the Open Identity Platform Community common audit event framework. OpenDJ uses the framework to write access logs in formats that are compatible with all products using the framework. The framework uses transaction IDs that make it easy to correlate requests as they traverse the platform. This makes it easier to monitor activity and to enrich reports.
 
-Interface stability: Evolving (See [Section J.2 Open Identity Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
+Interface stability: Evolving (See [Section J.2 Open Identity Platform Community Product Interface Stability](Reference#J-2-Open-Identity-Community-Product-Interface-Stability) in the _Reference_)
 
-The Open Identity Community common audit event framework is built around audit event handlers. Audit event handlers can encapsulate their own configurations. Audit event handlers are the same in each product in the Open Identity Community platform. As a result, you can plug in custom handlers that comply with the framework without having to upgrade OpenDJ directory server.
+The Open Identity Platform Community common audit event framework is built around audit event handlers. Audit event handlers can encapsulate their own configurations. Audit event handlers are the same in each product in the Open Identity Platform Community platform. As a result, you can plug in custom handlers that comply with the framework without having to upgrade OpenDJ directory server.
 
-The Open Identity Community common audit event framework includes handlers for logging audit event messages to local files and facilities, as well as to remote systems. Handlers for the following are supported:
+The Open Identity Platform Community common audit event framework includes handlers for logging audit event messages to local files and facilities, as well as to remote systems. Handlers for the following are supported:
 
 * CSV files, with support for tamper-evident logs.
 
@@ -281,7 +281,7 @@ You configure the JDBC handler as an external log publisher that logs access mes
 
 Although it is rarely used for access events, you can configure the Syslog handler as an external log publisher that logs access messages to the UNIX Syslog facility.
 
-The Open Identity Community common audit event framework supports a variety of audit event topics. OpenDJ currently supports handling for access events, which are system boundary events such as the initial request and final response to that request. In other words, the implementation in OpenDJ is focused only on access logging. Based on the connection handler for the request, OpenDJ divides access events into `ldap-access` events and `http-access` events.
+The Open Identity Platform Community common audit event framework supports a variety of audit event topics. OpenDJ currently supports handling for access events, which are system boundary events such as the initial request and final response to that request. In other words, the implementation in OpenDJ is focused only on access logging. Based on the connection handler for the request, OpenDJ divides access events into `ldap-access` events and `http-access` events.
 
 To enable common audit-based logging, follow one of these procedures:
 
@@ -582,7 +582,7 @@ c. Create an External Access Log Publisher or External HTTP Access Log Publisher
 
 ### To Trust Transaction IDs
 
-Client applications using the Open Identity Community common audit event framework send transaction IDs with their requests. The transaction IDs are used to correlate audit events for monitoring and reporting that trace the request through multiple applications.
+Client applications using the Open Identity Platform Community common audit event framework send transaction IDs with their requests. The transaction IDs are used to correlate audit events for monitoring and reporting that trace the request through multiple applications.
 
 Transaction IDs are sent over LDAP using an internal OpenDJ request control. They are sent over HTTP in an HTTP header.
 
@@ -1660,7 +1660,7 @@ The following `errors` log excerpt shows log entries for a backup task, with lin
 
 For the HTTP Connection Handler, OpenDJ maintains a separate access log in `logs/http-access`. This access log, by default configured as the File Based HTTP Access Log Publisher, uses a different format than the LDAP access log. This HTTP access log uses [Extended Log File Format](#https://www.w3.org/TR/WD-logfile.html) with fields described in [Microsoft's implementation](#https://docs.microsoft.com/ru-ru/?mfr=true) as well.
 
-Interface stability: Evolving (See [Open Identity Community Product Interface Stability](reference#J2-ForgeRock-Product-Interface-Stability) in the _Reference_)
+Interface stability: Evolving (See [Open Identity Platform Community Product Interface Stability](reference#J2-ForgeRock-Product-Interface-Stability) in the _Reference_)
 
 The following default fields are shown here in the order they occur in the log file:
 ****
@@ -1737,7 +1737,7 @@ Execution time in milliseconds needed by OpenDJ to service the HTTP request
 
 **`x-transaction-id`**
 
-Open Identity Community common audit event framework transaction ID for the request
+Open Identity Platform Community common audit event framework transaction ID for the request
 
 This defaults to 0 unless you configure OpenDJ to trust transaction IDs as described in [To Trust Transaction IDs](#To-Trust-Transaction-IDs).
 ****

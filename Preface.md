@@ -67,16 +67,16 @@ class Test {
 
 # 3. Accessing Documentation Online
 
-Open Identity Community publishes comprehensive documentation online:
+Open Identity Platform Community publishes comprehensive documentation online:
 
-* The Open Identity Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage ForgeRock software.
+* The Open Identity Platform Community [[Knowledge Base]] offers a large and increasing number of up-to-date, practical articles that help you deploy and manage ForgeRock software.
 
-* While many articles are visible to community members, Open Identity Community customers have access to much more, including advanced information for customers using Open Identity Community software in a mission-critical capacity.
+* While many articles are visible to community members, Open Identity Platform Community customers have access to much more, including advanced information for customers using Open Identity Platform Community software in a mission-critical capacity.
 
-* Open Identity Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
+* Open Identity Platform Community product documentation, such as this document, aims to be technically accurate and complete with respect to the software documented. It is visible to everyone and covers all product features and examples of how to use them.
 
 # 4. Using the ForgeRock.org Site
 
-The [[Open Identity Community]] site has links to source code for Open Identity Community open source software, as well as links to the Open Identity Community forums and technical blogs.
+The [[Open Identity Platform Community]] site has links to source code for Open Identity Platform Community open source software, as well as links to the Open Identity Platform Community forums and technical blogs.
 
-If you are a Open Identity Community customer, raise a support ticket instead of using the forums. Open Identity Community support professionals will get in touch to help you.
+If you are a Open Identity Platform Community customer, raise a support ticket instead of using the forums. Open Identity Platform Community support professionals will get in touch to help you.
