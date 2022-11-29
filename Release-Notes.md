@@ -6,13 +6,13 @@ This chapter covers requirements to consider before you run OpenDJ directory ser
 
 OpenDJ software consists of pure Java applications. OpenDJ servers and clients run on any system with full Java support. OpenDJ is tested on a variety of operating systems, including Solaris SPARC and x86, various Linux distributions, Microsoft Windows, and Mac OS X.
 
-OpenDJ software requires Java 7 or 8, specifically at least the Java Standard Edition runtime environment.
+[OpenDJ tested on](https://github.com/OpenIdentityPlatform/OpenDJ/blob/04fbc3b3b9539b34f0178977355e512169c3276a/.github/workflows/build.yml#L13)
+**java**: [ '8','11','16','17','18']
+**os**: [ 'ubuntu-latest', 'macos-latest', 'windows-latest' ]
 
-> Note
-
-> Open Identity Community validates OpenDJ software with OpenJDK and Oracle JDK, and does occasionally run sanity tests with other JDKs such as the IBM JDK and Azul's Zulu. Support for very specific Java and hardware combinations is best-effort. This means that if you encounter an issue when using a particular JVM/hardware combination, you must also demonstrate the problem on a system that is widespread and easily tested by any member of the community.
-
-Open Identity Community recommends that you keep your Java installation up-to-date with the latest security fixes.
+[OpenDJ Docker](https://hub.docker.com/r/openidentityplatform/opendj/tags):
+* openjdk:17 for linux/amd64,linux/arm64/8
+* openjdk:8-jre-alpine for linux/amd64,linux/arm64/8, linux/s390x, linux/386, linux/arm/v7, linux/arm/v6, linux/ppc64le
 
 ## Maximum Open Files
 OpenDJ needs to be able to open many file descriptors, especially when handling thousands of client connections. Linux systems in particular often set a limit of 1024 per user, which is too low to handle many client connections to OpenDJ.
