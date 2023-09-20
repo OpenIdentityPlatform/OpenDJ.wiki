@@ -40,6 +40,11 @@ keytool -list -storetype BCFKS -providername BCFIPS -provider org.bouncycastle.j
 Output:
 Keystore type: BCFKS
 Keystore provider: BCFIPS
+admin-cert, Sep 20, 2023, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): 0D:62:B3:85:7C:58:27:4F:00:D3:68:DE:83:50:92:C8:DB:5F:0D:81:4D:14:77:47:C6:C2:D2:B1:05:D2:CB:B0
+server-cert, Sep 20, 2023, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): B4:BC:55:1F:48:28:43:19:0F:0D:D8:06:F8:53:A5:AE:40:B1:EC:DE:99:0C:E4:F1:2E:F7:3D:56:14:ED:BA:F7
+
 ```
 Your keystore contains 2 entries
 
