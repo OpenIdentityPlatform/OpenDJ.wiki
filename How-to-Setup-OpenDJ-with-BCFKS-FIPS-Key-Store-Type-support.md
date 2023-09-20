@@ -8,16 +8,30 @@ EOF
 ```
 
 ```bash
-keytool -genkey -alias server-cert -keyalg rsa -dname CN=example.com,O=OpenDJ RSA Self-Signed Certificate -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.6.jar -keypass:file /tmp/opendj.keystore.pin -storepass:file /tmp/opendj.keystore.pin -keysize 2048 -sigalg SHA256WITHRSA
+keytool -genkey -alias server-cert -keyalg rsa -dname "CN=example.com,O=OpenDJ RSA Self-Signed Certificate" \
+ -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS \
+ -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+ -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.7.jar \
+ -keypass:file /tmp/opendj.keystore.pin -storepass:file /tmp/opendj.keystore.pin \
+ -keysize 2048 -sigalg SHA256WITHRSA
 ```
 ```bash
-keytool -selfcert -alias server-cert -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.6.jar -storepass:file /tmp/opendj.keystore.pin
+keytool -selfcert -alias server-cert -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 \
+ -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+ -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.7.jar -storepass:file /tmp/opendj.keystore.pin
 ```
 ```bash
-keytool -genkey -alias admin-cert -keyalg rsa -dname CN=example.com,O=Administration Connector RSA Self-Signed Certificate -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.6.jar -keypass:file /tmp/opendj.keystore.pin -storepass:file /tmp/opendj.keystore.pin -keysize 2048 -sigalg SHA256WITHRSA
+keytool -genkey -alias admin-cert -keyalg rsa -dname "CN=example.com,O=Administration Connector RSA Self-Signed Certificate" \
+ -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS \
+ -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+ -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.7.jar \
+ -keypass:file /tmp/opendj.keystore.pin -storepass:file /tmp/opendj.keystore.pin \
+ -keysize 2048 -sigalg SHA256WITHRSA
 ```
 ```bash
-keytool -selfcert -alias admin-cert -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.6.jar -storepass:file /tmp/opendj.keystore.pin
+keytool -selfcert -alias admin-cert -keystore /etc/certs/opendj.bcfks -storetype BCFKS -validity 3650 \
+ -providername BCFIPS -provider org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider \
+ -providerpath /tmp/libs/bc-fips-1.0.2.3.jar:/tmp/libs/bcpkix-fips-1.0.7.jar -storepass:file /tmp/opendj.keystore.pin
 ```
 
  Check keystore
