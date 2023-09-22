@@ -17,7 +17,7 @@
       <link rel="next" href="dsconfig-create-backend-index.html" title="dsconfig create-backend-index" />
       <meta xmlns="" name="Section-title" content="dsconfig create-backend" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-373322";
+   var treeCookieId = "treeview-378138";
    var language = "en";
    var w = new Object();
    //Localization
@@ -233,6 +233,21 @@
                                            
                                  </p>
                               </dd>
+                              <dt><span class="term">cas-backend</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {STRING}: CAS Backend
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: true
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-create-backend.html#dsconfig-create-backend-cas-backend" title="CAS Backend">the section called “CAS Backend”</a> for the properties of this Backend type.
+                                           
+                                 </p>
+                              </dd>
                               <dt><span class="term">je-backend</span></dt>
                               <dd>
                                  <p>
@@ -384,8 +399,8 @@
                      <dt><span class="term"><code class="option">-t | --type {type}</code></span></dt>
                      <dd>
                         <p>
-                                 The type of Backend which should be created. The value for TYPE can be one of: backup | custom | custom-local | je |
-                           ldif | memory | monitor | null | pdb | schema | task | trust-store.
+                                 The type of Backend which should be created. The value for TYPE can be one of: backup | cas | custom | custom-local
+                           | je | ldif | memory | monitor | null | pdb | schema | task | trust-store.
                                 
                         </p>
                         <div class="variablelist">
@@ -410,6 +425,21 @@
                                  </p>
                                  <p>
                                              See  <a class="xref" href="dsconfig-create-backend.html#dsconfig-create-backend-backup-backend" title="Backup Backend">the section called “Backup Backend”</a> for the properties of this Backend type.
+                                           
+                                 </p>
+                              </dd>
+                              <dt><span class="term">cas-backend</span></dt>
+                              <dd>
+                                 <p>
+                                             Default {type}: CAS Backend
+                                           
+                                 </p>
+                                 <p>
+                                             Enabled by default: true
+                                           
+                                 </p>
+                                 <p>
+                                             See  <a class="xref" href="dsconfig-create-backend.html#dsconfig-create-backend-cas-backend" title="CAS Backend">the section called “CAS Backend”</a> for the properties of this Backend type.
                                            
                                  </p>
                               </dd>
@@ -834,6 +864,792 @@
                               <dt><span class="term">Advanced Property</span></dt>
                               <dd>
                                  <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                  </dl>
+               </div>
+            </div>
+            <div class="refsect1"><a id="dsconfig-create-backend-cas-backend"></a><h2>CAS Backend</h2>
+               <p>
+                     Backends of type cas-backend have the following properties:
+                    
+               </p>
+               <div class="variablelist">
+                  <dl class="variablelist">
+                     <dt><span class="term">backend-id</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies a name to identify the associated backend. The name must be unique among all backends in the server.
+                                    The backend ID may not be altered after the backend is created in the server.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">base-dn</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the base DN(s) for the data that the backend handles. A single backend may be responsible for one
+                                    or more base DNs. Note that no two backends may have the same base DN although one backend may have a base DN that is below
+                                    a base DN provided by another backend (similar to the use of sub-suffixes in the Sun Java System Directory Server). If any
+                                    of the base DNs is subordinate to a base DN for another backend, then all base DNs for that backend must be subordinate to
+                                    that same base DN.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A valid DN.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>No administrative action is required by default although some action may be required on a per-backend basis before the new
+                                    base DN may be used.
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">cipher-key-length</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the key length in bits for the preferred cipher. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>128</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property take effect immediately but only affect cryptographic operations performed after the change.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">cipher-transformation</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the cipher for the directory server. The syntax is "algorithm/mode/padding". The full transformation
+                                    is required: specifying only an algorithm and allowing the cipher provider to supply the default mode and padding is not supported,
+                                    because there is no guarantee these default values are the same among different implementations. Some cipher algorithms, including
+                                    RC4 and ARCFOUR, do not have a mode or padding, and hence must be specified using NONE for the mode field and NoPadding for
+                                    the padding field. For example, RC4/NONE/NoPadding.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>AES/CBC/PKCS5Padding</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this property take effect immediately but only affect cryptographic operations performed after the change.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">compact-encoding</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether the backend should use a compact form when encoding entries by compressing the attribute descriptions
+                                    and object class sets. Note that this property applies only to the entries themselves and does not impact the index data.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>true</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this setting take effect only for writes that occur after the change is made. It is not retroactively applied to
+                                    existing data.
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">confidentiality-enabled</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether the backend should make entries in database files readable only by Directory Server. Confidentiality
+                                    is achieved by enrypting entries before writing them to the underlying storage. Entry encryption will protect data on disk
+                                    from unauthorised parties reading the files; for complete protection, also set confidentiality for sensitive attributes indexes.
+                                    The property cannot be set to false if some of the indexes have confidentiality set to true.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">db-directory</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the keyspace name The path may be either an absolute path or a path relative to the directory containing
+                                    the base of the OpenDJ directory server installation. The path may be any valid directory path in which the server has appropriate
+                                    permissions to read and write files and has sufficient space to hold the database contents.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>ldap_opendj</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A String</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>The Backend must be disabled and re-enabled for changes to this setting to take effect</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">enabled</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether the backend is enabled in the server. If a backend is not enabled, then its contents are not
+                                    accessible when processing operations.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">entries-compressed</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether the backend should attempt to compress entries before storing them in the database. Note that
+                                    this property applies only to the entries themselves and does not impact the index data. Further, the effectiveness of the
+                                    compression is based on the type of data contained in the entry.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>Changes to this setting take effect only for writes that occur after the change is made. It is not retroactively applied to
+                                    existing data.
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">import-offheap-memory-size</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the amount of off-heap memory dedicated to the online operation (import-ldif, rebuild-index). 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>Use only heap memory.</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p></p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">index-entry-limit</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the maximum number of entries that is allowed to match a given index key before that particular index
+                                    key is no longer maintained. This property is analogous to the ALL IDs threshold in the Sun Java System Directory Server.
+                                    Note that this is the default limit for the backend, and it may be overridden on a per-attribute basis.A value of 0 means
+                                    there is no limit.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>4000</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 0. Upper value is 2147483647.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                                 <p>If any index keys have already reached this limit, indexes need to be rebuilt before they are allowed to use the new limit.</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">index-filter-analyzer-enabled</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Indicates whether to gather statistical information about the search filters processed by the directory server
+                                    while evaluating the usage of indexes. Analyzing indexes requires gathering search filter usage patterns from user requests,
+                                    especially for values as specified in the filters and subsequently looking the status of those values into the index files.
+                                    When a search requests is processed, internal or user generated, a first phase uses indexes to find potential entries to be
+                                    returned. Depending on the search filter, if the index of one of the specified attributes matches too many entries (exceeds
+                                    the index entry limit), the search becomes non-indexed. In any case, all entries thus gathered (or the entire DIT) are matched
+                                    against the filter for actually returning the search result.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>true</p>
+                                 <p>false</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">index-filter-analyzer-max-filters</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  The maximum number of search filter statistics to keep. When the maximum number of search filter is reached,
+                                    the least used one will be deleted.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>25</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>An integer value. Lower value is 1.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">java-class</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the fully-qualified name of the Java class that provides the backend implementation. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>org.opends.server.backends.cassandra.Backend</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <p>A Java class that implements or extends the class(es): org.opends.server.api.Backend</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>The Backend must be disabled and re-enabled for changes to this setting to take effect</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">preload-time-limit</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the length of time that the backend is allowed to spend "pre-loading" data when it is initialized.
+                                    The pre-load process is used to pre-populate the database cache, so that it can be more quickly available when the server
+                                    is processing requests. A duration of zero means there is no pre-load.
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>0s</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <div xml:lang="en" class="itemizedlist">
+                                    <p>
+                                          Some property values take a time duration.
+                                          Durations are expressed as numbers followed by units.
+                                          For example <code class="literal">1 s</code> means one second,
+                                          and <code class="literal">2 w</code> means two weeks.
+                                          Some durations have minimum granularity or maximum units,
+                                          so you cannot necessary specify every duration
+                                          in milliseconds or weeks for example.
+                                          Some durations allow you to use a special value to mean unlimited.
+                                          Units are specified as follows.
+                                        
+                                    </p>
+                                    <ul class="itemizedlist" style="list-style-type: disc; ">
+                                       <li class="listitem">
+                                          <p><code class="literal">ms</code>: milliseconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">s</code>: seconds
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">m</code>: minutes
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">h</code>: hours
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">d</code>: days
+                                          </p>
+                                       </li>
+                                       <li class="listitem">
+                                          <p><code class="literal">w</code>: weeks
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <p>Lower limit is 0 milliseconds.Upper limit is 2147483647 milliseconds.</p>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>Yes (Use --advanced in interactive mode.)</p>
+                              </dd>
+                              <dt><span class="term">Read-only</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                           </dl>
+                        </div>
+                     </dd>
+                     <dt><span class="term">writability-mode</span></dt>
+                     <dd>
+                        <div class="variablelist">
+                           <dl class="variablelist">
+                              <dt><span class="term">Description</span></dt>
+                              <dd>
+                                 <p>
+                                                  Specifies the behavior that the backend should use when processing write operations. 
+                                                
+                                 </p>
+                              </dd>
+                              <dt><span class="term">Default Value</span></dt>
+                              <dd>
+                                 <p>enabled</p>
+                              </dd>
+                              <dt><span class="term">Allowed Values</span></dt>
+                              <dd>
+                                 <div class="variablelist">
+                                    <dl class="variablelist">
+                                       <dt><span class="term">disabled</span></dt>
+                                       <dd>
+                                          <p>Causes all write attempts to fail.</p>
+                                       </dd>
+                                       <dt><span class="term">enabled</span></dt>
+                                       <dd>
+                                          <p>Allows write operations to be performed in that backend (if the requested operation is valid, the user has permission to perform
+                                             the operation, the backend supports that type of write operation, and the global writability-mode property is also enabled).
+                                          </p>
+                                       </dd>
+                                       <dt><span class="term">internal-only</span></dt>
+                                       <dd>
+                                          <p>Causes external write attempts to fail but allows writes by replication and internal operations.</p>
+                                       </dd>
+                                    </dl>
+                                 </div>
+                              </dd>
+                              <dt><span class="term">Multi-valued</span></dt>
+                              <dd>
+                                 <p>No</p>
+                              </dd>
+                              <dt><span class="term">Required</span></dt>
+                              <dd>
+                                 <p>Yes</p>
+                              </dd>
+                              <dt><span class="term">Admin Action Required</span></dt>
+                              <dd>
+                                 <p>None</p>
+                              </dd>
+                              <dt><span class="term">Advanced Property</span></dt>
+                              <dd>
+                                 <p>No</p>
                               </dd>
                               <dt><span class="term">Read-only</span></dt>
                               <dd>
