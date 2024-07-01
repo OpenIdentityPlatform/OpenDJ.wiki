@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Command-Line Tools</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-overview"/>1.2. Command-Line Tools</h1></div></div></div><a id="d0e353" class="indexterm"/><p>All OpenDJ command-line tools take the <code class="option">--help</code> option.</p><p>All commands call Java programs and therefore involve starting a
+  JVM.</p><div class="itemizedlist"><p>Setup, upgrade, and uninstall tools are located in the directory where
+   you unpacked OpenDJ, such as <code class="filename">/path/to/opendj</code>. Find the
+   additional command-line tools for your platform.</p><ul class="itemizedlist"><li class="listitem"><p>(UNIX) In <code class="filename">opendj/bin</code>.</p></li><li class="listitem"><p>(Windows) In <code class="filename">opendj\bat</code>.</p></li></ul></div><p>The following list uses the UNIX names for the tools. On Windows
+  all command-line tools have the extension .bat.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><span class="olink">backup</span></span></dt><dd><p>Backup or schedule backup of directory data.</p></dd><dt><span class="term"><span class="olink">base64</span></span></dt><dd><p>Encode and decode data in base64 format.</p><p>Base64 encoding represents binary data in ASCII, and can be used to
+     encode character strings in LDIF, for example.</p></dd><dt><span class="term"><span class="olink">create-rc-script</span>
+    (UNIX)</span></dt><dd><p>Generate a script you can use to start, stop, and restart the server
+     either directly or at system boot and shutdown. Use <span class="command"><strong>create-rc-script -f
+     <em class="replaceable"><code>script-file</code></em></strong></span>.</p></dd><dt><span class="term"><span class="olink">dbtest</span></span></dt><dd><p>Debug JE databases.</p></dd><dt><span class="term"><span class="olink">dsconfig</span></span></dt><dd><p>The <span class="command"><strong>dsconfig</strong></span> command is the primary command-line
+     tool for viewing and editing OpenDJ configuration. When started without
+     arguments, <span class="command"><strong>dsconfig</strong></span> prompts you for administration
+     connection information. Once connected it presents you with a menu-driven
+     interface to the server configuration.</p><p>When you pass connection information, subcommands, and additional
+     options to <span class="command"><strong>dsconfig</strong></span>, the command runs in script mode
+     and so is not interactive.</p><p>You can prepare <span class="command"><strong>dsconfig</strong></span> batch scripts by running
+     the tool with the <code class="option">--commandFilePath</code> option in interactive
+     mode, then reading from the batch file with the
+     <code class="option">--batchFile</code> option in script mode. Batch files can be
+     useful when you have many <span class="command"><strong>dsconfig</strong></span> commands to run
+     and want to avoid starting the JVM and setting up a new connection for
+     each command.</p><p>In addition to the <span class="olink">dsconfig</span> reference
+     that covers subcommands, the <a class="link" href="${configRefBase}" target="_blank"><em class="citetitle">Configuration Reference</em></a> covers the
+     properties you can set using the <span class="command"><strong>dsconfig</strong></span>
+     command.</p></dd><dt><span class="term"><span class="olink">dsjavaproperties</span></span></dt><dd><p>Apply changes you make to
+     <code class="filename">opendj/config/java.properties</code>, which sets Java
+     runtime options.</p></dd><dt><span class="term"><span class="olink">dsreplication</span></span></dt><dd><p>Configure data replication between directory servers to keep their
+     contents in sync.</p></dd><dt><span class="term"><span class="olink">encode-password</span></span></dt><dd><p>Encode a clear text password according to one of the available
+     storage schemes.</p></dd><dt><span class="term"><span class="olink">export-ldif</span></span></dt><dd><p>Export directory data to LDAP Data Interchange Format, a standard,
+     portable, text-based representation of directory content.</p></dd><dt><span class="term"><span class="olink">import-ldif</span></span></dt><dd><p>Load LDIF content into the directory, overwriting existing
+     data.</p></dd><dt><span class="term"><span class="olink">ldapcompare</span></span></dt><dd><p>Compare the attribute values you specify with those stored on
+     entries in the directory.</p></dd><dt><span class="term"><span class="olink">ldapdelete</span></span></dt><dd><p>Delete one entry or an entire branch of subordinate entries in the
+     directory.</p></dd><dt><span class="term"><span class="olink">ldapmodify</span></span></dt><dd><p>Modify the specified attribute values for the specified
+     entries.</p><p>Use the <span class="command"><strong>ldapmodify</strong></span> command with the
+     <code class="option">-a</code> option to add new entries.</p></dd><dt><span class="term"><span class="olink">ldappasswordmodify</span></span></dt><dd><p>Modify user passwords.</p></dd><dt><span class="term"><span class="olink">ldapsearch</span></span></dt><dd><p>Search a branch of directory data for entries matching the LDAP
+     filter that you specify.</p></dd><dt><span class="term"><span class="olink">ldif-diff</span></span></dt><dd><p>Display differences between two LDIF files, with the resulting output
+     having LDIF format.</p></dd><dt><span class="term"><span class="olink">ldifmodify</span></span></dt><dd><p>Similar to the <span class="command"><strong>ldapmodify</strong></span> command, modify
+     specified attribute values for specified entries in an LDIF file.</p></dd><dt><span class="term"><span class="olink">ldifsearch</span></span></dt><dd><p>Similar to the <span class="command"><strong>ldapsearch</strong></span> command, search a branch
+     of data in LDIF for entries matching the LDAP filter you specify.</p></dd><dt><span class="term"><span class="olink">list-backends</span></span></dt><dd><p>List backends and base DNs served by OpenDJ.</p></dd><dt><span class="term"><span class="olink">make-ldif</span></span></dt><dd><p>Generate directory data in LDIF, based on templates that define how
+     the data should appear.</p><p>The <span class="command"><strong>make-ldif</strong></span> command is designed to help you
+     quickly generate test data that mimics data you expect to have in
+     production, but without compromising private information.</p></dd><dt><span class="term"><span class="olink">manage-account</span></span></dt><dd><p>Lock and unlock user accounts, and view and manipulate password
+     policy state information.</p></dd><dt><span class="term"><span class="olink">manage-tasks</span></span></dt><dd><p>View information about tasks scheduled to run in the server, and
+     cancel specified tasks.</p></dd><dt><span class="term"><span class="olink">rebuild-index</span></span></dt><dd><p>Rebuild an index stored in a JE backend.</p></dd><dt><span class="term"><span class="olink">restore</span></span></dt><dd><p>Restore user data from backup.</p></dd><dt><span class="term"><span class="olink">start-ds</span></span></dt><dd><p>Start OpenDJ directory server.</p></dd><dt><span class="term"><span class="olink">status</span></span></dt><dd><p>Display information about the server.</p></dd><dt><span class="term"><span class="olink">stop-ds</span></span></dt><dd><p>Stop OpenDJ directory server.</p></dd><dt><span class="term"><span class="olink">verify-index</span></span></dt><dd><p>Verify that an index stored in a JE backend is not corrupt.</p></dd><dt><span class="term">windows-service.bat (Windows)</span></dt><dd><p>Register OpenDJ as a Windows Service.</p></dd></dl></div></div></body></html>

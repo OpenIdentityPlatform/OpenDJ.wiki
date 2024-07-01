@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.6. Who am I? Extended Operation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="use-who-am-i-extended-operation"/>11.6. Who am I? Extended Operation</h1></div></div></div><a id="d0e3295" class="indexterm"/><a id="d0e3300" class="indexterm"/><p>RFC 4532, <a class="link" href="http://tools.ietf.org/html/rfc4532" target="_blank"><em class="citetitle">LDAP "Who am I?" Operation</em></a>,
+  defines an extended operation that lets your application determine the
+  current authorization ID.</p><pre class="programlisting">
+if (isSupported(WhoAmIExtendedRequest.OID)) {
+
+    final String name = "uid=bjensen,ou=People,dc=example,dc=com";
+    final char[] password = "hifalutin".toCharArray();
+
+    final Result result = connection.bind(name, password);
+    if (result.isSuccess()) {
+
+        final WhoAmIExtendedRequest request =
+                Requests.newWhoAmIExtendedRequest();
+        final WhoAmIExtendedResult extResult =
+                connection.extendedRequest(request);
+
+        if (extResult.isSuccess()) {
+            System.out.println("Authz ID: "  + extResult.getAuthorizationID());
+        }
+    }
+}
+</pre><p>OpenDJ directory server supports the "Who am I?" operation.</p><pre class="programlisting">Authz ID: dn:uid=bjensen,ou=People,dc=example,dc=com</pre></div></body></html>

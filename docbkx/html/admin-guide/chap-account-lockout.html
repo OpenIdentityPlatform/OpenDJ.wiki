@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;12.&nbsp;Implementing Account Lockout &amp; Notification</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-pwd-policy.html" title="Chapter&nbsp;11.&nbsp;Configuring Password Policy"><link rel="next" href="chap-resource-limits.html" title="Chapter&nbsp;13.&nbsp;Setting Resource Limits"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;12.&nbsp;Implementing Account Lockout &amp; Notification</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-pwd-policy.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-resource-limits.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-account-lockout"></a>Chapter&nbsp;12.&nbsp;Implementing Account Lockout &amp; Notification</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-account-lockout.html#configure-account-lockout">12.1. Configuring Account Lockout</a></span></dt><dt><span class="section"><a href="chap-account-lockout.html#manage-accounts">12.2. Managing Accounts Manually</a></span></dt><dt><span class="section"><a href="chap-account-lockout.html#account-status-notification">12.3. Managing Account Status Notification</a></span></dt></dl></div><p>OpenDJ directory server supports automatic account lockout.
+ The aim of account lockout is not to punish users who mistype their
+ passwords, but instead to protect the directory against attacks
+ in which the attacker attempts to guess a user password, repeatedly
+ attempting to bind until success is achieved.</p><p>Account lockout disables a user account after a specified
+ number of successive authentication failures. When you implement account
+ lockout, you can opt to have OpenDJ directory server unlock the account
+ again after a specified interval, or you can leave the account locked
+ until the password is reset.</p><div class="note"><h3 class="title">Note</h3><p>When you configure account lockout as part of password policy, OpenDJ
+  locks an account after the specified number of consecutive authentication
+  failures. Account lockout is not transactional across a replication topology,
+  however. Under normal circumstances, replication nevertheless propagates
+  lockout quickly. If ever replication is delayed, an attacker with direct
+  access to multiple replicas could try to authenticate up to the specified
+  number of times on each replica before being locked out on all replicas.</p></div><p>This chapter shows you how to set up account lockout policies,
+ and how to intervene manually to lock and unlock accounts.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-account-lockout"></a>12.1.&nbsp;Configuring Account Lockout</h2></div></div></div><a class="indexterm" name="d0e8123"></a><p>Account lockout is configured as part of password policy. This section
+  demonstrates configuring account lockout as part of the default password
+  policy. Users are allowed three consecutive failures before being locked out
+  for five minutes. Failures themselves also expire after five minutes.</p><p>Change the default password policy to activate lockout using the
+  <span class="command"><strong>dsconfig</strong></span> command. As the password policy is part of
+  the server configuration, you must manually apply the changes to each
+  replica in a replication topology.</p><div class="screen"><pre>$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy" 
+ --set lockout-failure-count:3
+ --set lockout-duration:5m 
+ --set lockout-failure-expiration-interval:5m
+ --trustAll
+ --no-prompt</pre></div><p>Users having the default password policy are then locked out after
+  three failed attempts in succession.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="manage-accounts"></a>12.2.&nbsp;Managing Accounts Manually</h2></div></div></div><p>This section covers disabling and enabling accounts by using the
+  <span class="command"><strong>manage-account</strong></span> command. Password reset is covered in
+  the chapter on performing LDAP operations.</p><p>For the following examples, the directory admin user, Kirsten Vaughan,
+  has <code class="literal">ds-privilege-name: password-reset</code>, and the following
+  ACI on <code class="literal">ou=People,dc=example,dc=com</code>.</p><pre class="literallayout">(target="ldap:///ou=People,dc=example,dc=com") (targetattr ="*||+")(
+version 3.0;acl "Admins can run amok"; allow(all) groupdn =
+"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a name="disable-account"></a><div class="procedure-title">Procedure&nbsp;12.1.&nbsp;To Disable an Account</div><a class="indexterm" name="d0e8163"></a><ul class="procedure"><li class="step"><p>Set the account status to disabled with the
+    <span class="command"><strong>manage-account</strong></span> command.</p><div class="screen"><pre>$ manage-account
+ set-account-is-disabled
+ --port 4444
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --operationValue true
+ --targetDN uid=bjensen,ou=people,dc=example,dc=com
+ --trustAll
+Account Is Disabled:  true</pre></div></li></ul></div><div class="procedure"><a name="reactivate-account"></a><div class="procedure-title">Procedure&nbsp;12.2.&nbsp;To Activate a Disabled Account</div><a class="indexterm" name="d0e8180"></a><ul class="procedure"><li class="step"><p>Clear the disabled status using the <span class="command"><strong>manage-account</strong></span>
+    command.</p><div class="screen"><pre>$ manage-account
+ clear-account-is-disabled
+ --port 4444
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --targetDN uid=bjensen,ou=people,dc=example,dc=com
+ --trustAll
+Account Is Disabled:  false</pre></div></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="account-status-notification"></a>12.3.&nbsp;Managing Account Status Notification</h2></div></div></div><a class="indexterm" name="d0e8197"></a><p>OpenDJ can send mail about account status changes. OpenDJ needs an
+  SMTP server to send messages, and needs templates for the mail it sends.
+  By default, message templates are in English, under
+  <code class="filename">/path/to/opendj/config/messages/</code>.</p><p>OpenDJ generates notifications only when OpenDJ writes to an entry or
+  evaluates a user entry for authentication. OpenDJ generates account enabled
+  and account disabled notifications when the user account is enabled or
+  disabled with the <span class="command"><strong>manage-account</strong></span> command, which writes
+  to the entry. OpenDJ generates password expiration notifications when a
+  user tries to bind.</p><p>For example, if you set up OpenDJ to send a notification about password
+  expiration, that notification gets triggered when the user authenticates
+  during the password expiration warning interval. OpenDJ does not
+  automatically scan entries to send password expiry notifications. OpenDJ does
+  implement controls that you can pass in an LDAP search to determine whether a
+  user's password is about to expire. See the appendix on
+  <a href="../../admin-guide/index/appendix-controls.html" class="link"><em class="citetitle">LDAP
+  Controls</em></a> for a list. You can send notifications then
+  based on the results of your search.</p><div class="procedure"><a name="mail-account-status-notifications"></a><div class="procedure-title">Procedure&nbsp;12.3.&nbsp;To Mail Users About Account Status</div><p>The following steps demonstrate how to set up notifications. Whether
+   OpenDJ sends notifications depends on the settings in the password policy,
+   and on account activity as described above.</p><ol class="procedure" type="1"><li class="step"><p>Identify the SMTP server to which OpenDJ sends messages.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set smtp-server:smtp.example.com
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Set up OpenDJ to be able to mail users about account status.</p><div class="screen"><pre>$ dsconfig
+ set-account-status-notification-handler-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "SMTP Handler"
+ --set enabled:true
+ --set email-address-attribute-type:mail
+ --trustAll
+ --no-prompt</pre></div><p>Notice that OpenDJ finds the user's mail address on the attribute
+    on the user's entry, specified by
+    <code class="literal">email-address-attribute-type</code>.</p><p>You can also configure the <code class="literal">message-subject</code> and
+    <code class="literal">message-template-file</code> properties. Try interactive
+    mode if you plan to do so.</p><p>You find templates for messages by default under the
+    <code class="filename">config/messages</code> directory. You can edit the templates
+    to suit your purposes.</p></li><li class="step"><p>Adjust applicable password policies to use the account status
+    notification handler you configured.</p><div class="screen"><pre>$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set account-status-notification-handler:"SMTP Handler"
+ --trustAll
+ --no-prompt</pre></div></li></ol></div><div class="variablelist"><a name="about-message-templates"></a><div class="variablelist-title">About Notification Message Templates</div><a class="indexterm" name="d0e8262"></a><p>When editing the <code class="filename">config/messages</code> templates
+   to suit your purposes, you can use the following tokens to have OpenDJ
+   update the message text dynamically.</p><dl class="variablelist"><dt><span class="term"><code class="literal">%%notification-type%%</code></span></dt><dd><p>This token is replaced with the name of the account status
+     notification type for the notification.</p></dd><dt><span class="term"><code class="literal">%%notification-message%%</code></span></dt><dd><p>This token is replaced with the message for the account status
+     notification.</p></dd><dt><span class="term"><code class="literal">%%notification-user-dn%%</code></span></dt><dd><p>This token is replaced with the string representation of the DN for
+     the user that is the target of the account status notification.</p></dd><dt><span class="term"><code class="literal">%%notification-user-attr:<em class="replaceable"><code>attrname</code></em>%%</code></span></dt><dd><p>This token is replaced with the value of the attribute specified by
+     <em class="replaceable"><code>attrname</code></em> from the user's entry. If the
+     specified attribute has multiple values, then OpenDJ uses the first value
+     encountered. If the specified attribute does not have any values, then
+     OpenDJ replaces it with an emtpy string.</p></dd><dt><span class="term"><code class="literal">%%notification-property:<em class="replaceable"><code>propname</code></em>%%</code></span></dt><dd><p>This token is replaced with the value of the specified notification
+     property from the account status notification. If the specified property
+     has multiple values, then OpenDJ uses the first value encountered. If the
+     specified property does not have any values, then OpenDJ replaces it with
+     an emtpy string. Valid <em class="replaceable"><code>propname</code></em> values include
+     the following.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">account-unlock-time</code></p></li><li class="listitem"><p><code class="literal">new-password</code></p></li><li class="listitem"><p><code class="literal">old-password</code></p></li><li class="listitem"><p><code class="literal">password-expiration-time</code></p></li><li class="listitem"><p><code class="literal">password-policy-dn</code></p></li><li class="listitem"><p><code class="literal">seconds-until-expiration</code></p></li><li class="listitem"><p><code class="literal">seconds-until-unlock</code></p></li><li class="listitem"><p><code class="literal">time-until-expiration</code></p></li><li class="listitem"><p><code class="literal">time-until-unlock</code></p></li></ul></div></dd></dl></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-pwd-policy.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-resource-limits.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;11.&nbsp;Configuring Password Policy&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;13.&nbsp;Setting Resource Limits</td></tr></table></div>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.8. Sorting Search Results</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sort-search-results"/>6.8. Sorting Search Results</h1></div></div></div><a id="d0e1940" class="indexterm"/><a id="d0e1945" class="indexterm"/><p>If you want to sort search results in your client application, then
+  make sure you have enough memory in the JVM to hold the results of the search,
+  and use one of the search methods that lets you pass in a collection of
+  <code class="literal">SearchResultEntry</code>s. After the collection is populated with
+  the results, you can sort them.</p><p>If you are on good terms with your directory administrator, you can
+  perhaps use a server-side sort control. The server-side sort request control
+  asks the server to sort the results before returning them, and so is a
+  memory intensive operation on the directory server. You set up the control
+  using <code class="literal">ServerSideSortRequestControl.newControl()</code>. You get
+  the control into your search by building a search request to pass to the
+  search method, using <code class="literal">SearchRequest.addControl()</code> to attach
+  the control before passing in the request.</p><p>If your application needs to scroll through search results a page at
+  a time, work with your directory administrator to set up the virtual list
+  view indexes that facilitate scrolling through results.</p></div></body></html>

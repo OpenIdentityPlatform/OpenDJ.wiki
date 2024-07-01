@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 2. Installing OpenDJ From the Command Line -  - OpenDJ Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenDJ Installation Guide" />
+      <link rel="up" href="index.html" title="OpenDJ Installation Guide" />
+      <link rel="prev" href="chap-install-gui.html" title="Chapter 1. Installing OpenDJ With the QuickSetup Wizard" />
+      <link rel="next" href="chap-jvm-opts.html" title="Chapter 3. Tuning JVM Options" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 2. Installing OpenDJ From the Command Line" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-1311";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenDJ Installation Guide<br />Chapter 2. Installing OpenDJ From the Command Line
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="chap-install-gui.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-jvm-opts.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-install-cli"></a>Chapter 2. Installing OpenDJ From the Command Line
+                     </h1>
+                  </div>
+               </div>
+            </div>
+            <p>This chapter covers command-line installation with additional
+                information on setup options.
+            </p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#before-you-install" title="Procedure 2.1. To Prepare For Installation">Procedure 2.1, “To Prepare For Installation”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#command-line-install" title="Procedure 2.2. To Install OpenDJ Directory Server">Procedure 2.2, “To Install OpenDJ Directory Server”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#install-deb" title="Procedure 2.3. To Install From the Debian Package">Procedure 2.3, “To Install From the Debian Package”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#install-rpm" title="Procedure 2.4. To Install From the RPM Package">Procedure 2.4, “To Install From the RPM Package”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#install-properties-file" title="Procedure 2.5. To Install OpenDJ Directory Server With a Properties File">Procedure 2.5, “To Install OpenDJ Directory Server With a Properties File”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#install-rest2ldap-servlet" title="Procedure 2.6. To Install OpenDJ REST LDAP Gateway">Procedure 2.6, “To Install OpenDJ REST LDAP Gateway”</a></p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="xref" href="chap-install-cli.html#install-dsml-gateway" title="Procedure 2.7. To Install OpenDJ DSML gateway">Procedure 2.7, “To Install OpenDJ DSML gateway”</a></p>
+                  </li>
+               </ul>
+            </div>
+            <div class="procedure"><a id="before-you-install"></a><p class="title"><strong>Procedure 2.1. To Prepare For Installation</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step"><a id="check-for-java"></a><p>Make sure you have the correct Java environment installed, as
+                           described in the <em class="citetitle">Release Notes</em> section on <a href="../release-notes/prerequisites-java.html" class="link"><em class="citetitle">Java
+                                 Environment</em></a> requirements.
+                     </p>
+                     <p>If your default Java environment is not appropriate, set
+                           <code class="literal">OPENDJ_JAVA_HOME</code> to the path to the correct Java
+                           environment, or set <code class="literal">OPENDJ_JAVA_BIN</code> to the absolute path
+                           of the <span class="command"><strong>java</strong></span> command. The latter environment variable is
+                           useful for example if you have both 32-bit and 64-bit versions of the Java
+                           environment installed, and want to make sure you use the 64-bit
+                           version.
+                     </p>
+                  </li>
+                  <li class="step"><a id="download-opendj"></a><a id="d0e445" class="indexterm"></a><div xml:lang="en" class="itemizedlist">
+                        <p>Download OpenDJ software from one of the following locations.</p>
+                        <ul class="itemizedlist" style="list-style-type: disc; ">
+                           <li class="listitem">
+                              <p>The ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Enterprise Downloads</a> page has the latest stable,
+                                   supported release of OpenDJ and the other products in the ForgeRock identity
+                                   stack.
+                              </p>
+                           </li>
+                           <li class="listitem">
+                              <p>The <a class="link" href="http://forgerock.org/opendj.html" target="_blank">Nightly Builds</a> page posts links to the latest nightly
+                                   builds of OpenDJ software. Note that these builds are the working version
+                                   from the trunk and are not for use in a production environment.
+                              </p>
+                           </li>
+                           <li class="listitem">
+                              <p>The <a class="link" href="http://forgerock.org/opendj-archive.html" target="_blank">Community Archives</a> page includes stable community
+                                   builds for previous releases of OpenDJ software.
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                     <div class="variablelist">
+                        <p>The following server software is available.</p>
+                        <dl class="variablelist">
+                           <dt><span class="term">OpenDJ-.zip</span></dt>
+                           <dd>
+                              <p>Cross-platform OpenDJ directory server installation files</p>
+                           </dd>
+                           <dt><span class="term">opendj_-1_all.deb</span></dt>
+                           <dd>
+                              <p>OpenDJ directory server native package for Debian and related
+                                       Linux distributions.
+                              </p>
+                           </dd>
+                           <dt><span class="term">opendj--1.noarch.rpm</span></dt>
+                           <dd>
+                              <p>OpenDJ directory server native package for Red Hat and related
+                                       Linux distributions.
+                              </p>
+                           </dd>
+                           <dt><span class="term">OpenDJ--DSML.war</span></dt>
+                           <dd>
+                              <p>Cross-platform OpenDJ DSML gateway web archive</p>
+                           </dd>
+                           <dt><span class="term">opendj-rest2ldap-servlet--servlet.war</span></dt>
+                           <dd>
+                              <p>Cross-platform OpenDJ REST LDAP gateway web archive</p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step"><a id="app-server-needed-for-dsml"></a><a id="d0e504" class="indexterm"></a><p>If you plan to install OpenDJ DSML gateway or OpenDJ REST LDAP gateway,
+                           make sure you have an appropriate application server installed.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>If you plan to configure SSL or TLS to secure network
+                           communications between the server and client applications, get a
+                           properly signed digital certificate that your client applications
+                           recognize, such as one that fits with your organization's PKI or one
+                           provided by a recognized certificate authority.
+                     </p>
+                     <p>To use the certificate during installation, the certificate
+                           must be located in a key store provided with Java (JKS, JCEKS, PKCS#12),
+                           or on a PKCS#11 token. To import a signed certificate into a key store,
+                           you can use the Java <span class="command"><strong>keytool</strong></span> command.
+                     </p>
+                     <p>See <a href="../admin-guide/setup-server-cert.html" class="link"><em class="citetitle">Preparing For
+                                 Secure Communications</em></a> in the <em class="citetitle">Administration
+                              Guide</em> for examples.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="command-line-install"></a><p class="title"><strong>Procedure 2.2. To Install OpenDJ Directory Server</strong></p><a id="d0e529" class="indexterm"></a><ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Unzip <code class="filename">OpenDJ-.zip</code>
+                           in the file system directory where you want to install the server.
+                     </p>
+                     <p>Unlike the web-based Quick Setup install, the <span class="command"><strong>setup</strong></span>
+                           command uses the directory where you unzipped the files as the installation
+                           directory, and does not ask you where to install OpenDJ. Therefore, if you
+                           want to install elsewhere on the file system, unzip the files in that
+                           location.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Run the <span class="command"><strong>setup --cli</strong></span> command found in the
+                           <code class="filename">opendj</code> directory.
+                     </p>
+                     <p>This command starts the setup program in interactive mode on the
+                           command line, prompting you for each option. Alternatively, use
+                           additional <span class="command"><strong>setup</strong></span> options to specify
+                           values for the options you choose during interactive mode, thus
+                           scripting the installation process. See <span class="command"><strong>setup --help</strong></span>
+                           and the notes below.
+                     </p><a id="d0e560" class="indexterm"></a><p>To perform a non-interactive, silent installation, provide all
+                           the options to configure OpenDJ, and then also use the <code class="literal">-n</code>
+                           or <code class="literal">--no-prompt</code> option.
+                     </p>
+                     <p>The <span class="command"><strong>setup</strong></span> command without the
+                           <code class="literal">--cli</code> option runs the Quick Start
+                           GUI installer with your local version of software, as does
+                           Java WebStart with a remote version of the software.
+                     </p><pre class="screen">$ /path/to/opendj/setup --cli
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+...
+
+Please read the License Agreement above.
+You must accept the terms of the agreement before continuing with the
+installation.
+Accept the license (Yes/No) [No]:Yes
+
+What would you like to use as the initial root user DN for the Directory
+Server? [cn=Directory Manager]:
+Please provide the password to use for the initial root user:
+Please re-enter the password for confirmation:
+
+Provide the fully-qualified directory server host name that will be used when
+generating self-signed certificates for LDAP SSL/StartTLS, the administration
+connector, and replication [opendj.example.com]:
+
+On which port would you like the Directory Server to accept connections from
+LDAP clients? [1389]: 
+
+On which port would you like the Administration Connector to accept
+connections? [4444]: 
+
+Do you want to create base DNs in the server? (yes / no) [yes]: 
+
+Provide the base DN for the directory data: dc=example,dc=com
+Options for populating the database:
+
+    1)  Only create the base entry
+    2)  Leave the database empty
+    3)  Import data from an LDIF file
+    4)  Load automatically-generated sample data
+
+Enter choice [1]: 3
+
+Please specify the path to the LDIF file containing the data to import: \
+/path/to/Example.ldif
+
+Do you want to enable SSL? (yes / no) [no]:
+
+Do you want to enable Start TLS? (yes / no) [no]:
+
+Do you want to start the server when the configuration is completed? (yes /
+no) [yes]:
+
+
+Setup Summary
+=============
+LDAP Listener Port:            1389
+Administration Connector Port: 4444
+LDAP Secure Access:            disabled
+Root User DN:                  cn=Directory Manager
+Directory Data:                Create New Base DN dc=example,dc=com.
+Base DN Data: Import Data from LDIF File (/path/to/Example.ldif)
+
+Start Server when the configuration is completed
+
+
+What would you like to do?
+
+    1)  Set up the server with the parameters above
+    2)  Provide the setup parameters again
+    3)  Print equivalent non-interactive command-line
+    4)  Cancel and exit
+
+Enter choice [1]:
+
+See /var/.../opendj-setup...log for a detailed log of this operation.
+
+Configuring Directory Server ..... Done.
+Importing LDIF file /path/to/Example.ldif ........... Done.
+Starting Directory Server ........... Done.
+
+To see basic server configuration status and configuration you can launch \
+/path/to/opendj/bin/status</pre><div class="variablelist">
+                        <p>Some notes on the options follow.</p>
+                        <dl class="variablelist">
+                           <dt><span class="term">Initial root user DN</span></dt>
+                           <dd>
+                              <p>The root user Distinguished Name identifies a
+                                         user who can perform all administrative and other operations
+                                         allowed for the server, called root user due to the similarity
+                                         to the UNIX root. The default, <code class="literal">cn=Directory Manager</code>,
+                                         is a well-known name. If you have reason to be paranoid, you might
+                                         opt for a different name.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Initial root user password</span></dt>
+                           <dd>
+                              <p>The root user will use simple, password-based authentication.
+                                         Later you can limit clear text access to avoid snooping, but for
+                                         now use a strong password here unless this is a throwaway server.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Fully-qualified directory server host name</span></dt>
+                           <dd>
+                              <p>OpenDJ uses fully-qualified host name in self-signed certificates
+                                         and for identification when you use replication. If you are installing
+                                         a single server temporarily for evaluation, and are not concerned about
+                                         replication and whether self-signed certificates can be trusted, then
+                                         you can use an FQDN such as <code class="literal">localhost.localdomain</code>.
+                                         Otherwise, use an FQDN that other hosts can resolve to reach your
+                                         server.
+                              </p>
+                           </dd>
+                           <dt><span class="term">LDAP port</span></dt>
+                           <dd>
+                              <p>The default for LDAP is 389. If you are working as a user
+                                         who cannot open port 389, setup suggests 1389 by default.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Administration port</span></dt>
+                           <dd>
+                              <p>This is the service entrance used to configure the server,
+                                         run tasks, and so forth. The default is 4444.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Create base DNs</span></dt>
+                           <dd>
+                              <p>You need a base Distinguished Name, such as
+                                         <code class="literal">dc=example,dc=com</code>, to add directory data. If you
+                                         already have LDIF, the base DN you want is the distinguished name
+                                         suffix common to all entries in your LDIF. You can provide more than
+                                         one base DN if your data belongs in more than one suffix.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Import LDIF</span></dt>
+                           <dd>
+                              <p>LDAP data interchange format is the standard text format for
+                                        expressing LDAP data. If you have LDIF already, one reason you might
+                                        not want to import the data at the same time you install is because
+                                        your data uses attributes not defined in the default schema, and so
+                                        you will wait to add schema definitions before you import.
+                              </p>
+                              <p>If you have a huge data set to import, you no doubt should
+                                        also increase the import cache size, which you can do by passing
+                                        a Java properties file. You might also prefer to perform data
+                                        import offline.
+                              </p>
+                           </dd>
+                           <dt><span class="term">Enable SSL and TLS</span></dt>
+                           <dd>
+                              <p>Enabling Secure Sockets Layer or Transport Layer Security lets
+                                       you protect the network traffic between directory clients and your
+                                       server.
+                              </p>
+                              <div class="variablelist">
+                                 <dl class="variablelist">
+                                    <dt><span class="term">SSL</span></dt>
+                                    <dd>
+                                       <p>SSL requires its own, separate port for LDAPS traffic. The
+                                                   default port for LDAPS is 636. If you are working as a user
+                                                   who cannot open port 636, setup suggests 1636 by default.
+                                       </p>
+                                    </dd>
+                                    <dt><span class="term">TLS</span></dt>
+                                    <dd>
+                                       <p>TLS lets you use StartTLS to negotiate a secure connection
+                                                   between a client and server, starting from the same server port
+                                                   you configured for LDAP.
+                                       </p>
+                                    </dd>
+                                    <dt><span class="term">X.509 certificates</span></dt>
+                                    <dd>
+                                       <p>The digital certificate you need for SSL and TLS can be
+                                                    self-signed and created on the fly. Trouble is, client
+                                                    applications view self-signed certificates like fake IDs, and
+                                                    so do not trust them. Self-signed certificates facilitate testing,
+                                                    but are not intended for production use.
+                                       </p>
+                                    </dd>
+                                 </dl>
+                              </div>
+                           </dd>
+                           <dt><span class="term">Start the server</span></dt>
+                           <dd>
+                              <p>If you do not start the server during installation, you can use
+                                       the <span class="command"><strong>/path/to/opendj/bin/start-ds</strong></span> command later.
+                              </p>
+                           </dd>
+                        </dl>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>Run the <span class="command"><strong>status</strong></span> command to make sure your OpenDJ
+                           server is working as expected.
+                     </p><pre class="screen">$ /path/to/opendj/bin/status
+
+&gt;&gt;&gt;&gt; Specify OpenDJ LDAP connection parameters
+
+Administrator user bind DN [cn=Directory Manager]:
+
+Password for user 'cn=Directory Manager':
+
+          --- Server Status ---
+Server Run Status:        Started
+Open Connections:         1
+
+          --- Server Details ---
+Host Name:                opendj.example.com
+Administrative Users:     cn=Directory Manager
+Installation Path:        /path/to/opendj
+Version:                  OpenDJ 
+Java Version:             <em class="replaceable"><code>version</code></em>
+Administration Connector: Port 4444 (LDAPS)
+
+          --- Connection Handlers ---
+Address:Port : Protocol : State
+-------------:----------:---------
+--           : LDIF     : Disabled
+0.0.0.0:161  : SNMP     : Disabled
+0.0.0.0:636  : LDAPS    : Disabled
+0.0.0.0:1389 : LDAP     : Enabled
+0.0.0.0:1689 : JMX      : Disabled
+
+          --- Data Sources ---
+Base DN:     dc=example,dc=com
+Backend ID:  userRoot
+Entries:     160
+Replication: Disabled</pre></li>
+               </ol>
+            </div>
+            <div class="note" style="font-style: italic;">
+               <table border="0" summary="Note">
+                  <tr>
+                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Note]" src="common/images/admon/note.png" /></td>
+                     <th align="left">Note</th>
+                  </tr>
+                  <tr>
+                     <td align="left" valign="top">
+                        <p>You can install OpenDJ in unattended and silent fashion, too. See
+                             the procedure, <a class="xref" href="chap-install-cli.html#install-properties-file" title="Procedure 2.5. To Install OpenDJ Directory Server With a Properties File">Procedure 2.5, “To Install OpenDJ Directory Server With a Properties File”</a>.
+                        </p>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <div class="procedure"><a id="install-deb"></a><p class="title"><strong>Procedure 2.3. To Install From the Debian Package</strong></p><a id="d0e691" class="indexterm"></a><p>On Debian and related Linux distributions such as Ubuntu, you can
+                    install OpenDJ directory server from the Debian package.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Before you install OpenDJ, install a Java runtime environment if none
+                           is installed yet.
+                     </p><pre class="screen">$ sudo apt-get install default-jre</pre></li>
+                  <li class="step">
+                     <p>Install the OpenDJ directory server package.</p><pre class="screen">$ sudo dpkg -i opendj_-1_all.deb
+Selecting previously unselected package opendj.
+(Reading database ... 185569 files and directories currently installed.)
+Unpacking opendj (from opendj_-1_all.deb) ...
+
+Setting up opendj () ...
+$</pre><p>The .deb installs OpenDJ directory server in the directory
+                           <code class="filename">/opt/opendj</code>.
+                     </p>
+                     <p>The files are owned by root by default, making it easier to have OpenDJ
+                           listen on ports 389 and 636.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Configure OpenDJ directory server by using the command
+                           <span class="command"><strong>sudo /opt/opendj/setup</strong></span>.
+                     </p><pre class="screen">$ sudo /opt/opendj/setup --cli
+...
+To see basic server configuration status and configuration you can launch
+ /opt/opendj/bin/status</pre></li>
+                  <li class="step">
+                     <p>Check OpenDJ directory server status.</p><pre class="screen">$ sudo /opt/opendj/bin/status
+
+
+&gt;&gt;&gt;&gt; Specify OpenDJ LDAP connection parameters
+
+Administrator user bind DN [cn=Directory Manager]:
+
+Password for user 'cn=Directory Manager':
+
+          --- Server Status ---
+Server Run Status:        Started
+Open Connections:         1
+
+          --- Server Details ---
+Host Name:                ubuntu.example.com
+Administrative Users:     cn=Directory Manager
+Installation Path:        /opt/opendj
+Version:                  OpenDJ 
+Java Version:             <em class="replaceable"><code>version</code></em>
+Administration Connector: Port 4444 (LDAPS)
+
+          --- Connection Handlers ---
+Address:Port : Protocol               : State
+-------------:------------------------:---------
+--           : LDIF                   : Disabled
+0.0.0.0:161  : SNMP                   : Disabled
+0.0.0.0:389  : LDAP (allows StartTLS) : Enabled
+0.0.0.0:636  : LDAPS                  : Enabled
+0.0.0.0:1689 : JMX                    : Disabled
+0.0.0.0:8080 : HTTP                   : Disabled
+
+          --- Data Sources ---
+Base DN:     dc=example,dc=com
+Backend ID:  userRoot
+Entries:     2002
+Replication: </pre></li>
+                  <li class="step">
+                     <p>If you want to run OpenDJ when the system starts, see <a href="../admin-guide/create-rc-script-1.html" class="link">create-rc-script</a>.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-rpm"></a><p class="title"><strong>Procedure 2.4. To Install From the RPM Package</strong></p><a id="d0e742" class="indexterm"></a><p>On Red Hat and related Linux distributions such as Fedora and CentOS,
+                    you can install OpenDJ directory server from the RPM package.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Log in as superuser to install the software.</p><pre class="screen">$ su
+Password:
+# </pre></li>
+                  <li class="step">
+                     <p>Before you install OpenDJ, install a Java runtime environment if none
+                           is installed yet.
+                     </p>
+                     <p>You might need to download an .rpm to install the Java runtime
+                           environment, and then install it using the <span class="command"><strong>rpm</strong></span>
+                           command.
+                     </p><pre class="screen"># rpm -ivh jre-*.rpm</pre></li>
+                  <li class="step">
+                     <p>Install the OpenDJ directory server package.</p><pre class="screen"># rpm -i opendj--1.noarch.rpm
+Pre Install - initial install
+Post Install - initial install
+
+#</pre><p>The .rpm installs OpenDJ directory server in the directory
+                           <code class="filename">/opt/opendj</code>.
+                     </p>
+                     <p>The files are owned by root by default, making it easier to have OpenDJ
+                           listen on ports 389 and 636.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Configure OpenDJ directory server by using the command
+                           <span class="command"><strong>/opt/opendj/setup</strong></span>.
+                     </p><pre class="screen"># /opt/opendj/setup --cli
+...
+To see basic server configuration status and configuration you can launch
+ /opt/opendj/bin/status</pre></li>
+                  <li class="step">
+                     <p>Check OpenDJ directory server status.</p><pre class="screen"># /opt/opendj/bin/status
+
+
+&gt;&gt;&gt;&gt; Specify OpenDJ LDAP connection parameters
+
+Administrator user bind DN [cn=Directory Manager]:
+
+Password for user 'cn=Directory Manager':
+
+          --- Server Status ---
+Server Run Status:        Started
+Open Connections:         1
+
+          --- Server Details ---
+Host Name:                fedora.example.com
+Administrative Users:     cn=Directory Manager
+Installation Path:        /opt/opendj
+Version:                  OpenDJ 
+Java Version:             <em class="replaceable"><code>version</code></em>
+Administration Connector: Port 4444 (LDAPS)
+
+          --- Connection Handlers ---
+Address:Port : Protocol               : State
+-------------:------------------------:---------
+--           : LDIF                   : Disabled
+0.0.0.0:161  : SNMP                   : Disabled
+0.0.0.0:389  : LDAP (allows StartTLS) : Enabled
+0.0.0.0:636  : LDAPS                  : Enabled
+0.0.0.0:1689 : JMX                    : Disabled
+0.0.0.0:8080 : HTTP                   : Disabled
+
+          --- Data Sources ---
+Base DN:     dc=example,dc=com
+Backend ID:  userRoot
+Entries:     2002
+Replication: </pre></li>
+                  <li class="step">
+                     <p>If you want to run OpenDJ when the system starts, see <a href="../admin-guide/create-rc-script-1.html" class="link">create-rc-script</a>.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-properties-file"></a><p class="title"><strong>Procedure 2.5. To Install OpenDJ Directory Server With a Properties File</strong></p>
+               <p>You can install OpenDJ directory server by using the
+                    <span class="command"><strong>setup</strong></span> command with a properties file.
+               </p>
+               <p>Property names correspond to the option names, but without leading
+                    dashes. Options that take no arguments become boolean properties as in the
+                    following example.
+               </p><pre class="programlisting">enableStartTLS=true</pre><p>If you use a properties file with multiple tools, prefix the property
+                    name with the tool name followed by a dot (<code class="literal">.</code>), as in the
+                    following example.
+               </p><pre class="programlisting">setup.rootUserPasswordFile=/tmp/pwd.txt</pre><p>The following steps demonstrate use of a properties file as part of a
+                    scripted installation process.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Prepare your properties file.</p>
+                     <p>This procedure uses the following example properties file.</p><pre class="programlisting">#
+# Sample properties file to set up OpenDJ directory server
+#
+hostname                        =opendj.example.com
+ldapPort                        =1389
+generateSelfSignedCertificate   =true
+enableStartTLS                  =true
+ldapsPort                       =1636
+jmxPort                         =1689
+adminConnectorPort              =4444
+rootUserDN                      =cn=Directory Manager
+rootUserPassword                =password
+baseDN                          =dc=example,dc=com
+ldifFile                        =/net/install/dj/Example.ldif
+#sampleData                     =2000</pre><p>If you have multiple servers to install, consider scripting creation
+                           of the properties files.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Prepare an installation script.</p><pre class="screen">$ cat /net/install/dj/1/setup.sh
+#!/bin/sh
+
+unzip -d /path/to /net/install/dj/OpenDJ-.zip &amp;&amp; cd /path/to/opendj
+./setup --cli --propertiesFilePath /net/install/dj/1/setup.props \
+  --acceptLicense --no-prompt</pre></li>
+                  <li class="step">
+                     <p>Run your installation script.</p><pre class="screen">$ /net/install/dj/1/setup.sh
+Archive:  /net/install/dj/OpenDJ-.zip
+   creating: /path/to/opendj
+...
+  inflating: /path/to/opendj/setup
+  inflating: /path/to/opendj/uninstall
+  inflating: /path/to/opendj/upgrade
+
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+...
+
+Do you accept the License Agreement?yes
+See /var/folders/.../opendj-setup-....log for a detailed log of this operation.
+
+Configuring Directory Server ..... Done.
+Configuring Certificates ..... Done.
+Importing LDIF file /net/install/dj/Example.ldif ....... Done.
+Starting Directory Server ....... Done.
+
+To see basic server configuration status and configuration you can launch
+ /path/to/opendj/bin/status</pre><p>At this point you can use OpenDJ directory server, or you can perform
+                           additional configuration.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-rest2ldap-servlet"></a><p class="title"><strong>Procedure 2.6. To Install OpenDJ REST LDAP Gateway</strong></p><a id="d0e851" class="indexterm"></a><p>The OpenDJ REST LDAP gateway functions as a web application in a web
+                    application container, running independently of OpenDJ. Alternatively,
+                    you can use the HTTP connection handler in OpenDJ directory server. See the
+                    procedure, <a href="../admin-guide/setup-rest2ldap.html#setup-rest2ldap-connection-handler" class="link"><em class="citetitle">To Set Up REST
+                          Access to OpenDJ Directory Server</em></a>, for instructions.
+               </p>
+               <p>You configure the gateway to access your directory service by editing
+                    <code class="filename">opendj-rest2ldap-servlet.json</code> where you deploy the
+                    gateway web application.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Deploy
+                           <code class="filename">opendj-rest2ldap-servlet--servlet.war</code>
+                           according to the instructions for your application server.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Edit <code class="filename">opendj-rest2ldap-servlet.json</code> where you
+                           deployed the gateway web application.
+                     </p>
+                     <p>The default JSON resource for the configuration includes both
+                           connection and authentication information, and also
+                           <code class="literal">mappings</code>. The <code class="literal">mappings</code> describe how
+                           the gateway translates between JSON and LDAP representations of your
+                           data. The default <code class="literal">mappings</code> are built to work with
+                           generated example data and also the sample content in <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">Example.ldif</a>.
+                     </p>
+                     <p>At minimum, make sure that the host name and port numbers for
+                           <code class="literal">primaryLDAPServers</code> are properly configured, that
+                           <code class="literal">authentication</code> reflects the correct simple bind
+                           credentials, and that the <code class="literal">mappings</code> for the endpoints
+                           correctly match your directory data.
+                     </p>
+                     <p>For details on the configuration, see <a href="../admin-guide/appendix-rest2ldap.html" class="link"><em class="citetitle">REST LDAP
+                                 Configuration</em></a>.
+                     </p>
+                     <p>When connecting to directory servers over LDAPS or LDAP and StartTLS,
+                           you can configure the trust manager to use a file-based trust store for
+                           server certificates that the gateway should trust. This allows the gateway to
+                           validate server certificates signed for example by a Certificate Authority
+                           not recognized by the Java environment when setting up LDAPS or StartTLS
+                           connections. See <a href="../admin-guide/setup-server-cert.html" class="link"><em class="citetitle">Preparing For
+                                 Secure Communications</em></a> for an example showing how to use
+                           the <span class="command"><strong>keytool</strong></span> command to support a server certificate into
+                           a trust store file.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Restart the REST LDAP gateway or the application server to make
+                           sure the changes are taken into account.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Make sure that your directory server is running, and then check that
+                           the gateway is connecting correctly.
+                     </p>
+                     <p>The following command reads Babs Jensen's entry through the gateway
+                           to the backend holding data from <code class="filename">Example.ldif</code>.
+                     </p><pre class="screen">$ curl http://bjensen:hifalutin@opendj.example.com:8080/rest2ldap/users/bjensen
+ ?_prettyPrint=true
+{
+  "_rev" : "000000002ee3b764",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "bjensen@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "bjensen@example.com",
+  "displayName" : "Barbara Jensen",
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}</pre><p>If you generated example data, Babs Jensen's entry is not included.
+                           Try a URL such as
+                           <code class="literal">http://user.0:password@opendj.example.com:8080/rest2ldap/users/user.0</code>
+                           instead.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="install-dsml-gateway"></a><p class="title"><strong>Procedure 2.7. To Install OpenDJ DSML gateway</strong></p><a id="d0e939" class="indexterm"></a><p>The OpenDJ DSML gateway functions as a web application located in a
+                    web application container. The DSML gateway runs independently of OpenDJ
+                    directory server. You configure the gateway to access your directory service
+                    by editing the <code class="literal">ldap.host</code> and <code class="literal">ldap.port</code>
+                    parameters in the <code class="filename">WEB-INF/web.xml</code> configuration
+                    file.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Deploy <code class="filename">OpenDJ--DSML.war</code>
+                           according to the instructions for your application server.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Edit <code class="filename">WEB-INF/web.xml</code> to ensure the values for
+                           <code class="literal">ldap.host</code> and <code class="literal">ldap.port</code> are
+                           correct.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Restart the web application container according to the instructions
+                           for your application server.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Read this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-install-gui.html" tabindex="1">1. Installing OpenDJ With the QuickSetup Wizard</a></span></li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-install-cli.html" tabindex="1">2. Installing OpenDJ From the Command Line</a></span></li>
+                        <li><span class="file"><a href="chap-jvm-opts.html" tabindex="1">3. Tuning JVM Options</a></span></li>
+                        <li><span class="file"><a href="chap-upgrade.html" tabindex="1">4. Upgrading to OpenDJ </a></span></li>
+                        <li><span class="file"><a href="chap-uninstall.html" tabindex="1">5. Removing OpenDJ Servers</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.2. Load Balancing &amp; Failover</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="load-balancing-and-failover"/>13.2. Load Balancing &amp; Failover</h1></div></div></div><a id="d0e3414" class="indexterm"/><p>The <code class="literal">Connections.newLoadBalancer()</code> method returns a
+  load balancer based on the algorithm you choose. Algorithms include both
+  round robin for equitably sharing load across local directory servers, and
+  also failover usually used for switching automatically from an unresponsive
+  server group to an alternative server group. The algorithms take collections
+  of connection factories, such as those that you set up for connection
+  pooling.</p><p>The following excerpt shows how to set up round robin load balancing
+  across directory servers.</p><pre class="programlisting">final List&lt;ConnectionFactory&gt; factories = new LinkedList&lt;ConnectionFactory&gt;();
+
+// Set up a ConnectionFactory for each directory server in the pool as shown in
+// the previous example, and then set up a load balancer.
+
+final RoundRobinLoadBalancingAlgorithm algorithm =
+        new RoundRobinLoadBalancingAlgorithm(factories);
+
+final ConnectionFactory factory = Connections.newLoadBalancer(algorithm);</pre><p>With multiple pools of directory servers, for example in a deployment
+  across multiple data centers, also use fail over load balancing. Fail over
+  load balancing directs all requests to the first (preferred) pool of servers
+  until problems are encountered with the connections to that pool. Then it
+  fails over to the next pool in the list. Therefore in each data center you
+  can set up round robin load balancing, and then set up fail over load
+  balancing across data centers.</p><pre class="programlisting">// localFactory:  ConnectionFactory to servers in the local data center
+// remoteFactory: ConnectionFactory for servers in a remote data center
+// localFactory and remoteFactory use round robin load balancing "internally".
+
+final List&lt;ConnectionFactory&gt; factories =
+        Arrays.asList(localFactory, remoteFactory);
+
+final FailoverLoadBalancingAlgorithm algorithm =
+        new FailoverLoadBalancingAlgorithm(factories);
+
+final ConnectionFactory factory = Connections.newLoadBalancer(algorithm);</pre><p>The algorithms also include constructors that let you adjust timeouts
+  and so forth.</p></div></body></html>

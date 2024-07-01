@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.3. Other Tools For Working With LDIF Data</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ldif-tools"/>3.3. Other Tools For Working With LDIF Data</h1></div></div></div><a id="d0e1011" class="indexterm"/><p>This section demonstrates the <span class="command"><strong>ldifsearch</strong></span>,
+  <span class="command"><strong>ldifmodify</strong></span>, and <span class="command"><strong>ldif-diff</strong></span> tools.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ldifsearch-example"/>3.3.1. Searching in LDIF With <span class="command"><strong>ldifsearch</strong></span></h2></div></div></div><p>The <span class="command"><strong>ldifsearch</strong></span> command lets you search LDIF files
+   in a similar way to how you search LDAP directories with the
+   <span class="command"><strong>ldapsearch</strong></span> command.</p><pre class="screen">$ ldifsearch
+ --baseDN dc=example,dc=org
+ --ldifFile generated.ldif
+ "(sn=Grenier)"
+ mobile
+dn: uid=user.4630,ou=People,dc=example,dc=org
+mobile: +1 728 983 6669</pre><p>The <code class="option">--ldifFile <em class="replaceable"><code>ldif-file</code></em></code>
+   option replaces the <code class="option">--hostname</code> and <code class="option">--port</code>
+   options used to connect to an LDAP directory. Otherwise the command syntax
+   and LDIF output is familiar to <span class="command"><strong>ldapsearch</strong></span> users.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ldifmodify-example"/>3.3.2. Updating LDIF With <span class="command"><strong>ldifmodify</strong></span></h2></div></div></div><p>The <span class="command"><strong>ldifmodify</strong></span> command lets you apply changes to
+   LDIF files, generating a new, changed version of the original file.</p><pre class="screen">$ cat changes.ldif 
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+replace: description
+description: This is the new description for Aaccf Amar.
+-
+replace: initials
+initials: AAA
+
+$ ldifmodify
+ --sourceLDIF generated.ldif
+ --changesLDIF changes.ldif
+ --targetLDIF new.ldif</pre><p>Notice that the resulting new LDIF file is likely to be about the
+   same size as the source LDIF file.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ldif-diff-example"/>3.3.3. Comparing LDIF With <span class="command"><strong>ldif-diff</strong></span></h2></div></div></div><p>The <span class="command"><strong>ldif-diff</strong></span> command reports differences between
+   two LDIF files in LDIF format.</p><pre class="screen">$ ldif-diff --sourceLDIF old.ldif --targetLDIF new.ldif
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+add: initials
+initials: AAA
+-
+delete: initials
+initials: ASA
+-
+add: description
+description: This is the new description for Aaccf Amar.
+-
+delete: description
+description: This is the description for Aaccf Amar.
+
+</pre><p>As the <span class="command"><strong>ldif-diff</strong></span> command reads both files into
+   memory, constructing tree maps to perform the comparison, the command
+   is designed to work with small files and fragments. The command can quickly
+   run out of memory when calculating differences between large files.</p></div></div></body></html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-replication.html" title="Chapter&nbsp;9.&nbsp;Managing Data Replication"><link rel="next" href="chap-pwd-policy.html" title="Chapter&nbsp;11.&nbsp;Configuring Password Policy"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-replication.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-pwd-policy.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-backup-restore"></a>Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-backup-restore.html#backup">10.1. Backing Up Directory Data</a></span></dt><dt><span class="section"><a href="chap-backup-restore.html#restore-data">10.2. Restoring Directory Data From Backup</a></span></dt></dl></div><p>OpenDJ lets you backup and restore your data either in compressed,
+ binary format, or in LDAP Data Interchange Format. This chapter shows you how
+ to backup and to restore OpenDJ data from archives, and explains portability
+ of backup archives, as well as backing up server configuration
+ information.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="backup"></a>10.1.&nbsp;Backing Up Directory Data</h2></div></div></div><a class="indexterm" name="d0e7341"></a><p>A <code class="filename">bak/</code> directory is provided when you install
+  OpenDJ, as a location to save binary backups. When you create a backup,
+  the <code class="filename">bak/backup.info</code> contains information about the
+  archive.</p><p>Archives produced by the <span class="command"><strong>backup</strong></span> command contain
+  backups only of the directory data. Backups of server configuration are
+  found in <code class="filename">config/archived-configs/</code>.</p><div class="procedure"><a name="backup-immediately"></a><div class="procedure-title">Procedure&nbsp;10.1.&nbsp;To Back Up Data Immediately</div><p>To perform online backup, you start backup as a task by connecting to
+   the administrative port and authenticating as a user with the
+   <code class="literal">backend-backup</code> privilege, and also setting a start time
+   for the task by using the <code class="option">--start</code> option.</p><p>To perform offline backup when OpenDJ is stopped, you run the
+   <span class="command"><strong>backup</strong></span> command without connecting to the server,
+   authenticating, or requesting a backup task.</p><ul class="procedure"><li class="step"><p>Use one of the following alternatives.</p><ul class="stepalternatives">
+     <li class="step"><p>Back up only the database for Example.com, where the data
+      is stored in the backend named <code class="literal">userRoot</code>.</p><p>The following example requests an online backup task that
+      starts immediately, backing up only the <code class="literal">userRoot</code>
+      backend.</p><div class="screen"><pre>$ backup
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backendID userRoot
+ --backupDirectory /path/to/opendj/bak
+ --start 0
+Backup task 20110613143715983 scheduled to start Jun 13, 2011 2:37:15 PM CEST</pre></div></li>
+     <li class="step"><p>Stop the server to back up Example.com data offline.</p><p>The following example stops OpenDJ, runs offline backup, and
+      starts the server after backup has completed.</p><div class="screen"><pre>$ stop-ds 
+Stopping Server...
+
+[13/Jun/2011:14:31:00 +0200] category=BACKEND severity=NOTICE msgID=9896306
+ msg=The backend userRoot is now taken offline
+[13/Jun/2011:14:31:00 +0200] category=CORE severity=NOTICE msgID=458955
+ msg=The Directory Server is now stopped
+$ backup --backendID userRoot -d /path/to/opendj/bak
+[13/Jun/2011:14:33:48 +0200] category=TOOLS severity=NOTICE msgID=10944792
+ msg=Starting backup for backend userRoot
+[13/Jun/2011:14:33:48 +0200] category=JEB severity=NOTICE msgID=8847446
+ msg=Archived: 00000000.jdb
+[13/Jun/2011:14:33:48 +0200] category=TOOLS severity=NOTICE msgID=10944795
+ msg=The backup process completed successfully
+$ start-ds
+... The Directory Server has started successfully</pre></div></li>
+     <li class="step"><p>Back up all user data on the server.</p><p>The following example requests an online backup task that
+      starts immediately, backing up all backends.</p><div class="screen"><pre>$ backup
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backUpAll
+ --backupDirectory /path/to/opendj/bak
+ --start 0
+Backup task 20110613143801866 scheduled to start Jun 13, 2011 2:38:01 PM CEST</pre></div></li>
+    </ul></li></ul></div><div class="procedure"><a name="schedule-backup"></a><div class="procedure-title">Procedure&nbsp;10.2.&nbsp;To Schedule Data Backup</div><p>You can schedule online data backup using <span class="command"><strong>crontab</strong></span>
+   format.</p><ul class="procedure"><li class="step"><p>Back up all user data every night at 2 AM, and notify
+    diradmin@example.com when finished, or on error.</p><div class="screen"><pre>$ backup
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backUpAll
+ --backupDirectory /path/to/opendj/bak
+ --recurringTask "00 02 * * *"
+ --completionNotify diradmin@example.com
+ --errorNotify diradmin@example.com
+Recurring Backup task BackupTask-988d6adf-4d65-44bf-8546-6ea74a2480b0
+scheduled successfully</pre></div></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="restore-data"></a>10.2.&nbsp;Restoring Directory Data From Backup</h2></div></div></div><a class="indexterm" name="d0e7431"></a><a class="indexterm" name="d0e7434"></a><p>When you restore data, the procedure to follow depends on whether
+  the OpenDJ directory server is replicated.</p><div class="procedure"><a name="restore-standalone-server"></a><div class="procedure-title">Procedure&nbsp;10.3.&nbsp;To Restore a Stand-alone Server</div><p>To restore OpenDJ when the server is online, you start a restore task
+   by connecting to the administrative port and authenticating as a user with
+   the <code class="literal">backend-restore</code> privilege, and also setting a start
+   time for the task by using the <code class="option">--start</code> option.</p><p>To restore data when OpenDJ is stopped, you run the
+   <span class="command"><strong>restore</strong></span> command without connecting to the server,
+   authenticating, or requesting a restore task.</p><ul class="procedure"><li class="step"><p>Use one of the following alternatives.</p><ul class="stepalternatives">
+     <li class="step"><p>Stop the server to restore data for Example.com.</p><p>The following example stops OpenDJ, restores data offline from
+      one of the available backups, and then starts the server after the
+      restore is complete.</p><div class="screen"><pre>$ stop-ds
+Stopping Server...
+
+[13/Jun/2011:15:44:06 +0200] category=BACKEND severity=NOTICE msgID=9896306
+ msg=The backend userRoot is now taken offline
+[13/Jun/2011:15:44:06 +0200] category=CORE severity=NOTICE msgID=458955
+ msg=The Directory Server is now stopped
+$ restore --backupDirectory /path/to/opendj/bak --listBackups
+Backup ID:          20110613080032
+Backup Date:        13/Jun/2011:08:00:45 +0200
+Is Incremental:     false
+Is Compressed:      false
+Is Encrypted:       false
+Has Unsigned Hash:  false
+Has Signed Hash:    false
+Dependent Upon:     none
+$ restore --backupDirectory /path/to/opendj/bak --backupID 20110613080032
+[13/Jun/2011:15:47:41 +0200] category=JEB severity=NOTICE msgID=8847445
+ msg=Restored: 00000000.jdb (size 341835)
+$ start-ds
+... The Directory Server has started successfully</pre></div></li>
+     <li class="step"><p>Schedule the restore as a task to begin immediately.</p><p>The following example requests an online restore task, scheduled
+      to start immediately.</p><div class="screen"><pre>$ restore
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backupDirectory /path/to/opendj/bak
+ --backupID 20110613080032
+ --start 0
+Restore task 20110613155052932 scheduled to start Jun 13, 2011 3:50:52 PM CEST</pre></div></li>
+    </ul></li></ul></div><div class="procedure"><a name="restore-replica"></a><div class="procedure-title">Procedure&nbsp;10.4.&nbsp;To Restore a Replica</div><a class="indexterm" name="d0e7483"></a><p>After you restore a replica from backup, replication brings the replica
+   up to date with changes that happened after you created the backup. In order
+   to bring the replica up to date, replication must apply changes that
+   happened after the backup was made. Replication uses internal change log
+   records to determine what changes to apply.</p><p>Internal change log records are not kept forever, though. Replication
+   is configured to purge the change log of old changes, preventing the log
+   from growing indefinitely. Yet, for replication to determine what changes
+   to apply to a restored replica, it must find change log records dating back
+   at least to the last change in the backup. In other words, replication can
+   bring the restored replica up to date <span class="emphasis"><em>as long as the change log
+   records used to determine which changes to apply have not been
+   purged</em></span>.</p><p>Therefore, when you restore a replicated server from backup, make sure
+   the backup you use is newer than the last purge of the replication change
+   log (default: 3 days). If all your backups are older than the replication
+   purge delay, do not restore from a backup, but instead initialize a new
+   replica as described in <a href="../../admin-guide/index/chap-replication.html#init-repl" class="link"><em class="citetitle">Initializing
+   Replicas</em></a>.</p><ul class="procedure"><li class="step"><p>Restore the server database from the backup archive that you are
+    sure is newer than the last purge of the replication change log.</p><div class="screen"><pre>$ stop-ds
+Stopping Server...
+
+[13/Jun/2011:15:44:06 +0200] category=BACKEND severity=NOTICE msgID=9896306
+ msg=The backend userRoot is now taken offline
+[13/Jun/2011:15:44:06 +0200] category=CORE severity=NOTICE msgID=458955
+ msg=The Directory Server is now stopped
+$ restore --backupDirectory /path/to/opendj/bak --listBackups
+Backup ID:          20110613080032
+Backup Date:        13/Jun/2011:08:00:45 +0200
+Is Incremental:     false
+Is Compressed:      false
+Is Encrypted:       false
+Has Unsigned Hash:  false
+Has Signed Hash:    false
+Dependent Upon:     none
+$ restore --backupDirectory /path/to/opendj/bak --backupID 20110613080032
+[13/Jun/2011:15:47:41 +0200] category=JEB severity=NOTICE msgID=8847445
+ msg=Restored: 00000000.jdb (size 341835)
+$ start-ds
+... The Directory Server has started successfully</pre></div></li></ul></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-replication.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-pwd-policy.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;9.&nbsp;Managing Data Replication&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;11.&nbsp;Configuring Password Policy</td></tr></table></div>
+</html>

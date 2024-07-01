@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;6.&nbsp;Performing LDAP Operations</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-privileges-acis.html" title="Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control"><link rel="next" href="chap-rest-operations.html" title="Chapter&nbsp;7.&nbsp;Performing RESTful Operations"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;6.&nbsp;Performing LDAP Operations</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-privileges-acis.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-rest-operations.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-ldap-operations"></a>Chapter&nbsp;6.&nbsp;Performing LDAP Operations</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-ldap-operations.html#search-ldap">6.1. Searching the Directory</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#compare-ldap">6.2. Comparing Attribute Values</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#write-ldap">6.3. Updating the Directory</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#change-password">6.4. Changing Passwords</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#tools-properties">6.5. Configuring Default Settings</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#client-auth">6.6. Authenticating To the Directory Server</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#proxied-authz">6.7. Configuring Proxied Authorization</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#client-cert-auth">6.8. Authenticating Using a Certificate</a></span></dt></dl></div><p>OpenDJ comes with a Control Panel browser for managing entries and also
+ command-line tools for performing LDAP operations. This chapter demonstrates
+ how to use the command line tools to script LDAP operations.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="search-ldap"></a>6.1.&nbsp;Searching the Directory</h2></div></div></div><a class="indexterm" name="d0e3797"></a><p>Searching the directory resembles searching for a phone number in
+  a paper phone book. You can look up a phone number because you know the
+  last name of a subscriber's entry. In other words, you use the value of
+  one attribute of the entry to find entries that have another attribute
+  you want.</p><p>Yet whereas a paper phone book has only one index (alphabetical order
+  by name), the directory has many indexes. For a search you therefore always
+  specify which index to use, by specifying which attribute(s) you are using
+  to lookup entries.</p><p>Your paper phone book might be divided into white pages for residential
+  subscribers, and yellow pages for businesses. If you are looking up an
+  individual's phone number, you limit your search to the white pages.
+  Directory services divide entries in various ways, often to separate
+  organizations, and to separate groups from user entries from printers for
+  example, but potentially in other ways. When searching you therefore also
+  specify where in the directory to search.</p><p>The <span class="command"><strong>ldapsearch</strong></span> command thus takes at minimum a
+  search base DN option and an LDAP filter. The search base DN identifies
+  where in the directory to search for entries that match the filter.
+  For example, if you are looking for printers, you might specify the base
+  DN as <code class="literal">ou=Printers,dc=example,dc=com</code>. Perhaps you are
+  visiting the <code class="literal">GNB00</code> office and are looking for a
+  printer.</p><div class="screen"><pre>$ ldapsearch --baseDN ou=Printers,dc=example,dc=com "(printerLocation=GNB00)"</pre></div><p>In the example, the LDAP filter indicates to the directory that you
+  want to lookup printer entries where the <code class="literal">printerLocation</code>
+  attribute is equal to <code class="literal">GNB00</code>.</p><p>You also specify the host and port to access directory services,
+  what protocol to use (for example, LDAP/SSL, or StartTLS to protect
+  communication). If the directory service does not allow anonymous access
+  to the data you want to search, you also identify who is performing the
+  search and provide their credentials, such as a password or
+  certificate. Finally, you can specify a list of attributes to return.
+  If you do not specify attributes, then the search returns all user attributes
+  for the entry.</p><div class="itemizedlist"><p>Review the following examples in this section to get a sense of how
+   searches work.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#simple-filter-search" title="Example&nbsp;6.1.&nbsp;Search: Simple Filter">Example&nbsp;6.1, &#8220;Search: Simple Filter&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#complex-filter-search" title="Example&nbsp;6.2.&nbsp;Search: Complex Filter">Example&nbsp;6.2, &#8220;Search: Complex Filter&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#operational-attrs-search" title="Example&nbsp;6.3.&nbsp;Search: Return Operational Attributes">Example&nbsp;6.3, &#8220;Search: Return Operational Attributes&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#attr-desc-list-search" title="Example&nbsp;6.4.&nbsp;Search: Return Attributes for an Object Class">Example&nbsp;6.4, &#8220;Search: Return Attributes for an Object Class&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#escape-characters-in-filter" title="Example&nbsp;6.5.&nbsp;Search: Escaping Search Filter Characters">Example&nbsp;6.5, &#8220;Search: Escaping Search Filter Characters&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#extensible-match-search" title="Example&nbsp;6.6.&nbsp;Search: List Active Accounts">Example&nbsp;6.6, &#8220;Search: List Active Accounts&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-ldap-operations.html#localized-search" title="Example&nbsp;6.7.&nbsp;Search: Language Subtype">Example&nbsp;6.7, &#8220;Search: Language Subtype&#8221;</a></p></li></ul></div><div class="example"><a name="simple-filter-search"></a><div class="example-title">Example&nbsp;6.1.&nbsp;Search: Simple Filter</div><div class="example-contents"><p>The following example searches for entries with user IDs
+   (<code class="literal">uid</code>) containing <code class="literal">jensen</code>, returning
+   only DNs and user ID values.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=*jensen*)" uid
+dn: uid=ajensen,ou=People,dc=example,dc=com
+uid: ajensen
+
+dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen
+
+dn: uid=gjensen,ou=People,dc=example,dc=com
+uid: gjensen
+
+dn: uid=jjensen,ou=People,dc=example,dc=com
+uid: jjensen
+
+dn: uid=kjensen,ou=People,dc=example,dc=com
+uid: kjensen
+
+dn: uid=rjensen,ou=People,dc=example,dc=com
+uid: rjensen
+
+dn: uid=tjensen,ou=People,dc=example,dc=com
+uid: tjensen
+
+
+Result Code:  0 (Success)</pre></div></div></div><br class="example-break"><div class="example"><a name="complex-filter-search"></a><div class="example-title">Example&nbsp;6.2.&nbsp;Search: Complex Filter</div><div class="example-contents"><p>The following example returns entries with <code class="literal">uid</code>
+   containing <code class="literal">jensen</code> for users located in Santa Clara. The
+   command returns the attributes associated with the <code class="literal">person</code>
+   object class.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN ou=people,dc=example,dc=com
+ "(&amp;(uid=*jensen*)(l=Santa Clara))"
+ @person
+dn: uid=ajensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Allison Jensen
+telephoneNumber: +1 408 555 7892
+sn: Jensen
+
+dn: uid=gjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Gern Jensen
+telephoneNumber: +1 408 555 3299
+sn: Jensen
+
+dn: uid=kjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Kurt Jensen
+telephoneNumber: +1 408 555 6127
+sn: Jensen
+
+dn: uid=tjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Ted Jensen
+telephoneNumber: +1 408 555 8622
+sn: Jensen
+
+</pre></div><p>Complex filters can use both "and" syntax,
+   <code class="literal">(&amp;(<em class="replaceable"><code>filtercomp</code></em>)(<em class="replaceable"><code>filtercomp</code></em>))</code>,
+   and "or" syntax,
+   <code class="literal">(|(<em class="replaceable"><code>filtercomp</code></em>)(<em class="replaceable"><code>filtercomp</code></em>))</code>.</p></div></div><br class="example-break"><div class="example"><a name="operational-attrs-search"></a><div class="example-title">Example&nbsp;6.3.&nbsp;Search: Return Operational Attributes</div><div class="example-contents"><p>Use <code class="literal">+</code> in the attribute list after the filter
+   to return all operational attributes. Alternatively, specify operational
+   attributes by name.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen +
+dn: uid=bjensen,ou=People,dc=example,dc=com
+numSubordinates: 0
+structuralObjectClass: inetOrgPerson
+pwdPolicySubentry: cn=Default Password Policy,cn=Password Policies,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: uid=bjensen,ou=people,dc=example,dc=com
+entryUUID: fc252fd9-b982-3ed6-b42a-c76d2546312c</pre></div></div></div><br class="example-break"><div class="example"><a name="attr-desc-list-search"></a><div class="example-title">Example&nbsp;6.4.&nbsp;Search: Return Attributes for an Object Class</div><div class="example-contents"><p>Use <code class="literal">@<em class="replaceable"><code>objectClass</code></em></code> in the
+   attribute list after the filter to return the attributes associated with
+   a particular object class.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen @person
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Barbara Jensen
+cn: Babs Jensen
+telephoneNumber: +1 408 555 1862
+sn: Jensen</pre></div></div></div><br class="example-break"><div class="example"><a name="escape-characters-in-filter"></a><div class="example-title">Example&nbsp;6.5.&nbsp;Search: Escaping Search Filter Characters</div><div class="example-contents"><p><a class="link" href="http://tools.ietf.org/html/rfc4515" target="_top">RFC 4515:
+   Lightweight Directory Access Protocol (LDAP): String Representation
+   of Search Filters</a> mentions a number of characters that you must
+   handle with care when using them in search filters.</p><div class="itemizedlist"><p>For a filter like <code class="literal">(attr=<em class="replaceable"><code>value</code></em>)</code>, the following list indicates characters
+    that you must replace with a backslash ( <code class="literal">\</code> ) followed
+    by two hexadecimal digits when using them as part of the
+    <em class="replaceable"><code>value</code></em> string.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Replace <code class="literal">*</code> with <code class="literal">\2a</code>.</p></li><li class="listitem"><p>Replace <code class="literal">(</code> with <code class="literal">\28</code>.</p></li><li class="listitem"><p>Replace <code class="literal">)</code> with <code class="literal">\29</code>.</p></li><li class="listitem"><p>Replace <code class="literal">\</code> with <code class="literal">\5c</code>.</p></li><li class="listitem"><p>Replace NUL (0x00) with <code class="literal">\00</code>.</p></li></ul></div><p>The following example shows a filter with escaped characters matching
+   an actual value.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com
+ "(description=\28*\5c*\2a\29)" description
+dn: uid=bjensen,ou=People,dc=example,dc=com
+description: (A \great\ description*)</pre></div></div></div><br class="example-break"><div class="example"><a name="extensible-match-search"></a><div class="example-title">Example&nbsp;6.6.&nbsp;Search: List Active Accounts</div><div class="example-contents"><p>OpenDJ supports extensible matching rules, meaning you can pass in
+   filters specifying a matching rule OID that extends your search beyond what
+   you can do with standard LDAP. One specific matching rule of this type that
+   OpenDJ supports is the generalized time based "later than" and "earlier
+   than" matching rules. See the example, <a href="../../admin-guide/index/chap-indexing.html#extensible-match-index-example" class="link"><em class="citetitle">Configure
+   an Extensible Match Index</em></a>, showing how to build an index
+   for these matching rules.</p><p>You can use these matching rules to list, for example, all users who
+   have authenticated recently.</p><p>First set up an attribute to store a last login timestamp.
+   You can do this by adding a schema file for the attribute.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+dn: cn=schema
+changetype: modify
+add: attributeTypes
+attributeTypes: ( lastLoginTime-oid
+  NAME 'lastLoginTime'
+  DESC 'Last time the user logged in'
+  EQUALITY generalizedTimeMatch
+  ORDERING generalizedTimeOrderingMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.24
+  SINGLE-VALUE
+  NO-USER-MODIFICATION
+  USAGE directoryOperation
+  X-ORIGIN 'OpenDJ example documentation' )
+
+Processing MODIFY request for cn=schema
+MODIFY operation successful for DN cn=schema
+
+</pre></div><p>Configure the applicable password policy to write the last login
+   timestamp when a user authenticates. The following command configures the
+   default password policy to write the timestamp in generalized time format
+   to the <code class="literal">lastLoginTime</code> operational attribute on the user's
+   entry.</p><div class="screen"><pre>$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set last-login-time-attribute:lastLoginTime
+ --set last-login-time-format:"yyyyMMddHH'Z'"
+ --trustAll
+ --no-prompt</pre></div><p>Wait a while for users to authenticate again (or test it yourself) so
+   that OpenDJ writes the timestamps. The following search then returns users
+   who have authenticated in the last three months (13 weeks) after you
+   configured OpenDJ to keep the last login timestamps.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(lastLoginTime:1.3.6.1.4.1.26027.1.4.6:=13w)" mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+mail: kvaughan@example.com</pre></div></div></div><br class="example-break"><div class="example"><a name="localized-search"></a><div class="example-title">Example&nbsp;6.7.&nbsp;Search: Language Subtype</div><div class="example-contents"><p>OpenDJ directory server supports many language subtypes. See the
+   chapter on <a href="../../admin-guide/index/appendix-l10n.html" class="link"><em class="citetitle">Localization</em></a> for a list.</p><p>When you perform a search you can request the language subtype by
+   OID or by language subtype string. For example, the following search gets
+   the French version of a common name. The example uses the
+   <span class="command"><strong>base64</strong></span> command provided with OpenDJ directory server to
+   decode the attribute value.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(givenName:fr:=Fr&eacute;derique)" cn\;lang-fr
+dn: uid=fdupont,ou=People,dc=example,dc=com
+cn;lang-fr:: RnJlZMOpcmlxdWUgRHVwb250
+
+$ base64 decode -d RnJlZMOpcmlxdWUgRHVwb250
+Fred&eacute;rique Dupont</pre></div><div class="itemizedlist"><p>At the end of the OID or language subtype, you further specify the
+    matching rule as follows:</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Add <code class="literal">.1</code> for less than</p></li><li class="listitem"><p>Add <code class="literal">.2</code> for less than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.3</code> for equal to (default)</p></li><li class="listitem"><p>Add <code class="literal">.4</code> for greater than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.5</code> for greater than</p></li><li class="listitem"><p>Add <code class="literal">.6</code> for substring</p></li></ul></div></div></div><br class="example-break"><p>The following table describes the operators you can use in LDAP search
+  filters.</p><div class="table"><a name="filter-operators"></a><div class="table-title">Table&nbsp;6.1.&nbsp;LDAP Filter Operators</div><div class="table-contents"><table lang="en" class="table" summary="LDAP Filter Operators" width="100%" border="0"><colgroup><col width="14%"><col width="43%"><col width="43%"></colgroup><thead><tr><th>Operator</th><th>Definition</th><th>Example</th></tr></thead><tbody><tr valign="top"><td valign="top"><code class="literal">=</code></td><td valign="top">
+     <p>Equality comparison, as in <code class="literal">(sn=Jensen)</code>.</p>
+     <p>This can also be used with substring matches. For example, to match
+     last names starting with <code class="literal">Jen</code>, use the filter
+     <code class="literal">(sn=Jen*)</code>. Substrings are more expensive for the
+     directory server to index. Substring searches therefore might not be
+     permitted for many attributes.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn=My App)"</code> matches entries with common name
+     <code class="literal">My App</code>.</p>
+     <p><code class="literal">"(sn=Jen*)"</code> matches entries with surname starting
+     with <code class="literal">Jen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&lt;=</code></td><td valign="top">
+     <p>Less than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn&lt;=App)"</code> matches entries with
+     <code class="literal">commonName</code> up to those starting with App
+     (case-insensitive) in alphabetical order.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&gt;=</code></td><td valign="top">
+     <p>Greater than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(uidNumber&gt;=1151)"</code> matches entries with
+     <code class="literal">uidNumber</code> greater than 1151.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">=*</code></td><td valign="top">
+     <p>Presence comparison. For example, to match all entries having a
+     <code class="literal">userPassword</code>, use the filter
+     <code class="literal">(userPassword=*)</code>.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(member=*)"</code> matches entries with a
+     <code class="literal">member</code> attribute.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">~=</code></td><td valign="top">
+     <p>Approximate comparison, matching attribute values similar to the
+     value you specify.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(sn~=jansen)"</code> matches entries with a surname
+     that sounds similar to <code class="literal">Jansen</code> (Johnson, Jensen, and
+     so forth).</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">[:dn][:<em class="replaceable"><code>oid</code></em>]:=</code></td><td valign="top">
+     <p>Extensible match comparison.</p>
+     <div class="itemizedlist"><p>At the end of the OID or language subtype, you further specify the
+      matching rule as follows:</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Add <code class="literal">.1</code> for less than</p></li><li class="listitem"><p>Add <code class="literal">.2</code> for less than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.3</code> for equal to (default)</p></li><li class="listitem"><p>Add <code class="literal">.4</code> for greater than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.5</code> for greater than</p></li><li class="listitem"><p>Add <code class="literal">.6</code> for substring</p></li></ul></div>
+    </td><td valign="top">
+     <p><code class="literal">(uid:dn:=bjensen)</code> matches entries where
+     <code class="literal">uid</code> having the value <code class="literal">bjensen</code> is
+     a component of the entry DN.</p>
+     <p><code class="literal">(lastLoginTime: 1.3.6.1.4.1.26027.1.4.5:=-13w)</code>
+     matches entries with a last login time more recent than 13 weeks.</p>
+     <p>You also use extensible match filters with localized values.
+     Directory servers like OpenDJ support a variety of internationalized
+     locales, each of which has an OID for collation order, such as
+     <code class="literal">1.3.6.1.4.1.42.2.27.9.4.76.1</code> for French. OpenDJ also
+     lets you use the language subtype, such as <code class="literal">fr</code>, instead
+     of the OID.</p>
+     <p><code class="literal">"(cn:dn:=My App)"</code> matches entries who have
+     <code class="literal">My App</code> as the common name and also as the value of a
+     DN component.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">!</code></td><td valign="top">
+     <p>NOT operator, to find entries that do not match the specified filter
+     component.</p>
+     <p>Take care to limit your search when using <code class="literal">!</code> to
+     avoid matching so many entries that the server treats your search as
+     unindexed.</p>
+    </td><td valign="top">
+     <p><code class="literal">'!(objectclass=person)'</code> matches non-person
+     entries.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&amp;</code></td><td valign="top">
+     <p>AND operator, to find entries that match all specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">'(&amp;(l=Cupertino)(!(uid=bjensen)))'</code> matches
+     entries for users in Cupertino other than the user with ID
+     <code class="literal">bjensen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">|</code></td><td valign="top">
+     <p>OR operator, to find entries that match one of the specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">"|(sn=Jensen)(sn=Johnson)"</code> matches entries with
+     surname Jensen or surname Johnson.</p>
+    </td></tr></tbody></table></div></div><br class="table-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="compare-ldap"></a>6.2.&nbsp;Comparing Attribute Values</h2></div></div></div><a class="indexterm" name="d0e4371"></a><p>The compare operation checks whether an attribute value you specify
+  matches the attribute value stored on one or more directory entries.</p><div class="example"><a name="compare-example"></a><div class="example-title">Example&nbsp;6.8.&nbsp;Compare: Checking <code class="literal">authPassword</code></div><div class="example-contents"><p>In this example, Kirsten Vaughan checks whether the hashed password
+   value matches the stored value on <code class="literal">authPassword</code>.</p><div class="screen"><pre>$ <strong>ldapcompare
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ 'authPassword:MD5$dFHgpDxXUT8=$qlC4xMXvmVlusJLz9/WJ5Q=='
+ uid=kvaughan,ou=people,dc=example,dc=com</strong>
+Comparing type authPassword with value
+ MD5$dFHgpDxXUT8=$qlC4xMXvmVlusJLz9/WJ5Q== in entry
+ uid=kvaughan,ou=people,dc=example,dc=com
+Compare operation returned true for entry
+ uid=kvaughan,ou=people,dc=example,dc=com</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="write-ldap"></a>6.3.&nbsp;Updating the Directory</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-ldap-operations.html#add-ldap">6.3.1. Adding Entries</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#modify-ldap">6.3.2. Modifying Entry Attributes</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#filter-adds-modifies">6.3.3. Filtering Add &amp; Modify Operations</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#rename-ldap">6.3.4. Renaming Entries</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#rename-moddn">6.3.5. Moving Entries</a></span></dt><dt><span class="section"><a href="chap-ldap-operations.html#delete-ldap">6.3.6. Deleting Entries</a></span></dt></dl></div><a class="indexterm" name="d0e4395"></a><a class="indexterm" name="d0e4398"></a><p>Authorized users can change directory data using the LDAP add, modify,
+  modify DN, and delete operations.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="add-ldap"></a>6.3.1.&nbsp;Adding Entries</h3></div></div></div><p>With the <span class="command"><strong>ldapmodify -a</strong></span> command, authorized users
+   can add entire entries from the same sort of LDIF file used to import
+   and export data.</p><div class="example"><a name="add-two-users"></a><div class="example-title">Example&nbsp;6.9.&nbsp;Add: Two New Users</div><div class="example-contents"><div class="screen"><pre>$ cat new-users.ldif 
+dn: cn=Arsene Lupin,ou=Special Users,dc=example,dc=com
+objectClass: person
+objectClass: top
+cn: Arsene Lupin
+telephoneNumber: +33 1 23 45 67 89
+sn: Lupin
+
+dn: cn=Horace Velmont,ou=Special Users,dc=example,dc=com
+objectClass: person
+objectClass: top
+cn: Horace Velmont
+telephoneNumber: +33 1 12 23 34 45
+sn: Velmont
+
+$ ldapmodify
+ --defaultAdd
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --filename new-users.ldif
+Processing ADD request for cn=Arsene Lupin,ou=Special Users,dc=example,dc=com
+ADD operation successful for DN
+ cn=Arsene Lupin,ou=Special Users,dc=example,dc=com
+Processing ADD request for cn=Horace Velmont,ou=Special Users,dc=example,dc=com
+ADD operation successful for DN
+ cn=Horace Velmont,ou=Special Users,dc=example,dc=com</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="modify-ldap"></a>6.3.2.&nbsp;Modifying Entry Attributes</h3></div></div></div><p>With the <span class="command"><strong>ldapmodify</strong></span> command, authorized users
+   can change the values of attributes in the directory using LDIF as specified
+   in <a class="link" href="http://tools.ietf.org/html/rfc2849" target="_top">RFC 2849</a>.</p><div class="example"><a name="modify-add-attribute"></a><div class="example-title">Example&nbsp;6.10.&nbsp;Modify: Adding Attributes</div><div class="example-contents"><p>The following example adds a description and JPEG photo to Sam
+   Carter's entry.</p><div class="screen"><pre>$ cat scarter-mods.ldif 
+dn: uid=scarter,ou=people,dc=example,dc=com
+changetype: modify
+add: description
+description: Accounting Manager
+-
+add: jpegphoto
+jpegphoto:&lt;file:///tmp/Samantha-Carter.jpg
+
+$ ldapmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --filename scarter-mods.ldif
+Processing MODIFY request for uid=scarter,ou=people,dc=example,dc=com
+MODIFY operation successful for DN uid=scarter,ou=people,dc=example,dc=com</pre></div></div></div><br class="example-break"><div class="example"><a name="modify-replace-attribute"></a><div class="example-title">Example&nbsp;6.11.&nbsp;Modify: Changing an Attribute Value</div><div class="example-contents"><p>The following example replaces the description on Sam Carter's
+   entry.</p><div class="screen"><pre>$ cat scarter-newdesc.ldif
+dn: uid=scarter,ou=people,dc=example,dc=com
+changetype: modify
+replace: description
+description: Accounting Director
+
+$ ldapmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --filename scarter-newdesc.ldif 
+Processing MODIFY request for uid=scarter,ou=people,dc=example,dc=com
+MODIFY operation successful for DN uid=scarter,ou=people,dc=example,dc=com</pre></div></div></div><br class="example-break"><div class="example"><a name="modify-delete-attribute"></a><div class="example-title">Example&nbsp;6.12.&nbsp;Modify: Deleting an Attribute Value</div><div class="example-contents"><p>The following example deletes the JPEG photo on Sam Carter's
+   entry.</p><div class="screen"><pre>$ cat /path/to/scarter-deljpeg.ldif 
+dn: uid=scarter,ou=people,dc=example,dc=com
+changetype: modify
+delete: jpegphoto
+
+$ ldapmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --filename scarter-deljpeg.ldif 
+Processing MODIFY request for uid=scarter,ou=people,dc=example,dc=com
+MODIFY operation successful for DN uid=scarter,ou=people,dc=example,dc=com</pre></div></div></div><br class="example-break"><div class="example"><a name="modify-optimistic-concurrency"></a><div class="example-title">Example&nbsp;6.13.&nbsp;Modify: Optimistic Concurrency</div><div class="example-contents"><p>Imagine you are writing an application that lets end users update
+    user profiles through a browser. You store user profiles as OpenDJ entries.
+    Your end users can look up user profiles and modify them. Your application
+    assumes that the end users can tell the right information when they see it,
+    and so aims to update profiles exactly as users see them on their
+    screens.</p><p>Consider two users, Alice and Bob, both busy and often interrupted.
+    Alice has Babs Jensen's new phone and room numbers. Bob has Babs's new
+    location and description. Both assume that they have all the information
+    that has changed. What can you do to make sure that your application
+    applies the right changes when Alice and Bob simulaneously update Babs
+    Jensen's profile?</p><p>OpenDJ offers a couple of features to help you in this situation.
+    One of the features is the <a href="../../admin-guide/index/appendix-controls.html#assertion-request-control" class="link">LDAP Assertion
+    Control</a>, used to tell OpenDJ to perform the modify only if
+    an assertion you make stays true. The other feature is OpenDJ's support
+    for <a class="link" href="http://tools.ietf.org/html/rfc2616#section-3.11" target="_blank">entity tag</a> (ETag) attributes, making it easy to
+    check whether the entry in the directory is the same as the entry you
+    read.</p><p>Alice and Bob both get Babs's entry. In LDIF the relevant
+    attributes from the entry look like this. Notice the ETag.</p><pre class="brush: plain;">dn: uid=bjensen,ou=People,dc=example,dc=com
+telephoneNumber: +1 408 555 1862
+roomNumber: 0209
+l: Cupertino
+ETag: 000000007a1999df</pre><p>Bob prepares his changes in your application. Bob is almost ready
+    to submit the new location and description when Carol stops by to ask Bob
+    a few questions.</p><p>Alice starts just after Bob, but manages to submit her changes
+    without getting interrupted. Now Babs's entry looks like this.</p><pre class="brush: plain;">dn: uid=bjensen,ou=People,dc=example,dc=com
+description: Updated by Alice
+telephoneNumber: +47 2108 1746
+roomNumber: 1389
+l: Cupertino
+ETag: 00000000aec2c1e9</pre><p>In your application, you use the ETag attribute value with the
+    assertion control to prevent Bob's update from going through when the
+    ETag value has changed. Your application tries the equivalent of the
+    following commands with Bob's updates.</p><div class="screen"><pre>$ cat /path/to/bobs.ldif
+dn: uid=bjensen,ou=People,dc=example,dc=com
+changetype: modify
+replace: l
+l: Grenoble
+-
+add: description
+description: Employee of the Month
+
+$ ldapmodify
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --port 1389
+ --filename /path/to/bobs.ldif
+ --assertionFilter "(ETag=000000007a1999df)"
+Processing MODIFY request for uid=bjensen,ou=People,dc=example,dc=com
+MODIFY operation failed
+Result Code:  122 (Assertion Failed)
+Additional Information:  Entry uid=bjensen,ou=People,dc=example,dc=com
+ cannot be modified because the request contained an LDAP assertion control
+ and the associated filter did not match the contents of the that entry</pre></div><p>Your application therefore reloads Babs's entry, also getting the new
+    ETag value, <code class="literal">00000000aec2c1e9</code>, and lets Bob try again.
+    This time Bob's changes do not collide with other changes. Babs's entry is
+    successfully updated.</p><pre class="brush: plain;">dn: uid=bjensen,ou=People,dc=example,dc=com
+description: Employee of the Month
+telephoneNumber: +47 2108 1746
+roomNumber: 1389
+l: Grenoble
+ETag: 00000000e882c35e</pre></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="filter-adds-modifies"></a>6.3.3.&nbsp;Filtering Add &amp; Modify Operations</h3></div></div></div><a class="indexterm" name="d0e4498"></a><p>Some client applications send updates including attributes with names
+   that differ from the attribute names defined in OpenDJ. Other client
+   applications might try to update attributes they should not update, such
+   as the operational attributes <code class="literal">creatorsName</code>,
+   <code class="literal">createTimestamp</code>, <code class="literal">modifiersName</code>,
+   and <code class="literal">modifyTimestamp</code>. Ideally you would fix the client
+   application behavior, but that is not always feasible.</p><p>You can configure the attribute cleanup plugin to filter add and
+   modify requests, renaming attributes in requests using incorrect names,
+   and removing attributes that applications should not change.</p><div class="example"><a name="attr-cleanup-rename"></a><div class="example-title">Example&nbsp;6.14.&nbsp;Renaming Incoming Attributes</div><div class="example-contents"><p>The following example renames incoming <code class="literal">email</code>
+    attributes to <code class="literal">mail</code> attributes. First, configure the
+    attribute cleanup plugin to rename the inbound attribute.</p><div class="screen"><pre>$ dsconfig
+ create-plugin
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --type attribute-cleanup
+ --plugin-name "Rename email to mail"
+ --set enabled:true
+ --set rename-inbound-attributes:email:mail
+ --trustAll
+ --no-prompt</pre></div><p>Next, see that it works as expected.</p><div class="screen"><pre>$ cat email.ldif 
+dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+cn: New User
+sn: User
+ou: People
+email: newuser@example.com
+userPassword: changeme
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename email.ldif
+Processing ADD request for uid=newuser,ou=People,dc=example,dc=com
+ADD operation successful for DN uid=newuser,ou=People,dc=example,dc=com
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=newuser mail
+dn: uid=newuser,ou=People,dc=example,dc=com
+mail: newuser@example.com</pre></div></div></div><br class="example-break"><div class="example"><a name="attr-cleanup-remove"></a><div class="example-title">Example&nbsp;6.15.&nbsp;Removing Incoming Attributes</div><div class="example-contents"><p>The following example prevents client applications from adding or
+    modifying <code class="literal">creatorsName</code>,
+    <code class="literal">createTimestamp</code>, <code class="literal">modifiersName</code>,
+    and <code class="literal">modifyTimestamp</code> attributes. First, set up the
+    attribute cleanup plugin.</p><div class="screen"><pre>$ dsconfig
+ create-plugin
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --type attribute-cleanup
+ --plugin-name "Remove attrs"
+ --set enabled:true
+ --set remove-inbound-attributes:creatorsName
+ --set remove-inbound-attributes:createTimestamp
+ --set remove-inbound-attributes:modifiersName
+ --set remove-inbound-attributes:modifyTimestamp
+ --trustAll
+ --no-prompt</pre></div><p>Next, see that it works as expected.</p><div class="screen"><pre>$ cat badattrs.ldif 
+dn: uid=badattr,ou=People,dc=example,dc=com
+uid: newuser
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+cn: Bad Attr
+sn: Attr
+ou: People
+mail: badattr@example.com
+userPassword: changeme
+creatorsName: cn=Bad Attr
+createTimestamp: Never in a million years.
+modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
+modifyTimestamp: 20110930164937Z
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename badattrs.ldif
+Processing ADD request for uid=badattr,ou=People,dc=example,dc=com
+ADD operation successful for DN uid=badattr,ou=People,dc=example,dc=com
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=badattr +
+dn: uid=badattr,ou=People,dc=example,dc=com
+numSubordinates: 0
+structuralObjectClass: inetOrgPerson
+pwdPolicySubentry: cn=Default Password Policy,cn=Password Policies,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: uid=badattr,ou=people,dc=example,dc=com
+entryUUID: 35e5cb0e-e929-49d8-a50f-2df036d60db9
+pwdChangedTime: 20110930165959.135Z
+creatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+createTimestamp: 20110930165959Z</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="rename-ldap"></a>6.3.4.&nbsp;Renaming Entries</h3></div></div></div><p>The Relative Distinguished Name (RDN) refers to the part of an
+   entry's DN that distinguishes it from all other DNs at the same level
+   in the directory tree. For example <code class="literal">uid=bjensen</code> is
+   the RDN of the entry having DN
+   <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code>.</p><p>With the <span class="command"><strong>ldapmodify</strong></span> command, authorized users
+   can rename entries in the directory.</p><p>When you change the RDN of the entry, you are renaming the entry,
+   modifying the value of the naming attribute, but also modifying the entry's
+   DN.</p><div class="example"><a name="rename-modrdn"></a><div class="example-title">Example&nbsp;6.16.&nbsp;Rename: Modifying the DN</div><div class="example-contents"><p>Sam Carter is changing her last name to Jensen, and changing her
+    login from <code class="literal">scarter</code> to <code class="literal">sjensen</code>.
+    The following example renames and changes Sam Carter's entry accordingly.
+    Notice the boolean field, <code class="literal">deleteoldrdn: 1</code>, which
+    indicates that the previous RDN, <code class="literal">uid: scarter</code>, should
+    be removed. (Setting <code class="literal">deleteoldrdn: 0</code> instead would
+    preserve <code class="literal">uid: scarter</code> on the entry.)</p><div class="screen"><pre>$ cat /path/to/scarter-sjensen.ldif
+dn: uid=scarter,ou=people,dc=example,dc=com
+changetype: modrdn
+newrdn: uid=sjensen
+deleteoldrdn: 1
+
+dn: uid=sjensen,ou=people,dc=example,dc=com
+changetype: modify
+replace: cn
+cn: Sam Jensen
+-
+replace: sn
+sn: Jensen
+-
+replace: homeDirectory
+homeDirectory: /home/sjensen
+-
+replace: mail
+mail: sjensen@example.com
+
+$ ldapmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --filename /path/to/scarter-sjensen.ldif 
+Processing MODIFY DN request for uid=scarter,ou=people,dc=example,dc=com
+MODIFY DN operation successful for DN uid=scarter,ou=people,dc=example,dc=com
+Processing MODIFY request for uid=sjensen,ou=people,dc=example,dc=com
+MODIFY operation successful for DN uid=sjensen,ou=people,dc=example,dc=com</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="rename-moddn"></a>6.3.5.&nbsp;Moving Entries</h3></div></div></div><p>When you rename an entry with child entries, the directory has
+   to move all the entries underneath.</p><div class="note"><h3 class="title">Note</h3><p>The modify DN operation only works when moving entries in the same
+    backend, under the same suffix. Also, depending on the number of entries
+    you move, this can be a resource-intensive operation.</p></div><p>With the <span class="command"><strong>ldapmodify</strong></span> command, authorized users
+   can move entries in the directory.</p><div class="example"><a name="move-entry-example"></a><div class="example-title">Example&nbsp;6.17.&nbsp;Move: Merging Customer and Employees Under
+    <code class="literal">ou=People</code></div><div class="example-contents"><p>The following example moves
+    <code class="literal">ou=Customers,dc=example,dc=com</code> to
+    <code class="literal">ou=People,dc=example,dc=com</code>, and then moves each
+    employee under <code class="literal">ou=Employees,dc=example,dc=com</code>
+    under <code class="literal">ou=People,dc=example,dc=com</code> as well, finally
+    removing the empty <code class="literal">ou=Employees,dc=example,dc=com</code>
+    container. Here, <code class="literal">deleteoldrdn: 1</code> indicates that the
+    old RDN, <code class="literal">ou: Customers</code>, should be removed from the
+    entry. For employees, <code class="literal">deleteoldrdn: 0</code> indicates that
+    old RDNs, in this case <code class="literal">uid</code> attribute values, should
+    be preserved.</p><div class="screen"><pre>$ cat move-customers.ldif 
+dn: ou=Customers,dc=example,dc=com
+changetype: modrdn
+newrdn: ou=People
+deleteoldrdn: 1
+newsuperior: dc=example,dc=com
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename move-customers.ldif 
+Processing MODIFY DN request for ou=Customers,dc=example,dc=com
+MODIFY DN operation successful for DN ou=Customers,dc=example,dc=com
+$ cat move-employees.pl 
+#!/usr/bin/perl -w
+
+# For each employee, construct a spec to move under ou=People.
+while (&lt;&gt;)
+{
+    # Next line folded for readability only. Should not be split.
+    $_ =~ s/dn: (.*?)(,.*)/dn: $1$2\nchangetype: moddn\nnewrdn: $1\n
+     deleteoldrdn: 0\nnewsuperior: ou=People,dc=example,dc=com/;
+    print;
+}
+$ ldapsearch --port 1389 --baseDN ou=Employees,dc=example,dc=com uid=* - |
+ move-employees.pl &gt; /tmp/move-employees.ldif
+$ head -n 6 /tmp/move-employees.ldif 
+dn: uid=abarnes,ou=Employees,dc=example,dc=com
+changetype: moddn
+newrdn: uid=abarnes
+deleteoldrdn: 0
+newsuperior: ou=People,dc=example,dc=com
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename /tmp/move-employees.ldif
+Processing MODIFY DN request for uid=abarnes,ou=Employees,dc=example,dc=com
+MODIFY DN operation successful for DN uid=abarnes,ou=Employees,dc=example,dc=com
+Processing MODIFY DN request for uid=abergin,ou=Employees,dc=example,dc=com
+MODIFY DN operation successful for DN uid=abergin,ou=Employees,dc=example,dc=com
+...
+Processing MODIFY DN request for uid=wlutz,ou=Employees,dc=example,dc=com
+MODIFY DN operation successful for DN uid=wlutz,ou=Employees,dc=example,dc=com
+$ ldapdelete
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ ou=Employees,dc=example,dc=com
+Processing DELETE request for ou=Employees,dc=example,dc=com
+DELETE operation successful for DN ou=Employees,dc=example,dc=com</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="delete-ldap"></a>6.3.6.&nbsp;Deleting Entries</h3></div></div></div><p>With the <span class="command"><strong>ldapmodify</strong></span> command, authorized users
+   can delete entries from the directory.</p><div class="example"><a name="delete-subtree"></a><div class="example-title">Example&nbsp;6.18.&nbsp;Delete: Removing a Subtree</div><div class="example-contents"><p>The following example uses the subtree delete option to remove
+    all Special Users from the directory.</p><div class="screen"><pre>$ ldapdelete
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --deleteSubtree "ou=Special Users,dc=example,dc=com"
+Processing DELETE request for ou=Special Users,dc=example,dc=com
+DELETE operation successful for DN ou=Special Users,dc=example,dc=com</pre></div></div></div><br class="example-break"></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="change-password"></a>6.4.&nbsp;Changing Passwords</h2></div></div></div><a class="indexterm" name="d0e4675"></a><p>With the <span class="command"><strong>ldappasswordmodify</strong></span> command, authorized
+  users can change and reset user passwords.</p><div class="example"><a name="password-reset"></a><div class="example-title">Example&nbsp;6.19.&nbsp;Password Reset</div><div class="example-contents"><a class="indexterm" name="d0e4688"></a><p>The following example shows Kirsten Vaughan resetting Sam Carter's
+   password. Kirsten has the appropriate privilege to reset Sam's
+   password.</p><div class="screen"><pre>$ ldappasswordmodify
+ --useStartTLS
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --authzID "dn:uid=scarter,ou=people,dc=example,dc=com"
+ --newPassword ChangeMe
+The LDAP password modify operation was successful</pre></div><div class="tip"><h3 class="title">Tip</h3><p>Whenever one user changes another user's password, OpenDJ considers
+    it a password reset. That often means the user has to change her password
+    again after the reset.</p><p>If you want your application to change a user's password, rather
+    than reset a user's password, have your application request the password
+    change as the user whose password is changing. To change the password as
+    the user, either bind as the user or use proxied authorization. For
+    instructions on the latter, see the section on <a href="../../admin-guide/index/chap-ldap-operations.html#proxied-authz" class="link"><em class="citetitle">Configuring
+    Proxied Authorization</em></a>.</p></div><p>You could also accomplish password reset with the following command,
+   but <span class="command"><strong>set-password-is-reset</strong></span> is a hidden option, supported
+   only for testing.</p><div class="screen"><pre>$ manage-account
+ set-password-is-reset
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --targetDN uid=scarter,ou=people,dc=example,dc=com
+ --operationValue true
+Password Is Reset:  true</pre></div></div></div><br class="example-break"><div class="example"><a name="change-own-password"></a><div class="example-title">Example&nbsp;6.20.&nbsp;Change Own Password</div><div class="example-contents"><p>You can use the <span class="command"><strong>ldappasswordmodify</strong></span> command to
+   change your password, as long as you know your current password.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --authzID "dn:uid=bjensen,ou=people,dc=example,dc=com"
+ --currentPassword hifalutin
+ --newPassword secret12
+The LDAP password modify operation was successful</pre></div><p>The same operation works for <code class="literal">cn=Directory
+   Manager</code>.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --authzID "dn:cn=Directory Manager"
+ --currentPassword password
+ --newPassword secret12
+The LDAP password modify operation was successful</pre></div></div></div><br class="example-break"><div class="example"><a name="non-ascii-password"></a><div class="example-title">Example&nbsp;6.21.&nbsp;Passwords With Special Characters</div><div class="example-contents"><p>OpenDJ expects passwords to be UTF-8 encoded (base64 encoded when
+   included in LDIF).</p><div class="screen"><pre>$ echo $LANG
+en_US.utf8
+$ ldappasswordmodify
+ --port 1389
+ --bindDN uid=bjensen,ou=People,dc=example,dc=com
+ --bindPassword hifalutin
+ --currentPassword hifalutin
+ --newPassword p&agrave;ssw&#527;rd
+The LDAP password modify operation was successful
+$ ldapsearch
+ --port 1389
+ --bindDN uid=bjensen,ou=People,dc=example,dc=com
+ --bindPassword p&agrave;ssw&#527;rd
+ --baseDN dc=example,dc=com
+ "(uid=bjensen)" cn
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userPassword: {SSHA}k0eEeCxj9YRXUp8yJn0Z/mwqe+wrcFb1N1gg2g==
+cn: Barbara Jensen
+cn: Babs Jensen
+</pre></div></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="tools-properties"></a>6.5.&nbsp;Configuring Default Settings</h2></div></div></div><a class="indexterm" name="d0e4743"></a><p>You can use <code class="filename">~/.opendj/tools.properties</code> to set
+  the defaults for bind DN, host name, and port number as in the following
+  example.</p><pre class="brush: plain;">hostname=directory.example.com
+port=1389
+bindDN=uid=kvaughan,ou=People,dc=example,dc=com
+
+ldapcompare.port=1389
+ldapdelete.port=1389
+ldapmodify.port=1389
+ldappasswordmodify.port=1389
+ldapsearch.port=1389</pre><p>The location on Windows is
+  <code class="filename">%UserProfile%/.opendj/tools.properties</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="client-auth"></a>6.6.&nbsp;Authenticating To the Directory Server</h2></div></div></div><a class="indexterm" name="d0e4764"></a><p>Authentication is the act of confirming the identity of a principal.
+  Authorization is the act of determining whether to grant or to deny access to
+  a principal. Authentication is done to make authorization decisions.</p><p>As explained in <a href="../../admin-guide/index/chap-privileges-acis.html" class="link"><em class="citetitle">Configuring
+  Privileges &amp; Access Control</em></a>, OpenDJ directory server
+  implements fine-grained access control for authorization. What is authorized
+  depends on who is requesting the operation. Directory servers like OpenDJ must
+  first therefore authenticate the principals using the clients before they can
+  authorize or deny access. The LDAP bind operation, where a directory client
+  authenticates with the directory server, is therefore the first LDAP operation
+  in every LDAP session.</p><p>Clients bind by providing both a means to find their principal's entry
+  in the directory and also providing some credentials that the directory server
+  can check against their entry.</p><p>In the simplest bind operation, the client provides a zero-length
+  name and a zero-length password. This results in an anonymous bind, meaning
+  the client is authenticated as an anonymous user of the directory. In the
+  simplest examples in <a class="xref" href="chap-ldap-operations.html#search-ldap" title="6.1.&nbsp;Searching the Directory">Section&nbsp;6.1, &#8220;Searching the Directory&#8221;</a>, notice that no
+  authentication information is provided. The examples work because the
+  client commands default to requesting anonymous binds when you provide no
+  credentials, and because access controls for the sample data allow anonymous
+  clients to read, search, and compare some directory data.</p><p>In a simple bind operation, the client provides an LDAP name, such as
+  the DN identifying its entry, and the corresponding password stored on the
+  <code class="literal">userPassword</code> attribute of the entry. In
+  <a class="xref" href="chap-ldap-operations.html#write-ldap" title="6.3.&nbsp;Updating the Directory">Section&nbsp;6.3, &#8220;Updating the Directory&#8221;</a>, notice that to change directory data the
+  client provides the bind DN and bind password of a user who has permission
+  to change directory data. The commands do not work with a bind DN and bind
+  password because access controls for the sample data only allow authorized
+  users to change directory data.</p><p>Users rarely provide client applications with DNs, however. Instead
+  users might provide a client application with an identity string like a user
+  ID or an email address for example. Depending on how the DNs are constructed,
+  the client application can either build the DN directly from the user's
+  identity string, or use a session where the bind has been done with some
+  other identity to search for the user entry based on the user's identity
+  string. Given the DN constructed or found, the client application can then
+  perform a simple bind.</p><p>For example, suppose Babs Jensen enters her email address,
+  <code class="literal">bjensen@example.com</code>, and her password in order to log in.
+  The client application might search for the entry matching
+  <code class="literal">(mail=bjensen@example.com)</code> under base DN
+  <code class="literal">dc=example,dc=com</code>. Alternatively, the client application
+  might know to extract the user ID <code class="literal">bjensen</code> from the address,
+  and then build the corresponding DN,
+  <code class="literal">uid=bjensen,ou=people,dc=example,dc=com</code> in order to
+  bind.</p><a class="indexterm" name="d0e4807"></a><p>When an identifier string provided by the user can readily be mapped to
+  the user's entry DN, OpenDJ directory server can do the translation between
+  the identifier string and the entry DN. This translation is the job of a
+  component called an identity mapper. Identity mappers are used to perform
+  PLAIN SASL authentication (with a user name and password), SASL GSSAPI
+  authentication (Kerberos V5), SASL CRAM MD5 and DIGEST MD5 authentication.
+  They also handle authorization IDs during password modify extended operations
+  and proxied authorization.</p><p>One use of PLAIN SASL is to translate user names from HTTP Basic
+  authentication to LDAP authentication. The following example shows PLAIN SASL
+  authentication using the default Exact Match identity mapper. In this
+  (contrived) example, Babs Jensen reads the hashed value of her password.
+  (According to the access controls in the example data, Babs must authenticate
+  to read her password.) Notice the authentication ID is her user ID,
+  <code class="literal">u:bjensen</code>, rather than the DN of her entry.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --useStartTLS
+ --baseDN dc=example,dc=com
+ --saslOption mech=PLAIN
+ --saslOption authid=u:bjensen
+ --bindPassword hifalutin
+ "(cn=Babs Jensen)" cn userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+cn: Barbara Jensen
+cn: Babs Jensen
+userPassword: {SSHA}7S4Si+vPE513cYQ7otiqb8hjiCzU7XNTv0RPBA==</pre></div><p>The Exact Match identity mapper searches for a match between the string
+  provided (here, <code class="literal">bjensen</code>) and the value of a specified
+  attribute (by default the <code class="literal">uid</code> attribute). If
+  you know users are entering their email addresses, you could create an
+  exact match identity mapper for email addresses, and then use that for PLAIN
+  SASL authentication as in the following example.</p><div class="screen"><pre>$ dsconfig
+ create-identity-mapper
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --mapper-name "Email Mapper"
+ --type exact-match
+ --set match-attribute:mail
+ --set enabled:true
+ --no-prompt
+$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name PLAIN
+ --set identity-mapper:"Email Mapper"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --useStartTLS
+ --baseDN dc=example,dc=com
+ --saslOption mech=PLAIN
+ --saslOption authid=u:bjensen@example.com
+ --bindPassword hifalutin
+ "(cn=Babs Jensen)" cn userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+cn: Barbara Jensen
+cn: Babs Jensen
+userPassword: {SSHA}7S4Si+vPE513cYQ7otiqb8hjiCzU7XNTv0RPBA==</pre></div><p>The Regular Expression identity mapper uses a regular expression to
+  extract a substring from the string provided, and then searches for a match
+  between the substring and the value of a specified attribute. In the case
+  of example data where an email address is <em class="replaceable"><code>user ID</code></em>
+  + @ + <em class="replaceable"><code>domain</code></em>, you can use the default Regular
+  Expression identity mapper in the same way as the email mapper from the
+  previous example. The default regular expression pattern is
+  <code class="literal">^([^@]+)@.+$</code>, and the part of the identity string matching
+  <code class="literal">([^@]+)</code> is used to find the entry by user ID.</p><div class="screen"><pre>$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name PLAIN
+ --set identity-mapper:"Regular Expression"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --useStartTLS
+ --baseDN dc=example,dc=com
+ --saslOption mech=PLAIN
+ --saslOption authid=u:bjensen@example.com
+ --bindPassword hifalutin
+ "(cn=Babs Jensen)" cn userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+cn: Barbara Jensen
+cn: Babs Jensen
+userPassword: {SSHA}7S4Si+vPE513cYQ7otiqb8hjiCzU7XNTv0RPBA==</pre></div><p>Try the <span class="command"><strong>dsconfig</strong></span> command interactively to experiment
+  with <code class="literal">match-pattern</code> and <code class="literal">replace-pattern</code>
+  settings for the Regular Expression identity mapper. The
+  <code class="literal">match-pattern</code> can be any regular expression supported by
+  <code class="literal">javax.util.regex.Pattern</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="proxied-authz"></a>6.7.&nbsp;Configuring Proxied Authorization</h2></div></div></div><a class="indexterm" name="d0e4867"></a><p>Proxied authorization provides a standard control as defined in <a class="link" href="http://tools.ietf.org/html/rfc4370" target="_top">RFC 4370</a> (and an
+  earlier Internet-Draft) for binding with the user credentials of a proxy, who
+  carries out LDAP operations on behalf of other users. You might use proxied
+  authorization, for example, to have your application bind with its
+  credentials, and then carry out operations as the users who login to the
+  application.</p><p>Suppose you have an administrative directory client application that
+  has an entry in the directory with DN
+  <code class="literal">cn=My App,ou=Apps,dc=example,dc=com</code>. You can give that
+  application the access rights and privileges to use proxied authorization.
+  The default access control for OpenDJ permits authenticated users to use
+  the proxied authorization control.</p><p>Suppose also that when directory administrator, Kirsten Vaughan, logs
+  in to your application to change Babs Jensen's entry, your application looks
+  up Kirsten's entry, and finds that she has DN
+  <code class="literal">uid=kvaughan,ou=People,dc=example,dc=com</code>. For the example
+  commands in the following procedure. My App uses proxied authorization to
+  make a change to Babs's entry as Kirsten.</p><div class="procedure"><a name="setup-proxied-authz"></a><div class="procedure-title">Procedure&nbsp;6.1.&nbsp;To Set Up Proxied Authorization</div><ol class="procedure" type="1"><li class="step"><p>Grant access to applications that can use proxied authorization.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+dn: dc=example,dc=com
+changetype: modify
+add: aci
+aci: (target="ldap:///dc=example,dc=com") (targetattr ="*
+ ")(version 3.0; acl "Allow apps proxied auth"; allow(all, proxy
+ )(userdn = "ldap:///cn=*,ou=Apps,dc=example,dc=com");)
+
+Processing MODIFY request for dc=example,dc=com
+MODIFY operation successful for DN dc=example,dc=com</pre></div></li><li class="step"><p>Grant the privilege to use proxied authorization to My App.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+dn: cn=My App,ou=Apps,dc=example,dc=com
+changetype: modify
+add: ds-privilege-name
+ds-privilege-name: proxied-auth
+
+Processing MODIFY request for cn=My App,ou=Apps,dc=example,dc=com
+MODIFY operation successful for DN cn=My App,ou=Apps,dc=example,dc=com</pre></div></li><li class="step"><p>Test that My App can use proxied authorization.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --bindDN "cn=My App,ou=Apps,dc=example,dc=com"
+ --bindPassword password
+ --proxyAs "dn:uid=kvaughan,ou=People,dc=example,dc=com"
+dn: uid=bjensen,ou=People,dc=example,dc=com
+changetype: modify
+replace: description
+description: Changed through proxied auth
+
+Processing MODIFY request for uid=bjensen,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=bjensen,ou=People,dc=example,dc=com</pre></div></li></ol></div><p>If you need to map authorization identifiers using the
+  <code class="literal">u:</code> form rather than using <code class="literal">dn:</code>, you can
+  set the identity mapper with the global configuration setting,
+  <code class="literal">proxied-authorization-identity-mapper</code>. For example, if you
+  get user ID values from the client, such as <code class="literal">bjensen</code>, you
+  can use the Exact Match Identity Mapper to match those to DNs based on an
+  attribute of the entry. Use the <span class="command"><strong>dsconfig</strong></span> command
+  interactively to investigate the settings you need.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="client-cert-auth"></a>6.8.&nbsp;Authenticating Using a Certificate</h2></div></div></div><a class="indexterm" name="d0e4926"></a><a class="indexterm" name="d0e4929"></a><a class="indexterm" name="d0e4932"></a><p>One alternative to simple binds with user name/password combinations
+  consists in storing a digital certificate on the user entry, and then using
+  the certificate as credentials during the bind. You can use this mechanism for
+  example to let applications bind without using passwords.</p><p>Simply by setting up a secure connection with a certificate, the client
+  is in effect authenticating to the server. The server must close the
+  connection if it cannot trust the client certificate. However, the process
+  of establishing a secure connection does not in itself identify the client
+  to OpenDJ directory server.</p><p>Instead when binding with a certificate, the client must request the
+  SASL External mechanism by which OpenDJ directory server maps the certificate
+  to the client entry in the directory. When it finds a match, OpenDJ sets the
+  authorization identity for the connection to that of the client, and the bind
+  is successful.</p><p>For the whole process of authenticating with a certificate to work
+  smoothly, OpenDJ and the client must trust each others' certificates, the
+  client certificate must be stored on the client entry in the directory, and
+  OpenDJ must be configured to map the certificate to the client entry.</p><div class="procedure"><a name="add-client-cert"></a><div class="procedure-title">Procedure&nbsp;6.2.&nbsp;To Add Certificate Information to an Entry</div><p>Before trying to bind to OpenDJ directory server using a certificate,
+   create a certificate, and then add the certificate attributes to the
+   entry.</p><p><a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">Example.ldif</a> includes an entry for
+   <code class="literal">cn=My App,ou=Apps,dc=example,dc=com</code>. Examples in this
+   section use that entry, and use the Java <span class="command"><strong>keytool</strong></span> command
+   to manage the certificate.</p><ol class="procedure" type="1"><li class="step"><p>Create a certificate using the DN of the client entry as the
+    distinguished name string.</p><div class="screen"><pre>$ keytool
+ -genkey
+ -alias myapp-cert
+ -keyalg rsa
+ -dname "cn=My App,ou=Apps,dc=example,dc=com"
+ -keystore keystore
+ -storepass changeit
+ -keypass changeit</pre></div></li><li class="step"><p>Get the certificate signed.</p><p>If you cannot get the certificate signed by a Certificate Authority,
+    self-sign the certificate.</p><div class="screen"><pre>$ keytool
+ -selfcert
+ -alias myapp-cert
+ -validity 7300
+ -keystore keystore
+ -storepass changeit
+ -keypass changeit</pre></div></li><li class="step"><p>Make note of the certificate fingerprints.</p><p>Later in this procedure you update the client application entry with
+    the MD5 fingerprint, which in this example is
+    <code class="literal">48:AC:F9:13:11:E0:AB:C4:65:A2:83:9E:DB:FE:0C:37</code>.</p><div class="screen"><pre>$ keytool
+ -list
+ -v
+ -alias myapp-cert
+ -keystore keystore
+ -storepass changeit
+Alias name: myapp-cert
+Creation date: Jan 18, 2013
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=My App, OU=Apps, DC=example, DC=com
+Issuer: CN=My App, OU=Apps, DC=example, DC=com
+Serial number: 5ae2277
+Valid from: Fri Jan 18 18:27:09 CET 2013 until: Thu Jan 13 18:27:09 CET 2033
+Certificate fingerprints:
+	 MD5:  48:AC:F9:13:11:E0:AB:C4:65:A2:83:9E:DB:FE:0C:37
+	 SHA1: F9:61:54:37:AA:C1:BC:92:45:07:64:4B:23:6C:BC:C9:CD:1D:44:0F
+	 SHA256: 2D:B1:58:CD:33:40:E9:...:FD:61:EA:C9:FF:6A:19:93:FE:E4:84:E3
+	 Signature algorithm name: SHA256withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 54 C0 C5 9C 73 37 85 4B   F2 3B D3 37 FD 45 0A AB  T...s7.K.;.7.E..
+0010: C9 6B 32 95                                        .k2.
+]
+]</pre></div></li><li class="step"><p>Export the certificate to a file in binary format.</p><div class="screen"><pre>$ keytool
+ -export
+ -alias myapp-cert
+ -keystore keystore
+ -storepass changeit
+ -keypass changeit
+ -file myapp-cert.crt
+Certificate stored in file &lt;/path/to/myapp-cert.crt&gt;</pre></div></li><li class="step"><p>Modify the entry to add attributes related to the certificate.</p><p>By default, you need the <code class="literal">userCertificate</code>
+    value.</p><p>If you want OpenDJ to map the certificate to its fingerprint, use
+    <code class="literal">ds-certificate-fingerprint</code>. This example uses the MD5
+    fingerprint, which corresponds to the default setting for the Fingerprint
+    Certificate Mapper.</p><p>If you want to map the certificate subject DN to an attribute of the
+    entry, use <code class="literal">ds-certificate-subject-dn</code>.</p><div class="screen"><pre>$ cat addcert.ldif
+dn: cn=My App,ou=Apps,dc=example,dc=com
+changetype: modify
+add: objectclass
+objectclass: ds-certificate-user
+-
+add: ds-certificate-fingerprint
+ds-certificate-fingerprint: 48:AC:F9:13:11:E0:AB:C4:65:A2:83:9E:DB:FE:0C:37
+-
+add: ds-certificate-subject-dn
+ds-certificate-subject-dn: CN=My App, OU=Apps, DC=example, DC=com
+-
+add: userCertificate;binary
+userCertificate;binary:&lt;file:///path/to/myapp-cert.crt
+
+$ ldapmodify
+ --port 1389
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename addcert.ldif
+Processing MODIFY request for cn=My App,ou=Apps,dc=example,dc=com
+MODIFY operation successful for DN cn=My App,ou=Apps,dc=example,dc=com</pre></div></li><li class="step"><p>Check your work.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ "(cn=My App)"
+dn: cn=My App,ou=Apps,dc=example,dc=com
+ds-certificate-fingerprint: 4B:F5:CF:2C:2D:B3:86:14:FF:43:A8:37:17:DD:E7:55
+userCertificate;binary:: MIIDOzCCAiOgAwIBAgIESfC6IjANBgkqhkiG9w0BAQsFADBOMRMwEQY
+ KCZImiZPyLGQBGRYDY29tMRcwFQYKCZImiZPyLGQBGRYHZXhhbXBsZTENMAsGA1UECxMEQXBwczEPMA
+ 0GA1UEAxMGTXkgQXBwMB4XDTEzMDExNzE3MTEwM1oXDTEzMDQxNzE3MTEwM1owTjETMBEGCgmSJomT8
+ ixkARkWA2NvbTEXMBUGCgmSJomT8ixkARkWB2V4YW1wbGUxDTALBgNVBAsTBEFwcHMxDzANBgNVBAMT
+ Bk15IEFwcDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJQYq+jG4ZQdNkyBT4OQBZ0sFkl
+ X5o2yBViDMGl1sSWIRGLpFwu6iq1chndPBJYTC+FkT66yEEOwWOpSfcYdFHkMQP0qp5A8mgP6bYkeH1
+ ROvQ1nhLs0ILuksR10CVIQ5b1zv6bGEFhA9gSKmpHfQOSt9PXq8+kuz+4RgZk9Il28tgDNMm91wSJr7
+ kqi5g7a2a7Io5s9L2FeLhVSBYwinWQnASk8nENrhcE0hHkrpGsaxdhIQBQQvm+SRC0dI4E9iwBGI3Lw
+ lV3a4KTa5DlYD6cDREI6B8XlSdc1DaIhwC8CbsE0WJQoCERSURdjkuHrPck6f69HKUFRiC7JMT3dFbs
+ CAwEAAaMhMB8wHQYDVR0OBBYEFFTAxZxzN4VL8jvTN/1FCqvJazKVMA0GCSqGSIb3DQEBCwUAA4IBAQ
+ BXsAIEw7I5XUzLFHvXb2N0hmW/Vmhb/Vlv9LTT8JcCRJy4zaiyS9Q+Sp9zQUkrXauFnNAhJLwpAymjZ
+ MCOq1Th1bw9LnIzbccPQ/1+ZHLKDU5pgnc5BcvaV6Zl6COLLH2OOt0XMZ/OrODBV1M6STfhChqcowff
+ xp72pWMQe+kpZfzjeDBk4kK2hUNTZsimB9qRyrDAMCIXdmdmFv1o07orxjy8c/6S1329swiiVqFckBR
+ aXIa8wCcXjpQbZacDODeKk6wZIKxw4miLg1YByCMa7vkUfz+Jj+JHgbHjyoT/G82mtDbX02chLgXbDm
+ xJPFN3mwAC7NEkSPbqd35nJlf3
+objectClass: person
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: ds-certificate-user
+objectClass: top
+ds-certificate-subject-dn: CN=My App, OU=Apps, DC=example, DC=com
+cn: My App
+sn: App</pre></div></li><li class="step"><p>When using a self-signed certificate, import the client certificate
+    into the trust store for OpenDJ.</p><p>When the client presents its certificate to OpenDJ, by default OpenDJ
+    has to be able to trust the client certificate before it can accept the
+    connection. If OpenDJ cannot trust the client certificate, it cannot
+    establish a secure connection.</p><div class="screen"><pre>$ keytool
+ -import
+ -alias myapp-cert
+ -file /path/to/myapp-cert.crt
+ -keystore /path/to/opendj/config/truststore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+Owner: CN=My App, OU=Apps, DC=example, DC=com
+Issuer: CN=My App, OU=Apps, DC=example, DC=com
+Serial number: 5ae2277
+Valid from: Fri Jan 18 18:27:09 CET 2013 until: Thu Jan 13 18:27:09 CET 2033
+Certificate fingerprints:
+	 MD5:  48:AC:F9:13:11:E0:AB:C4:65:A2:83:9E:DB:FE:0C:37
+	 SHA1: F9:61:54:37:AA:C1:BC:92:45:07:64:4B:23:6C:BC:C9:CD:1D:44:0F
+	 SHA256: 2D:B1:58:CD:33:40:E9:...:FD:61:EA:C9:FF:6A:19:93:FE:E4:84:E3
+	 Signature algorithm name: SHA256withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 54 C0 C5 9C 73 37 85 4B   F2 3B D3 37 FD 45 0A AB  T...s7.K.;.7.E..
+0010: C9 6B 32 95                                        .k2.
+]
+]
+
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></div></li><li class="step"><p>When using a certificate signed by a CA whose certificate is not
+    delivered with the Java runtime environment<a href="#ftn.d0e5027" class="footnote" name="d0e5027"><sup class="footnote">[4]</sup></a>, import the CA certificate either
+     into the Java runtime environment trust store, or into the OpenDJ trust
+     store as shown in the following example.</p><div class="screen"><pre>$ keytool
+ -import
+ -alias ca-cert
+ -file ca.crt
+ -keystore /path/to/opendj/config/truststore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+Owner: EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR
+Issuer: EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR
+Serial number: d4586ea05c878b0c
+Valid from: Tue Jan 29 09:30:31 CET 2013 until: Mon Jan 24 09:30:31 CET 2033
+Certificate fingerprints:
+	 MD5:  8A:83:61:9B:E7:18:A2:21:CE:92:94:96:59:68:60:FA
+	 SHA1: 01:99:18:38:3A:57:D7:92:7B:D6:03:8C:7B:E4:1D:37:45:0E:29:DA
+	 SHA256: 5D:20:F1:86:CC:CD:64:50:1E:54:...:DF:15:43:07:69:44:00:FB:36:CF
+	 Signature algorithm name: SHA1withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.35 Criticality=false
+AuthorityKeyIdentifier [
+KeyIdentifier [
+0000: 30 07 67 7D 1F 09 B6 E6   90 85 95 58 94 37 FD 31  0.g........X.7.1
+0010: 03 D4 56 7B                                        ..V.
+]
+[EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR]
+SerialNumber: [    d4586ea0 5c878b0c]
+]
+
+#2: ObjectId: 2.5.29.19 Criticality=false
+BasicConstraints:[
+  CA:true
+  PathLen:2147483647
+]
+
+#3: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 30 07 67 7D 1F 09 B6 E6   90 85 95 58 94 37 FD 31  0.g........X.7.1
+0010: 03 D4 56 7B                                        ..V.
+]
+]
+
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></div></li><li class="step"><p>If you updated the OpenDJ trust store to add a certificate, restart
+    OpenDJ to make sure it reads the updated trust store and can recognize the
+    certificate.</p><div class="screen"><pre>$ stop-ds --restart
+Stopping Server...
+...
+... The Directory Server has started successfully</pre></div></li></ol></div><div class="procedure"><a name="config-cert-mappers"></a><div class="procedure-title">Procedure&nbsp;6.3.&nbsp;To Configure Certificate Mappers</div><div class="variablelist"><p>OpenDJ uses certificate mappers during binds to establish a mapping
+     between a client certificate and the entry that corresponds to that
+     certificate. The certificate mappers provided out of the box include the
+     following.</p><dl class="variablelist"><dt><span class="term">Fingerprint Certificate Mapper</span></dt><dd><p>Looks for the MD5 (default) or SHA1 certificate fingerprint in an
+      attribute of the entry (default:
+      <code class="literal">ds-certificate-fingerprint</code>).</p></dd><dt><span class="term">Subject Attribute To User Attribute Mapper</span></dt><dd><p>Looks for a match between an attribute of the certificate subject
+      and an attribute of the entry (default: match <code class="literal">cn</code> in
+      the certificate to <code class="literal">cn</code> on the entry, or match
+      <code class="literal">emailAddress</code> in the certificate to
+      <code class="literal">mail</code> on the entry).</p></dd><dt><span class="term">Subject DN to User Attribute Certificate Mapper</span></dt><dd><p>Looks for the certificate subject DN in an attribute of the entry
+      (default: <code class="literal">ds-certificate-subject-dn</code>).</p></dd><dt><span class="term">Subject Equals DN Certificate Mapper</span></dt><dd><p>Looks for an entry whose DN matches the certificate subject DN.</p></dd></dl></div><p>If the default configurations for the certificate mappers are
+   acceptable, you do not need to change them. They are enabled by
+   default.</p><p>The following steps demonstrate how to change the Fingerprint Mapper
+   default algorithm of MD5 to SHA1.</p><ol class="procedure" type="1"><li class="step"><p>List the certificate mappers to retrieve the correct name.</p><div class="screen"><pre>$ dsconfig
+ list-certificate-mappers
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+
+Certificate Mapper                  : Type                                : enabled
+------------------------------------:-------------------------------------:--------
+Fingerprint Mapper                  : fingerprint                         : true
+Subject Attribute to User Attribute : subject-attribute-to-user-attribute : true
+Subject DN to User Attribute        : subject-dn-to-user-attribute        : true
+Subject Equals DN                   : subject-equals-dn                   : true</pre></div></li><li class="step"><p>Examine the current configuration.</p><div class="screen"><pre>$ dsconfig
+ get-certificate-mapper-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --mapper-name "Fingerprint Mapper"
+
+Property              : Value(s)
+----------------------:---------------------------
+enabled               : true
+fingerprint-algorithm : md5
+fingerprint-attribute : ds-certificate-fingerprint
+user-base-dn          : -</pre></div></li><li class="step"><p>Change the configuration as necessary.</p><div class="screen"><pre>$ dsconfig
+ set-certificate-mapper-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --mapper-name "Fingerprint Mapper"
+ --set fingerprint-algorithm:sha1
+ --no-prompt</pre></div></li><li class="step"><p>Set the External SASL Mechanism Handler to use the appropriate
+    certificate mapper (default: Subject Equals DN).</p><p>Clients applications use the SASL External mechanism during the bind
+    to have OpenDJ set the authorization identifier based on the entry that
+    matches the client certificate.</p><div class="screen"><pre>$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name External
+ --set certificate-mapper:"Fingerprint Mapper"
+ --no-prompt</pre></div></li></ol></div><div class="example"><a name="auth-with-client-cert"></a><div class="example-title">Example&nbsp;6.22.&nbsp;Authenticate With Client Certificate</div><div class="example-contents"><p>Instead of providing a bind DN and password as for simple
+   authentication, use the SASL EXTERNAL authentication mechanism, and provide
+   the certificate. As a test with example data you can try an anonymous search,
+   and then try with certificate-based authentication.</p><p>Before you try this example, make sure OpenDJ is set up to accept
+   StartTLS from clients, and that you have set up the client certificate
+   as described above. Next, create a password .pin file for your client key
+   store.</p><div class="screen"><pre>$ echo changeit &gt; keystore.pin
+$ chmod 400 keystore.pin</pre></div><p>Also, if OpenDJ directory server uses a certificate for StartTLS that
+   was not signed by a well-known CA, import the appropriate certificate into
+   the client key store, which can then double as a trust store. For example,
+   if OpenDJ uses a self-signed certificate, import the server certificate into
+   the key store.</p><div class="screen"><pre>$ keytool
+ -export
+ -alias server-cert
+ -file server-cert.crt
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+$ keytool
+ -import
+ -trustcacerts
+ -alias server-cert
+ -file server-cert.crt
+ -keystore keystore
+ -storepass `cat keystore.pin`</pre></div><p>If OpenDJ directory server uses a CA-signed certificate, but the CA is
+   not well known, import the CA certificate into your keystore.</p><div class="screen"><pre>$ keytool
+ -import
+ -trustcacerts
+ -alias ca-cert
+ -file ca-cert.crt
+ -keystore keystore
+ -storepass `cat keystore.pin`</pre></div><p>Now that you can try the example, notice that OpenDJ does not return
+   the <code class="literal">userPassword</code> value for an anonymous search.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ --useStartTLS
+ --trustStorePath keystore
+ --trustStorePasswordFile keystore.pin
+ "(cn=My App)" userPassword
+dn: cn=My App,ou=Apps,dc=example,dc=com
+</pre></div><p>OpenDJ does let users read the values of their own
+   <code class="literal">userPassword</code> attributes after they bind
+   successfully.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ --useStartTLS
+ --useSASLExternal
+ --certNickName myapp-cert
+ --keyStorePath keystore
+ --keyStorePasswordFile keystore.pin
+ --trustStorePath keystore
+ --trustStorePasswordFile keystore.pin
+ "(cn=My App)" userPassword
+dn: cn=My App,ou=Apps,dc=example,dc=com
+userPassword: {SSHA}vy/vTthOQoV/wH3MciTOBKKR4OX+0dSN/a09Ew==</pre></div><p>You can also try the same test with other certificate mappers.</p><div class="screen"><pre># Fingerprint mapper
+$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name External
+ --set certificate-mapper:"Fingerprint Mapper"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ --useStartTLS
+ --useSASLExternal
+ --certNickName myapp-cert
+ --keyStorePath keystore
+ --keyStorePasswordFile keystore.pin
+ --trustStorePath keystore
+ --trustStorePasswordFile keystore.pin
+ "(cn=My App)" userPassword
+dn: cn=My App,ou=Apps,dc=example,dc=com
+userPassword: {SSHA}vy/vTthOQoV/wH3MciTOBKKR4OX+0dSN/a09Ew==
+
+# Subject Attribute to User Attribute mapper
+$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name External
+ --set certificate-mapper:"Subject Attribute to User Attribute"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ --useStartTLS
+ --useSASLExternal
+ --certNickName myapp-cert
+ --keyStorePath keystore
+ --keyStorePasswordFile keystore.pin
+ --trustStorePath keystore
+ --trustStorePasswordFile keystore.pin
+ "(cn=My App)" userPassword
+dn: cn=My App,ou=Apps,dc=example,dc=com
+userPassword: {SSHA}vy/vTthOQoV/wH3MciTOBKKR4OX+0dSN/a09Ew==
+
+# Subject DN to User Attribute mapper
+$ dsconfig
+ set-sasl-mechanism-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name External
+ --set certificate-mapper:"Subject DN to User Attribute"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --hostname opendj.example.com
+ --baseDN dc=example,dc=com
+ --useStartTLS
+ --useSASLExternal
+ --certNickName myapp-cert
+ --keyStorePath keystore
+ --keyStorePasswordFile keystore.pin
+ --trustStorePath keystore
+ --trustStorePasswordFile keystore.pin
+ "(cn=My App)" userPassword
+dn: cn=My App,ou=Apps,dc=example,dc=com
+userPassword: {SSHA}vy/vTthOQoV/wH3MciTOBKKR4OX+0dSN/a09Ew==</pre></div></div></div><br class="example-break"></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e5027" class="footnote"><p><a href="#d0e5027" class="para"><sup class="para">[4] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the
+     certificates for many CAs. To get the full list, use the following
+     command.</p><div class="screen"><pre>$ keytool
+ -list
+ -v
+ -keystore $JAVA_HOME/jre/lib/security/cacerts
+ -storepass changeit</pre></div></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-privileges-acis.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-rest-operations.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;7.&nbsp;Performing RESTful Operations</td></tr></table></div>
+</html>

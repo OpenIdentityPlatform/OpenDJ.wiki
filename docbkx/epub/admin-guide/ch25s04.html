@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>25.4. Enabling Debug Logging</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="troubleshoot-enable-debug-logging"/>25.4. Enabling Debug Logging</h1></div></div></div><a id="d0e11997" class="indexterm"/><a id="d0e12000" class="indexterm"/><p>OpenDJ can write debug information and stack traces to the server
+  debug log. What is logged depends both on debug targets that you create,
+  and also on the debug level that you choose.</p><div class="procedure"><a id="configure-debug-logging"/><p class="title"><strong>Procedure 25.3. To Configure Debug Logging</strong></p><ol class="procedure"><li class="step"><p>Enable the debug log, <code class="filename">opendj/logs/debug</code>, which
+    is not enabled by default.</p><pre class="screen">$ dsconfig
+ set-log-publisher-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based Debug Logger"
+ --set enabled:true
+ --set default-debug-level:all
+ --no-prompt
+ --trustAll</pre><p>You can set <code class="literal">default-debug-level</code> to a less verbose
+    level if necessary.</p></li><li class="step"><p>Create a debug target or targets.</p><p>No debug targets are enabled by default.</p><pre class="screen">$ dsconfig
+ list-debug-targets
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based Debug Logger"
+ --no-prompt
+ --trustAll
+
+Debug Target : debug-level : debug-category
+-------------:-------------:---------------
+
+$ </pre><p>A debug target specifies a fully-qualified OpenDJ Java package,
+    class, or method for which to log debug messages at the level you
+    specify.</p><pre class="screen">$ dsconfig
+ create-debug-target
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based Debug Logger"
+ --type generic
+ --target-name org.opends.server.api
+ --set debug-level:all
+ --no-prompt
+ --trustAll</pre></li><li class="step"><p>Restart OpenDJ to see debug messages in the log.</p><pre class="screen">$ /path/to/opendj/bin/stop-ds --restart
+...
+$ tail -f /path/to/opendj/logs/debug
+...</pre><p>If you have set <code class="literal">debug-level:all</code>, OpenDJ generates
+    a great deal of output in the debug log file. Use debug logging very
+    sparingly on production systems.</p></li></ol></div></div></body></html>

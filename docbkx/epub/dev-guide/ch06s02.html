@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.2. Setting Search Base &amp; Scope</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="basedn-and-scope"/>6.2. Setting Search Base &amp; Scope</h1></div></div></div><a id="d0e1342" class="indexterm"/><a id="d0e1347" class="indexterm"/><p>Directory servers organize entries somewhat like a file system.
+  Directory data is often depicted as an upside-down tree.</p><div class="mediaobject" style="text-align: center"><a id="figure-ldap-tree"/><img src="images/ldap-tree.png" style="text-align: middle" height="360" alt="Directory data is often depicted as an upside-down tree."/></div><p>In the figure shown above, entries are represented by the relevant
+  parts of their DNs. The entry with DN <code class="literal">dc=example,dc=com</code>
+  is the base entry for a suffix. Under the base entry, you see two
+  organizational units, one for people, <code class="literal">ou=People</code>, the other
+  for groups, <code class="literal">ou=Groups</code>. The entries for people include
+  those of Babs Jensen, Kirsten Vaughan, and Sam Carter.</p><p>When you are searching for a person's entry somewhere under
+  <code class="literal">dc=example,dc=com</code>, you can start from
+  <code class="literal">dc=example,dc=com</code>, from
+  <code class="literal">ou=People,dc=example,dc=com</code>, or if you have enough
+  information to pinpoint the user entry and only want to look up another
+  attribute value for example, then directly from the entry such as
+  <code class="literal">cn=Babs Jensen,ou=People,dc=example,dc=com</code>. The DN of
+  the entry where you choose to start the search is the base DN for the
+  search.</p><div class="itemizedlist"><p>When searching, you also define the scope. Scope defines what entries
+   the server considers when checking for entries that match your search.</p><ul class="itemizedlist"><li class="listitem"><p>For <code class="literal">SearchScope.BASE_OBJECT</code> the server considers
+    only the base entry.</p><p>This is the scope you use if you know the full DN of the object
+    that interests you. For example, if your base DN points to Babs Jensen's
+    entry, <code class="literal">cn=Babs Jensen,ou=People,dc=example,dc=com</code>, and
+    you want to read some of Babs's attributes, you would set scope to
+    <code class="literal">SearchScope.BASE_OBJECT</code>.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.SINGLE_LEVEL</code> the server considers
+    all entries directly below the base entry.</p><p>You use this scope if for example you want to discover organizational
+    units under <code class="literal">dc=example,dc=com</code>, or if you want to find
+    people's entries and you know they are immediately under
+    <code class="literal">ou=People,dc=example,dc=com</code>.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.SUBORDINATES</code> the server considers
+    all entries below the base entry.</p><p>This scope can be useful if you know that the base DN for your search
+    is an entry that you do not want to match.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.WHOLE_SUBTREE</code> (default) the server
+    considers the base entry and all entries below.</p></li></ul></div><p>In addition to a base DN and scope, a search request also calls for a
+  search filter.</p></div></body></html>

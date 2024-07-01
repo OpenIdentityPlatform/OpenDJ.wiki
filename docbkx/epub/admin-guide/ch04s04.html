@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.4. LDAP Client Access Over SSL</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-ssl"/>4.4. LDAP Client Access Over SSL</h1></div></div></div><a id="d0e1491" class="indexterm"/><p>You configure LDAPS (LDAP/SSL) client access by using the command-line
+  tool <span class="command"><strong>dsconfig</strong></span>. You can opt to configure LDAPS access
+  when you install.</p><p>The standard port number for LDAPS client access is 636. If you
+  install OpenDJ directory server as a user who can use port 636 and the port
+  is not yet in use, then 636 is the default port number presented at
+  installation time. If you install as a user who cannot use a port &lt; 1024,
+  then the default port number presented at installation time is 1636.</p><div class="procedure"><a id="setup-ssl-port"/><p class="title"><strong>Procedure 4.5. To Set Up LDAPS Access</strong></p><ol class="procedure"><li class="step"><p>Make sure you have a server certificate installed.</p><pre class="screen">$ keytool
+ -list
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+server-cert, Jun 17, 2013, PrivateKeyEntry,
+Certificate fingerprint (SHA1): 92:B7:4C:4F:2E:24:...:EB:7C:22:3F
+    </pre></li><li class="step"><p>Configure the server to activate LDAPS access.</p><pre class="screen">$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set listen-port:1636
+ --set enabled:true
+ --set use-ssl:true
+ --trustAll
+ --no-prompt</pre><p>This example changes the port number to 1636 in the configuration.</p></li></ol></div><div class="procedure"><a id="change-ssl-port"/><p class="title"><strong>Procedure 4.6. To Change the LDAPS Port Number</strong></p><ol class="procedure"><li class="step"><p>Change the port number using the <span class="command"><strong>dsconfig</strong></span>
+    command.</p><pre class="screen">$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set listen-port:11636
+ --trustAll
+ --no-prompt</pre><p>This example changes the port number to 11636 in the configuration.</p></li><li class="step"><p>Restart the connection handler so the change takes effect.</p><p> To restart the connection handler, you disable it, then enable
+    it again.</p><pre class="screen">$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set enabled:false
+ --trustAll
+ --no-prompt
+$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></li></ol></div></div></body></html>

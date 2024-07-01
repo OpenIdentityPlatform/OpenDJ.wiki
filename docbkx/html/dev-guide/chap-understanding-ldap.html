@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;1.&nbsp;Understanding LDAP</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="up" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="prev" href="preface.html" title="Preface"><link rel="next" href="chap-best-practices.html" title="Chapter&nbsp;2.&nbsp;Best Practices For LDAP Application Developers"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;1.&nbsp;Understanding LDAP</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="preface.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-best-practices.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-understanding-ldap"></a>Chapter&nbsp;1.&nbsp;Understanding LDAP</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-understanding-ldap.html#ldap-directory-history">1.1. How Directories &amp; LDAP Evolved</a></span></dt><dt><span class="section"><a href="chap-understanding-ldap.html#directory-data">1.2. Data In LDAP Directories</a></span></dt><dt><span class="section"><a href="chap-understanding-ldap.html#ldap-client-server-communication">1.3. LDAP Client &amp; Server Communication</a></span></dt><dt><span class="section"><a href="chap-understanding-ldap.html#standard-ldapv3-extensions">1.4. Standard LDAPv3 &amp; Extensions</a></span></dt></dl></div><a class="indexterm" name="d0e247"></a><p>A directory resembles a dictionary or a phone book. If you know a
+ word, you can look it up its entry in the dictionary to learn its definition
+ or its pronunciation. If you know a name, you can look it up its entry in the
+ phone book to find the telephone number and street address associated with the
+ name. If you are bored, curious, or have lots of time, you can also read
+ through the dictionary, phone book, or directory, entry after entry.</p><p>Where a directory differs from a paper dictionary or phone book is
+ in how entries are indexed. Dictionaries typically have one index: words
+ in alphabetical order. Phone books, too: names in alphabetical order.
+ Directories entries on the other hand are often indexed for multiple
+ attributes, names, user identifiers, email addresses, telephone numbers.
+ This means you can look up a directory entry by the name of the user the
+ entry belongs to, but also by her user identifier, her email address, or
+ her telephone number, for example.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="ldap-directory-history"></a>1.1.&nbsp;How Directories &amp; LDAP Evolved</h2></div></div></div><p>Phone companies have been managing directories for many decades. The
+  Internet itself has relied on distributed directory services like DNS since
+  the mid 1980s.</p><p>It was not until the late 1980s, however, that experts from what is now
+  the International Telecommunications Union brought forth the X.500 set of
+  international standards, including Directory Access Protocol. The X.500
+  standards specify Open Systems Interconnect (OSI) protocols and
+  data definitions for general-purpose directory services. The X.500 standards
+  were designed to meet the needs of systems built according to the X.400
+  standards, covering electronic mail services.</p><p>Lightweight Directory Access Protocol has been around since the early
+  1990s. LDAP was originally developed as an alternative protocol that would
+  allow directory access over Internet protocols rather than OSI protocols,
+  and be lightweight enough for desktop implementations. By the mid 1990s, LDAP
+  directory servers became generally available and widely used.</p><p>Until the late 1990s, LDAP directory servers were designed primarily
+  with quick lookups and high availability for lookups in mind. LDAP directory
+  servers replicate data, so when an update is made, that update gets pushed
+  out to other peer directory servers. Thus if one directory server goes down
+  lookups can continue on other servers. Furthermore, if a directory service
+  needs to support more lookups, the administrator can simply add another
+  directory server to replicate with its peers.</p><p>As organizations rolled out larger and larger directories serving more
+  and more applications, they discovered that they needed high availability
+  not only for lookups, but also for updates. Around 2000 directories began
+  to support multi-master replication, that is replication with multiple
+  read-write servers. Soon thereafter the organizations with the very largest
+  directories started to need higher update performance as well as
+  availability.</p><p>The OpenDJ code base began in the mid 2000s, when engineers solving the
+  update performance issue decided the cost of adapting the existing C-based
+  directory technology for high performance updates would be higher than the
+  cost of building a next generation, high performance directory using Java
+  technology.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="directory-data"></a>1.2.&nbsp;Data In LDAP Directories</h2></div></div></div><a class="indexterm" name="d0e274"></a><a class="indexterm" name="d0e279"></a><p>LDAP directory data is organized into entries, similar to the entries
+  for words in the dictionary, or for subscriber names in the phone book.
+  A sample entry follows.</p><pre class="brush: plain;">dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen
+cn: Babs Jensen
+cn: Barbara Jensen
+facsimileTelephoneNumber: +1 408 555 1992
+gidNumber: 1000
+givenName: Barbara
+homeDirectory: /home/bjensen
+l: Cupertino
+mail: bjensen@example.com
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: posixAccount
+objectClass: top
+ou: People
+ou: Product Development
+roomNumber: 0209
+sn: Jensen
+telephoneNumber: +1 408 555 1862
+uidNumber: 1076
+</pre><p>Barbara Jensen's entry has a number of attributes, such as
+  <code class="literal">uid: bjensen</code>,
+  <code class="literal">telephoneNumber: +1 408 555 1862</code>, and
+  <code class="literal">objectClass: posixAccount</code><a href="#ftn.d0e297" class="footnote" name="d0e297"><sup class="footnote">[1]</sup></a>. When you look up her entry
+  in the directory, you specify one or more attributes and values to match
+  in the entries that come back as the result of your search. Typically the
+  attributes you search for are indexed in the directory, so the directory
+  server can retrieve them more quickly.<a href="#ftn.d0e304" class="footnote" name="d0e304"><sup class="footnote">[2]</sup></a></p><p>The entry also has a unique identifier, shown at the top of the entry, 
+  <code class="literal">dn: uid=bjensen,ou=People,dc=example,dc=com</code>. DN stands
+  for distinguished name. No two entries in the directory have the same
+  distinguished name.<a href="#ftn.d0e312" class="footnote" name="d0e312"><sup class="footnote">[3]</sup></a></p><p>LDAP entries are arranged hierarchically in the directory. The
+  hierarchical organization resembles a file system on a PC or a web server,
+  often imagined as an upside-down tree structure, looking similar to a
+  pyramid.<a href="#ftn.d0e320" class="footnote" name="d0e320"><sup class="footnote">[4]</sup></a>The distinguished name consists of components
+  separated by commas,
+  <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code>. Those components
+  reflect the hierarchy of directory entries.</p><div class="mediaobject" align="center"><a name="figure-data-organization"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/data-organization.png" align="middle" height="360" alt="Directory data hierarchy as seen in OpenDJ Control Panel."></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-data-organization.html" target="longdesc">D</a>]</span></div></div><p>Barbara Jensen's entry is located under an entry with DN
+  <code class="literal">ou=People,dc=example,dc=com</code>, an organization unit and
+  parent entry for the people at Example.com. The
+  <code class="literal">ou=People</code> entry is located under the entry with DN
+  <code class="literal">dc=example,dc=com</code>, the root entry for Example.com.
+  DC stands for domain component. The directory has other root entries, such
+  as <code class="literal">cn=config</code>, under which the configuration is accessible
+  through LDAP, and potentially others such as
+  <code class="literal">dc=mycompany,dc=com</code> or <code class="literal">o=myOrganization</code>.
+  Thus when you look up entries, you specify the parent entry to look under
+  in the same way you need to know whether to look in the New York, Paris,
+  or Tokyo phone book to find a telephone number.<a href="#ftn.d0e355" class="footnote" name="d0e355"><sup class="footnote">[5]</sup></a></p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="ldap-client-server-communication"></a>1.3.&nbsp;LDAP Client &amp; Server Communication</h2></div></div></div><a class="indexterm" name="d0e364"></a><p>You may be used to web service client server communication, where
+  each time the web client has something to request of the web server, a
+  connection is set up and then torn down. LDAP has a different model. In
+  LDAP the client application connects to the server and authenticates, then
+  requests any number of operations perhaps processing results in between
+  requests, and finally disconnects when done.</p><div class="mediaobject" align="center"><a name="figure-ldap-lifecycle"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/ldap-lifecycle.png" align="middle" height="360" alt="Schematic of LDAP client-server session"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-ldap-lifecycle.html" target="longdesc">D</a>]</span></div></div><a class="indexterm" name="d0e379"></a><a class="indexterm" name="d0e382"></a><a class="indexterm" name="d0e385"></a><a class="indexterm" name="d0e388"></a><a class="indexterm" name="d0e391"></a><a class="indexterm" name="d0e394"></a><a class="indexterm" name="d0e397"></a><div class="itemizedlist"><a name="standard-ldap-operations"></a><p>The standard operations are as follows.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Bind (authenticate). The first operation in an LDAP session involves
+    the client binding to the LDAP server, with the server authenticating the
+    client. Authentication identifies the client's identity in LDAP terms, the
+    identity which is later used by the server to authorize (or not) access
+    to directory data that the client wants to lookup or change.</p></li><li class="listitem"><p>Search (lookup). After binding, the client can request that the server
+    return entries based on an LDAP filter, which is an expression that the
+    server uses to find entries that match the request, and a base DN under
+    which to search. For example, to lookup all entries for people with email
+    address <code class="literal">bjensen@example.com</code> in data for Example.com,
+    you would specify a base DN such as
+    <code class="literal">ou=People,dc=example,dc=com</code> and the filter
+    <code class="literal">(mail=bjensen@example.com)</code>.</p></li><li class="listitem"><p>Compare. After binding, the client can request that the server
+    compare an attribute value the client specifies with the value stored
+    on an entry in the directory.</p></li><li class="listitem"><p>Modify. After binding, the client can request that the server
+    change one or more attribute values stored on one or more entries. Often
+    administrators do not allow clients to change directory data, so request
+    that your administrator set appropriate access rights for your client
+    application if you want to update data.</p></li><li class="listitem"><p>Add. After binding, the client can request to add one or more
+    new LDAP entries to the server. </p></li><li class="listitem"><p>Delete. After binding, the client can request that the server
+    delete one or more entries. To delete and entry with other entries
+    underneath, first delete the children, then the parent.</p></li><li class="listitem"><p>Modify DN. After binding, the client can request that the server
+    change the distinguished name of the entry. For example, if Barbara
+    changes her unique identifier from <code class="literal">bjensen</code> to something
+    else, her DN would have to change. For another example, if you decide
+    to consolidate <code class="literal">ou=Customers</code> and
+    <code class="literal">ou=Employees</code> under <code class="literal">ou=People</code>
+    instead, all the entries underneath much change distinguished names.
+    <a href="#ftn.d0e445" class="footnote" name="d0e445"><sup class="footnote">[6]</sup></a></p></li><li class="listitem"><p>Unbind. When done making requests, the client should request an
+    unbind operation to release resources right away for other clients.</p></li><li class="listitem"><p>Abandon. When a request seems to be taking too long to complete,
+    or when a search request returns many more matches than desired, the client
+    can send an abandon request to the server to drop the operation in
+    progress. The server then drops the connection without a reply to the
+    client.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="standard-ldapv3-extensions"></a>1.4.&nbsp;Standard LDAPv3 &amp; Extensions</h2></div></div></div><p>LDAP has standardized two mechanisms for extending the kinds of
+  operations that directory servers can perform. One mechanism involves using
+  LDAP controls. The other mechanism involves using LDAP extended
+  operations.</p><a class="indexterm" name="d0e459"></a><p>LDAP controls are information added to an LDAP message to further
+  specify how an LDAP operation should be processed. For example, the
+  Server Side Sort Request Control modifies a search to request that the
+  directory server return entries to the client in sorted order. The Subtree
+  Delete Request Control modifies a delete to request that the server
+  also remove child entries of the entry targeted for deletion.</p><a class="indexterm" name="d0e466"></a><p>LDAP extended operations are additional LDAP operations not included
+  in the original standard list. For example, the Cancel Extended Operation
+  works like an abandon operation, but finishes with a response from the
+  server after the cancel is complete. The StartTLS Extended Operation allows
+  a client to connect to a server on an unsecure port, but then start
+  Transport Layer Security negotiations to protect communications.</p><p>Both LDAP controls and extended operations are demonstrated later in
+  this guide. OpenDJ directory server supports many LDAP controls and a few
+  LDAP extended operations, controls and extended operations matching those
+  demonstrated in this guide.</p></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e297" class="footnote"><p><a href="#d0e297" class="para"><sup class="para">[1] </sup></a>The
+  <code class="literal">objectClass</code> attribute type indicates which types of
+  attributes are allowed and optional for the entry. As the entries object
+  classes can be updated online, and even the definitions of object classes
+  and attributes are expressed as entries that can be updated online, directory
+  data is extensible on the fly.</p></div><div id="ftn.d0e304" class="footnote"><p><a href="#d0e304" class="para"><sup class="para">[2] </sup></a>Attribute values
+  do not have to be strings. The directory can use base64 encoding, however,
+  to make binary attribute values, such as passwords, certificates, or photos,
+  portable in text format.</p></div><div id="ftn.d0e312" class="footnote"><p><a href="#d0e312" class="para"><sup class="para">[3] </sup></a>Sometimes your distinguished names include
+  characters that you must escape. The following example shows an entry that
+  includes escaped characters in the DN.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=escape)"
+dn: cn=\" # \+ \, \; \&lt; = \&gt; \\ DN Escape Characters,dc=example,dc=com
+objectClass: person
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: top
+givenName: " # + , ; &lt; = &gt; \
+uid: escape
+cn: " # + , ; &lt; = &gt; \ DN Escape Characters
+sn: DN Escape Characters
+mail: escape@example.com</pre></div></div><div id="ftn.d0e320" class="footnote"><p><a href="#d0e320" class="para"><sup class="para">[4] </sup></a>Hence pyramid icons are associated with directory
+  servers.</p></div><div id="ftn.d0e355" class="footnote"><p><a href="#d0e355" class="para"><sup class="para">[5] </sup></a>The root entry for the directory, technically the entry with DN
+  <code class="literal">""</code> (the empty string), is called the root DSE, and
+  contains information about what the server supports, including the other
+  root entries it serves.</p></div><div id="ftn.d0e445" class="footnote"><p><a href="#d0e445" class="para"><sup class="para">[6] </sup></a>Renaming entire branches of entries can be a major
+    operation for the directory, so avoid moving entire branches if you
+    can.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="preface.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-best-practices.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Preface&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;2.&nbsp;Best Practices For LDAP Application Developers</td></tr></table></div>
+</html>

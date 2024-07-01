@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 12. Implementing Account Lockout &amp; Notification</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-account-lockout"/>Chapter 12. Implementing Account Lockout &amp; Notification</h1></div></div></div><p>OpenDJ directory server supports automatic account lockout.
+ The aim of account lockout is not to punish users who mistype their
+ passwords, but instead to protect the directory against attacks
+ in which the attacker attempts to guess a user password, repeatedly
+ attempting to bind until success is achieved.</p><p>Account lockout disables a user account after a specified
+ number of successive authentication failures. When you implement account
+ lockout, you can opt to have OpenDJ directory server unlock the account
+ again after a specified interval, or you can leave the account locked
+ until the password is reset.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>When you configure account lockout as part of password policy, OpenDJ
+  locks an account after the specified number of consecutive authentication
+  failures. Account lockout is not transactional across a replication topology,
+  however. Under normal circumstances, replication nevertheless propagates
+  lockout quickly. If ever replication is delayed, an attacker with direct
+  access to multiple replicas could try to authenticate up to the specified
+  number of times on each replica before being locked out on all replicas.</p></div><p>This chapter shows you how to set up account lockout policies,
+ and how to intervene manually to lock and unlock accounts.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-account-lockout"/>12.1. Configuring Account Lockout</h1></div></div></div><a id="d0e8123" class="indexterm"/><p>Account lockout is configured as part of password policy. This section
+  demonstrates configuring account lockout as part of the default password
+  policy. Users are allowed three consecutive failures before being locked out
+  for five minutes. Failures themselves also expire after five minutes.</p><p>Change the default password policy to activate lockout using the
+  <span class="command"><strong>dsconfig</strong></span> command. As the password policy is part of
+  the server configuration, you must manually apply the changes to each
+  replica in a replication topology.</p><pre class="screen">$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy" 
+ --set lockout-failure-count:3
+ --set lockout-duration:5m 
+ --set lockout-failure-expiration-interval:5m
+ --trustAll
+ --no-prompt</pre><p>Users having the default password policy are then locked out after
+  three failed attempts in succession.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword fatfngrs
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)
+$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ mail
+The simple bind attempt failed
+Result Code:  49 (Invalid Credentials)</pre></div></div></body></html>

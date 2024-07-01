@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;5.&nbsp;Authenticating To the Directory</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="up" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="prev" href="chap-using-the-sdk.html" title="Chapter&nbsp;4.&nbsp;Using the LDAP SDK"><link rel="next" href="chap-reading.html" title="Chapter&nbsp;6.&nbsp;Searching &amp; Comparing Directory Data"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;5.&nbsp;Authenticating To the Directory</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-using-the-sdk.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-reading.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-authenticating"></a>Chapter&nbsp;5.&nbsp;Authenticating To the Directory</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-authenticating.html#simple-auth">5.1. Simple Authentication</a></span></dt><dt><span class="section"><a href="chap-authenticating.html#simple-auth-with-starttls-or-ssl">5.2. Start TLS &amp; SSL Authentication</a></span></dt><dt><span class="section"><a href="chap-authenticating.html#sasl-auth">5.3. SASL Authentication</a></span></dt></dl></div><p>When your client application connects to the directory, the first
+ operation to perform is a bind operation. The bind operation authenticates
+ the client to the directory.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="simple-auth"></a>5.1.&nbsp;Simple Authentication</h2></div></div></div><a class="indexterm" name="d0e1091"></a><p>You perform simple authentication by binding with the distinguished
+  name of a user's directory entry and the user's password. For this reason
+  simple authentication over unsecure network connections should be done only
+  in the lab. If your real end users are providing their passwords, your
+  application must use simple authentication only if the network is
+  secure.</p><p>To bind using Barbara Jensen's identity and simple authentication,
+  for example, your application would provide the DN
+  <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> with the
+  password <code class="literal">hifalutin</code>.</p><p>The directory stores the password value used for simple authentication
+  in binary form on the <code class="literal">userPassword</code> attribute of the entry.
+  In other words, for the purposes of your application the password is not a
+  string, but instead an array of bytes. Typically the directory is further
+  configured to store only hashed values of user passwords, rather than plain
+  text versions. Thus even if someone managed to read the stored password
+  values, they would still have to crack the hash in order to learn the
+  actual passwords. When your application performing simple authentication
+  sends the password value, the directory server therefore hashes the password
+  value, and then compares the hashed result with the value of the
+  <code class="literal">userPassword</code> on the user entry. If the values match,
+  then the directory authenticates the user. Once the user has authenticated,
+  the directory determines authorization for operations on the connection
+  based on the users identity.</p><pre class="brush: plain;">
+/**
+ * Authenticate over LDAP.
+ */
+private static void connect()
+{
+  final LDAPConnectionFactory factory = new LDAPConnectionFactory(
+    host, port);
+  Connection connection = null;
+
+  try
+  {
+    connection = factory.getConnection();
+    connection.bind(bindDN, bindPassword.toCharArray());
+    System.out.println("Authenticated as " + bindDN + ".");
+  }
+  catch (final ErrorResultException e)
+  {
+    System.err.println(e.getMessage());
+    System.exit(e.getResult().getResultCode().intValue());
+    return;
+  }
+  finally
+  {
+    if (connection != null) connection.close();
+  }
+}</pre><p>If the password values do not match, a directory might nevertheless
+  authenticate the client application. The LDAP specifications say that in this
+  case, however, the directory authenticates the user as anonymous, therefore
+  no doubt with fewer rights than the normal user, and surely fewer rights
+  than an administrator.</p><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/SimpleAuth.html" target="_blank">SimpleAuth.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="simple-auth-with-starttls-or-ssl"></a>5.2.&nbsp;Start TLS &amp; SSL Authentication</h2></div></div></div><a class="indexterm" name="d0e1130"></a><a class="indexterm" name="d0e1135"></a><p>Simple authentication involves sending a user name and password to
+  the directory server. To avoid sending the user name and password in
+  the clear, you can use SSL or Start TLS.</p><p>For both SSL and Start TLS, you pass LDAP options to the connection
+  factory in order to set an SSL context, and set whether to use Start TLS.
+  The SSL context lets you set a trust manager to check server certificates,
+  and also set a key manager to provide keys when the server needs to check
+  your client certificates. In the simplest, not-so-secure case, you can
+  set up a trust manager that trusts all certificates.</p><p>The following example is an excerpt from the OpenDJ LDAP SDK example,
+  <code class="filename">org.forgerock.opendj.examples.SimpleAuth.java</code>.</p><pre class="brush: plain;">
+private static LDAPOptions getTrustAllOptions()
+  throws GeneralSecurityException
+{
+  LDAPOptions lo = new LDAPOptions();
+  SSLContext sslContext = new SSLContextBuilder()
+    .setTrustManager(TrustManagers.trustAll()).getSSLContext();
+  lo.setSSLContext(sslContext);
+  lo.setUseStartTLS(useStartTLS);
+  return lo;
+}</pre><p>A more secure and extensive SSL context would include a trust manager
+  using a trust store and trust manager methods to check server certificates.
+  If you also want to be able to authenticate to the server using your client
+  certificate, you would need a key manager.</p><p>The authentication over SSL or using Start TLS in the trust-all case is
+  much like simple authentication over LDAP without connection-level security.
+  The primary differences are that you pass the <code class="literal">LDAPOptions</code>
+  to the LDAP connection factory, and that you handle the potential security
+  exception involved in setting up the SSL context.</p><pre class="brush: java;">
+/**
+ * Perform authentication over a secure connection, trusting all server
+ * certificates.
+ */
+private static void trustAllConnect()
+{
+  Connection connection = null;
+
+  try
+  {
+    final LDAPConnectionFactory factory =
+        new LDAPConnectionFactory(host, port, getTrustAllOptions());
+    connection = factory.getConnection();
+    connection.bind(bindDN, bindPassword.toCharArray());
+    System.out.println("Authenticated as " + bindDN + ".");
+  }
+  catch (final ErrorResultException e)
+  {
+    System.err.println(e.getMessage());
+    System.exit(e.getResult().getResultCode().intValue());
+    return;
+  }
+  catch (final GeneralSecurityException e)
+  {
+    System.err.println(e.getMessage());
+    System.exit(ResultCode.CLIENT_SIDE_CONNECT_ERROR.intValue());
+  }
+  finally
+  {
+    if (connection != null)
+      connection.close();
+  }
+}</pre><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/SimpleAuth.html" target="_blank">SimpleAuth.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sasl-auth"></a>5.3.&nbsp;SASL Authentication</h2></div></div></div><a class="indexterm" name="d0e1172"></a><p>Simple Authentication and Security Layer (SASL) provides a way to
+  use other mechanisms for authentication such as Kerberos or Digest
+  authentication, or even to define your own authentication mechanism. The
+  directory server likely advertises supported SASL mechanisms in the root
+  DSE. The follow example shows how to search OpenDJ for supported SASL
+  mechanisms.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN ""
+ --searchScope base
+ "(objectclass=*)" supportedSASLMechanisms
+dn: 
+supportedSASLMechanisms: PLAIN
+supportedSASLMechanisms: EXTERNAL
+supportedSASLMechanisms: DIGEST-MD5
+supportedSASLMechanisms: CRAM-MD5</pre></div><p>Notice that neither the Kerberos (GSSAPI SASL) nor the Anonymous
+  mechanism is enabled by default, though OpenDJ implements both.</p><p>In order to use a SASL mechanism to bind, your program must set up
+  a <code class="literal">SASLBindRequest</code> and pass that to the
+  <code class="literal">bind()</code> method of the <code class="literal">Connection</code>.</p><p>This section shows an example using the SASL PLAIN mechanism, which
+  takes either a DN or a user ID to authenticate, with an optional DN or user
+  ID as the authorization ID that identifies the user who performs operations.
+  The SASL PLAIN mechanism itself does not secure the connection, so the
+  example uses StartTLS. The example is provided with the OpenDJ LDAP SDK
+  examples in <code class="filename">org.forgerock.opendj.examples.SASLAuth.java</code>.
+  The following excerpt shows the core of the bind process.</p><pre class="brush: plain;">
+try
+{
+  final LDAPConnectionFactory factory =
+      new LDAPConnectionFactory(host, port, getTrustAllOptions());
+  connection = factory.getConnection();
+  PlainSASLBindRequest request =
+      Requests.newPlainSASLBindRequest(authcid, passwd.toCharArray())
+      .setAuthorizationID(authzid);
+  connection.bind(request);
+  System.out.println("Authenticated as " + authcid + ".");
+}</pre><p>The implementation for <code class="literal">getTrustAllOptions()</code>, the
+  same as in the example above, sets up Start TLS. When you run this example
+  with both authorization and authentication IDs, <code class="literal">authzid</code>
+  and <code class="literal">authcid</code>, set to <code class="literal">u:bjensen</code> and
+  password <code class="literal">hifalutin</code>, the bind is successful, and the
+  program reaches the final line of the <code class="literal">try</code> block.</p><div class="screen"><pre>Authenticated as u:bjensen.</pre></div><p>Behind the scenes, OpenDJ has the SASL PLAIN mechanism configured by
+  default to use the Exact Match Identity Mapper to look up user IDs as
+  <code class="literal">uid</code> values. If you use another directory server, you might
+  have to configure how it maps user IDs to user entries.</p><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/SASLAuth.html" target="_blank">SASLAuth.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-using-the-sdk.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-reading.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;4.&nbsp;Using the LDAP SDK&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;6.&nbsp;Searching &amp; Comparing Directory Data</td></tr></table></div>
+</html>

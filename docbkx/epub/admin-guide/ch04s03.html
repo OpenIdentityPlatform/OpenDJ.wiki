@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.3. LDAP Client Access With Transport Layer Security</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-starttls"/>4.3. LDAP Client Access With Transport Layer Security</h1></div></div></div><a id="d0e1463" class="indexterm"/><p>StartTLS (Transport Layer Security) negotiations start on the unsecure
+  LDAP port, and then protect communication with the client. You can opt to
+  configure StartTLS during installation, or later using the
+  <span class="command"><strong>dsconfig</strong></span> command.</p><div class="procedure"><a id="setup-starttls-port"/><p class="title"><strong>Procedure 4.4. To Enable StartTLS on the LDAP Port</strong></p><ol class="procedure"><li class="step"><p>Make sure you have a server certificate installed.</p><pre class="screen">$ keytool
+ -list
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+server-cert, Jun 17, 2013, PrivateKeyEntry,
+Certificate fingerprint (SHA1): 92:B7:4C:4F:2E:24:...:EB:7C:22:3F
+    </pre></li><li class="step"><p>Activate StartTLS on the current LDAP port.</p><pre class="screen">$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAP Connection Handler"
+ --set allow-start-tls:true
+ --set key-manager-provider:JKS
+ --set trust-manager-provider:JKS
+ --trustAll
+ --no-prompt</pre><p>The change takes effect. No need to restart the server.</p></li></ol></div></div></body></html>

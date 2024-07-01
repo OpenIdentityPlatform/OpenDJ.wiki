@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.12. Reuse Schemas Where Possible</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="reuse-schemas"/>2.12. Reuse Schemas Where Possible</h1></div></div></div><a id="d0e688" class="indexterm"/><p>Directory servers like OpenDJ come with schema definitions for a wide
+  range of standard object classes and attribute types. This is because
+  directories are designed to be shared by many applications. Directories
+  use unique, typically <a class="link" href="http://www.iana.org/" target="_blank">IANA</a>-registered object identifiers (OID) to avoid
+  object class and attribute type name clashes. The overall goal is
+  Internet-wide interoperability.</p><p>You therefore should reuse schema definitions that already exist
+  whenever you reasonably can. Reuse them as is. Do not try to redefine
+  existing schema definitions.</p><p>If you must add schema definitions for your application, extend
+  existing object classes with AUXILIARY classes of your own. Take care to
+  name your definitions such that they do not clash with other names.</p><p>When you have defined schema required for your application, work with
+  the directory administrator to have your definitions added to the directory
+  service. Directory servers like OpenDJ let directory administrators update
+  schema definitions over LDAP, so there is not generally a need to interrupt
+  the service to add your application. Directory administrators can however
+  have other reasons why they hesitate to add your schema definitions.
+  Coming to the discussion prepared with good schema definitions, explanations
+  of why they should be added, and evident regard for interoperability makes
+  it easier for the directory administrator to grant your request.</p></div></body></html>

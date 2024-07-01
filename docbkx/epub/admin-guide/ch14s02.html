@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.2. Creating Dynamic Groups</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="dynamic-groups"/>14.2. Creating Dynamic Groups</h1></div></div></div><a id="d0e8622" class="indexterm"/><p>A <em class="firstterm">dynamic group</em> specifies members using
+  LDAP URLs. Dynamic groups entries can stay small even as their
+  membership increases.</p><p>Dynamic group entries take the <code class="literal">groupOfURLs</code>
+  object class, with one or more <code class="literal">memberURL</code> values
+  specifying LDAP URLs to identify group members.</p><p>To create a dynamic group, add a group entry such as the following to
+  the directory.</p><p>The following example builds a dynamic group of entries effectively
+  matching the filter <code class="literal">"(l=Cupertino)"</code> (users whose location
+  is Cupertino). Change the filter if your data is different, and so no
+  entries have <code class="literal">l: Cupertino</code>.</p><pre class="screen">$ cat dynamic.ldif
+dn: cn=My Dynamic Group,ou=Groups,dc=example,dc=com
+cn: My Dynamic Group
+objectClass: top
+objectClass: groupOfURLs
+ou: Groups
+memberURL: ldap:///ou=People,dc=example,dc=com??sub?l=Cupertino
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename dynamic.ldif 
+Processing ADD request for cn=My Dynamic Group,ou=Groups,dc=example,dc=com
+ADD operation successful for DN cn=My Dynamic Group,ou=Groups,dc=example,dc=com</pre><p>Group membership changes dynamically as entries change to match the
+  <code class="literal">memberURL</code> values.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(&amp;(uid=*jensen)(isMemberOf=cn=My Dynamic Group,ou=Groups,dc=example,dc=com))"
+ mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+dn: uid=rjensen,ou=People,dc=example,dc=com
+mail: rjensen@example.com
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+dn: uid=ajensen,ou=People,dc=example,dc=com
+changetype: modify
+replace: l
+l: Cupertino
+
+Processing MODIFY request for uid=ajensen,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=ajensen,ou=People,dc=example,dc=com
+^D
+$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(&amp;(uid=*jensen)(isMemberOf=cn=My Dynamic Group,ou=Groups,dc=example,dc=com))"
+ mail
+dn: uid=ajensen,ou=People,dc=example,dc=com
+mail: ajensen@example.com
+
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+dn: uid=rjensen,ou=People,dc=example,dc=com
+mail: rjensen@example.com</pre></div></body></html>

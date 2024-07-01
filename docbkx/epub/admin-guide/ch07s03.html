@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. Creating Resources</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="create-rest"/>7.3. Creating Resources</h1></div></div></div><p>There are two ways to create resources.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>To create a resource using an ID that you specify, perform an HTTP PUT
+    request with headers <code class="literal">Content-Type: application/json</code> and
+    <code class="literal">If-None-Match: *</code>, and the JSON content of your
+    resource.</p><p>The following example creates a new user entry with ID
+    <code class="literal">newuser</code>.</p><pre class="screen">$ curl
+ --request PUT
+ --user kvaughan:bribery
+ --header "Content-Type: application/json"
+ --header "If-None-Match: *"
+ --data '{
+  "_id": "newuser",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1212",
+    "emailAddress": "newuser@example.com"
+  },
+  "name": {
+    "familyName": "New",
+    "givenName": "User"
+  },
+  "displayName": "New User",
+  "manager": [
+    {
+      "_id": "kvaughan",
+      "displayName": "Kirsten Vaughan"
+    }
+  ]
+ }'
+ http://opendj.example.com:8080/users/newuser?_prettyPrint=true
+{
+  "_rev" : "000000005b337348",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T09:58:27Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></li><li class="listitem"><p>To create a resource letting the server choose the ID, perform an HTTP
+    POST with <code class="literal">_action=create</code> as described in
+    <a class="xref" href="ch07s08.html" title="7.8. Using Actions">Section 7.8, “Using Actions”</a>.</p></li></ul></div></div></body></html>

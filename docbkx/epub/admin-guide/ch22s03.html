@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>22.3. Tweaking OpenDJ Performance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="perf-tweaking"/>22.3. Tweaking OpenDJ Performance</h1></div></div></div><p>When your tests show that OpenDJ performance is lacking even though
+  you have the right underlying network, hardware, storage, and system
+  resources in place, you can tweak OpenDJ performance in a number of ways.
+  This section mentions the most common tweaks.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-java"/>22.3.1. Java Settings</h2></div></div></div><p>Default Java settings let you evaluate OpenDJ using limited system
+   resources. If you need high performance for production system, test with
+   the following JVM options. These apply to the Sun/Oracle JVM.</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>To apply JVM settings for your server, edit
+    <code class="filename">config/java.properties</code>, and apply the changes with the
+    <span class="command"><strong>dsjavaproperties</strong></span> command.</p></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-server</code></span></dt><dd><p>Use the C2 compiler and optimizer.</p></dd><dt><span class="term"><code class="option">-d64</code></span></dt><dd><p>To use a heap larger than about 3.5 GB on a 64-bit system, use
+      this option.</p></dd><dt><span class="term"><code class="option">-Xms, -Xmx</code></span></dt><dd><p>Set both minimum and maximum heap size to the same value to avoid
+      resizing. Leave space for the entire DB cache and more.</p></dd><dt><span class="term"><code class="option">-Xmn</code></span></dt><dd><p>Set the new generation size between 1-4 GB for high throughput
+      deployments, but leave enough overall JVM heap to avoid overlaps with
+      the space used for DB cache.</p></dd><dt><span class="term"><code class="option">-XX:MaxTenuringThreshold=1</code></span></dt><dd><p>Force OpenDJ to create only objects that have either a short
+      lifetime, or a long lifetime.</p></dd><dt><span class="term"><code class="option">-XX:+UseConcMarkSweepGC</code></span></dt><dd><p>The CMS garbage collector tends to give the best performance
+      characteristics. You might also consider the G1 garbage collector.</p></dd><dt><span class="term"><code class="option">-XX:+PrintGCDetails</code><br/></span><span class="term"><code class="option">-XX:+PrintGCTimeStamps</code></span></dt><dd><p>Use these when diagnosing JVM tuning problems. You can turn them
+      off when everything is running smoothly.</p></dd><dt><span class="term"><code class="option">-XX:+UseCompressedOops</code></span></dt><dd><p>Java object pointers normally have the same size as native machine
+      pointers. If you run a small, but 64-bit JVM, then compressed object
+      pointers can save space. Set this option when you have a 64-bit JVM,
+      <code class="option">-Xmx</code> less than 32 GB, and Java SE 6u23 or later.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-data-storage"/>22.3.2. Data Storage Settings</h2></div></div></div><p>By default, OpenDJ compressing attribute descriptions and object class
+   sets to reduce data size. This is called compact encoding.</p><p>By default, OpenDJ does not however compress entries stored in its
+   backend database. If your entries hold values that compress well —
+   such as text, and not JPEG photos or MP3 audio — you can gain space
+   by setting the local DB backend property
+   <code class="literal">entries-compressed</code> to <code class="literal">true</code> before you
+   (re-)import data from LDIF. With <code class="literal">entries-compressed: true</code>
+   OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11284" class="footnote" id="d0e11284"><sup class="footnote">[10]</sup></a></p><pre class="screen">$ dsconfig
+ set-backend-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --set entries-compressed:true
+ --trustAll
+ --no-prompt
+$ import-ldif
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --ldifFile /path/to/Example.ldif
+ --backendID userRoot
+ --includeBranch dc=example,dc=com
+ --start 0
+Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-import"/>22.3.3. LDIF Import Settings</h2></div></div></div><a id="d0e11293" class="indexterm"/><p>You can tweak OpenDJ to speed up import of large LDIF files.</p><p>By default, the temporary directory used for scratch files is
+   <code class="filename">import-tmp</code> under the directory where you installed
+   OpenDJ. Use <span class="command"><strong>import-ldif</strong></span> with the
+   <code class="option">--tmpdirectory</code> option to set this directory to a
+   <code class="literal">tmpfs</code> file system, such as
+   <code class="filename">/tmp</code>.</p><p>In some cases, you can improve performance by using the
+   <code class="option">--threadCount</code> option with the
+   <span class="command"><strong>import-ldif</strong></span> command to set the thread count larger than
+   the default, which is twice the number of CPUs.</p><p>If you are certain your LDIF contains only valid entries with
+   correct syntax, because the LDIF was exported from OpenDJ with all checks
+   active for example, you can skip schema and DN validation. Use the
+   <code class="option">--skipSchemaValidation</code> and
+   <code class="option">--skipDNValidation</code> options with the
+   <span class="command"><strong>import-ldif</strong></span> command to skip validation.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-db-cache"/>22.3.4. Database Cache Settings</h2></div></div></div><p>Database cache size is, by default, set as a percentage of the JVM
+   heap, using the backend property <code class="literal">db-cache-percent</code>.
+   Alternatively, you use the backend property
+   <code class="literal">db-cache-size</code> to set the size. If you set up multiple
+   database backends, the total percent of JVM heap used must remain less than
+   100, and must leave space for other uses. Default settings work for servers
+   with one user data backend JVM heaps up to 2 GB. For heaps larger than 2 GB,
+   you can allocate a larger percentage of heap space to DB cache.</p><p>Depending on the size of your database, you have a choice to make
+   about database cache settings.</p><p>By caching the entire database in the JVM heap, you can get more
+   deterministic response times and limit disk I/O. Yet, caching the whole
+   DB can require a very large JVM, which you must pre-load on startup, and
+   which can result in long garbage collections and a difficult-to-manage
+   JVM. Test database pre-load on startup by setting the
+   <code class="literal">preload-time-limit</code> for the backend.</p><pre class="screen">$ dsconfig
+ set-backend-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --set preload-time-limit:30m
+ --trustAll
+ --no-prompt</pre><p>Database pre-load is single-threaded, and loads each database one
+   at a time.</p><p>By allowing file system cache to hold the portion of database that
+   does not fit in DB cache, you trade less deterministic and slightly slower
+   response times for not having to pre-load the DB and not having garbage
+   collection pauses with large JVMs. How you configure the file system cache
+   depends on your operating system.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-entry-cache"/>22.3.5. Entry Cache Settings</h2></div></div></div><p>OpenDJ implements an entry cache. The entry cache is not designed to
+   cache every entry in your database, but is instead useful in cases where you
+   have a few, typically large entries that are regularly used. For example, if
+   you have a few large static groups and applications that regularly check
+   group membership, you could cache your group entries.</p><pre class="screen">$ dsconfig
+ create-entry-cache
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --cache-name "Large Group Entry Cache"
+ --type fifo
+ --set cache-level:1
+ --set include-filter:"(ou=Large Static Groups)"
+ --set max-entries:10
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre><p>You can use the global setting, <code class="literal">entry-cache-preload</code>,
+   to force OpenDJ to load the entry cache as part of server startup.</p><pre class="screen">$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set entry-cache-preload:true
+ --no-prompt</pre><p>By default, OpenDJ does not pre-load the entry cache.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-logging"/>22.3.6. Logging Settings</h2></div></div></div><p>Debug logs trace the internal workings of OpenDJ, and therefore
+   generally should be used sparingly, especially in high performance
+   deployments.</p><p>In general leave other logs active for production environments to
+   help troubleshoot any issues that arise.</p><p>For OpenDJ servers handling very high throughput, however, such as
+   100,000 operations per second or more, the access log constitute a
+   performance bottleneck, as each client request results in multiple access log
+   messages. Consider disabling the access log in such cases.</p><pre class="screen">$ dsconfig
+ set-log-publisher-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based Access Logger"
+ --set enabled:false
+ --trustAll
+ --no-prompt</pre></div><div class="footnotes"><br/><hr/><div id="ftn.d0e11284" class="footnote"><p><a href="#d0e11284" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
+   you change the settings. Instead, to force OpenDJ to compress all entries,
+   import the data from LDIF.</p></div></div></div></body></html>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.5. Configuring Referential Integrity</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="referential-integrity"/>14.5. Configuring Referential Integrity</h1></div></div></div><a id="d0e8735" class="indexterm"/><p>When you delete or rename an entry that belongs to static groups, that
+  entry's DN must be removed or changed in the list of each group to which it
+  belongs. You can configure OpenDJ to resolve membership on your behalf after
+  the change operation succeeds by enabling referential integrity.</p><p>Referential integrity functionality is implemented as a plugin. The
+  referential integrity plugin is disabled by default. To enable the plugin,
+  use the <span class="command"><strong>dsconfig</strong></span> command.</p><pre class="screen">$ dsconfig
+ set-plugin-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --plugin-name "Referential Integrity"
+ --set enabled:true
+ --trustAll --no-prompt</pre><p>With the plugin enabled, you can see OpenDJ referential integrity
+  resolving group membership automatically.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn=My Static Group)"
+dn: cn=My Static Group,ou=Groups,dc=example,dc=com
+ou: Groups
+objectClass: groupOfNames
+objectClass: top
+member: uid=ahunter,ou=People,dc=example,dc=com
+member: uid=bjensen,ou=People,dc=example,dc=com
+member: uid=tmorris,ou=People,dc=example,dc=com
+member: uid=scarter,ou=People,dc=example,dc=com
+cn: My Static Group
+
+$ ldapdelete
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ uid=scarter,ou=People,dc=example,dc=com
+Processing DELETE request for uid=scarter,ou=People,dc=example,dc=com
+DELETE operation successful for DN uid=scarter,ou=People,dc=example,dc=com
+$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn=My Static Group)"
+dn: cn=My Static Group,ou=Groups,dc=example,dc=com
+ou: Groups
+objectClass: groupOfNames
+objectClass: top
+cn: My Static Group
+member: uid=ahunter,ou=People,dc=example,dc=com
+member: uid=bjensen,ou=People,dc=example,dc=com
+member: uid=tmorris,ou=People,dc=example,dc=com</pre><p>By default the referential integrity plugin is configured to manage
+ <code class="literal">member</code> and <code class="literal">uniqueMember</code> attributes.
+ These attributes take values that are DNs, and are indexed for equality by
+ default. Before you add an additional attribute to manage, make sure that
+ it has DN syntax and that it is indexed for equality. OpenDJ requires that
+ the attribute be indexed because an unindexed search for integrity would
+ potentially consume too many of the server's resources. Attribute syntax is
+ explained in the chapter on <span class="olink"><em class="citetitle">Managing Schema</em></span>. For instructions on indexing attributes,
+ see the section on <span class="olink"><em class="citetitle">Configuring &amp; Rebuilding Indexes</em></span>.</p><p>You can also configure the referential integrity plugin to check that
+ new entries added to groups actually exist in the directory by setting the
+ <code class="literal">check-references</code> property to <code class="literal">true</code>. You
+ can specify additional criteria once you have activated the check. To ensure
+ that entries added must match a filter, set the
+ <code class="literal">check-references-filter-criteria</code> to identify the attribute
+ and the filter. For example, you can specify that group members must be person
+ entries by setting <code class="literal">check-references-filter-criteria</code> to
+ <code class="literal">member:(objectclass=person)</code>. To ensure that entries must be
+ located in the same naming context, set
+ <code class="literal">check-references-scope-criteria</code> to
+ <code class="literal">naming-context</code>.</p></div></body></html>

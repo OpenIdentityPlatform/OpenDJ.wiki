@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>22.2. Testing Performance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="perf-testing"/>22.2. Testing Performance</h1></div></div></div><p>Even if you do not need high availability, you still need two of
+  everything, because your test environment needs to mimic your production
+  environment as closely as possible if you want to avoid nasty
+  surprises.</p><p>In your test environment, you set up OpenDJ as you will later in
+  production, and then conduct experiments to determine how best to meet
+  the requirements defined in the SLA.</p><p>Use <span class="olink">make-ldif</span> to generate
+  sample data that match what you expect to find in production.</p><p>The OpenDJ LDAP Toolkit provides three command-line tools to help
+  with basic performance testing.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The <span class="olink">authrate</span> command
+    measures bind throughput and response time.</p></li><li class="listitem"><p>The <span class="olink">modrate</span> command
+    measures modification throughput and response time.</p></li><li class="listitem"><p>The <span class="olink">searchrate</span> command
+    measures search throughput and response time.</p></li></ul></div><p>All three commands show you information about the response time
+  distributions, and allow you to perform tests at specific levels of
+  throughput.</p><p>If you need additional precision when evaluating response times, use
+  the global configuration setting <code class="literal">etime-resolution</code> to
+  change elapsed processing time resolution from milliseconds (default) to
+  nanoseconds.</p><pre class="screen">$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set etime-resolution:nanoseconds
+ --no-prompt</pre><p>For more extensive testing, try the <a class="link" href="http://dl.thezonemanager.com/slamd/" target="_blank">SLAMD Distributed Load
+  Generation Engine</a>. SLAMD is built to test more than just directory,
+  but is particularly well suited to test directory service performance, is
+  well documented, and is available under the Sun Public License. SLAMD is
+  designed both to offer an easy to used web-based interface, and also to
+  allow you to customize jobs to match the access patterns you expect from
+  client applications.</p></div></body></html>

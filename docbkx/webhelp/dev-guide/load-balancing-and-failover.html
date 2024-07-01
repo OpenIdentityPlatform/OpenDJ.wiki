@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>13.2. Load Balancing &amp; Failover -  - OpenDJ SDK Developer's Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenDJ SDK Developer's Guide" />
+      <link rel="up" href="chap-simple-proxy.html" title="Chapter 13. Writing a Simple LDAP Proxy" />
+      <link rel="prev" href="connection-pooling.html" title="13.1. Connection Pooling" />
+      <link rel="next" href="handling-client-connections.html" title="13.3. Listening For &amp; Handling Client Connections" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="13.2. Load Balancing &amp; Failover" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-7367";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenDJ SDK Developer's Guide<br />Chapter 13. Writing a Simple LDAP Proxy
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="connection-pooling.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-simple-proxy.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="handling-client-connections.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="load-balancing-and-failover"></a>13.2. Load Balancing &amp; Failover
+                     </h2>
+                  </div>
+               </div>
+            </div><a id="d0e3414" class="indexterm"></a><p>The <code class="literal">Connections.newLoadBalancer()</code> method returns a
+                 load balancer based on the algorithm you choose. Algorithms include both
+                 round robin for equitably sharing load across local directory servers, and
+                 also failover usually used for switching automatically from an unresponsive
+                 server group to an alternative server group. The algorithms take collections
+                 of connection factories, such as those that you set up for connection
+                 pooling.
+            </p>
+            <p>The following excerpt shows how to set up round robin load balancing
+                 across directory servers.
+            </p><pre class="programlisting">final List&lt;ConnectionFactory&gt; factories = new LinkedList&lt;ConnectionFactory&gt;();
+
+// Set up a ConnectionFactory for each directory server in the pool as shown in
+// the previous example, and then set up a load balancer.
+
+final RoundRobinLoadBalancingAlgorithm algorithm =
+        new RoundRobinLoadBalancingAlgorithm(factories);
+
+final ConnectionFactory factory = Connections.newLoadBalancer(algorithm);</pre><p>With multiple pools of directory servers, for example in a deployment
+                 across multiple data centers, also use fail over load balancing. Fail over
+                 load balancing directs all requests to the first (preferred) pool of servers
+                 until problems are encountered with the connections to that pool. Then it
+                 fails over to the next pool in the list. Therefore in each data center you
+                 can set up round robin load balancing, and then set up fail over load
+                 balancing across data centers.
+            </p><pre class="programlisting">// localFactory:  ConnectionFactory to servers in the local data center
+// remoteFactory: ConnectionFactory for servers in a remote data center
+// localFactory and remoteFactory use round robin load balancing "internally".
+
+final List&lt;ConnectionFactory&gt; factories =
+        Arrays.asList(localFactory, remoteFactory);
+
+final FailoverLoadBalancingAlgorithm algorithm =
+        new FailoverLoadBalancingAlgorithm(factories);
+
+final ConnectionFactory factory = Connections.newLoadBalancer(algorithm);</pre><p>The algorithms also include constructors that let you adjust timeouts
+                 and so forth.
+            </p>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Read this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-understanding-ldap.html" tabindex="1">1. Understanding LDAP</a></span><ul>
+                              <li><span class="file"><a href="ldap-directory-history.html" tabindex="1">1.1. How Directories &amp; LDAP Evolved</a></span></li>
+                              <li><span class="file"><a href="directory-data.html" tabindex="1">1.2. Data In LDAP Directories</a></span></li>
+                              <li><span class="file"><a href="ldap-client-server-communication.html" tabindex="1">1.3. LDAP Client &amp; Server Communication</a></span></li>
+                              <li><span class="file"><a href="standard-ldapv3-extensions.html" tabindex="1">1.4. Standard LDAPv3 &amp; Extensions</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-best-practices.html" tabindex="1">2. Best Practices For LDAP Application Developers</a></span><ul>
+                              <li><span class="file"><a href="authenticate-correctly.html" tabindex="1">2.1. Authenticate Correctly</a></span></li>
+                              <li><span class="file"><a href="reuse-connections.html" tabindex="1">2.2. Reuse Connections</a></span></li>
+                              <li><span class="file"><a href="health-check-connections.html" tabindex="1">2.3. Health Check Connections</a></span></li>
+                              <li><span class="file"><a href="request-what-you-need-all-at-once.html" tabindex="1">2.4. Request Exactly What You Need All At Once</a></span></li>
+                              <li><span class="file"><a href="use-specific-filters.html" tabindex="1">2.5. Use Specific LDAP Filters</a></span></li>
+                              <li><span class="file"><a href="make-modifications-specific.html" tabindex="1">2.6. Make Modifications Specific</a></span></li>
+                              <li><span class="file"><a href="trust-result-codes.html" tabindex="1">2.7. Trust Result Codes</a></span></li>
+                              <li><span class="file"><a href="ismemberof-for-membership.html" tabindex="1">2.8. Check Group Membership on the Account, Not the Group</a></span></li>
+                              <li><span class="file"><a href="ask-directory-what-it-supports.html" tabindex="1">2.9. Ask the Directory Server What It Supports</a></span></li>
+                              <li><span class="file"><a href="storing-large-attributes.html" tabindex="1">2.10. Store Large Attribute Values By Reference</a></span></li>
+                              <li><span class="file"><a href="careful-with-persistent-search-and-server-side-sorting.html" tabindex="1">2.11. Take Care With Persistent Search &amp; Server-Side Sorting</a></span></li>
+                              <li><span class="file"><a href="reuse-schemas.html" tabindex="1">2.12. Reuse Schemas Where Possible</a></span></li>
+                              <li><span class="file"><a href="handle-referrals.html" tabindex="1">2.13. Handle Referrals</a></span></li>
+                              <li><span class="file"><a href="check-result-codes.html" tabindex="1">2.14. Troubleshooting: Check Result Codes</a></span></li>
+                              <li><span class="file"><a href="check-log-files.html" tabindex="1">2.15. Troubleshooting: Check Server Log Files</a></span></li>
+                              <li><span class="file"><a href="inspect-network-traffic.html" tabindex="1">2.16. Troubleshooting: Inspect Network Traffic</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-get-sdk.html" tabindex="1">3. Getting OpenDJ LDAP SDK</a></span><ul>
+                              <li><span class="file"><a href="about-opendj-ldap-sdk.html" tabindex="1">3.1. About OpenDJ LDAP SDK</a></span></li>
+                              <li><span class="file"><a href="prepare-ldap-server.html" tabindex="1">3.2. Preparing an LDAP Server</a></span></li>
+                              <li><span class="file"><a href="getting-the-ldap-sdk.html" tabindex="1">3.3. Getting the LDAP SDK</a></span></li>
+                              <li><span class="file"><a href="opendj-ldap-sdk-examples.html" tabindex="1">3.4. Accessing Example Java Code</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-using-the-sdk.html" tabindex="1">4. Using the LDAP SDK</a></span><ul>
+                              <li><span class="file"><a href="sync-vs-async.html" tabindex="1">4.1. Synchronous &amp; Asynchronous Operations</a></span></li>
+                              <li><span class="file"><a href="error-handling.html" tabindex="1">4.2. Managing Errors</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-authenticating.html" tabindex="1">5. Authenticating To the Directory</a></span><ul>
+                              <li><span class="file"><a href="simple-auth.html" tabindex="1">5.1. Simple Authentication</a></span></li>
+                              <li><span class="file"><a href="simple-auth-with-starttls-or-ssl.html" tabindex="1">5.2. Start TLS &amp; SSL Authentication</a></span></li>
+                              <li><span class="file"><a href="sasl-auth.html" tabindex="1">5.3. SASL Authentication</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-reading.html" tabindex="1">6. Searching &amp; Comparing Directory Data</a></span><ul>
+                              <li><span class="file"><a href="about-searching.html" tabindex="1">6.1. About Searching</a></span></li>
+                              <li><span class="file"><a href="basedn-and-scope.html" tabindex="1">6.2. Setting Search Base &amp; Scope</a></span></li>
+                              <li><span class="file"><a href="about-filters.html" tabindex="1">6.3. Working With Search Filters</a></span></li>
+                              <li><span class="file"><a href="send-search-request.html" tabindex="1">6.4. Sending a Search Request</a></span></li>
+                              <li><span class="file"><a href="get-search-results.html" tabindex="1">6.5. Getting Search Results</a></span></li>
+                              <li><span class="file"><a href="handle-entry-attributes.html" tabindex="1">6.6. Working With Entry Attributes</a></span></li>
+                              <li><span class="file"><a href="handle-ldap-urls.html" tabindex="1">6.7. Working With LDAP URLs</a></span></li>
+                              <li><span class="file"><a href="sort-search-results.html" tabindex="1">6.8. Sorting Search Results</a></span></li>
+                              <li><span class="file"><a href="about-comparisons.html" tabindex="1">6.9. About Comparing</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-getting-directory-info.html" tabindex="1">7. Getting Information About the Directory Service</a></span><ul>
+                              <li><span class="file"><a href="read-root-dse.html" tabindex="1">7.1. Reading Root DSEs</a></span></li>
+                              <li><span class="file"><a href="check-ldapv3-support.html" tabindex="1">7.2. Checking For LDAPv3 Support</a></span></li>
+                              <li><span class="file"><a href="get-schema-information.html" tabindex="1">7.3. Getting Schema Information</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-writing.html" tabindex="1">8. Updating Directory Data</a></span><ul>
+                              <li><span class="file"><a href="about-writes.html" tabindex="1">8.1. About Add, Modify, Rename, &amp; Delete</a></span></li>
+                              <li><span class="file"><a href="adding-entries.html" tabindex="1">8.2. Adding Directory Entries</a></span></li>
+                              <li><span class="file"><a href="modifying-attr-values.html" tabindex="1">8.3. Modifying Directory Entry Attribute Values</a></span></li>
+                              <li><span class="file"><a href="renaming-entries.html" tabindex="1">8.4. Renaming Directory Entries</a></span></li>
+                              <li><span class="file"><a href="deleting-entries.html" tabindex="1">8.5. Deleting Directory Entries</a></span></li>
+                              <li><span class="file"><a href="updating-static-groups.html" tabindex="1">8.6. Updating Static Groups</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-ldif.html" tabindex="1">9. Working With LDIF</a></span><ul>
+                              <li><span class="file"><a href="about-ldif.html" tabindex="1">9.1. About LDIF</a></span></li>
+                              <li><span class="file"><a href="reading-ldif.html" tabindex="1">9.2. Reading LDIF</a></span></li>
+                              <li><span class="file"><a href="writing-ldif.html" tabindex="1">9.3. Writing LDIF</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-controls.html" tabindex="1">10. Working With Controls</a></span><ul>
+                              <li><span class="file"><a href="about-ldap-controls.html" tabindex="1">10.1. About LDAP Controls</a></span></li>
+                              <li><span class="file"><a href="get-supported-controls.html" tabindex="1">10.2. Determining Supported Controls</a></span></li>
+                              <li><span class="file"><a href="use-assertion-request-control.html" tabindex="1">10.3. Assertion Request Control</a></span></li>
+                              <li><span class="file"><a href="use-authorization-identity-control.html" tabindex="1">10.4. Authorization Identity Controls</a></span></li>
+                              <li><span class="file"><a href="use-entry-change-notification-control.html" tabindex="1">10.5. Entry Change Notification Response Controls</a></span></li>
+                              <li><span class="file"><a href="use-get-effective-rights-control.html" tabindex="1">10.6. GetEffectiveRights Request Control</a></span></li>
+                              <li><span class="file"><a href="use-managedsait-control.html" tabindex="1">10.7. ManageDsaIT Request Control</a></span></li>
+                              <li><span class="file"><a href="use-matched-values-request-control.html" tabindex="1">10.8. Matched Values Request Control</a></span></li>
+                              <li><span class="file"><a href="use-password-expired-control.html" tabindex="1">10.9. Password Expired Response Control</a></span></li>
+                              <li><span class="file"><a href="use-password-expiring-control.html" tabindex="1">10.10. Password Expiring Response Control</a></span></li>
+                              <li><span class="file"><a href="use-password-policy-controls.html" tabindex="1">10.11. Password Policy Controls</a></span></li>
+                              <li><span class="file"><a href="use-permissive-modify-request-control.html" tabindex="1">10.12. Permissive Modify Request Control</a></span></li>
+                              <li><span class="file"><a href="use-persistent-search-request-control.html" tabindex="1">10.13. Persistent Search Request Control</a></span></li>
+                              <li><span class="file"><a href="use-post-read-control.html" tabindex="1">10.14. Post-Read Controls</a></span></li>
+                              <li><span class="file"><a href="use-pre-read-control.html" tabindex="1">10.15. Pre-Read Controls</a></span></li>
+                              <li><span class="file"><a href="use-proxy-authz-control.html" tabindex="1">10.16. Proxied Authorization Request Controls</a></span></li>
+                              <li><span class="file"><a href="use-server-side-sort-control.html" tabindex="1">10.17. Server-Side Sort Controls</a></span></li>
+                              <li><span class="file"><a href="use-simple-paged-results-control.html" tabindex="1">10.18. Simple Paged Results Control</a></span></li>
+                              <li><span class="file"><a href="use-subentry-request-control.html" tabindex="1">10.19. Subentries Request Control</a></span></li>
+                              <li><span class="file"><a href="use-subtree-delete-control.html" tabindex="1">10.20. Subtree Delete Request Control</a></span></li>
+                              <li><span class="file"><a href="use-vlv-control.html" tabindex="1">10.21. Virtual List View Controls</a></span></li>
+                              <li><span class="file"><a href="use-generic-control.html" tabindex="1">10.22. Using a Generic Control</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-extended-ops.html" tabindex="1">11. Working With Extended Operations</a></span><ul>
+                              <li><span class="file"><a href="about-ldap-extended-operations.html" tabindex="1">11.1. About LDAP Extended Operations</a></span></li>
+                              <li><span class="file"><a href="get-supported-extended-operations.html" tabindex="1">11.2. Determining Supported Extended Operations</a></span></li>
+                              <li><span class="file"><a href="use-cancel-extended-operation.html" tabindex="1">11.3. Cancel Extended Operation</a></span></li>
+                              <li><span class="file"><a href="use-password-modify-extended-operation.html" tabindex="1">11.4. Password Modify Extended Operation</a></span></li>
+                              <li><span class="file"><a href="use-starttls-extended-operation.html" tabindex="1">11.5. Start TLS Extended Operation</a></span></li>
+                              <li><span class="file"><a href="use-who-am-i-extended-operation.html" tabindex="1">11.6. Who am I? Extended Operation</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-i18n.html" tabindex="1">12. Internationalizing Applications</a></span></li>
+                        <li><span class="file"><a href="chap-simple-proxy.html" tabindex="1">13. Writing a Simple LDAP Proxy</a></span><ul>
+                              <li><span class="file"><a href="connection-pooling.html" tabindex="1">13.1. Connection Pooling</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="load-balancing-and-failover.html" tabindex="1">13.2. Load Balancing &amp; Failover</a></span></li>
+                              <li><span class="file"><a href="handling-client-connections.html" tabindex="1">13.3. Listening For &amp; Handling Client Connections</a></span></li>
+                              <li><span class="file"><a href="dn-attr-rewriting.html" tabindex="1">13.4. DN &amp; Attribute Rewriting</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="dev-tools-ref.html" tabindex="1">Tools Reference</a></span><ul>
+                              <li><span class="file"><a href="authrate-1.html" tabindex="1">authrate</a></span></li>
+                              <li><span class="file"><a href="ldapcompare-1.html" tabindex="1">ldapcompare</a></span></li>
+                              <li><span class="file"><a href="ldapmodify-1.html" tabindex="1">ldapmodify</a></span></li>
+                              <li><span class="file"><a href="ldappasswordmodify-1.html" tabindex="1">ldappasswordmodify</a></span></li>
+                              <li><span class="file"><a href="ldapsearch-1.html" tabindex="1">ldapsearch</a></span></li>
+                              <li><span class="file"><a href="ldifdiff-1.html" tabindex="1">ldifdiff</a></span></li>
+                              <li><span class="file"><a href="ldifmodify-1.html" tabindex="1">ldifmodify</a></span></li>
+                              <li><span class="file"><a href="ldifsearch-1.html" tabindex="1">ldifsearch</a></span></li>
+                              <li><span class="file"><a href="modrate-1.html" tabindex="1">modrate</a></span></li>
+                              <li><span class="file"><a href="searchrate-1.html" tabindex="1">searchrate</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="glossary.html" tabindex="1">OpenDJ Glossary</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

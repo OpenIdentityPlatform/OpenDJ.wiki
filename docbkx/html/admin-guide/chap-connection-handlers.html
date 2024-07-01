@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;4.&nbsp;Configuring Connection Handlers</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-import-export.html" title="Chapter&nbsp;3.&nbsp;Importing &amp; Exporting LDIF Data"><link rel="next" href="chap-privileges-acis.html" title="Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;4.&nbsp;Configuring Connection Handlers</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-import-export.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-privileges-acis.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-connection-handlers"></a>Chapter&nbsp;4.&nbsp;Configuring Connection Handlers</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-connection-handlers.html#configure-ldap-port">4.1. LDAP Client Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#setup-server-cert">4.2. Preparing For Secure Communications</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#configure-starttls">4.3. LDAP Client Access With Transport Layer Security</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#configure-ssl">4.4. LDAP Client Access Over SSL</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#restrict-clients">4.5. Restricting Client Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#tls-protocols-cipher-suites">4.6. TLS Protocols &amp; Cipher Suites</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#setup-rest2ldap">4.7. RESTful Client Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#setup-dsml">4.8. DSML Client Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#jmx-access">4.9. JMX Client Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#ldif-access">4.10. LDIF File Access</a></span></dt><dt><span class="section"><a href="chap-connection-handlers.html#snmp-access">4.11. SNMP Access</a></span></dt></dl></div><a class="indexterm" name="d0e1157"></a><p>This chapter shows you how to configure OpenDJ directory server to
+ listen for directory client requests, using connection handlers. You can view
+ information about connection handlers in the OpenDJ Control Panel, and update
+ the configuration using the <span class="command"><strong>dsconfig</strong></span> command.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-ldap-port"></a>4.1.&nbsp;LDAP Client Access</h2></div></div></div><p>You configure LDAP client access by using the command-line tool
+  <span class="command"><strong>dsconfig</strong></span>. By default you configure OpenDJ to listen for
+  LDAP when you install.</p><p>The standard port number for LDAP client access is 389. If you
+  install OpenDJ directory server as a user who can use port 389 and the port
+  is not yet in use, then 389 is the default port number presented at
+  installation time. If you install as a user who cannot use a port &lt; 1024,
+  then the default port number presented at installation time is 1389.</p><div class="procedure"><a name="change-ldap-port"></a><div class="procedure-title">Procedure&nbsp;4.1.&nbsp;To Change the LDAP Port Number</div><ol class="procedure" type="1"><li class="step"><p>Change the port number using the <span class="command"><strong>dsconfig</strong></span>
+    command.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAP Connection Handler"
+ --set listen-port:11389
+ --trustAll
+ --no-prompt</pre></div><p>This example changes the port number to 11389 in the configuration.</p></li><li class="step"><p>Restart the connection handler so the change takes effect.</p><p> To restart the connection handler, you disable it, then enable
+    it again.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAP Connection Handler"
+ --set enabled:false
+ --trustAll
+ --no-prompt
+$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAP Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="setup-server-cert"></a>4.2.&nbsp;Preparing For Secure Communications</h2></div></div></div><a class="indexterm" name="d0e1202"></a><p>One common way to protect connections between OpenDJ and client
+  applications involves using StartTLS for LDAP or LDAPS to secure
+  connections. OpenDJ and client applications use X.509 digital certificates
+  to set up secure connections.</p><p>Both OpenDJ and client applications check that certificates are signed
+  by a trusted party before accepting them. Merely setting up a secure
+  connection therefore involves a sort of authentication using certificates.
+  If either OpenDJ or the client application cannot trust the peer certificate,
+  then the attempt to set up a secure connection must fail.</p><p>By default OpenDJ client tools prompt you if they do not recognize the
+  server certificate. Other clients might not prompt you. OpenDJ server has no
+  one to prompt when a client presents a certificate that cannot be
+  trusted, so it must simply refuse to set up the
+  connection.<a href="#ftn.d0e1211" class="footnote" name="d0e1211"><sup class="footnote">[1]</sup></a>
+  In other words, it is important for both OpenDJ and client applications
+  to be able to verify that peer certificates exchanged have been signed by
+  a trusted party.</p><p>In practice this means that both OpenDJ and client applications must
+  put the certificates that were used to sign each others' certificates in their
+  respective trust stores. Conventionally, certificates are therefore signed by
+  a Certificate Authority (CA). A CA is trusted to sign other certificates. The
+  Java runtime environment for example comes with a trust store holding
+  certificates from many well-known CAs.<a href="#ftn.d0e1217" class="footnote" name="d0e1217"><sup class="footnote">[2]</sup></a> If your client uses a valid
+  certificate signed by one of these CAs, then OpenDJ can verify the
+  certificate without additional configuration, because OpenDJ can find
+  the CA certificate in the Java CA certificate trust store. Likewise if
+  you set up StartTLS or LDAPS in OpenDJ using a valid certificate signed
+  by one of these CAs, then many client applications can verify the OpenDJ
+  server certificate without further configuration.</p><p>In summary, if you need a certificate to be recognized automatically,
+  get the certificate signed by a well-known CA.</p><p>You can, however, choose to have your certificates signed some other
+  way. You can set up your own CA. You can use a CA whose signing certificate
+  is not widely distributed. You can also use self-signed certificates. In each
+  case, you must add the signing certificates into the trust store of each
+  peer making secure connections.</p><p>For OpenDJ directory server, you can choose to import your own CA-signed
+  certificate as part of the installation process, or later using command-line
+  tools. Alternatively, you can let the OpenDJ installation program create a
+  self-signed certificate as part of the OpenDJ installation process. In
+  addition, you can add a signing certificate to the OpenDJ trust store using
+  the Java <span class="command"><strong>keytool</strong></span> command.</p><p>The following example shows the <span class="command"><strong>keytool</strong></span> command to
+  add a client application's binary format, self-signed certificate to the
+  OpenDJ trust store (assuming OpenDJ is already configured to use secure
+  connections). This enables OpenDJ to recognize the self-signed client
+  application certificate. (By definition a self-signed certificate is itself
+  the signing certificate. Notice that the Owner and the Issuer are the
+  same.)</p><div class="screen"><pre>$ keytool
+ -import
+ -alias myapp-cert
+ -file myapp-cert.crt
+ -keystore /path/to/opendj/config/truststore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+Owner: CN=My App, OU=Apps, DC=example, DC=com
+Issuer: CN=My App, OU=Apps, DC=example, DC=com
+Serial number: 5ae2277
+Valid from: Fri Jan 18 18:27:09 CET 2013 until: Thu Jan 13 18:27:09 CET 2033
+Certificate fingerprints:
+	 MD5:  48:AC:F9:13:11:E0:AB:C4:65:A2:83:9E:DB:FE:0C:37
+	 SHA1: F9:61:54:37:AA:C1:BC:92:45:07:64:4B:23:6C:BC:C9:CD:1D:44:0F
+	 SHA256: 2D:B1:58:CD:33:40:E9:ED:...:EA:C9:FF:6A:19:93:FE:E4:84:E3
+	 Signature algorithm name: SHA256withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 54 C0 C5 9C 73 37 85 4B   F2 3B D3 37 FD 45 0A AB  T...s7.K.;.7.E..
+0010: C9 6B 32 95                                        .k2.
+]
+]
+
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></div><p>When working with a certificate in printable encoding format (.pem)
+  rather than binary format, use the <code class="option">-rfc</code> option, too.</p><p>Restart OpenDJ after adding certificates to the trust store to make
+  sure that OpenDJ reads the updated trust store file.</p><p>On the client side, if your applications are also Java applications,
+  then you can also import the OpenDJ signing certificate into the trust
+  store for the applications using the <span class="command"><strong>keytool</strong></span>
+  command.</p><p>The following example shows the <span class="command"><strong>keytool</strong></span> command
+  to export the OpenDJ self-signed certificate in binary format.</p><div class="screen"><pre>$ keytool
+ -export
+ -alias server-cert
+ -file server-cert.crt
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+Certificate stored in file &lt;server-cert.crt&gt;</pre></div><p>Importing the server certificate is similar to importing the client
+  certificate, as shown above.</p><p>The following sections describe how to get and install certificates
+  for OpenDJ directory server on the command line, for use when setting up
+  StartTLS or LDAPS.</p><div class="procedure"><a name="new-ca-signed-cert"></a><div class="procedure-title">Procedure&nbsp;4.2.&nbsp;To Request and Install a CA-Signed Certificate</div><p>First you create a server certificate in a Java Key Store. Next you
+   issue a signing request to the CA, and get the CA-signed certificate as a
+   reply. Then you set up the Key Manager Provider and Trust Manager Provider
+   to rely on your new server certificate stored in the OpenDJ key store.</p><ol class="procedure" type="1"><li class="step"><p>Generate the server certificate by using the Java
+    <span class="command"><strong>keytool</strong></span> command.</p><p>The CN attribute value is the FQDN for OpenDJ directory server, which
+    you can see under Server Details in the OpenDJ Control Panel.</p><div class="screen"><pre>$ keytool
+ -genkey
+ -alias server-cert
+ -keyalg rsa
+ -dname "CN=opendj.example.com,O=Example Corp,C=FR"
+ -keystore /path/to/opendj/config/keystore
+ -storepass changeit
+ -keypass changeit</pre></div><div class="note"><h3 class="title">Note</h3><p>Notice that the <code class="option">-storepass</code> and
+    <code class="option">-keypass</code> options take identical password arguments.
+    OpenDJ requires that you use the same password to protect both the keystore
+    and also the private key.</p></div></li><li class="step"><p>Create a certificate signing request file for the certificate you
+    generated.</p><div class="screen"><pre>$ keytool
+ -certreq
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass changeit
+ -file server-cert.csr</pre></div></li><li class="step"><p>Have the CA sign the request
+    (<code class="filename">server-cert.csr</code>).</p><p>See the instructions from your CA on how to provide the
+    request.</p><p>The CA returns the signed certificate.</p></li><li class="step"><p>If you have set up your own CA and signed the certificate, or are
+    using a CA whose signing certificate is not included in the Java runtime
+    environment, import the CA certificate into the key store so that it can be
+    trusted.</p><p>Otherwise, when you import the signed certificate in the reply from
+    the (unknown) CA, <span class="command"><strong>keytool</strong></span> fails to import the signed
+    certificate with the message <code class="literal">keytool error: java.lang.Exception:
+    Failed to establish chain from reply</code>.</p><p>The following example illustrates import of a CA certificate created
+    with the <span class="command"><strong>openssl</strong></span> command. See the
+    <span class="command"><strong>openssl</strong></span> documentation for instructions on creating CAs
+    and on signing other certificates with the CA you created.</p><div class="screen"><pre>$ keytool
+ -import
+ -keystore /path/to/opendj/config/keystore
+ -file ca.crt
+ -alias ca-cert
+ -storepass changeit
+Owner: EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR
+Issuer: EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR
+Serial number: d4586ea05c878b0c
+Valid from: Tue Jan 29 09:30:31 CET 2013 until: Mon Jan 24 09:30:31 CET 2033
+Certificate fingerprints:
+	 MD5:  8A:83:61:9B:E7:18:A2:21:CE:92:94:96:59:68:60:FA
+	 SHA1: 01:99:18:38:3A:57:D7:92:7B:D6:03:8C:7B:E4:1D:37:45:0E:29:DA
+	 SHA256: 5D:20:F1:86:CC:CD:64:50:...:DF:15:43:07:69:44:00:FB:36:CF
+	 Signature algorithm name: SHA1withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.35 Criticality=false
+AuthorityKeyIdentifier [
+KeyIdentifier [
+0000: 30 07 67 7D 1F 09 B6 E6   90 85 95 58 94 37 FD 31  0.g........X.7.1
+0010: 03 D4 56 7B                                        ..V.
+]
+[EMAILADDRESS=admin@example.com, CN=Example CA, O=Example Corp, C=FR]
+SerialNumber: [    d4586ea0 5c878b0c]
+]
+
+#2: ObjectId: 2.5.29.19 Criticality=false
+BasicConstraints:[
+  CA:true
+  PathLen:2147483647
+]
+
+#3: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 30 07 67 7D 1F 09 B6 E6   90 85 95 58 94 37 FD 31  0.g........X.7.1
+0010: 03 D4 56 7B                                        ..V.
+]
+]
+
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></div></li><li class="step"><p>Import the signed certificate from the CA reply into the keystore
+    where you generated the server certificate.</p><p>In this example the certificate from the reply is
+    <code class="filename">~/Downloads/server-cert.crt</code>.</p><div class="screen"><pre>$ keytool
+ -import
+ -trustcacerts
+ -alias server-cert
+ -file ~/Downloads/server-cert.crt
+ -keystore /path/to/opendj/config/keystore
+ -storepass changeit
+ -keypass changeit
+Certificate reply was installed in keystore</pre></div></li><li class="step"><p>Configure the File Based Key Manager Provider for JKS to use the file
+    name and key store PIN that you set up with the <span class="command"><strong>keytool</strong></span>
+    command.</p><div class="screen"><pre>$ dsconfig
+ set-key-manager-provider-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name JKS
+ --set enabled:true
+ --set key-store-pin:changeit
+ --remove key-store-pin-file:config/keystore.pin
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Configure the File Based Trust Manager Provider for JKS to use the
+    key store and PIN as well.</p><div class="screen"><pre>$ dsconfig
+ set-trust-manager-provider-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name JKS
+ --set enabled:true
+ --set trust-store-file:config/keystore
+ --set trust-store-pin:changeit
+ --trustAll
+ --no-prompt</pre></div><p>At this point, OpenDJ directory server can use your new CA-signed
+    certificate, for example for StartTLS and LDAPS connection handlers.</p></li><li class="step"><p>If you use a CA certificate that is not known to clients, such as a
+    CA that you set up yourself rather than a well-known CA whose certificate
+    is included with the client system, import the CA certificate into the
+    client application trust store. Otherwise the client application cannot
+    trust the signature on the OpenDJ CA-signed server certificate.</p></li></ol></div><div class="procedure"><a name="new-self-signed-cert"></a><div class="procedure-title">Procedure&nbsp;4.3.&nbsp;To Create &amp; Install a Self-Signed Certificate</div><p>If you choose to configure LDAP Secure Access when setting up OpenDJ
+   directory server, the setup program generates a key pair in the Java Key
+   Store <code class="filename">/path/to/opendj/config/keystore</code>, and self-signs
+   the public key certificate, which has the alias <code class="literal">server-cert</code>.
+   The password for the key store and the private key is stored in clear text
+   in the file <code class="filename">/path/to/opendj/config/keystore.pin</code>.</p><p>If you want to secure communications, but did not chose to configure
+   LDAP Secure Access at setup time, this procedure can help. The following
+   steps explain how to create and install a key pair with a self-signed
+   certificate in preparation to configure LDAPS or HTTPS. First you create a
+   key pair in a new Java Key Store, and then self-sign the certificate. Next,
+   you set up the Key Manager Provider and Trust Manager Provider to access
+   the new server certificate in the new key store.</p><p>If instead you want to <span class="emphasis"><em>replace the existing server key pair
+   with self-signed certificate</em></span>, then first use <span class="command"><strong>keytool
+   -delete -alias server-cert</strong></span> to delete the existing keys before you
+   generate a new key pair with the same alias. You can also either reuse the
+   existing password in <code class="filename">keystore.pin</code>, or use a new password
+   as shown in the steps below.</p><ol class="procedure" type="1"><li class="step"><p>Generate the server certificate using the Java
+    <span class="command"><strong>keytool</strong></span> command.</p><div class="screen"><pre>$ keytool
+ -genkey
+ -alias server-cert
+ -keyalg rsa
+ -dname "CN=opendj.example.com,O=Example Corp,C=FR"
+ -keystore /path/to/opendj/config/keystore
+ -storepass changeit
+ -keypass changeit</pre></div><p>In this example, OpenDJ is running on a system with fully qualified
+    host name <code class="literal">opendj.example.com</code>. The Java Key Store (JKS)
+    is created in the <code class="filename">config</code> directory where OpenDJ is
+    installed, which is the default value for JKS.</p><div class="note"><h3 class="title">Note</h3><p>Notice that the <code class="option">-storepass</code> and
+     <code class="option">-keypass</code> options take identical password arguments.
+     OpenDJ requires that you use the same password to protect both the
+     key store and also the private key.</p></div><p>Keep track of the password provided to the <code class="option">-storepass</code>
+    and <code class="option">-keypass</code> options.</p></li><li class="step"><p>Self-sign the server certificate.</p><div class="screen"><pre>$ keytool
+ -selfcert
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass changeit</pre></div></li><li class="step"><p>Configure the File Based Key Manager Provider for JKS to access the
+    Java Key Store with key store/private key password.</p><p>In this example, the alias is <code class="literal">server-cert</code> and the
+    password is <code class="literal">changeit</code>.</p><p>If you are replacing a key pair with a self-signed certificate,
+    reusing the <code class="literal">server-cert</code> alias and password stored in
+    <code class="filename">keystore.pin</code>, then you can skip this step.</p><div class="screen"><pre>$ echo changeit &gt; /path/to/opendj/config/keystore.pin
+$ chmod 600 /path/to/opendj/config/keystore.pin
+$ dsconfig
+ set-key-manager-provider-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name JKS
+ --set enabled:true
+ --set key-store-file:config/keystore
+ --set key-store-pin-file:config/keystore.pin
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Configure the File Based Trust Manager Provider for JKS to use the
+    key store and PIN as well.</p><p>If you skipped the previous step, you can also skip this step.</p><div class="screen"><pre>$ dsconfig
+ set-trust-manager-provider-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name JKS
+ --set enabled:true
+ --set trust-store-file:config/keystore
+ --set trust-store-pin-file:config/keystore.pin
+ --trustAll
+ --no-prompt</pre></div><p>At this point, OpenDJ directory server can use your new self-signed
+    certificate, for example for StartTLS and LDAPS or HTTPS connection
+    handlers.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-starttls"></a>4.3.&nbsp;LDAP Client Access With Transport Layer Security</h2></div></div></div><a class="indexterm" name="d0e1463"></a><p>StartTLS (Transport Layer Security) negotiations start on the unsecure
+  LDAP port, and then protect communication with the client. You can opt to
+  configure StartTLS during installation, or later using the
+  <span class="command"><strong>dsconfig</strong></span> command.</p><div class="procedure"><a name="setup-starttls-port"></a><div class="procedure-title">Procedure&nbsp;4.4.&nbsp;To Enable StartTLS on the LDAP Port</div><ol class="procedure" type="1"><li class="step"><p>Make sure you have a server certificate installed.</p><div class="screen"><pre>$ keytool
+ -list
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+server-cert, Jun 17, 2013, PrivateKeyEntry,
+Certificate fingerprint (SHA1): 92:B7:4C:4F:2E:24:...:EB:7C:22:3F
+    </pre></div></li><li class="step"><p>Activate StartTLS on the current LDAP port.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAP Connection Handler"
+ --set allow-start-tls:true
+ --set key-manager-provider:JKS
+ --set trust-manager-provider:JKS
+ --trustAll
+ --no-prompt</pre></div><p>The change takes effect. No need to restart the server.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-ssl"></a>4.4.&nbsp;LDAP Client Access Over SSL</h2></div></div></div><a class="indexterm" name="d0e1491"></a><p>You configure LDAPS (LDAP/SSL) client access by using the command-line
+  tool <span class="command"><strong>dsconfig</strong></span>. You can opt to configure LDAPS access
+  when you install.</p><p>The standard port number for LDAPS client access is 636. If you
+  install OpenDJ directory server as a user who can use port 636 and the port
+  is not yet in use, then 636 is the default port number presented at
+  installation time. If you install as a user who cannot use a port &lt; 1024,
+  then the default port number presented at installation time is 1636.</p><div class="procedure"><a name="setup-ssl-port"></a><div class="procedure-title">Procedure&nbsp;4.5.&nbsp;To Set Up LDAPS Access</div><ol class="procedure" type="1"><li class="step"><p>Make sure you have a server certificate installed.</p><div class="screen"><pre>$ keytool
+ -list
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+server-cert, Jun 17, 2013, PrivateKeyEntry,
+Certificate fingerprint (SHA1): 92:B7:4C:4F:2E:24:...:EB:7C:22:3F
+    </pre></div></li><li class="step"><p>Configure the server to activate LDAPS access.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set listen-port:1636
+ --set enabled:true
+ --set use-ssl:true
+ --trustAll
+ --no-prompt</pre></div><p>This example changes the port number to 1636 in the configuration.</p></li></ol></div><div class="procedure"><a name="change-ssl-port"></a><div class="procedure-title">Procedure&nbsp;4.6.&nbsp;To Change the LDAPS Port Number</div><ol class="procedure" type="1"><li class="step"><p>Change the port number using the <span class="command"><strong>dsconfig</strong></span>
+    command.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set listen-port:11636
+ --trustAll
+ --no-prompt</pre></div><p>This example changes the port number to 11636 in the configuration.</p></li><li class="step"><p>Restart the connection handler so the change takes effect.</p><p> To restart the connection handler, you disable it, then enable
+    it again.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set enabled:false
+ --trustAll
+ --no-prompt
+$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="restrict-clients"></a>4.5.&nbsp;Restricting Client Access</h2></div></div></div><a class="indexterm" name="d0e1543"></a><p>Using the OpenDJ directory server global configuration properties, you
+  can add global restrictions on how clients access the server. These settings
+  are per server, and so much be set independently on each server in replication
+  topology.</p><p>These global settings are fairly coarse-grained. For a full discussion
+  of the rich set of administrative privileges and fine-grained access control
+  instructions that OpenDJ supports, see the chapter on <a href="../../admin-guide/index/chap-privileges-acis.html" class="link"><em class="citetitle">Configuring
+  Privileges &amp; Access Control</em></a>.</p><div class="variablelist"><p>Consider the following global configuration settings.</p><dl class="variablelist"><dt><span class="term"><code class="literal">bind-with-dn-requires-password</code></span></dt><dd><p>Whether the directory server should reject any simple bind request
+     that contains a DN but no password. Default: <code class="literal">true</code></p><p>To change this setting use the following command.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set bind-with-dn-requires-password:false
+ --no-prompt</pre></div></dd><dt><span class="term"><code class="literal">max-allowed-client-connections</code></span></dt><dd><p>Restricts the number of concurrent client connections to the
+     directory server. Default: 0, meaning no limit is set</p><p>To set a limit of 32768 use the following command.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set max-allowed-client-connections:32768
+ --no-prompt</pre></div></dd><dt><span class="term"><code class="literal">reject-unauthenticated-requests</code></span></dt><dd><p>Rejects any request (other than bind or StartTLS requests) received
+     from a client that has not yet been authenticated, whose last
+     authentication attempt was unsuccessful, or whose last authentication
+     attempt used anonymous authentication. Default: <code class="literal">false</code></p><p>To shut down anonymous binds use the following command.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set reject-unauthenticated-requests:true
+ --no-prompt</pre></div></dd><dt><span class="term"><code class="literal">return-bind-error-messages</code></span></dt><dd><p>Does not restrict access, but by default prevents OpenDJ directory
+     server from returning extra information about why a bind failed, as that
+     information could be used by an attacker. Instead, the information is
+     written to the server errors log. Default: <code class="literal">false</code></p><p>To have OpenDJ return additional information about why a bind failed
+     use the following command.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set return-bind-error-messages:true
+ --no-prompt</pre></div></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="tls-protocols-cipher-suites"></a>4.6.&nbsp;TLS Protocols &amp; Cipher Suites</h2></div></div></div><a class="indexterm" name="d0e1614"></a><p>By default OpenDJ supports the SSL and TLS protocols and the cipher
+  suites supported by the underlying Java virtual machine. For details see the
+  documentation for the Java virtual machine in which you run OpenDJ. For Oracle
+  Java, see the <em class="citetitle">Java Cryptography Architecture Oracle Providers
+  Documentation</em> for the <a class="link" href="http://docs.oracle.com/javase/7/docs/technotes/guides/security/SunProviders.html#SunJSSEProvider" target="_blank">The <code class="literal">SunJSSE</code> Provider</a>.</p><p>To list the available protocols and cipher suites, read the
+  <code class="literal">supportedTLSProtocols</code> and
+  <code class="literal">supportedTLSCiphers</code> attributes of the root DSE. Install
+  unlimited strength Java cryptography extensions for stronger ciphers.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN "" --searchScope base "(objectclass=*)"
+ supportedTLSCiphers supportedTLSProtocols
+dn:
+supportedTLSCiphers: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_RSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+supportedTLSCiphers: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_RSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_ECDH_RSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+supportedTLSCiphers: TLS_ECDHE_ECDSA_WITH_RC4_128_SHA
+supportedTLSCiphers: TLS_ECDHE_RSA_WITH_RC4_128_SHA
+supportedTLSCiphers: SSL_RSA_WITH_RC4_128_SHA
+supportedTLSCiphers: TLS_ECDH_ECDSA_WITH_RC4_128_SHA
+supportedTLSCiphers: TLS_ECDH_RSA_WITH_RC4_128_SHA
+supportedTLSCiphers: TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: SSL_RSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA
+supportedTLSCiphers: SSL_RSA_WITH_RC4_128_MD5
+supportedTLSCiphers: TLS_EMPTY_RENEGOTIATION_INFO_SCSV
+supportedTLSProtocols: SSLv2Hello
+supportedTLSProtocols: SSLv3
+supportedTLSProtocols: TLSv1
+supportedTLSProtocols: TLSv1.1
+supportedTLSProtocols: TLSv1.2
+</pre></div><p>You can restrict the list of protocols and cipher suites used by setting
+  the <code class="literal">ssl-protocol</code> and <code class="literal">ssl-cipher-suite</code>
+  connection handler properties to include only the protocols or cipher suites
+  you want.</p><p>For example, to restrict the cipher suites to
+  <code class="literal">TLS_EMPTY_RENEGOTIATION_INFO_SCSV</code> and
+  <code class="literal">TLS_RSA_WITH_AES_256_CBC_SHA</code> use the <span class="command"><strong>dsconfig
+  set-connection-handler-prop</strong></span> command as shown in the following
+  example.</p><div class="screen"><pre>$ dsconfig
+   set-connection-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDAPS Connection Handler"
+ --add ssl-cipher-suite:TLS_EMPTY_RENEGOTIATION_INFO_SCSV
+ --add ssl-cipher-suite:TLS_RSA_WITH_AES_256_CBC_SHA
+ --no-prompt
+ --trustAll</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="setup-rest2ldap"></a>4.7.&nbsp;RESTful Client Access</h2></div></div></div><a class="indexterm" name="d0e1663"></a><a class="indexterm" name="d0e1666"></a><a class="indexterm" name="d0e1669"></a><div class="orderedlist"><p>OpenDJ offers two ways to give RESTful client applications HTTP access
+   to directory data as JSON resources.</p><ol class="orderedlist" type="1"><li class="listitem"><p>Enable the listener on OpenDJ directory server to respond
+    to REST requests.</p><p>With this approach, you do not need to install additional
+    software.</p></li><li class="listitem"><p>Configure the external REST LDAP gateway Servlet to access your
+    directory service.</p><p>With this approach, you must install the gateway separately.</p></li></ol></div><div class="procedure"><a name="setup-rest2ldap-connection-handler"></a><div class="procedure-title">Procedure&nbsp;4.7.&nbsp;To Set Up REST Access to OpenDJ Directory Server</div><p>OpenDJ directory server has a handler for HTTP connections, where it
+   exposes the RESTful API demonstrated in the chapter on
+   <a href="../../admin-guide/index/chap-rest-operations.html" class="link"><em class="citetitle">Performing
+   RESTful Operations</em></a>. The HTTP connection handler is not
+   enabled by default.</p><p>You configure the mapping between JSON resources and LDAP entries
+   by editing the configuration file for the HTTP connection handler, by
+   default <code class="filename">/path/to/opendj/config/http-config.json</code>. The
+   configuration is described in the appendix, <a href="../../admin-guide/index/appendix-rest2ldap.html" class="link"><em class="citetitle">REST LDAP
+   Configuration</em></a>. The default mapping works out of the box
+   with Example.com data generated as part of the setup process and with
+   <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">Example.ldif</a>.</p><ol class="procedure" type="1"><li class="step"><p>Enable the connection handler.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "HTTP Connection Handler"
+ --set enabled:true
+ --no-prompt
+ --trustAll</pre></div></li><li class="step"><p>Enable the HTTP access log.</p><div class="screen"><pre>$ dsconfig
+ set-log-publisher-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based HTTP Access Logger"
+ --set enabled:true
+ --no-prompt
+ --trustAll</pre></div><p>This enables the HTTP access log,
+    <code class="filename">opendj/logs/http-access</code>. For details on the
+    format of the HTTP access log, see the section on <a href="../../admin-guide/index/chap-monitoring.html#logging" class="link"><em class="citetitle">Server
+    Logs</em></a>.</p></li><li class="step"><p>Try reading a resource.</p><p>The HTTP connection handler paths start by default at the root
+    context, as shown in the following example.</p><div class="screen"><pre>$ curl http://bjensen:hifalutin@opendj.example.com:8080/users/bjensen
+ ?_prettyPrint=true
+{
+  "_rev" : "00000000315fb731",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "bjensen@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "bjensen@example.com",
+  "displayName" : "Barbara Jensen"
+}</pre></div></li><li class="step"><p>If necessary, change the connection handler configuration using the
+    <span class="command"><strong>dsconfig</strong></span> command.</p><p>The following example shows how to set the port to 8443, and to
+    configure the connection handler to do SSL (using the default server
+    certificate). If you did not generate a default, self-signed certificate
+    when installing OpenDJ directory server see the instructions, <a href="../../admin-guide/index/chap-connection-handlers.html#new-self-signed-cert" class="link"><em class="citetitle">To Create &amp;
+    Install a Self-Signed Certificate</em></a>, and more generally the
+    section on <a href="../../admin-guide/index/chap-connection-handlers.html#setup-server-cert" class="link"><em class="citetitle">Preparing For
+    Secure Communications</em></a> for additional instructions
+    including how to import a CA-signed certificate.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "HTTP Connection Handler"
+ --set listen-port:8443
+ --set use-ssl:true
+ --set key-manager-provider:JKS
+ --set trust-manager-provider:"Blind Trust"
+ --no-prompt
+$ stop-ds --restart
+Stopping Server...
+.... The Directory Server has started successfully
+$ keytool
+ -export
+ -rfc
+ -alias server-cert
+ -keystore /path/to/opendj/config/keystore
+ -storepass `cat /path/to/opendj/config/keystore.pin`
+ -file server-cert.pem
+Certificate stored in file &lt;server-cert.pem&gt;
+$ curl
+ --cacert server-cert.pem
+ --user bjensen:hifalutin
+ https://opendj.example.com:8443/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "0000000018c8b685",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "bjensen@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "bjensen@example.com",
+  "displayName" : "Barbara Jensen",
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}</pre></div></li></ol></div><div class="procedure"><a name="setup-rest2ldap-gateway"></a><div class="procedure-title">Procedure&nbsp;4.8.&nbsp;To Set Up OpenDJ REST LDAP Gateway</div><p>Follow these steps to set up OpenDJ REST LDAP gateway Servlet to access
+   your directory service.</p><ol class="procedure" type="1"><li class="step"><p>Download and install the gateway as described in <a href="../../install-guide/index/chap-install-cli.html#install-rest2ldap-servlet" class="link"><em class="citetitle">To Install
+    OpenDJ REST LDAP Gateway</em></a>.</p></li><li class="step"><p>Adjust the configuration for your directory service as described in
+    <a href="../../admin-guide/index/appendix-rest2ldap.html" class="link"><em class="citetitle">REST LDAP
+    Configuration</em></a>.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="setup-dsml"></a>4.8.&nbsp;DSML Client Access</h2></div></div></div><a class="indexterm" name="d0e1775"></a><p>Directory Services Markup Language (DSML) client access is implemented
+  as a servlet that runs in a web application container.</p><p>You configure DSML client access by editing the
+  <code class="filename">WEB-INF/web.xml</code> after you deploy the web
+  application. In particular, you must at least set the
+  <code class="literal">ldap.host</code> and <code class="literal">ldap.port</code> parameters
+  if they differ from the default values, which are
+  <code class="literal">localhost</code> and <code class="literal">389</code>.</p><div class="variablelist"><p>The list of DSML configuration parameters, including those that are
+   optional, consists of the following.</p><dl class="variablelist"><dt><span class="term"><code class="literal">ldap.host</code></span></dt><dd><p>Required parameter indicating the host name of the underlying
+     directory server. Default: <code class="literal">localhost</code>.</p></dd><dt><span class="term"><code class="literal">ldap.port</code></span></dt><dd><p>Required parameter indicating the LDAP port of the underlying
+     directory server. Default: 389.</p></dd><dt><span class="term"><code class="literal">ldap.userdn</code></span></dt><dd><p>Optional parameter specifying the DN used by the DSML gateway to
+     bind to the underlying directory server. Not used by default.</p></dd><dt><span class="term"><code class="literal">ldap.userpassword</code></span></dt><dd><p>Optional parameter specifying the password used by the DSML gateway
+     to bind to the underlying directory server. Not used by default.</p></dd><dt><span class="term"><code class="literal">ldap.authzidtypeisid</code></span></dt><dd><p>This parameter can help you set up the DSML gateway to do HTTP
+     Basic Access Authentication, given the appropriate mapping between the
+     user ID, and the user's entry in the directory.</p><p>Required boolean parameter specifying whether the HTTP Authorization
+     header field's Basic credentials in the request hold a plain ID, rather
+     than a DN. If set to <code class="literal">true</code>, then the gateway performs an
+     LDAP SASL bind using SASL plain, enabled by default in OpenDJ to look for
+     an exact match between a <code class="literal">uid</code> value and the plain ID
+     value from the header. In other words, if the plain ID is
+     <code class="literal">bjensen</code>, and that corresponds in the directory server
+     to Babs Jensen's entry with DN
+     <code class="literal">uid=bjensen,ou=people,dc=example,dc=com</code>, then the bind
+     happens as Babs Jensen. Note also that you can configure OpenDJ identity
+     mappers for scenarios that use a different attribute than
+     <code class="literal">uid</code>, such as the <code class="literal">mail</code>
+     attribute.</p><p>Default: <code class="literal">false</code></p></dd><dt><span class="term"><code class="literal">ldap.usessl</code></span></dt><dd><p>Required parameter indicating whether <code class="literal">ldap.port</code>
+     points to a port listening for LDAPS (LDAP/SSL) traffic. Default:
+     <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">ldap.usestarttls</code></span></dt><dd><p>Required parameter indicating whether to use StartTLS to connect
+     to the specified <code class="literal">ldap.port</code>. Default:
+     <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">ldap.trustall</code></span></dt><dd><p>Required parameter indicating whether blindly to trust all
+     certificates presented to the DSML gateway when using secure connections
+     (LDAPS or StartTLS). Default: <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">ldap.truststore.path</code></span></dt><dd><p>Optional parameter indicating the trust store used to verify
+     certificates when using secure connections. If you want to connect
+     using LDAPS or StartTLS, and do not want the gateway blindly to trust
+     all certificates, then you must set up a trust store. Not used by
+     default.</p></dd><dt><span class="term"><code class="literal">ldap.truststore.password</code></span></dt><dd><p>Optional parameter indicating the trust store password. If you
+     set up and configure a trust store, then you need to set this as well.
+     Not used by default.</p></dd></dl></div><p>The DSML servlet translates between DSML and LDAP, and passes requests
+  to the directory server. For initial testing purposes, you might try
+  <a class="link" href="http://jxplorer.org/" target="_top">JXplorer</a>, where DSML Service:
+  /<em class="replaceable"><code>webapp-dir</code></em>/DSMLServlet. Here,
+  <em class="replaceable"><code>webapp-dir</code></em> refers to the name of the directory
+  in which you unpacked the DSML .war file.</p><div class="mediaobject" align="center"><a name="figure-jxplorer-dsml"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/JXplorer-dsml.png" align="middle" height="360"></td></tr></table><div class="caption"><p>JXplorer accessing OpenDJ through DSML</p></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="jmx-access"></a>4.9.&nbsp;JMX Client Access</h2></div></div></div><a class="indexterm" name="d0e1932"></a><p>You configure Java Management Extensions (JMX) client access by using
+  the command-line tool, <span class="command"><strong>dsconfig</strong></span>.</p><div class="procedure"><a name="setup-jmx"></a><div class="procedure-title">Procedure&nbsp;4.9.&nbsp;To Set Up JMX Access</div><ol class="procedure" type="1"><li class="step"><p>Configure the server to activate JMX access.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "JMX Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div><p>This example uses the default port number, 1689.</p></li><li class="step"><p>Restart the server so the change takes effect.</p><div class="screen"><pre>$ stop-ds --restart</pre></div></li></ol></div><div class="procedure"><a name="access-jmx"></a><div class="procedure-title">Procedure&nbsp;4.10.&nbsp;To Configure Access To JMX</div><p>After you set up OpenDJ directory server to listen for JMX connections,
+   you must assign privileges in order to allow a user to connect over
+   protocol.</p><ol class="procedure" type="1"><li class="step"><p>Assign the privileges, <code class="literal">jmx-notify</code>,
+    <code class="literal">jmx-read</code>, and <code class="literal">jmx-write</code> as
+    necessary to the user who connects over JMX.</p><p>See the section on <a href="../../admin-guide/index/chap-privileges-acis.html#configure-privileges" class="link"><em class="citetitle">Configuring
+    Privileges</em></a> for details.</p></li><li class="step"><p>Connect using the service URI, user name, and password.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Service URI</span></dt><dd><p>Full URI to the service including the hostname or IP address
+       and port number for JMX where OpenDJ directory server listens for
+       connections. For example, if the server IP is
+       <code class="literal">192.168.0.10</code> and you configured OpenDJ to listen
+       for JMX connections on port 1689, then the service URI is
+       <code class="literal">service:jmx:rmi:///jndi/rmi://192.168.0.10:1689/org.opends.server.protocols.jmx.client-unknown</code>.</p></dd><dt><span class="term">User name</span></dt><dd><p>The full DN of the user with privileges to connect over JMX such
+       as <code class="literal">uid=kvaughan,ou=People,dc=example,dc=com</code>.</p></dd><dt><span class="term">Password</span></dt><dd><p>The bind password for the user.</p></dd></dl></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="ldif-access"></a>4.10.&nbsp;LDIF File Access</h2></div></div></div><a class="indexterm" name="d0e2014"></a><p>The LDIF connection handler lets you make changes to directory data
+  by placing LDIF in a file system directory that OpenDJ server regularly
+  polls for changes. The LDIF, once consumed, is deleted.</p><p>You configure LDIF file access by using the command-line tool
+  <span class="command"><strong>dsconfig</strong></span>.</p><div class="procedure"><a name="setup-ldif-access"></a><div class="procedure-title">Procedure&nbsp;4.11.&nbsp;To Set Up LDIF File Access</div><ol class="procedure" type="1"><li class="step"><p>Activate LDIF file access.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "LDIF Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div><p>The change takes effect immediately.</p></li><li class="step"><p>Add the directory where you put LDIF to be processed.</p><div class="screen"><pre>$ mkdir /path/to/opendj/config/auto-process-ldif</pre></div><p>This example uses the default value of the
+    <code class="literal">ldif-directory</code> property for the LDIF connection
+    handler.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="snmp-access"></a>4.11.&nbsp;SNMP Access</h2></div></div></div><p>For instructions on setting up the SNMP Connection Handler, see the
+  section, <a href="../../admin-guide/index/chap-monitoring.html#snmp-monitoring" class="link"><em class="citetitle">SNMP-Based
+  Monitoring</em></a>.</p></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e1211" class="footnote"><p><a href="#d0e1211" class="para"><sup class="para">[1] </sup></a>Unless you use the Blind Trust Manager
+  Provider, which is recommended only for test purposes.</p></div><div id="ftn.d0e1217" class="footnote"><p><a href="#d0e1217" class="para"><sup class="para">[2] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the CA certificates.
+   To read the full list, use the following command.</p><div class="screen"><pre>$ keytool
+ -list
+ -v
+ -keystore $JAVA_HOME/jre/lib/security/cacerts
+ -storepass changeit</pre></div></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-import-export.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-privileges-acis.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;3.&nbsp;Importing &amp; Exporting LDIF Data&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control</td></tr></table></div>
+</html>
