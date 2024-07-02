@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>21.3. JMX-Based Monitoring</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="jmx-monitoring"/>21.3. JMX-Based Monitoring</h1></div></div></div><a id="d0e10389" class="indexterm"/><p>OpenDJ provides Java Management eXtensions (JMX) based monitoring. A
+  number of tools support JMX, including <span class="command"><strong>jconsole</strong></span> and
+  <span class="command"><strong>jvisualvm</strong></span>, which are bundled with the Sun/Oracle Java
+  platform. JMX is not configured by default. Use the
+  <span class="command"><strong>dsconfig</strong></span> command to configure the JMX connection
+  handler.</p><p>Interface stability: <span class="olink">Evolving</span></p><pre class="screen">$ dsconfig
+ set-connection-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "JMX Connection Handler"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre><p>By default, no users have privileges to access the JMX connection. The
+  following command adds JMX privileges for Directory Manager.</p><pre class="screen">$ dsconfig
+ set-root-dn-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --add default-root-privilege-name:jmx-notify
+ --add default-root-privilege-name:jmx-read
+ --add default-root-privilege-name:jmx-write
+ --trustAll
+ --no-prompt</pre><p>You must also configure security to login remotely. See the section on
+  <em class="citetitle">Using SSL</em> in <a class="link" href="http://docs.oracle.com/javase/1.5.0/docs/guide/management/agent.html#SSL_enabled" target="_blank"><em class="citetitle">Monitoring and Management Using
+  JMX</em></a> for hints.</p><p>Alternatively, you can connect to a local server process by using the
+  server process identifier.</p><pre class="screen">$ cat ../logs/server.pid
+3363
+$ jvisualvm --openpid 3363 &amp;</pre></div></body></html>

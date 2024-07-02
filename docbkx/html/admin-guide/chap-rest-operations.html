@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;7.&nbsp;Performing RESTful Operations</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-ldap-operations.html" title="Chapter&nbsp;6.&nbsp;Performing LDAP Operations"><link rel="next" href="chap-indexing.html" title="Chapter&nbsp;8.&nbsp;Indexing Attribute Values"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;7.&nbsp;Performing RESTful Operations</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-ldap-operations.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-indexing.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-rest-operations"></a>Chapter&nbsp;7.&nbsp;Performing RESTful Operations</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-rest-operations.html#understand-rest">7.1. Understanding the OpenDJ REST API</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#authenticate-rest">7.2. Authenticating Over REST</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#create-rest">7.3. Creating Resources</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#read-rest">7.4. Reading a Resource</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#update-rest">7.5. Updating Resources</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#delete-rest">7.6. Deleting Resources</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#patch-rest">7.7. Patching Resources</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#action-rest">7.8. Using Actions</a></span></dt><dt><span class="section"><a href="chap-rest-operations.html#query-rest">7.9. Querying Resource Collections</a></span></dt></dl></div><a class="indexterm" name="d0e5167"></a><a class="indexterm" name="d0e5170"></a><a class="indexterm" name="d0e5173"></a><p>OpenDJ lets you access directory data as JSON resources over HTTP.
+ This chapter demonstrates basic RESTful client operations using the
+ default configuration and sample directory data imported into OpenDJ from
+ <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">Example.ldif</a>. Before trying the examples, enable HTTP access to
+ OpenDJ directory server as described in procedure, <a href="../../admin-guide/index/chap-connection-handlers.html#setup-rest2ldap-connection-handler" class="link"><em class="citetitle">To Set Up REST
+ Access to OpenDJ Directory Server</em></a>.</p><p>Interface stability: <a href="../../admin-guide/index/appendix-interface-stability.html#interface-stability" class="link">Evolving</a></p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="understand-rest"></a>7.1.&nbsp;Understanding the OpenDJ REST API</h2></div></div></div><p>The OpenDJ REST API is built on a common ForgeRock HTTP-based REST API
+  for interacting with JSON Resources. APIs built on this common layer all let
+  you perform the following operations.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><a class="link" href="chap-rest-operations.html#create-rest" title="7.3.&nbsp;Creating Resources">Create</a></span></dt><dd><p>Add a resource that does not yet exist</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#read-rest" title="7.4.&nbsp;Reading a Resource">Read</a></span></dt><dd><p>Retrieve a single resource</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#update-rest" title="7.5.&nbsp;Updating Resources">Update</a></span></dt><dd><p>Replace an existing resource</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#delete-rest" title="7.6.&nbsp;Deleting Resources">Delete</a></span></dt><dd><p>Remove an existing resource</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#patch-rest" title="7.7.&nbsp;Patching Resources">Patch</a></span></dt><dd><p>Modify part of an existing resource</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#action-rest" title="7.8.&nbsp;Using Actions">Action</a></span></dt><dd><p>Perform a predefined action</p></dd><dt><span class="term"><a class="link" href="chap-rest-operations.html#query-rest" title="7.9.&nbsp;Querying Resource Collections">Query</a></span></dt><dd><p>List a set of resources</p></dd></dl></div><p>The present implementation in OpenDJ maps JSON resources onto LDAP
+  entries, meaning REST clients can in principle do just about anything an
+  LDAP client can do with directory data.</p><div class="variablelist"><p>In addition to query string parameters that depend on the operation,
+   the examples in this chapter make use of the following parameters that
+   apply to the JSON resource returned for all operations.</p><dl class="variablelist"><dt><span class="term"><code class="literal">_fields=<em class="replaceable"><code>field</code></em>[,&#8230;]</code></span></dt><dd><p>Retain only the specified fields in the JSON resource returned.</p></dd><dt><span class="term"><code class="literal">_prettyPrint=true|false</code></span></dt><dd><p>Make the JSON resource returned easy for humans to read.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="authenticate-rest"></a>7.2.&nbsp;Authenticating Over REST</h2></div></div></div><p>When you first try to get a resource that you can read as an LDAP
+  entry with an anonymous search, you might be surprised that you must
+  authenticate.</p><div class="screen"><pre>$ curl http://opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "code" : 401,
+  "reason" : "Unauthorized",
+  "message" : "Unauthorized"
+}</pre></div><p>HTTP status code 401 tells your HTTP client that the request requires
+  user authentication. You can change this behavior by setting the HTTP
+  connection handler property, <code class="literal">authentication-required</code>,
+  to <code class="literal">false</code>.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "HTTP Connection Handler"
+ --set authentication-required:false
+ --no-prompt
+ --trustAll</pre></div><p>Out of the box both the HTTP Connection Handler and also the REST LDAP
+  gateway are configured to allow HTTP Basic authentication and HTTP header
+  based authentication in the style of OpenIDM. The authentication mechanisms
+  translate HTTP authentication to LDAP authentication on the directory server
+  side.</p><p>When you install OpenDJ either with generated sample user entries or
+  with data from <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">Example.ldif</a>, the relative distinguished name
+  attribute for the sample user entries is the user ID (<code class="literal">uid</code>)
+  attribute. For example, the DN and user ID for Babs Jensen are as
+  follows.</p><pre class="brush: plain;">dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen</pre><p>Given this pattern in the user entries, the default REST to LDAP
+  configuration assumes that the user name on the HTTP side is the value of
+  the user ID, and that user entries can be found under
+  <code class="literal">ou=People,dc=example,dc=com</code>. In other words, Babs Jensen
+  authenticates as <code class="literal">bjensen</code> (password:
+  <code class="literal">hifalutin</code>) over HTTP. This is mapped for an LDAP bind
+  to the bind DN <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code>.</p><p>With HTTP Basic authentication, it looks like this.</p><div class="screen"><pre>$ curl
+ --user bjensen:hifalutin
+ http://opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "0000000016cbb68c",
+  ...
+}</pre></div><p>Or, using the HTTP Basic
+  <em class="replaceable"><code>username</code></em>:<em class="replaceable"><code>password</code></em>@ form
+  in the URL, it looks like this.</p><div class="screen"><pre>$ curl
+http://bjensen:hifalutin@opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "0000000016cbb68c",
+  ...
+}</pre></div><p>With HTTP header based authentication, it looks like this.</p><div class="screen"><pre>$ curl
+ --header "X-OpenIDM-Username: bjensen"
+ --header "X-OpenIDM-Password: hifalutin"
+ http://opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "0000000016cbb68c",
+  ...
+}</pre></div><p>If your directory data are laid out differently, or if your user names
+  are email addresses rather than user IDs for example, then you must update
+  the configuration in order for authentication to work.</p><p>The REST LDAP gateway can also translate HTTP user name and password
+  authentication to PLAIN SASL authentication on the LDAP side. Moreover, the
+  gateway can fall back to proxied authorization as necessary, using a root DN
+  authenticated connection to LDAP servers. See <a href="../../admin-guide/index/appendix-rest2ldap.html" class="link"><em class="citetitle">REST LDAP
+  Configuration</em></a> for details on all configuration
+  choices.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="create-rest"></a>7.3.&nbsp;Creating Resources</h2></div></div></div><p>There are two ways to create resources.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>To create a resource using an ID that you specify, perform an HTTP PUT
+    request with headers <code class="literal">Content-Type: application/json</code> and
+    <code class="literal">If-None-Match: *</code>, and the JSON content of your
+    resource.</p><p>The following example creates a new user entry with ID
+    <code class="literal">newuser</code>.</p><div class="screen"><pre>$ curl
+ --request PUT
+ --user kvaughan:bribery
+ --header "Content-Type: application/json"
+ --header "If-None-Match: *"
+ --data '{
+  "_id": "newuser",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1212",
+    "emailAddress": "newuser@example.com"
+  },
+  "name": {
+    "familyName": "New",
+    "givenName": "User"
+  },
+  "displayName": "New User",
+  "manager": [
+    {
+      "_id": "kvaughan",
+      "displayName": "Kirsten Vaughan"
+    }
+  ]
+ }'
+ http://opendj.example.com:8080/users/newuser?_prettyPrint=true
+{
+  "_rev" : "000000005b337348",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T09:58:27Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></div></li><li class="listitem"><p>To create a resource letting the server choose the ID, perform an HTTP
+    POST with <code class="literal">_action=create</code> as described in
+    <a class="xref" href="chap-rest-operations.html#action-rest" title="7.8.&nbsp;Using Actions">Section&nbsp;7.8, &#8220;Using Actions&#8221;</a>.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="read-rest"></a>7.4.&nbsp;Reading a Resource</h2></div></div></div><p>To read a resource, perform an HTTP GET.</p><div class="screen"><pre>$ curl
+ --request GET
+ --user kvaughan:bribery
+ http://opendj.example.com:8080/users/newuser?_prettyPrint=true
+{
+  "_rev" : "000000005b337348",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T09:58:27Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="update-rest"></a>7.5.&nbsp;Updating Resources</h2></div></div></div><p>To update a resource, perform an HTTP PUT with the changes to the
+  resource. For read-only fields, either include unmodified versions, or omit
+  them from your updated version.</p><p>The following example adds a manager for Sam Carter.</p><div class="screen"><pre>$ curl
+ --request PUT
+ --user kvaughan:bribery
+ --header "Content-Type: application/json"
+ --data '{
+   "contactInformation": {
+     "telephoneNumber": "+1 408 555 4798",
+     "emailAddress": "scarter@example.com"
+   },
+   "name": {
+     "familyName": "Carter",
+     "givenName": "Sam"
+   },
+   "userName": "scarter@example.com",
+   "displayName": "Sam Carter",
+   "groups": [
+     {
+       "_id": "Accounting Managers"
+     }
+   ],
+   "manager": [
+     {
+       "_id": "trigden",
+       "displayName": "Torrey Rigden"
+     }
+   ]
+ }'
+ http://opendj.example.com:8080/users/scarter?_prettyPrint=true
+{
+  "_rev" : "00000000a1923db2",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 4798",
+    "emailAddress" : "scarter@example.com"
+  },
+  "_id" : "scarter",
+  "name" : {
+    "familyName" : "Carter",
+    "givenName" : "Sam"
+  },
+  "userName" : "scarter@example.com",
+  "displayName" : "Sam Carter",
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ],
+  "meta" : {
+    "lastModified" : "2013-04-12T07:42:34Z"
+  },
+  "groups" : [ {
+    "_id" : "Accounting Managers"
+  } ]
+}</pre></div><p>To update a resource only if the resource matches a particular version,
+  use an <code class="literal">If-Match: <em class="replaceable"><code>revision</code></em></code>
+  header.</p><div class="screen"><pre> $ curl
+ --user kvaughan:bribery
+ http://opendj.example.com:8080/users/scarter?_fields=_rev
+{"_rev":"00000000b017c5b8"}
+$ curl
+ --request PUT
+ --user kvaughan:bribery
+ --header "If-Match: 00000000b017c5b8"
+ --header "Content-Type: application/json"
+ --data '{
+   "contactInformation": {
+     "telephoneNumber": "+1 408 555 1212",
+     "emailAddress": "scarter@example.com"
+   },
+   "name": {
+     "familyName": "Carter",
+     "givenName": "Sam"
+   },
+   "userName": "scarter@example.com",
+   "displayName": "Sam Carter",
+   "groups": [
+     {
+       "_id": "Accounting Managers"
+     }
+   ],
+   "manager": [
+     {
+       "_id": "trigden",
+       "displayName": "Torrey Rigden"
+     }
+   ]
+ }'
+ http://opendj.example.com:8080/users/scarter?_prettyPrint=true
+{
+  "_rev" : "00000000a1ee3da3",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "scarter@example.com"
+  },
+  "_id" : "scarter",
+  "name" : {
+    "familyName" : "Carter",
+    "givenName" : "Sam"
+  },
+  "userName" : "scarter@example.com",
+  "displayName" : "Sam Carter",
+  "meta" : {
+    "lastModified" : "2013-04-12T07:47:45Z"
+  },
+  "groups" : [ {
+    "_id" : "Accounting Managers"
+  } ],
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="delete-rest"></a>7.6.&nbsp;Deleting Resources</h2></div></div></div><p>To delete a resource, perform an HTTP DELETE on the resource URL.
+  On success, the operation returns the resource you deleted.</p><div class="screen"><pre>$ curl
+ --request DELETE
+ --user kvaughan:bribery
+ http://opendj.example.com:8080/users/newuser?_prettyPrint=true
+{
+  "_rev" : "000000003a5f3cb2",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T09:58:27Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></div><p>To delete a resource only if the resource matches a particular version,
+  use an <code class="literal">If-Match: <em class="replaceable"><code>revision</code></em></code>
+  header.</p><div class="screen"><pre>$ curl
+ --user kvaughan:bribery
+ http://opendj.example.com:8080/users/newuser?_fields=_rev
+{"_rev":"000000006d8d7358"}
+$ curl
+ --request DELETE
+ --user kvaughan:bribery
+ --header "If-Match: 000000006d8d7358"
+ http://opendj.example.com:8080/users/newuser?_prettyPrint=true
+{
+  "_rev" : "00000000383f3cae",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T12:48:48Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></div><div class="orderedlist"><p>To delete a resource and all its children, you must change the
+   configuration, get the REST LDAP gateway or HTTP Connection Handler to
+   reload its configuration, and perform the operation as a user who has the
+   access rights required. The following steps show one way to do this with
+   the HTTP Connection Handler.</p><p>In this case the LDAP view of the user to delete shows two child
+   entries.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN uid=nbohr,ou=people,dc=example,dc=com "(&amp;)" dn
+dn: uid=nbohr,ou=People,dc=example,dc=com
+
+dn: cn=quantum dot,uid=nbohr,ou=People,dc=example,dc=com
+
+dn: cn=qubit generator,uid=nbohr,ou=People,dc=example,dc=com</pre></div><ol class="orderedlist" type="1"><li class="listitem"><p>In the configuration file for the HTTP Connection Handler, by default
+    <code class="filename">/path/to/opendj/config/http-config.json</code>, set
+    <code class="literal">"useSubtreeDelete" : true</code>.</p><div class="note"><h3 class="title">Note</h3><p>After this change, only users who have access to request a tree
+     delete can delete resources.</p></div></li><li class="listitem"><p>Force the HTTP Connection Handler to reread its configuration.</p><div class="screen"><pre>$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "HTTP Connection Handler"
+ --set enabled:false
+ --no-prompt
+$ dsconfig
+ set-connection-handler-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --handler-name "HTTP Connection Handler"
+ --set enabled:true
+ --no-prompt</pre></div></li><li class="listitem"><p>Delete as a user who has rights to perform a subtree delete on
+    the resource.</p><div class="screen"><pre>$ curl
+ --request DELETE
+ --user kvaughan:bribery
+ http://opendj.example.com:8080/users/nbohr?_prettyPrint=true
+{
+  "_rev" : "000000003d912113",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "nbohr@example.com"
+  },
+  "_id" : "nbohr",
+  "name" : {
+    "familyName" : "Bohr",
+    "givenName" : "Niels"
+  },
+  "userName" : "nbohr@example.com",
+  "displayName" : "Niels Bohr"
+}</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="patch-rest"></a>7.7.&nbsp;Patching Resources</h2></div></div></div><p>OpenDJ lets you patch JSON resources, updating part of the resource
+  rather than replacing it. For example, you could change Babs Jensen's
+  email address by issuing an HTTP PATCH request, as in the example that
+  follows.</p><p>Notice that the data sent specifies the type of patch operation, the
+  field to change, and a value that depends on the field you change and on the
+  operation. A single-valued field takes an object, boolean, string, or number
+  depending on its type, whereas a multi-valued field takes an array of values.
+  Getting the type wrong results in an error. Also notice that the patch data is
+  itself an array, since you could patch more than one part of the resource by
+  using a set of patch operations in the same request.</p><div class="screen"><pre>$ curl
+ --user kvaughan:bribery
+ --request PATCH
+ --header "Content-Type: application/json"
+ --data '[
+  {
+    "operation": "replace",
+    "field": "/contactInformation/emailAddress",
+    "value": "babs@example.com"
+  }
+ ]'
+ http://opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "00000000f3fdd370",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "babs@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "babs@example.com",
+  "displayName" : "Barbara Jensen",
+  "meta" : {
+    "lastModified" : "2013-05-13T14:35:31Z"
+  },
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}</pre></div><div class="variablelist"><p>OpenDJ supports four types of patch operation.</p><dl class="variablelist"><dt><span class="term">"add"</span></dt><dd><p>The add operation ensures that the target field contains the value
+     provided, creating parent fields as necessary.</p><p>If the target field is single-valued and a value already exists, then
+     that value is replaced with the value you provide. <span class="strong"><strong>Note that you do not get an error when adding a value to a
+     single-valued field that already has a value.</strong></span> A single-valued
+     field is one whose value is not an array (an object, string, boolean, or
+     number).</p><p>If the target field is multi-valued, then the array of values you
+     provide is merged with the set of values already in the resource. New
+     values are added, and duplicate values are ignored. A multi-valued field
+     takes an array value.</p></dd><dt><span class="term">"remove"</span></dt><dd><p>The remove operation ensures that the target field does not contain
+     the value provided. If you do not provide a value, the entire field is
+     removed if it already exists.</p><p>If the target field is single-valued and a value is provided, then
+     the provided value must match the existing value to remove, otherwise the
+     field is left unchanged.</p><p>If the target field is multi-valued, then values in the array you
+     provide are removed from the existing set of values.</p></dd><dt><span class="term">"replace"</span></dt><dd><p>The replace operation removes existing values on the target field,
+     and replaces them with the values you provide. It is equivalent to
+     performing a remove on the field, then an add with the values you
+     provide.</p></dd><dt><span class="term">"increment"</span></dt><dd><p>The increment operation increments or decrements the value or values
+     in the target field by the amount you specify, which is positive to
+     increment, negative to decrement. The target field must be a number or
+     a set of numbers. The value you provide must be a single number.</p></dd></dl></div><p>One key nuance in how patch works with OpenDJ has to do with
+  multi-valued fields. Although JSON resources represent multi-valued fields as
+  <span class="emphasis"><em>arrays</em></span>, OpenDJ treats those values as
+  <span class="emphasis"><em>sets</em></span>. In other words, values in the field are unique,
+  and the ordering of an array of values is not meaningful in the context of
+  patch operations. If you reference array values by index, OpenDJ returns
+  an error.<a href="#ftn.d0e5515" class="footnote" name="d0e5515"><sup class="footnote">[5]</sup></a></p><p>Instead use the patch operations as if arrays values were sets. For
+  example, you can include Barbara Jensen in a group by adding her to the set
+  of members.</p><div class="screen"><pre>$ curl
+ --user kvaughan:bribery
+ --request PATCH
+ --header "Content-Type: application/json"
+ --data '[
+  {
+    "operation": "add",
+    "field": "/members",
+    "value": [
+      {
+        "_id": "bjensen"
+      }
+    ]
+  }
+ ]'
+ http://opendj.example.com:8080/groups/Directory%20Administrators
+ ?_prettyPrint=true
+{
+  "_rev" : "00000000b70c881a",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "_id" : "Directory Administrators",
+  "displayName" : "Directory Administrators",
+  "meta" : {
+    "lastModified" : "2013-05-13T16:40:23Z"
+  },
+  "members" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  }, {
+    "_id" : "rdaugherty",
+    "displayName" : "Robert Daugherty"
+  }, {
+    "_id" : "bjensen",
+    "displayName" : "Barbara Jensen"
+  }, {
+    "_id" : "hmiller",
+    "displayName" : "Harry Miller"
+  } ]
+}</pre></div><p>Removing her from the group is similar.</p><div class="screen"><pre>$ curl
+ --user kvaughan:bribery
+ --request PATCH
+ --header "Content-Type: application/json"
+ --data '[
+  {
+    "operation": "remove",
+    "field": "/members",
+    "value": [
+      {
+        "_id": "bjensen"
+      }
+    ]
+  }
+ ]'
+ http://opendj.example.com:8080/groups/Directory%20Administrators
+ ?_prettyPrint=true
+{
+  "_rev" : "00000000e241797e",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "_id" : "Directory Administrators",
+  "displayName" : "Directory Administrators",
+  "meta" : {
+    "lastModified" : "2013-05-13T16:40:55Z"
+  },
+  "members" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  }, {
+    "_id" : "rdaugherty",
+    "displayName" : "Robert Daugherty"
+  }, {
+    "_id" : "hmiller",
+    "displayName" : "Harry Miller"
+  } ]
+}</pre></div><p>You can use resource revision numbers in <code class="literal">If-Match:
+  <em class="replaceable"><code>revision</code></em></code> headers to patch the resource
+  only if the resource matches a particular version.</p><div class="screen"><pre>$ curl
+ --user kvaughan:bribery
+ "http://opendj.example.com:8080/users/bjensen?_prettyPrint=true&amp;_fields=_rev"
+{
+  "_rev" : "00000000c1b6d4c7"
+}
+$ curl
+ --user kvaughan:bribery
+ --request PATCH
+ --header "If-Match: 00000000c1b6d4c7"
+ --header "Content-Type: application/json"
+ --data '[
+  {
+    "operation": "add",
+    "field": "/contactInformation/emailAddress",
+    "value": "babs@example.com"
+  }
+ ]'
+ http://opendj.example.com:8080/users/bjensen?_prettyPrint=true
+{
+  "_rev" : "00000000f946d377",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1862",
+    "emailAddress" : "babs@example.com"
+  },
+  "_id" : "bjensen",
+  "name" : {
+    "familyName" : "Jensen",
+    "givenName" : "Barbara"
+  },
+  "userName" : "babs@example.com",
+  "displayName" : "Barbara Jensen",
+  "meta" : {
+    "lastModified" : "2013-05-13T16:56:33Z"
+  },
+  "manager" : [ {
+    "_id" : "trigden",
+    "displayName" : "Torrey Rigden"
+  } ]
+}</pre></div><p>The resource revision changes after you successfully perform the patch
+  operation.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="action-rest"></a>7.8.&nbsp;Using Actions</h2></div></div></div><p>OpenDJ implements an action that lets the server set the resource ID
+  on creation. To use this action, perform an HTTP POST with header
+  <code class="literal">Content-Type: application/json</code>,
+  <code class="literal">_action=create</code> in the query string, and the JSON content of
+  your resource.</p><p>The following example creates a new user entry.</p><div class="screen"><pre>$ curl
+ --request POST
+ --user kvaughan:bribery
+ --header "Content-Type: application/json"
+ --data '{
+  "_id": "newuser",
+  "contactInformation": {
+    "telephoneNumber": "+1 408 555 1212",
+    "emailAddress": "newuser@example.com"
+  },
+  "name": {
+    "familyName": "New",
+    "givenName": "User"
+  },
+  "displayName": "New User",
+  "manager": [
+    {
+      "_id": "kvaughan",
+      "displayName": "Kirsten Vaughan"
+    }
+  ]
+ }'
+ "http://opendj.example.com:8080/users?_action=create&amp;_prettyPrint=true"
+{
+  "_rev" : "0000000034a23ca7",
+  "schemas" : [ "urn:scim:schemas:core:1.0" ],
+  "contactInformation" : {
+    "telephoneNumber" : "+1 408 555 1212",
+    "emailAddress" : "newuser@example.com"
+  },
+  "_id" : "newuser",
+  "name" : {
+    "familyName" : "New",
+    "givenName" : "User"
+  },
+  "userName" : "newuser@example.com",
+  "displayName" : "New User",
+  "meta" : {
+    "created" : "2013-04-11T11:19:08Z"
+  },
+  "manager" : [ {
+    "_id" : "kvaughan",
+    "displayName" : "Kirsten Vaughan"
+  } ]
+}</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="query-rest"></a>7.9.&nbsp;Querying Resource Collections</h2></div></div></div><p>To query resource collections, perform an HTTP GET with a
+  <code class="literal">_queryFilter=<em class="replaceable"><code>filter</code></em></code> parameter
+  in your query string.</p><div class="variablelist"><p>For query operations, your <em class="replaceable"><code>filter</code></em>
+   expressions are constructed from the following building blocks.
+   Make sure you URL encode the filter expressions, which are shown here
+   without URL encoding to make them easier to read.</p><p>In these expressions the simplest
+   <em class="replaceable"><code>json-pointer</code></em> is a field of the JSON resource,
+   such as <code class="literal">userName</code> or <code class="literal">id</code>. A
+   <em class="replaceable"><code>json-pointer</code></em> can however point to nested
+   elements as described in the <a class="link" href="http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer" target="_blank">JSON
+   Pointer</a> Internet-Draft.</p><dl class="variablelist"><dt><span class="term">Comparison expressions</span></dt><dd><p>You can build filters using the following comparison expressions.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> eq <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer equals the value, as in the following
+        example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+eq+"bjensen@example.com"&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "_rev" : "00000000315fb731",
+    "schemas" : [ "urn:scim:schemas:core:1.0" ],
+    "manager" : [ {
+      "_id" : "trigden",
+      "displayName" : "Torrey Rigden"
+    } ],
+    "contactInformation" : {
+      "telephoneNumber" : "+1 408 555 1862",
+      "emailAddress" : "bjensen@example.com"
+    },
+    "_id" : "bjensen",
+    "name" : {
+      "familyName" : "Jensen",
+      "givenName" : "Barbara"
+    },
+    "userName" : "bjensen@example.com",
+    "displayName" : "Barbara Jensen"
+  } ],
+  "resultCount" : 1,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> co <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer contains the value, as in the following
+        example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+co+"jensen"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "ajensen@example.com"
+  }, {
+    "userName" : "bjensen@example.com"
+  }, {
+    "userName" : "gjensen@example.com"
+  }, {
+    "userName" : "jjensen@example.com"
+  }, {
+    "userName" : "kjensen@example.com"
+  }, {
+    "userName" : "rjensen@example.com"
+  }, {
+    "userName" : "tjensen@example.com"
+  } ],
+  "resultCount" : 7,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> sw <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer starts with the value, as in the
+        following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+sw+"ab"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> lt <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is less than the value, as in the
+        following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+lt+"ac"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> le <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is less than or equal to the value, as
+        in the following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+le+"ad"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  }, {
+    "userName" : "achassin@example.com"
+  } ],
+  "resultCount" : 3,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> gt <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is greater than the value, as in the
+        following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+gt+"tt"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "ttully@example.com"
+  }, {
+    "userName" : "tward@example.com"
+  }, {
+    "userName" : "wlutz@example.com"
+  } ],
+  "resultCount" : 3,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> ge <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is greater than or equal to the value,
+        as in the following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+ge+"tw"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "tward@example.com"
+  }, {
+    "userName" : "wlutz@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd></dl></div></dd><dt><span class="term">Presence expression</span></dt><dd><p><code class="literal"><em class="replaceable"><code>json-pointer</code></em> pr</code> matches
+     any resource on which the <em class="replaceable"><code>json-pointer</code></em> is
+     present, as in the following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName%20pr&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "_rev" : "000000002210a544",
+    "schemas" : [ "urn:scim:schemas:core:1.0" ],
+    "manager" : [ {
+      "_id" : "scarter",
+      "displayName" : "Sam Carter"
+    } ],
+    "contactInformation" : {
+      "telephoneNumber" : "+1 408 555 9445",
+      "emailAddress" : "abarnes@example.com"
+    },
+    "_id" : "abarnes",
+    "name" : {
+      "familyName" : "Barnes",
+      "givenName" : "Anne-Louise"
+    },
+    "userName" : "abarnes@example.com",
+    "displayName" : "Anne-Louise Barnes"
+  },&#8230; many entries omitted &#8230;
+    "_id" : "newuser",
+    "name" : {
+      "familyName" : "New",
+      "givenName" : "User"
+    },
+    "userName" : "newuser@example.com",
+    "displayName" : "New User",
+    "meta" : {
+      "created" : "2013-03-26T10:52:42Z"
+    }
+  } ],
+  "resultCount" : 152,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term">Literal expressions</span></dt><dd><p><code class="literal">true</code> matches any resource in the collection.</p><p><code class="literal">false</code> matches no resource in the collection.</p><p>In other words you can list all resources in a collection as in the
+     following example.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /groups?_queryFilter=true&amp;_fields=displayName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "displayName" : "Accounting Managers"
+  }, {
+    "displayName" : "Directory Administrators"
+  }, {
+    "displayName" : "HR Managers"
+  }, {
+    "displayName" : "PD Managers"
+  }, {
+    "displayName" : "QA Managers"
+  } ],
+  "resultCount" : 5,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd><dt><span class="term">Complex expressions</span></dt><dd><p>You can combine expressions using boolean operators
+     <code class="literal">and</code>, <code class="literal">or</code>, and <code class="literal">!</code>
+     (not), using parentheses,
+     <code class="literal">(<em class="replaceable"><code>expression</code></em>)</code>, to group
+     expressions. The following example queries resources with last name
+     Jensen and manager name starting with <code class="literal">Bar</code>. Notice that
+     the filters use the JSON pointers <code class="literal">name/familyName</code> and
+     <code class="literal">manager/displayName</code> to identify the fields that are
+     nested inside the <code class="literal">name</code> and <code class="literal">manager</code>
+     objects.</p><div class="screen"><pre>$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=(userName+co+"jensen"+and+manager/displayName+sw+"Sam")
+ &amp;_fields=displayName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "displayName" : "Jody Jensen"
+  }, {
+    "displayName" : "Ted Jensen"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></div></dd></dl></div></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e5515" class="footnote"><p><a href="#d0e5515" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
+  of the "field" JSON pointer value to add an element to the set, as in
+  <span class="command"><strong>curl --user kvaughan:bribery --request PATCH --header "Content-Type:
+  application/json" --data '[{ "operation" : "add", "field" : "/members/-",
+  "value" : { "_id" : "bjensen" } }]'
+  http://opendj.example.com:8080/groups/Directory%20Administrators</strong></span>.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-ldap-operations.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-indexing.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;6.&nbsp;Performing LDAP Operations&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;8.&nbsp;Indexing Attribute Values</td></tr></table></div>
+</html>

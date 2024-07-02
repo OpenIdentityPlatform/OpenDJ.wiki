@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>5.3. Known Issues -  - OpenDJ Release Notes</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenDJ Release Notes" />
+      <link rel="up" href="chap-issues.html" title="Chapter 5. OpenDJ Fixes, Limitations, &amp; Known Issues" />
+      <link rel="prev" href="limitations.html" title="5.2. Limitations" />
+      <link rel="next" href="chap-feedback.html" title="Chapter 6. How to Report Problems &amp; Provide Feedback" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="5.3. Known Issues" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-1053";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenDJ Release Notes<br />Chapter 5. OpenDJ Fixes, Limitations, &amp; Known Issues
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="limitations.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-issues.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-feedback.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="known-issues"></a>5.3. Known Issues
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <div class="tip" style="font-style: italic;">
+               <table border="0" summary="Tip">
+                  <tr>
+                     <td rowspan="2" align="center" valign="top" width="25"><img alt="[Tip]" src="common/images/admon/tip.png" /></td>
+                     <th align="left">Tip</th>
+                  </tr>
+                  <tr>
+                     <td align="left" valign="top">
+                        <p>When deploying for production, make sure that you follow the
+                              installation instructions on allowing OpenDJ to use at least 64K (65536)
+                              file descriptors, and on tuning the JVM appropriately.
+                        </p>
+                     </td>
+                  </tr>
+               </table>
+            </div>
+            <p>The following important issues remained open at the time this release
+                 became available.
+            </p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1969" target="_blank">OPENDJ-1969</a>: IdleTimeLimitThread fails with null ConnectionHandlers or null ClientConnections
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1968" target="_blank">OPENDJ-1968</a>: NPE in GoverningStructureRuleVirtualAttributeProvider if entry has no structural object classes
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1829" target="_blank">OPENDJ-1829</a>: JMX connector listens on a random port number
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1586" target="_blank">OPENDJ-1586</a>: Nested Groups fail to return indirect members with db's larger than 10 entries
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1431" target="_blank">OPENDJ-1431</a>: Trimming of draftcndb gets stuck, changelog keeps growing in size
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1366" target="_blank">OPENDJ-1366</a>: Arguments logged in wrong order for ERROR_REPLAYING_OPERATION
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1325" target="_blank">OPENDJ-1325</a>: An error occurred while attempting to perform index rebuild:  The database environment could not be opened: (JE 5.0.73)
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1309" target="_blank">OPENDJ-1309</a>: First dsreplication enable could warn before replicating schema
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1294" target="_blank">OPENDJ-1294</a>: ldappasswordmodify -D &lt;DN&gt; -w - fails without prompting password from stdin
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1290" target="_blank">OPENDJ-1290</a>: Nested backends handles hasSubordinates attribute incorrectly
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1239" target="_blank">OPENDJ-1239</a>: dsreplication logs warnings for each replication server under cn=monitor
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1213" target="_blank">OPENDJ-1213</a>: LDIFReader should reject LDIF that contains trailing space
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1189" target="_blank">OPENDJ-1189</a>: Integer overflow while sizing scratch files building indexes
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1172" target="_blank">OPENDJ-1172</a>: Deadlock between replication threads during shutdown.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1169" target="_blank">OPENDJ-1169</a>: Exception/error lost when logging ERR_LOOP_REPLAYING_OPERATION
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1158" target="_blank">OPENDJ-1158</a>: rebuild-index leaves backend offline if a backup is running
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1151" target="_blank">OPENDJ-1151</a>: OpenDJ unable to initialize the SSL context an doesn't start
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1138" target="_blank">OPENDJ-1138</a>: searchrate throws java.lang.IndexOutOfBoundsException
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1131" target="_blank">OPENDJ-1131</a>: Rest2LDAP fails to start with GlassFish3.1
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1094" target="_blank">OPENDJ-1094</a>: ECL virtual lastChangeNumber attribute can decrement
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1087" target="_blank">OPENDJ-1087</a>: OpenDJ Console: Validation checks missing
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1056" target="_blank">OPENDJ-1056</a>: secure listener should not be created if proper keying material is not available for some reason
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1051" target="_blank">OPENDJ-1051</a>: Upgrade: add task to update lastChangeNumber/firstChangeNumber attributes definition when upgrading from 2.4.x
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1043" target="_blank">OPENDJ-1043</a>: Worker Thread was interrupted while waiting for new work while shutting down 
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1016" target="_blank">OPENDJ-1016</a>: Control panel does not follow static group recommendation from documentation
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1007" target="_blank">OPENDJ-1007</a>: InstallHelper: endless loop, etc.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-948" target="_blank">OPENDJ-948</a>: unauthorized disclosure of directory contents
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-934" target="_blank">OPENDJ-934</a>: Changes to RS window-size property require a server restart
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-862" target="_blank">OPENDJ-862</a>: Strange ds-privilege-name behavior
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-810" target="_blank">OPENDJ-810</a>: Non-atomic password state updates
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-737" target="_blank">OPENDJ-737</a>: OpenDJ Administration Connector KeyStore Pin File must be defined and non empty
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-640" target="_blank">OPENDJ-640</a>: Text Query Against indexed telephoneNumber Attribute Very Slow
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-573" target="_blank">OPENDJ-573</a>: mustChangePassword function makes-up password change state
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-557" target="_blank">OPENDJ-557</a>: Identical changes recorded in duplicate changelog records
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-527" target="_blank">OPENDJ-527</a>: rebuild-index --rebuildAll corrupts the indexes for certain data sets 
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-518" target="_blank">OPENDJ-518</a>: Cannot log into the administrative control panel with FIPS-140 enabled  in certain cases
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-505" target="_blank">OPENDJ-505</a>: dsreplication enable fails when hostname contains an underscore
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-431" target="_blank">OPENDJ-431</a>: Server side sort control only works on result sets of less than 100000 entries
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-412" target="_blank">OPENDJ-412</a>: Blocked persistent searches may block all worker threads
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-365" target="_blank">OPENDJ-365</a>: Potential deadlock in JE backend while performing a mix of update operations
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-270" target="_blank">OPENDJ-270</a>: dsreplication disable takes a long time
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-49" target="_blank">OPENDJ-49</a>: Replication replay does not take into consideration the server/backend's writability mode.
+                     </p>
+                  </li>
+               </ul>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="pr01.html" tabindex="1">About OpenDJ</a></span></li>
+                        <li><span class="file"><a href="chap-whats-new.html" tabindex="1">1. What's New in OpenDJ </a></span><ul>
+                              <li><span class="file"><a href="security-advisory.html" tabindex="1">1.1. Security Advisory</a></span></li>
+                              <li><span class="file"><a href="product-enhancements.html" tabindex="1">1.2. Product Enhancements</a></span></li>
+                              <li><span class="file"><a href="product-documentation.html" tabindex="1">1.3. OpenDJ Documentation</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-before-you-install.html" tabindex="1">2. Before You Install OpenDJ Software</a></span><ul>
+                              <li><span class="file"><a href="prerequisites-java.html" tabindex="1">2.1. Java Environment</a></span></li>
+                              <li><span class="file"><a href="prerequisites-file-descriptors.html" tabindex="1">2.2. Maximum Open Files</a></span></li>
+                              <li><span class="file"><a href="prerequisites-operating-systems.html" tabindex="1">2.3. Operating System</a></span></li>
+                              <li><span class="file"><a href="prerequisites-virtualization.html" tabindex="1">2.4. Virtualization</a></span></li>
+                              <li><span class="file"><a href="prerequisites-application-servers.html" tabindex="1">2.5. Application Servers</a></span></li>
+                              <li><span class="file"><a href="prerequisites-fqdn.html" tabindex="1">2.6. FQDNs For Replication</a></span></li>
+                              <li><span class="file"><a href="prerequisites-hardware.html" tabindex="1">2.7. Hardware</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-update-install.html" tabindex="1">3. Updating &amp; Installing OpenDJ</a></span></li>
+                        <li><span class="file"><a href="chap-compatibility.html" tabindex="1">4. OpenDJ Compatibility</a></span><ul>
+                              <li><span class="file"><a href="changed-functionality.html" tabindex="1">4.1. Important Changes to Existing Functionality</a></span></li>
+                              <li><span class="file"><a href="deprecated-functionality.html" tabindex="1">4.2. Deprecated Functionality</a></span></li>
+                              <li><span class="file"><a href="removed-functionality.html" tabindex="1">4.3. Removed Functionality</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-issues.html" tabindex="1">5. OpenDJ Fixes, Limitations, &amp; Known Issues</a></span><ul>
+                              <li><span class="file"><a href="fixes.html" tabindex="1">5.1. Key Fixes</a></span></li>
+                              <li><span class="file"><a href="limitations.html" tabindex="1">5.2. Limitations</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="known-issues.html" tabindex="1">5.3. Known Issues</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-feedback.html" tabindex="1">6. How to Report Problems &amp; Provide Feedback</a></span></li>
+                        <li><span class="file"><a href="chap-support.html" tabindex="1">7. Support</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

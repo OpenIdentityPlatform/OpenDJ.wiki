@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. Reading LDIF</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="reading-ldif"/>9.2. Reading LDIF</h1></div></div></div><a id="d0e2400" class="indexterm"/><p>OpenDJ LDAP SDK provides <code class="literal">ChangeRecordReader</code>s to
+  read requests to modify directory data, and <code class="literal">EntryReader</code>s
+  to read entries from a data source such as a file or other source. Both of
+  these are interfaces.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The <code class="literal">ConnectionEntryReader</code> class offers methods
+    to iterate through entries and references returned by a search.</p></li><li class="listitem"><p>The <code class="literal">LDIFChangeRecordReader</code> and
+    <code class="literal">LDIFEntryReader</code> classes offer methods to handle LDIF as
+    strings or from an input stream.</p><p>Both classes give you some methods to filter content. You can also
+    use the <code class="literal">LDIF</code> static methods to filter content.</p></li></ul></div><p>The following short excerpt shows a reader that takes LDIF change
+  records from standard input.</p><pre class="programlisting">InputStream ldif = System.in;
+final LDIFChangeRecordReader reader = new LDIFChangeRecordReader(ldif);</pre></div></body></html>

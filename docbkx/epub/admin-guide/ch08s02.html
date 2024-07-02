@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>8.2. Configuring &amp; Rebuilding Indexes</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-indexes"/>8.2. Configuring &amp; Rebuilding Indexes</h1></div></div></div><a id="d0e5898" class="indexterm"/><p>You modify index configurations using the <span class="command"><strong>dsconfig</strong></span>
+  command. The configuration changes then take effect after you rebuild the
+  index according to the new configuration, using the
+  <span class="command"><strong>rebuild-index</strong></span>. The <span class="command"><strong>dsconfig
+  --help-database</strong></span> command lists subcommands for creating, reading,
+  updating, and deleting index configuration.</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>Indexes are per directory backend rather than per suffix. To maintain
+   separate indexes for different suffixes on the same directory server, put
+   the suffixes in different backends.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configure-standard-index"/>8.2.1. Configuring a Standard Index</h2></div></div></div><p>You can configure standard indexes from the Control Panel, and also
+   on the command line using the <span class="command"><strong>dsconfig</strong></span> command. After
+   you finish configuring the index, you must rebuild the index for the changes
+   to take effect.</p><div class="example"><a id="create-index-example"/><p class="title"><strong>Example 8.1. Create a New Index</strong></p><div class="example-contents"><p>The following example creates a new substring index for
+    <code class="literal">description</code>.</p><pre class="screen">$ dsconfig
+ create-local-db-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --index-name description
+ --set index-type:substring
+ --trustAll
+ --no-prompt</pre></div></div><div class="example"><a id="approx-index-example"/><p class="title"><strong>Example 8.2. Configure an Approximate Index</strong></p><div class="example-contents"><a id="d0e5939" class="indexterm"/><p>The following example configures an approximate index for
+    <code class="literal">cn</code> (common name).</p><pre class="screen">$ dsconfig
+ set-local-db-index-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --index-name cn
+ --set index-type:approximate
+ --trustAll
+ --no-prompt</pre></div></div><div class="example"><a id="extensible-match-index-example"/><p class="title"><strong>Example 8.3. Configure an Extensible Match Index</strong></p><div class="example-contents"><a id="d0e5955" class="indexterm"/><p>The OpenDJ Control Panel New Index window does not help you set up
+    extensible matching rule indexes. Use the <span class="command"><strong>dsconfig</strong></span>
+    command instead.</p><p>The following example configures an extensible matching rule
+    index for "later than" and "earlier than" generalized time matching on
+    a <code class="literal">lastLoginTime</code> attribute.</p><pre class="screen">$ dsconfig
+ create-local-db-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --set index-type:extensible
+ --set index-extensible-matching-rule:1.3.6.1.4.1.26027.1.4.5
+ --set index-extensible-matching-rule:1.3.6.1.4.1.26027.1.4.6
+ --index-name lastLoginTime
+ --trustAll
+ --no-prompt</pre></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configure-vlv"/>8.2.2. Configuring a Virtual List View Index</h2></div></div></div><a id="d0e5976" class="indexterm"/><p>In the OpenDJ Control Panel, select Manage Indexes &gt;
+   New VLV Index..., and then set up your VLV index using the New VLV
+   Index window.</p><div class="mediaobject" style="text-align: center"><a id="figure-create-vlv-index"/><img src="images/create-vlv-index.png" style="text-align: middle" height="360" alt="Configuring a Virtual List View Index"/></div><p>After you finish configuring your index and click OK, the Control
+   Panel prompts you to make the additional changes necessary to complete the
+   VLV index configuration, and then to build the index.</p><p>You can also create the equivalent index configuration using the
+   <span class="command"><strong>dsconfig</strong></span> command.</p><pre class="screen">$ dsconfig
+ create-local-db-vlv-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDn "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --index-name people-by-last-name
+ --set base-dn:ou=People,dc=example,dc=com
+ --set filter:"(|(givenName=*)(sn=*))"
+ --set scope:single-level
+ --set sort-order:"+sn +givenName"
+ --trustAll
+ --no-prompt</pre><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>When referring to a virtual list view (VLV) index after creation, you
+    must add <code class="literal">vlv.</code> as a prefix. In other words, if you named
+    the VLV index <code class="literal">people-by-last-name</code>, you refer to it as
+    <code class="literal">vlv.people-by-last-name</code> when rebuilding indexes,
+    changing index properties such as the index entry limit, or verifying
+    indexes.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="rebuild-index"/>8.2.3. Rebuilding Indexes</h2></div></div></div><a id="d0e6011" class="indexterm"/><p>After you change an index configuration, or when you find that
+   an index is corrupt, you can rebuild the index. When you rebuild indexes,
+   you specify the base DN of the data to index, and either the list of indexes
+   to rebuild or <code class="option">--rebuildAll</code>. You can rebuild indexes while
+   the server is offline, or while the server is online. If you rebuild the
+   index while the server is online, then you must schedule the rebuild process
+   as a task.</p><div class="example"><a id="rebuild-index-example"/><p class="title"><strong>Example 8.4. Rebuild Index</strong></p><div class="example-contents"><p>The following example rebuilds the <code class="literal">cn</code> index
+    immediately with the server online.</p><pre class="screen">$ rebuild-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ --index cn
+ --start 0
+Rebuild Index task 20110607171639867 scheduled to start Jun 7, 2011 5:16:39 PM</pre></div></div><div class="example"><a id="rebuild-degraded-indexes-example"/><p class="title"><strong>Example 8.5. Rebuild Degraded Indexes</strong></p><div class="example-contents"><p>The following example rebuilds degraded indexes immediately with
+    the server online.</p><pre class="screen">$ rebuild-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ --rebuildDegraded
+...
+[31/Jan/2012:16:43:25 +0100] severity="NOTICE" msgCount=7 msgID=8847510
+ message="Due to changes in the configuration, index
+ dc_example_dc_com_description is currently operating in a degraded state
+ and must be rebuilt before it can be used"
+[31/Jan/2012:16:43:25 +0100] severity="NOTICE" msgCount=8 msgID=8847591
+ message="Rebuild of all degraded indexes started with 160 total entries
+ to process"
+...
+[31/Jan/2012:16:43:25 +0100] severity="NOTICE" msgCount=10 msgID=8847493
+ message="Rebuild complete. Processed 160 entries in 0 seconds (average
+ rate 1860.5/sec)"
+...
+Rebuild Index task 20120131164324838 has been successfully completed</pre></div></div><div class="example"><a id="clear-degraded-indexes-example"/><p class="title"><strong>Example 8.6. Clear New, Unused, "Degraded" Indexes</strong></p><div class="example-contents"><p>When you add a new attribute as described in <span class="olink"><em class="citetitle">Updating
+    Directory Schema</em></span>, and then create indexes for the new
+    attribute, the new indexes appear as degraded, even though the attribute
+    has not yet been used, and so indexes are sure to be empty, rather than
+    degraded.</p><p>In this special case, you can safely use the
+    <span class="command"><strong>rebuild-index</strong></span> command
+    <code class="option">--clearDegradedState</code> option to avoid having to scan
+    the entire directory backend to rebuild the new, unused index. This
+    is shown in the following example, where an index has just been created
+    for <code class="literal">newUnusedAttribute</code>.</p><pre class="screen">$ dbtest
+ list-index-status
+ --backendID userRoot
+ --baseDN dc=example,dc=com
+ | grep newUnusedAttribute
+newUnusedAttribute.equality   Index  ...newUnusedAttribute.equality   false...
+newUnusedAttribute.presence   Index  ...newUnusedAttribute.presence   false...
+newUnusedAttribute.substring  Index  ...newUnusedAttribute.substring  false...
+$ rebuild-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ --clearDegradedState
+ --index newUnusedAttribute
+ --start 0
+Rebuild Index task 20130211175925012 scheduled to start Feb 11, 2013 5:59:25
+ PM CET
+$ dbtest
+ list-index-status
+ --backendID userRoot
+ --baseDN dc=example,dc=com
+ | grep newUnusedAttribute
+newUnusedAttribute.equality   Index  ...newUnusedAttribute.equality   true...
+newUnusedAttribute.presence   Index  ...newUnusedAttribute.presence   true...
+newUnusedAttribute.substring  Index  ...newUnusedAttribute.substring  true...</pre><p>If the newly indexed attribute has already been used, rebuild indexes
+    instead.</p></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="index-entry-limits"/>8.2.4. Changing Index Entry Limits</h2></div></div></div><a id="d0e6068" class="indexterm"/><p>As the number of entries in your directory grows, it can make sense
+   not to maintain indexes for particular values. For example, every entry
+   in the directory has the value <code class="literal">top</code> for the
+   <code class="literal">objectClass</code> attribute, so maintaining a list of entries
+   that match the filter <code class="literal">(objectClass=top)</code> is not a
+   reasonable use of resources. In a very, very large directory, the same can
+   be true for <code class="literal">(givenName=John)</code> and
+   <code class="literal">(sn=Smith)</code>.</p><p>In an index, each index key points to a list of entries that
+   are candidates to match. For the <code class="literal">objectClass</code> index key
+   that corresponds to <code class="literal">=top</code>, the list of entries can
+   include every entry in the directory.</p><p>OpenDJ directory server therefore defines an index entry limit. When
+   the number of entries that an index key points to exceeds the index entry
+   limit, OpenDJ stops maintaining the list of entries for that index key.</p><p>The default index entry limit value is 4000. 4000 is usually plenty
+   large for all index keys, except for <code class="literal">objectClass</code> indexes.
+   If you have clients performing searches with filters such as
+   <code class="literal">(objectClass=person)</code>, you might suggest that they adjust
+   the search to be more specific, such as
+   <code class="literal">(&amp;(mail=username@maildomain.net)(objectClass=person))</code>,
+   so that the server can use an index, in this case equality for mail, to
+   limit the number of candidate entries to check for matches.</p><p>You can change the index entry limit on a per index basis.</p><div class="example"><a id="change-index-entry-limit"/><p class="title"><strong>Example 8.7. Change Index Entry Limit</strong></p><div class="example-contents"><p>The following example changes the index entry limit for the
+    <code class="literal">objectClass</code> index, and then rebuilds the index for the
+    configuration change to take effect.</p><pre class="screen">$ dsconfig
+ set-local-db-index-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --index-name objectClass
+ --set index-entry-limit:5000
+ --trustAll
+ --no-prompt
+$ rebuild-index
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ --index objectclass
+ --start 0
+Rebuild Index task 20110607160349596 scheduled to start Jun 7, 2011 4:03:49 PM</pre></div></div><p>Alternatively, you can configure the index entry limit for all
+   indexes stored in a backend by using the <span class="command"><strong>dsconfig
+   set-backend-prop</strong></span> command with the <code class="option">--backend-name
+   <em class="replaceable"><code>backendName</code></em> --set
+   index-entry-limit:<em class="replaceable"><code>limitValue</code></em></code>
+   options.</p></div></div></body></html>

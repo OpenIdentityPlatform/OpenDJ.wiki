@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-connection-handlers.html" title="Chapter&nbsp;4.&nbsp;Configuring Connection Handlers"><link rel="next" href="chap-ldap-operations.html" title="Chapter&nbsp;6.&nbsp;Performing LDAP Operations"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-connection-handlers.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-ldap-operations.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-privileges-acis"></a>Chapter&nbsp;5.&nbsp;Configuring Privileges &amp; Access Control</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-privileges-acis.html#about-acis">5.1. About Access Control Instructions</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#about-privileges">5.2. About Privileges</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#configure-privileges">5.3. Configuring Privileges</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#configure-acis">5.4. Configuring Access Control</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#get-effective-rights">5.5. Viewing Effective Rights</a></span></dt></dl></div><p>OpenDJ supports two mechanisms to protect access to the directory,
+ <em class="firstterm">access control instructions</em> and
+ <em class="firstterm">privileges</em>.</p><p>Access control instructions apply to directory data, providing
+ fine-grained control over what a user or group member is authorized to do in
+ terms of LDAP operations. Most access control instructions specify scopes
+ (targets) to which they apply such that an administrative user who has all
+ access to <code class="literal">dc=example,dc=com</code> need not have any access to
+ <code class="literal">dc=example,dc=org</code>.</p><p>Privileges control the administrative tasks that users can perform,
+ such as bypassing the access control mechanism, performing backup and restore
+ operations, making changes to the configuration, and so forth. Privileges are
+ implemented independently from access control. By default, privileges restrict
+ administrative access to directory root users, though any user can be assigned
+ a privilege. Privileges apply to a directory server, and do not have a
+ scope.</p><p>Some operations require both privileges and also access control
+ instructions. For example, in order to reset user's passwords, an administrator
+ needs both the <code class="literal">password-reset</code> privilege and also access
+ control to write <code class="literal">userPassword</code> values on the user entries.
+ By combining an access control instruction with a privilege, you can
+ effectively restrict the scope of that privilege to a particular branch of
+ the Directory Information Tree.</p><p>This chapter covers both access control instructions and privileges,
+ demonstrating how to configure both.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-acis"></a>5.1.&nbsp;About Access Control Instructions</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-privileges-acis.html#aci-targets">5.1.1. ACI Targets</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#aci-permissions">5.1.2. ACI Permissions</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#aci-subjects">5.1.3. ACI Subjects</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#aci-evaluation">5.1.4. How ACI is Evaluated</a></span></dt><dt><span class="section"><a href="chap-privileges-acis.html#aci-required">5.1.5. ACI Required For LDAP Operations</a></span></dt></dl></div><a class="indexterm" name="d0e2092"></a><p>OpenDJ directory server access control instructions (ACIs) exist as
+  operational <code class="literal">aci</code> attribute values on directory entries, and
+  as global ACIs stored in the configuration. ACIs apply to a scope defined in
+  the instruction, and set permissions that depend on what operation is
+  requested, who requested the operation, and how the client connected to the
+  server.</p><p>For example, the ACIs on the following entry allow anonymous read
+  access to all attributes except passwords, and allow read-write access
+  for directory administrators under <code class="literal">dc=example,dc=com</code>.</p><pre class="brush: plain;">dn: dc=example,dc=com
+objectClass: domain
+objectClass: top
+dc: example
+aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
+ "userPassword")(version 3.0;acl "Anonymous read-search access";
+ allow (read, search, compare)(userdn = "ldap:///anyone");)
+aci: (target="ldap:///dc=example,dc=com") (targetattr =
+ "*")(version 3.0; acl "allow all Admin group"; allow(all) groupdn =
+ "ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)
+  </pre><p>OpenDJ directory server's default behavior is that no access is allowed
+  unless it is specifically granted by an access control instruction. In
+  addition privileges assigned to certain users such as <code class="literal">cn=Directory
+  Manager</code> allow them to bypass access control checks.</p><p>OpenDJ directory server provides several global ACIs out of the box to
+  facilitate evaluation while maintaining a reasonable security policy. By
+  default users are allow to read the root DSE, to read the schema, to use
+  certain controls and extended operations, to modify their own entries, to
+  bind, and so forth. Global ACIs are defined on the access control handler,
+  and apply to the entire directory server. You must adjust the default global
+  ACIs to match the security policies for your organization, for example to
+  restrict anonymous access.</p><p>ACI attribute values use a specific language described in this section.
+  Although ACI attribute values can become difficult to read in LDIF, the
+  basic syntax is simple.</p><pre class="literallayout"><em class="replaceable"><code>targets</code></em>(version 3.0;acl "<em class="replaceable"><code>name</code></em>";<em class="replaceable"><code>permissions</code></em> <em class="replaceable"><code>subjects</code></em>;)</pre><p>The following list briefly explains the variables in the syntax above.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>targets</code></em></span></dt><dd><p>The <em class="replaceable"><code>targets</code></em> specifies entries, attributes,
+     controls, and extended operations to which the ACI applies.</p><p>To include multiple <em class="replaceable"><code>targets</code></em>, enclose
+     each individual target in parentheses, (). When you specify multiple
+     targets, all targets must match for the ACI to apply
+     (<code class="literal">AND</code>).</p></dd><dt><span class="term"><em class="replaceable"><code>name</code></em></span></dt><dd><p>Supplies a human-readable description of what the ACI does.</p></dd><dt><span class="term"><em class="replaceable"><code>permissions</code></em></span></dt><dd><p>Defines which actions to allow, and which to deny. Paired with
+     <em class="replaceable"><code>subjects</code></em>.</p></dd><dt><span class="term"><em class="replaceable"><code>subjects</code></em></span></dt><dd><p>Identify clients to which the ACI applies depending on
+     who connected, and when, where, and how they connected. Paired with
+     <em class="replaceable"><code>permissions</code></em>.</p></dd></dl></div><p>Separate multiple pairs of <em class="replaceable"><code>permissions</code></em>
+  <em class="replaceable"><code>subjects</code></em> definitions with semicolons, ;. When you
+  specify multiple permissions-subjects pairs, at least one must match
+  (<code class="literal">OR</code>).</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="aci-targets"></a>5.1.1.&nbsp;ACI Targets</h3></div></div></div><a class="indexterm" name="d0e2192"></a><p>The seven types of ACI targets identify the objects to which the ACI
+   applies.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">(target = "ldap:///<em class="replaceable"><code>DN</code></em>")</code>, </span><span class="term"><code class="literal">(target != "ldap:///<em class="replaceable"><code>DN</code></em>")</code></span></dt><dd><p>Sets the scope to the entry with distinguished name
+      <em class="replaceable"><code>DN</code></em>, and to child entries.</p><p>You can use asterisks, *, to replace attribute types, attribute
+      values, and entire DN components. In other words, the following
+      specification targets both
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> and also
+      <code class="literal">cn=Frank Zappa,ou=Musicians,dc=example,dc=com</code>.</p><pre class="brush: plain;">(target = "ldap:///*=*,*,dc=example,dc=com")</pre><p>The <em class="replaceable"><code>DN</code></em> must be in the subtree of the
+      entry on which the ACI is defined.</p><p>If you do not specify <code class="literal">target</code>, then the entry
+      holding this ACI will be affected. If <code class="literal">targetscope</code> is
+      also omitted, then this entry and all subordinates will be affected.</p></dd><dt><span class="term"><code class="literal">(targetattr = "<em class="replaceable"><code>attr-list</code></em>")</code>, </span><span class="term"><code class="literal">(targetattr != "<em class="replaceable"><code>attr-list</code></em>")</code></span></dt><dd><p>Replace <em class="replaceable"><code>attr-list</code></em> with a list of
+      attribute type names, such as <code class="literal">userPassword</code>, separating
+      multiple attribute type names with ||.</p><p>This specification affects the entry where the ACI is located, or
+      the entries specified by other targets in the ACI.</p><p>You can use an asterisk, *, to specify all non-operational
+      attributes, although you will see better performance when explicitly
+      including or excluding attribute types needed. You can use a plus, +, to
+      specify all operational attributes.</p><p>If you do not include this target specification, then by default
+      no attributes are affected by the ACI.</p></dd><dt><span class="term"><code class="literal">(targetfilter = "<em class="replaceable"><code>ldap-filter</code></em>")</code>, </span><span class="term"><code class="literal">(targetfilter != "<em class="replaceable"><code>ldap-filter</code></em>")</code></span></dt><dd><p>Sets the scope to match the <em class="replaceable"><code>ldap-filter</code></em>
+      dynamically, as in an LDAP search. The
+      <em class="replaceable"><code>ldap-filter</code></em> can be any valid LDAP filter.</p></dd><dt><span class="term"><code class="literal">(targattrfilters = "<em class="replaceable"><code>expression</code></em>")</code>, </span><span class="term"><code class="literal">(targattrfilters != "<em class="replaceable"><code>expression</code></em>")</code></span></dt><dd><p>Use this target specification when managing changes made to
+      particular attributes.</p><p>Here <em class="replaceable"><code>expression</code></em> takes one of the
+      following forms. Separate expressions with semicolons, ;.</p><pre class="literallayout"><em class="replaceable"><code>op</code></em>=<em class="replaceable"><code>attr1</code></em>:<em class="replaceable"><code>filter1</code></em>[&amp;&amp; <em class="replaceable"><code>attr2</code></em>:<em class="replaceable"><code>filter2</code></em> &#8230;][;<em class="replaceable"><code>op</code></em>=<em class="replaceable"><code>attr3</code></em>:<em class="replaceable"><code>filter3</code></em>[&amp;&amp; <em class="replaceable"><code>attr4</code></em>:<em class="replaceable"><code>filter4</code></em> &#8230;] &#8230;]</pre><p>Here <em class="replaceable"><code>op</code></em> can be either
+      <code class="literal">add</code> for operations creating attributes, or
+      <code class="literal">delete</code> for operations removing them.
+      Replace <em class="replaceable"><code>attr</code></em> with an attribute type.
+      Replace <em class="replaceable"><code>filter</code></em> with an LDAP filter that
+      corresponds to the <em class="replaceable"><code>attr</code></em> attribute type.</p></dd><dt><span class="term"><code class="literal">(targetscope = "base|onelevel|subtree|subordinate")</code></span></dt><dd><p>Here <code class="literal">base</code> refers to the entry where the ACI is
+      defined, <code class="literal">onelevel</code> to immediate children,
+      <code class="literal">subtree</code> to the base entry and all children, and
+      <code class="literal">subordinate</code> to all children only.</p><p>If you do not specify <code class="literal">targetscope</code>, then the
+      default is <code class="literal">subtree</code>.</p></dd><dt><span class="term"><code class="literal">(targetcontrol = "<em class="replaceable"><code>OID</code></em>")</code>, </span><span class="term"><code class="literal">(targetcontrol != "<em class="replaceable"><code>OID</code></em>")</code></span></dt><dd><p>Replace <em class="replaceable"><code>OID</code></em> with the object identifier
+      for the LDAP control to target. Separate multiple OIDs with ||.</p><p>This target cannot be restricted to a specific subtree by combining
+      it with another target.</p></dd><dt><span class="term"><code class="literal">(extop = "<em class="replaceable"><code>OID</code></em>")</code>, </span><span class="term"><code class="literal">(extop != "<em class="replaceable"><code>OID</code></em>")</code></span></dt><dd><p>Replace <em class="replaceable"><code>OID</code></em> with the object identifier
+      for the extended operation to target. Separate multiple OIDs with ||.</p><p>This target cannot be restricted to a specific subtree by combining
+      it with another target.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="aci-permissions"></a>5.1.2.&nbsp;ACI Permissions</h3></div></div></div><a class="indexterm" name="d0e2437"></a><p>ACI permission definitions take one of the following forms.</p><pre class="literallayout">allow(<em class="replaceable"><code>action</code></em>[, <em class="replaceable"><code>action</code></em> &#8230;])</pre><pre class="literallayout">deny(<em class="replaceable"><code>action</code></em>[, <em class="replaceable"><code>action</code></em> &#8230;])</pre><div class="tip"><h3 class="title">Tip</h3><p>Although <code class="literal">deny</code> is supported, avoid restricting
+    permissions by using <code class="literal">deny</code>. Instead, explicitly
+    <code class="literal">allow</code> access only where needed. What looks harmless and
+    simple in your lab examples can grow difficult to maintain in a real-world
+    deployment with nested ACIs.</p></div><p>Replace <em class="replaceable"><code>action</code></em> with one of the following.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">add</code></span></dt><dd><p>Entry creation, as for an LDAP add operation</p></dd><dt><span class="term"><code class="literal">all</code></span></dt><dd><p>All permissions, except <code class="literal">export</code>,
+      <code class="literal">import</code>, <code class="literal">proxy</code></p></dd><dt><span class="term"><code class="literal">compare</code></span></dt><dd><p>Attribute value comparison, as for an LDAP compare operation</p></dd><dt><span class="term"><code class="literal">delete</code></span></dt><dd><p>Entry deletion, as for an LDAP delete operation</p></dd><dt><span class="term"><code class="literal">export</code></span></dt><dd><p>Entry export during a modify DN operation.</p><p>Despite the name, this action is unrelated to LDIF export
+      operations.</p></dd><dt><span class="term"><code class="literal">import</code></span></dt><dd><p>Entry import during a modify DN operation.</p><p>Despite the name, this action is unrelated to LDIF import
+      operations.</p></dd><dt><span class="term"><code class="literal">proxy</code></span></dt><dd><p>Access the ACI target using the rights of another user</p></dd><dt><span class="term"><code class="literal">read</code></span></dt><dd><p>Read entries and attributes</p></dd><dt><span class="term"><code class="literal">search</code></span></dt><dd><p>Search the ACI targets. Needs to be combine with
+      <code class="literal">read</code> in order to read the search results.</p></dd><dt><span class="term"><code class="literal">selfwrite</code></span></dt><dd><p>Add or delete own DN from a group</p></dd><dt><span class="term"><code class="literal">write</code></span></dt><dd><p>Modify attributes on ACI target entries</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="aci-subjects"></a>5.1.3.&nbsp;ACI Subjects</h3></div></div></div><a class="indexterm" name="d0e2573"></a><p>ACI subjects match characteristics of the client connection to the
+   server. Use subjects to restrict whether the ACI applies depending on who
+   connected, and when, where, and how they connected.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">authmethod = "none|simple|ssl|sasl <em class="replaceable"><code>mech</code></em>"</code>, </span><span class="term"><code class="literal">authmethod != "none|simple|ssl|sasl <em class="replaceable"><code>mech</code></em>"</code></span></dt><dd><p>Here you use <code class="literal">none</code> to mean do not check,
+      <code class="literal">simple</code> for simple authentication,
+      <code class="literal">ssl</code> for certificate-based authentication over LDAPS,
+      <code class="literal">sasl <em class="replaceable"><code>mech</code></em></code> for
+      SASL where <em class="replaceable"><code>mech</code></em> is DIGEST-MD5, EXTERNAL, or
+      GSSAPI.</p></dd><dt><span class="term"><code class="literal">dayofweek = "<em class="replaceable"><code>day</code></em>[, <em class="replaceable"><code>day</code></em> &#8230;]"</code>, </span><span class="term"><code class="literal">dayofweek != "<em class="replaceable"><code>day</code></em>[, <em class="replaceable"><code>day</code></em> &#8230;]"</code></span></dt><dd><p>Replace <em class="replaceable"><code>day</code></em> with one of
+      <code class="literal">sun</code>, <code class="literal">mon</code>, <code class="literal">tue</code>,
+      <code class="literal">wed</code>, <code class="literal">thu</code>, <code class="literal">fri</code>,
+      <code class="literal">sat</code>.</p></dd><dt><span class="term"><code class="literal">dns = "<em class="replaceable"><code>hostname</code></em>"</code>, </span><span class="term"><code class="literal">dns != "<em class="replaceable"><code>hostname</code></em>"</code></span></dt><dd><p>You can use asterisks, *, to replace name components, such as
+      <code class="literal">dns = "*.myCompany.com"</code>.</p></dd><dt><span class="term"><code class="literal">groupdn = "ldap:///<em class="replaceable"><code>DN</code></em>[|| ldap:///<em class="replaceable"><code>DN</code></em> &#8230;]"</code>, </span><span class="term"><code class="literal">groupdn != "ldap:///<em class="replaceable"><code>DN</code></em>[|| ldap:///<em class="replaceable"><code>DN</code></em> &#8230;]"</code></span></dt><dd><p>Replace <em class="replaceable"><code>DN</code></em> with the distinguished name
+      of a group to permit or restrict access for members.</p></dd><dt><span class="term"><code class="literal">ip = "<em class="replaceable"><code>addresses</code></em>"</code>, </span><span class="term"><code class="literal">ip != "<em class="replaceable"><code>addresses</code></em>"</code></span></dt><dd><p>Here <em class="replaceable"><code>addresses</code></em> can be specified for
+      IPv4 or IPv6. IPv6 addresses are specified in brackets as
+      <code class="literal">ldap://[<em class="replaceable"><code>address</code></em>]/<em class="replaceable"><code>subnet-prefix</code></em></code>
+      where /<em class="replaceable"><code>subnet-prefix</code></em> is optional.
+      You can specify individual IPv4 addresses, addresses with asterisks (*) to
+      replace subnets and host numbers, CIDR notation, and forms such as
+      <code class="literal">192.168.0.*+255.255.255.0</code> to specify subnet masks.</p></dd><dt><span class="term"><code class="literal">ssf = "<em class="replaceable"><code>strength</code></em>"</code>, </span><span class="term"><code class="literal">ssf != "<em class="replaceable"><code>strength</code></em>"</code>, </span><span class="term"><code class="literal">ssf &gt; "<em class="replaceable"><code>strength</code></em>"</code>, </span><span class="term"><code class="literal">ssf &gt;= "<em class="replaceable"><code>strength</code></em>"</code>, </span><span class="term"><code class="literal">ssf &lt; "<em class="replaceable"><code>strength</code></em>"</code>, </span><span class="term"><code class="literal">ssf &lt;= "<em class="replaceable"><code>strength</code></em>"</code></span></dt><dd><p>Here the security strength factor pertains to the cipher key
+      strength for connections using DIGEST-MD5, GSSAPI, SSL, or TLS. For
+      example, to require that the connection must have at least 128 bits
+      of encryption, specify <code class="literal">ssf &gt;= 128</code>.</p></dd><dt><span class="term"><code class="literal">timeofday = "<em class="replaceable"><code>hhmm</code></em>"</code>, </span><span class="term"><code class="literal">timeofday != "<em class="replaceable"><code>hhmm</code></em>"</code>, </span><span class="term"><code class="literal">timeofday &gt; "<em class="replaceable"><code>hhmm</code></em>"</code>, </span><span class="term"><code class="literal">timeofday &gt;= "<em class="replaceable"><code>hhmm</code></em>"</code>, </span><span class="term"><code class="literal">timeofday &lt; "<em class="replaceable"><code>hhmm</code></em>"</code>, </span><span class="term"><code class="literal">timeofday &lt;= "<em class="replaceable"><code>hhmm</code></em>"</code></span></dt><dd><p>Here <em class="replaceable"><code>hhmm</code></em> is expressed as on a 24-hour
+      clock. For example, 1:15 PM is written <code class="literal">1315</code>.</p></dd><dt><span class="term"><code class="literal">userattr = "<em class="replaceable"><code>attr</code></em>#<em class="replaceable"><code>value</code></em>"</code>, </span><span class="term"><code class="literal">userattr != "<em class="replaceable"><code>attr</code></em>#<em class="replaceable"><code>value</code></em>"</code>, </span><span class="term"><code class="literal">userattr = <em class="replaceable"><code>ldap-url</code></em>#LDAPURL"</code>, </span><span class="term"><code class="literal">userattr != <em class="replaceable"><code>ldap-url</code></em>#LDAPURL"</code>, </span><span class="term"><code class="literal">userattr = "[parent[<em class="replaceable"><code>child-level</code></em>]. ]<em class="replaceable"><code>attr</code></em>#GROUPDN|USERDN"</code>, </span><span class="term"><code class="literal">userattr != "[parent[<em class="replaceable"><code>child-level</code></em>]. ]<em class="replaceable"><code>attr</code></em>#GROUPDN|USERDN"</code></span></dt><dd><p>The <code class="literal">userattr</code> subject specifies an attribute
+      that must match on both the bind entry and the target of the ACI.</p><p>To match when the attribute on the bind DN entry corresponds
+      directly to the attribute on the target entry, replace
+      <em class="replaceable"><code>attr</code></em> with the attribute type, and
+      <em class="replaceable"><code>value</code></em> with the attribute value.</p><p>To match when the target entry is identified by an LDAP URL, and
+      the bind DN is in the subtree of the DN of the LDAP URL, use
+      <em class="replaceable"><code>ldap-url</code></em>#LDAPURL.</p><p>To match when the bind DN corresponds to a member of the group
+      identified by the <em class="replaceable"><code>attr</code></em> value on the target
+      entry, use <em class="replaceable"><code>attr</code></em>#GROUPDN.</p><p>To match when the bind DN corresponds to the
+      <em class="replaceable"><code>attr</code></em> value on the target entry, use
+      <em class="replaceable"><code>attr</code></em>#USERDN.</p><p>The optional inheritance specification,
+      <code class="literal">parent[<em class="replaceable"><code>child-level</code></em>].</code>, lets
+      you specify how many levels below the target entry inherit the ACI.
+      Here <em class="replaceable"><code>child-level</code></em> is a number from 0 to 9, with
+      0 indicating the target entry only. Separate multiple
+      <em class="replaceable"><code>child-level</code></em> digits with commas (,).</p></dd><dt><span class="term"><code class="literal">userdn = "<em class="replaceable"><code>ldap-url++</code></em>[|| <em class="replaceable"><code>ldap-url++</code></em> &#8230;]"</code>, </span><span class="term"><code class="literal">userdn != "<em class="replaceable"><code>ldap-url++</code></em>[|| <em class="replaceable"><code>ldap-url++</code></em> &#8230;]"</code></span></dt><dd><p>To match the bind DN, replace <em class="replaceable"><code>ldap-url++</code></em>
+      with either a valid LDAP URL such as
+      <code class="literal">ldap:///uid=bjensen,ou=People,dc=example,dc=com</code>,
+      <code class="literal">ldap:///dc=example,dc=com??sub?(uid=bjensen)</code>,
+      or a special LDAP URL-like keyword from the following list.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">ldap:///all</code></span></dt><dd><p>Match authenticated users.</p></dd><dt><span class="term"><code class="literal">ldap:///anyone</code></span></dt><dd><p>Match anonymous and authenticated users.</p></dd><dt><span class="term"><code class="literal">ldap:///parent</code></span></dt><dd><p>Match when the bind DN is a parent of the ACI target.</p></dd><dt><span class="term"><code class="literal">ldap:///self</code></span></dt><dd><p>Match when the bind DN entry corresponds to ACI target.</p></dd></dl></div></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="aci-evaluation"></a>5.1.4.&nbsp;How ACI is Evaluated</h3></div></div></div><a class="indexterm" name="d0e2987"></a><p>Understanding how OpenDJ evaluates the aci values is critical when
+   implementing an access control policy. The rules the server follows are
+   simple.</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>To determine if an operation is allowed or denied, the OpenDJ server
+     looks in the directory for the target of the operation. It collects any aci
+     values from that entry, and then walks up the directory tree to the suffix,
+     collecting all aci values en route. Global aci values are then collected.</p></li><li class="listitem"><p>It then separates the aci values into two lists; one list contains
+     all the aci values that matches the target and denies the required access,
+     and the other list contains all the aci values that matches the target and
+     allows the required access.</p></li><li class="listitem"><p>If the deny list contains any aci values after this procedure, access
+     will be immediately denied.</p></li><li class="listitem"><p>If the deny list is empty, then the allow list is processed. If the
+     allow list contains any aci values, access will be allowed.</p></li><li class="listitem"><p>If both lists are empty, access will be denied.</p></li></ol></div><div class="note"><h3 class="title">Note</h3><p>Some operations require multiple permissions and involve multiple
+    targets. Evaluation will therefore take place multiple times. For example a
+    search operation requires the <code class="literal">search</code> permission for each
+    attribute in the search filter. If all those are allowed, the
+    <code class="literal">read</code> permission is used to decide what attributes and
+    values can be returned.</p></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="aci-required"></a>5.1.5.&nbsp;ACI Required For LDAP Operations</h3></div></div></div><a class="indexterm" name="d0e3022"></a><p>The minimal access control information required for specific LDAP
+   operations is described here.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Add</span></dt><dd><p>The ACI must allow the <code class="literal">add</code> permission to entries
+      in the target. This implicitly allows the attributes and values to be set.
+      Use <code class="literal">targetattrfilters</code> to explicitly deny access to any
+      values if required.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to add an entry
+      is:</p><pre class="brush: plain;">aci: (version 3.0;acl "Add entry"; allow (add)(userdn =
+ "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd><dt><span class="term">Bind</span></dt><dd><p>Because this is used to establish the user's identity and derived
+      authorizations, ACI is irrelevant for this operation and is not checked.
+      To prevent authentication,
+      disable the account instead. For more information see <a href="../../admin-guide/index/chap-account-lockout.html#manage-accounts" class="link"><em class="citetitle">Managing
+      Accounts Manually</em></a>.</p></dd><dt><span class="term">Compare</span></dt><dd><p>The ACI must allow the <code class="literal">compare</code> permission to the
+      attribute in the target entry.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to compare
+      values against the <code class="literal">sn</code> attribute is:</p><pre class="brush: plain;">aci: (targetattr = "sn")(version 3.0;acl "Compare surname";
+ allow (compare)(userdn =
+ "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd><dt><span class="term">Delete</span></dt><dd><p>The ACI must allow the <code class="literal">delete</code> permission to the
+      target entry. This implicitly allows the attributes and values in the
+      target to be deleted. Use <code class="literal">targetattrfilters</code> to
+      explicitly deny access to the values if required.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to delete an
+      entry is:</p><pre class="brush: plain;">aci: (version 3.0;acl "Delete entry"; allow (delete)
+ (userdn = "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd><dt><span class="term">Modify</span></dt><dd><p>The ACI must allow the <code class="literal">write</code> permission to
+      attributes in the target entries. This implicitly allows all
+      values in the target attribute to be modified. Use
+      <code class="literal">targetattrfilters</code> to explicitly deny access to specific
+      values if required.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to modify the 
+      <code class="literal">description</code> attribute in an entry is:</p><pre class="brush: plain;">aci: (targetattr = "description")(version 3.0;
+ acl "Modify description"; allow (write)(userdn =
+ "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd><dt><span class="term">ModifyDN</span></dt><dd><p>If the entry is being moved to a <code class="literal">newSuperior</code>, the
+      <code class="literal">export</code> permission must be allowed on the target, and
+      the <code class="literal">import</code> permission must be allowed on the
+      <code class="literal">newSuperior</code> entry.</p><p>The ACI must allow <code class="literal">write</code> permission to the
+      attributes in the old RDN and the new RDN. All values of the old RDN and
+      new RDN can be written implicitly; use
+      <code class="literal">targetattrfilters</code> to explicitly deny access to values
+      used if required.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to rename
+      entries named with the <code class="literal">uid</code> attribute to new
+      locations:</p><pre class="brush: plain;">aci: (targetattr = "uid")(version 3.0;acl "Rename uid= entries";
+ allow (write, import, export)(userdn =
+ "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd><dt><span class="term">Search</span></dt><dd><p>ACI is required to process the search filter, and to determine what
+      attributes and values may be returned in the results. The
+      <code class="literal">search</code> permission is used to allow particular
+      attributes in the search filter. The <code class="literal">read</code> permission is
+      used to allow particular attributes to be returned. If
+      <code class="literal">read</code> permission is allowed to any attribute, the
+      server will automatically allow the <code class="literal">objectClass</code>
+      attribute to also be read. All values of readable attributes can be
+      implicitly read; to restrict this use
+      <code class="literal">targetattrfilters</code>.</p><p>For example, the ACI required to allow
+      <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> to search for
+      <code class="literal">uid</code> attributes, and also to read that attribute in
+      matching entries is:</p><pre class="brush: plain;">aci: (targetattr = "uid")(version 3.0;acl "Search and read uid";
+ allow (search, read)(userdn =
+ "ldap:///uid=bjensen,ou=People,dc=example,dc=com");)
+      </pre></dd></dl></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-privileges"></a>5.2.&nbsp;About Privileges</h2></div></div></div><a class="indexterm" name="d0e3195"></a><p>Privileges provide access control for server administration
+  independently from access control instructions.</p><p>Directory root users, such as <code class="literal">cn=Directory Manager</code>,
+  are granted privileges in the following list and marked with an asterisk (*)
+  by default. Other administrator users can be assigned privileges, too.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">backend-backup</code>*</span></dt><dd><p>Request a task to backup data</p></dd><dt><span class="term"><code class="literal">backend-restore</code>*</span></dt><dd><p>Request a task to restore data from backup</p></dd><dt><span class="term"><code class="literal">bypass-acl</code>*</span></dt><dd><p>Perform operations without regard to ACIs</p></dd><dt><span class="term"><code class="literal">bypass-lockdown</code>*</span></dt><dd><p>Perform operations without regard to lockdown mode</p></dd><dt><span class="term"><code class="literal">cancel-request</code>*</span></dt><dd><p>Cancel any client request</p></dd><dt><span class="term"><code class="literal">config-read</code>*</span></dt><dd><p>Read the server configuration</p></dd><dt><span class="term"><code class="literal">config-write</code>*</span></dt><dd><p>Change the server configuration</p></dd><dt><span class="term"><code class="literal">data-sync</code></span></dt><dd><p>Perform data synchronization</p></dd><dt><span class="term"><code class="literal">disconnect-client</code>*</span></dt><dd><p>Close any client connection</p></dd><dt><span class="term"><code class="literal">jmx-notify</code></span></dt><dd><p>Subscribe to JMX notifications</p></dd><dt><span class="term"><code class="literal">jmx-read</code></span></dt><dd><p>Read JMX attribute values</p></dd><dt><span class="term"><code class="literal">jmx-write</code></span></dt><dd><p>Write JMX attribute values</p></dd><dt><span class="term"><code class="literal">ldif-export</code>*</span></dt><dd><p>Export data to LDIF</p></dd><dt><span class="term"><code class="literal">ldif-import</code>*</span></dt><dd><p>Import data from LDIF</p></dd><dt><span class="term"><code class="literal">modify-acl</code>*</span></dt><dd><p>Change ACIs</p></dd><dt><span class="term"><code class="literal">password-reset</code>*</span></dt><dd><p>Reset other users' passwords</p></dd><dt><span class="term"><code class="literal">privilege-change</code>*</span></dt><dd><p>Change the privileges assigned to users</p></dd><dt><span class="term"><code class="literal">proxied-auth</code></span></dt><dd><p>Use the Proxied Authorization control</p></dd><dt><span class="term"><code class="literal">server-lockdown</code>*</span></dt><dd><p>Put OpenDJ into, and take OpenDJ out of, lockdown mode</p></dd><dt><span class="term"><code class="literal">server-restart</code>*</span></dt><dd><p>Request a task to restart the server</p></dd><dt><span class="term"><code class="literal">server-shutdown</code>*</span></dt><dd><p>Request a task to stop the server</p></dd><dt><span class="term"><code class="literal">subentry-write</code>*</span></dt><dd><p>Perform LDAP subentry write operations</p></dd><dt><span class="term"><code class="literal">unindexed-search</code>*</span></dt><dd><p>Search using a filter with no correponding index</p></dd><dt><span class="term"><code class="literal">update-schema</code>*</span></dt><dd><p>Change OpenDJ schema definitions</p></dd></dl></div><p>* = default directory root user privileges</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-privileges"></a>5.3.&nbsp;Configuring Privileges</h2></div></div></div><p>For root directory administrators, by default <code class="literal">cn=Directory
+  Manager</code>, you configure privileges using the
+  <span class="command"><strong>dsconfig</strong></span> command.</p><p>For non-root directory administrators, you add privileges with
+  the <span class="command"><strong>ldapmodify</strong></span> command.</p><div class="procedure"><a name="change-root-dn-privileges"></a><div class="procedure-title">Procedure&nbsp;5.1.&nbsp;To Change Root DN Privileges</div><ol class="procedure" type="1"><li class="step"><p>Start <span class="command"><strong>dsconfig</strong></span> in interactive mode.</p><div class="screen"><pre>$ dsconfig
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password</pre></div></li><li class="step"><p>Select the Root DN menu.</p></li><li class="step"><p>Select View and edit the Root DN.</p></li><li class="step"><p>Edit the <code class="literal">default-root-privilege-name</code>.</p></li><li class="step"><p>Make sure you apply the changes when finished.</p></li></ol></div><div class="procedure"><a name="change-individual-privileges"></a><div class="procedure-title">Procedure&nbsp;5.2.&nbsp;To Add Privileges on an Individual Entry</div><p>Privileges are specified using the <code class="literal">ds-privilege-name</code>
+   operational attribute, which you can change on the command-line using
+   <span class="command"><strong>ldapmodify</strong></span>.</p><ol class="procedure" type="1"><li class="step"><p>Determine the privileges to add.</p><div class="screen"><pre>$ cat privilege.ldif 
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+changetype: modify
+add: ds-privilege-name
+ds-privilege-name: config-read
+ds-privilege-name: password-reset
+</pre></div><p>This example lets the user read the server configuration, and reset
+    user passwords. In order for the user to be able to change a user password,
+    you must also allow the modification using ACIs. For this example, Kirsten
+    Vaughan is a member of the Directory Administrators group for Example.com,
+    and already has access to modify user entries.</p><p>Prior to having the privileges, Kirsten gets messages about
+    insufficent access when trying to read the server configuration, or
+    reset a user password.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --baseDN cn=config
+ "(objectclass=*)"
+SEARCH operation failed
+Result Code:  50 (Insufficient Access Rights)
+Additional Information:  You do not have sufficient privileges to perform
+ search operations in the Directory Server configuration
+$ ldappasswordmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --authzID "dn:uid=scarter,ou=People,dc=example,dc=com"
+ --newPassword changeit
+The LDAP password modify operation failed with result code 50
+Error Message:  You do not have sufficient privileges to perform password
+reset operations</pre></div></li><li class="step"><p>Apply the change as a user with the
+    <code class="literal">privilege-change</code> privilege.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename privilege.ldif
+Processing MODIFY request for uid=kvaughan,ou=People,dc=example,dc=com
+MODIFY operation successful for DN uid=kvaughan,ou=People,dc=example,dc=com</pre></div><p>At this point, Kirsten can perform the operations requiring
+    privileges.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --baseDN cn=config
+ "(objectclass=*)"
+dn: cn=config
+ds-cfg-return-bind-error-messages: false
+ds-cfg-default-password-policy: cn=Default Password Policy,cn=Password Policies,
+ cn=config
+&#8230;
+$ ldappasswordmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --authzID "dn:uid=scarter,ou=People,dc=example,dc=com"
+ --newPassword changeit
+The LDAP password modify operation was successful</pre></div></li></ol></div><div class="procedure"><a name="change-group-privileges"></a><div class="procedure-title">Procedure&nbsp;5.3.&nbsp;To Add Privileges For a Group of Administrators</div><p>For deployments with more than one administrator, you no doubt use
+   a group to define adminstrative rights. You can use a collective attribute
+   subentry to specify privileges for the administrator group.</p><p>Collective attributes provide a standard mechanism for defining
+   attributes that appear on all the entries in a particular subtree. OpenDJ
+   extends collective attributes to give you fine-grained control over the
+   which entries in the subtree are targetted. Also, OpenDJ lets you use
+   virtual attributes, such as <code class="literal">isMemberOf</code> to construct the
+   filter for targetting entries to which the collective attributes apply. This
+   allows you, for example, to define administrative privileges that apply to
+   all users who belong to an administrator group.</p><ol class="procedure" type="1"><li class="step"><p>Create an LDAP subentry that specifies the collective attributes.</p><div class="screen"><pre>$ cat collective.ldif 
+dn: cn=Administrator Privileges,dc=example,dc=com
+objectClass: collectiveAttributeSubentry
+objectClass: extensibleObject
+objectClass: subentry
+objectClass: top
+cn: Administrator Privileges
+ds-privilege-name;collective: config-read
+ds-privilege-name;collective: config-write
+ds-privilege-name;collective: ldif-export
+ds-privilege-name;collective: modify-acl
+ds-privilege-name;collective: password-reset
+ds-privilege-name;collective: proxied-auth
+subtreeSpecification: {base "ou=people", specificationFilter
+  "(isMemberOf=cn=Directory Administrators,ou=Groups,dc=example,dc=com)" }
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename collective.ldif
+Processing ADD request for cn=Administrator Privileges,dc=example,dc=com
+ADD operation successful for DN cn=Administrator Privileges,dc=example,dc=com</pre></div><p>The Directory Administrators group for Example.com includes members
+    like Kirsten Vaughan.</p></li><li class="step"><p>Observe that the change takes effect immediately.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --bindDN "uid=kvaughan,ou=people,dc=example,dc=com"
+ --bindPassword bribery
+ --authzID "dn:uid=scarter,ou=People,dc=example,dc=com"
+ --newPassword changeit
+The LDAP password modify operation was successful</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-acis"></a>5.4.&nbsp;Configuring Access Control</h2></div></div></div><a class="indexterm" name="d0e3503"></a><p>Access control instructions are defined in the data, as values for
+  <code class="literal">aci</code> attributes. They can be imported in LDIF. They can
+  be modified over LDAP. Yet in order to make changes to ACIs users first
+  need the <code class="literal">modify-acl</code> privilege described previously.
+  By default, only the root DN user has the <code class="literal">modify-acl</code>
+  privilege.</p><p>Global ACIs on <code class="literal">cn=Access Control Handler,cn=config</code>
+  can be set using the <span class="command"><strong>dsconfig</strong></span> command. Global ACIs have
+  attribute type <code class="literal">ds-cfg-global-aci</code>. Modify global ACIs from
+  the Access Control Handler menu in <span class="command"><strong>dsconfig</strong></span>.</p><a class="indexterm" name="d0e3533"></a><div class="itemizedlist"><p>Default global ACIs set up the following access rules.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Users can employ LDAP controls and perform extended operations.</p></li><li class="listitem"><p>Anonymous read access is allowed for most user data attributes.</p></li><li class="listitem"><p>Users can read password values on their own entries after binding.
+    (Also by default, password values are hashed.)</p></li><li class="listitem"><p>Anonymous read access is allowed for schema-related operational
+    attributes.</p></li><li class="listitem"><p>Anonymous read access is allowed for root DSE attributes describing
+    what the server supports.</p></li><li class="listitem"><p>Anonymous read access is allowed for operational attributes related
+    to entry updates and entry identification.</p></li><li class="listitem"><p>Access to replication data is denied.</p></li></ul></div><p>Users with write access to add ACIs and with the
+  <code class="literal">modify-acl</code> privilege can use the
+  <span class="command"><strong>ldapmodify</strong></span> command to change ACIs located in user
+  data.</p><p>This section therefore focuses on ACI examples, rather than
+  demonstrating how to update the directory for each example. To update ACIs,
+  either change them using the <span class="command"><strong>ldapmodify</strong></span> command, or
+  using OpenDJ Control Panel.</p><p>If you use OpenDJ Control Panel, find the entry to modify in the Manage
+  Entries window. Then try View &gt; LDIF View to edit the entry. Control Panel
+  checks your syntax and lets you know if you made an error before it saves any
+  changes.</p><p>For hints on updating directory entries with
+  <span class="command"><strong>ldapmodify</strong></span>, see the section on <a href="../../admin-guide/index/chap-ldap-operations.html#modify-ldap" class="link"><em class="citetitle">Modifying Entry
+  Attributes</em></a>, keeping in mind that the name of the ACI
+  attribute is <code class="literal">aci</code> as shown in the examples that
+  follow.</p><div class="example"><a name="access-control-anonymous-reads"></a><div class="example-title">Example&nbsp;5.1.&nbsp;ACI: Anonymous Reads &amp; Searches</div><div class="example-contents"><p>This works when the only attributes you do not want world-readable
+   are password attributes.</p><pre class="brush: plain;">aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
+ "authPassword || userPassword")(version 3.0;acl "Anonymous read-search access";
+ allow (read, search, compare)(userdn = "ldap:///anyone");)
+ </pre></div></div><br class="example-break"><div class="example"><a name="access-control-disable-anonymous"></a><div class="example-title">Example&nbsp;5.2.&nbsp;ACI: Disable Anonymous Access</div><div class="example-contents"><a class="indexterm" name="d0e3601"></a><p>By default OpenDJ denies access unless an access control explicitly
+   allows access.<a href="#ftn.d0e3608" class="footnote" name="d0e3608"><sup class="footnote">[3]</sup></a> However, OpenDJ also allows anonymous access by
+   default to use some controls, to perform certain extended operations, to
+   view root DSE operational attributes, to view directory schema definitions,
+   to view some other operational attibutes, and to perform compare and search
+   operations.</p><p>These default capabilities are defined on the
+   <code class="literal">global-aci</code> property of the access control handler, which
+   you can read by using the
+   <span class="command"><strong>dsconfig get-access-control-handler-prop</strong></span> command.</p><div class="screen"><pre>$ dsconfig
+ get-access-control-handler-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --property global-aci</pre></div><p>To disable anonymous read access for example, use the
+   <span class="command"><strong>dsconfig set-access-control-handler-prop</strong></span> command.</p><p>First, remove the <code class="literal">global-aci</code> attribute value that
+   allows anonymous read access. Do not wrap the lines in the following
+   example if you use it as the basis for your script.</p><div class="screen"><pre>$ dsconfig \
+ set-access-control-handler-prop \
+ --remove global-aci:\(targetattr!=\"userPassword\|\|authPassword\|\|changes\|\
+\|changeNumber\|\|changeType\|\|changeTime\|\|targetDN\|\|newRDN\|\
+\|newSuperior\|\|deleteOldRDN\|\|targetEntryUUID\|\|changeInitiatorsName\|\
+\|changeLogCookie\|\|includedAttributes\"\)\(version\ 3.0\;\ acl\ \"Anonymous\
+\ read\ access\"\;\ allow\ \(read,search,compare\)\
+\ userdn=\"ldap:///anyone\"\;\)\
+ --hostname opendj.example.com \
+ --port 4444 \
+ --bindDN cn=Directory\ Manager \
+ --bindPassword password \
+ --trustAll \
+ --no-prompt</pre></div><p>If the <code class="literal">global-aci</code> does not match the ACI exactly
+   then the command fails to remove the value. An alternative approach is to
+   use the <span class="command"><strong>dsconfig</strong></span> command interactively, adding the
+   <code class="option">--commandFilePath</code> option. You can then use the command
+   you capture to remove the property value on other servers for example.
+   To use the <span class="command"><strong>dsconfig</strong></span> command this way, start the
+   command as follows.</p><div class="screen"><pre>$ dsconfig
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --commandFilePath /tmp/captured-command.sh</pre></div><p>Next, add a global ACI value that allows authenticated users to
+   perform read operations. You can use <span class="command"><strong>dsconfig</strong></span>
+   interactively to add the ACI value as shown below
+   <code class="literal">(targetattr!= &#8230; userdn="ldap:///all";)</code>.</p><pre class="brush: plain;">global-aci: (targetattr!="userPassword||
+ authPassword||changes||changeNumber||changeType||changeTime||targetDN||newRDN||
+ newSuperior||deleteOldRDN||targetEntryUUID||changeInitiatorsName||
+ changeLogCookie||includedAttributes")(version 3.0; acl "Authenticated users
+ read access"; allow (read,search,compare) userdn="ldap:///all";)</pre><p>Notice that these changes are made to the OpenDJ directory server
+   configuration, and so are not replicated to other servers. You must instead
+   apply the changes separately to each server.</p></div></div><br class="example-break"><div class="example"><a name="access-control-full-access"></a><div class="example-title">Example&nbsp;5.3.&nbsp;ACI: Full Access for Administrators</div><div class="example-contents"><p>Directory Administrators need privileges as well for full access to
+   administrative operations.</p><pre class="brush: plain;">aci: (target="ldap:///dc=example,dc=com") (targetattr =
+ "* || +")(version 3.0;acl "Admins can run amok"; allow(
+ all, proxy, import, export) groupdn =
+ "ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)
+ </pre><p>Notice both <code class="literal">targetattr = "* || +"</code>, which permits
+   access to both all user attributes and all operational attributes, and
+   <code class="literal">allow(all, proxy, import, export)</code>, which permits not
+   only all user operations, but also proxy authorization as well as data
+   import and export operations.</p></div></div><br class="example-break"><div class="example"><a name="access-control-selfwrite-password"></a><div class="example-title">Example&nbsp;5.4.&nbsp;ACI: Change Own Password</div><div class="example-contents"><p>By default this capability is set in a global ACI.</p><pre class="brush: plain;">aci: (target ="ldap:///ou=People,dc=example,dc=com")(targetattr =
+ "authPassword || userPassword")(version 3.0;acl "Allow users to change pass
+ words"; allow (write)(userdn = "ldap:///self");)</pre></div></div><br class="example-break"><div class="example"><a name="access-control-selfwrite-group"></a><div class="example-title">Example&nbsp;5.5.&nbsp;ACI: Manage Own Group Membership</div><div class="example-contents"><p>For some static groups such as carpoolers and social club members,
+   you might choose to let users manage their own memberships.</p><pre class="brush: plain;">aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(
+ targetattr = "member")(version 3.0;acl "Self registration"; allow(selfwrite)(
+ userdn = "ldap:///uid=*,ou=People,dc=example,dc=com");)</pre></div></div><br class="example-break"><div class="example"><a name="access-control-self-service-group"></a><div class="example-title">Example&nbsp;5.6.&nbsp;ACI: Manage Self Service Groups</div><div class="example-contents"><p>Let users create and delete self-managed groups.</p><pre class="brush: plain;">aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(
+ targattrfilters="add=objectClass:(objectClass=groupOfNames)")(version 3.0;
+ acl "All can create self service groups"; allow (add)(userdn= "
+ ldap:///uid=*,ou=People,dc=example,dc=com");)
+aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(version 3
+ .0; acl "Owner can delete self service groups"; allow (delete)(userattr= "
+ owner#USERDN");)</pre></div></div><br class="example-break"><div class="example"><a name="access-control-loopback-only"></a><div class="example-title">Example&nbsp;5.7.&nbsp;ACI: Permit Clear Text Access Over Loopback Only</div><div class="example-contents"><p>This ACI uses IP address and Security Strength Factor subjects.</p><pre class="brush: plain;">aci: (target = "ldap:///dc=example,dc=com")(targetattr =
+ "*")(version 3.0;acl "Use loopback only for LDAP in the clear"; deny (all)(
+ ip != "127.0.0.1" and ssf &lt;= "1");)</pre><p>The <code class="literal">ssf</code> is one for example when using SSL but you
+   have not configured a cipher, so the packets are checksummed for integrity
+   checking by all content is nevertheless sent in clear text.</p></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="get-effective-rights"></a>5.5.&nbsp;Viewing Effective Rights</h2></div></div></div><a class="indexterm" name="d0e3725"></a><a class="indexterm" name="d0e3730"></a><p>Once you set up a number of ACIs, you might find it difficult to
+  understand by inspection what rights a user actually has to a given entry.
+  The Get Effective Rights control can help.</p><div class="note"><h3 class="title">Note</h3><p>The control OID, <code class="literal">1.3.6.1.4.1.42.2.27.9.5.2</code>, is
+   not allowed by the default global ACIs.</p></div><p>In this example, Babs Jensen is the owner of a small group of people
+  who are willing to carpool.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN "ou=Self Service,ou=Groups,dc=example,dc=com"
+ "cn=*" 
+dn: cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com
+objectClass: groupOfNames
+objectClass: top
+member: uid=bjensen,ou=People,dc=example,dc=com
+description: People who are willing to carpool
+owner: uid=bjensen,ou=People,dc=example,dc=com
+cn: Carpoolers
+</pre></div><p>Performing the same search with the get effective rights control, and
+  asking for the <code class="literal">aclRights</code> attribute, shows what rights
+  Babs has on the entry.</p><div class="screen"><pre>$ ldapsearch
+ --control effectiverights
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN "ou=Self Service,ou=Groups,dc=example,dc=com"
+ "cn=*"
+ aclRights
+dn: cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com
+aclRights;entryLevel: add:0,delete:1,read:1,write:0,proxy:0
+</pre></div><p>Requesting the <code class="literal">aclRightsInfo</code> attribute results in
+  information about the ACIs applied to arrive at the results.</p><div class="screen"><pre>$ ldapsearch
+ --control effectiverights
+ --port 1389
+ --bindDN "uid=bjensen,ou=people,dc=example,dc=com"
+ --bindPassword hifalutin
+ --baseDN "ou=Self Service,ou=Groups,dc=example,dc=com"
+ "cn=*"
+ aclRights
+ aclRightsInfo
+dn: cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com
+aclRightsInfo;logs;entryLevel;read: acl_summary(main): access allowed(read) on e
+ ntry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, objectClas
+ s) to (uid=bjensen,ou=People,dc=example,dc=com) (not proxied) ( reason: evaluat
+ ed allow , deciding_aci: Anonymous read-search access)
+aclRightsInfo;logs;entryLevel;write: acl_summary(main): access not allowed(write
+ ) on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL
+ ) to (uid=bjensen,ou=People,dc=example,dc=com) (not proxied) ( reason: no acis 
+ matched the subject )
+aclRightsInfo;logs;entryLevel;add: acl_summary(main): access not allowed(add) on
+  entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL) to
+  (uid=bjensen,ou=People,dc=example,dc=com) (not proxied) ( reason: no acis matc
+ hed the subject )
+aclRightsInfo;logs;entryLevel;delete: acl_summary(main): access allowed(delete) 
+ on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL) 
+ to (uid=bjensen,ou=People,dc=example,dc=com) (not proxied) ( reason: evaluated 
+ allow , deciding_aci: Owner can delete self service groups)
+aclRights;entryLevel: add:0,delete:1,read:1,write:0,proxy:0
+aclRightsInfo;logs;entryLevel;proxy: acl_summary(main): access not allowed(proxy
+ ) on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL
+ ) to (uid=bjensen,ou=People,dc=example,dc=com) (not proxied) ( reason: no acis 
+ matched the subject )
+</pre></div><p>You can also request the effective rights for another user by using the
+  <code class="option">--getEffectiveRightsAuthzid</code> (short form: <code class="option">-g</code>)
+  option, which takes the authorization identity of the other user as an
+  argument. The following example shows Directory Manager checking anonymous
+  user rights to the same entry. Notice that the authorization identity for an
+  anonymous user is expressed as <code class="literal">"dn:"</code>.</p><div class="screen"><pre>$ ldapsearch
+ --getEffectiveRightsAuthzid "dn:"
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN "ou=Self Service,ou=groups,dc=example,dc=com"
+ "cn=*" aclRightsInfo
+dn: cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com
+aclRightsInfo;logs;entryLevel;read: acl_summary(main): access allowed(read) on e
+ ntry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, objectClas
+ s) to (anonymous) (not proxied) ( reason: evaluated allow , deciding_aci: Anony
+ mous read-search access)
+aclRightsInfo;logs;entryLevel;write: acl_summary(main): access not allowed(write
+ ) on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL
+ ) to (anonymous) (not proxied) ( reason: no acis matched the subject )
+aclRightsInfo;logs;entryLevel;add: acl_summary(main): access not allowed(add) on
+  entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL) to
+  (anonymous) (not proxied) ( reason: no acis matched the subject )
+aclRightsInfo;logs;entryLevel;delete: acl_summary(main): access not allowed(dele
+ te) on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NU
+ LL) to (anonymous) (not proxied) ( reason: no acis matched the subject )
+aclRightsInfo;logs;entryLevel;proxy: acl_summary(main): access not allowed(proxy
+ ) on entry/attr(cn=Carpoolers,ou=Self Service,ou=Groups,dc=example,dc=com, NULL
+ ) to (anonymous) (not proxied) ( reason: no acis matched the subject )</pre></div><p>When you need to check access to an attribute that might not yet exist
+  on the entry, you can further use the
+  <code class="option">--getEffectiveRightsAttribute</code> (short form:
+  <code class="option">-e</code>) option, which takes an attribute list as an argument.
+  The following example shows Directory Manager checking anonymous user
+  access to the description attribute for the Self Service groups organizational
+  unit entry. The description attribute is not present on the entry, yet.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN "ou=Self Service,ou=groups,dc=example,dc=com"
+ "ou=Self Service" description
+dn: ou=Self Service,ou=Groups,dc=example,dc=com
+
+$ ldapsearch
+ --getEffectiveRightsAuthzid "dn:"
+ --getEffectiveRightsAttribute description
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN "ou=Self Service,ou=groups,dc=example,dc=com"
+ "ou=Self Service" aclRights
+dn: ou=Self Service,ou=Groups,dc=example,dc=com
+aclRights;attributeLevel;description: search:1,read:1,compare:1,write:0,selfwrit
+ e_add:0,selfwrite_delete:0,proxy:0
+aclRights;entryLevel: add:0,delete:0,read:1,write:0,proxy:0</pre></div></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e3608" class="footnote"><p><a href="#d0e3608" class="para"><sup class="para">[3] </sup></a>This does not apply to the directory root
+   user, such as <code class="literal">cn=Directory Manager</code>, who bypasses
+   ACIs.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-connection-handlers.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-ldap-operations.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;4.&nbsp;Configuring Connection Handlers&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;6.&nbsp;Performing LDAP Operations</td></tr></table></div>
+</html>

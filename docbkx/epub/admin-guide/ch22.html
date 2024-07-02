@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 22. Tuning Servers For Performance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-tuning"/>Chapter 22. Tuning Servers For Performance</h1></div></div></div><a id="d0e11054" class="indexterm"/><p>Server tuning refers to the art of adjusting server, JVM, and system
+ configuration to meet the service level performance requirements of directory
+ clients. In the optimal case you achieve service level performance
+ requirements without much tuning at all, perhaps only setting JVM runtime
+ options when installing OpenDJ.</p><p>If you are reading this chapter, however, you are probably not
+ facing an optimal situation. Instead you are looking for trade offs that
+ maximize performance for clients given the constraints of your deployment.
+ This chapter therefore aims to provide suggestions on how to measure and
+ to improve directory service performance for better trade offs.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="perf-define-starting-points"/>22.1. Defining Performance Requirements &amp; Constraints</h1></div></div></div><p>Your key performance requirement is most likely to satisfy your
+  users or customers with the resources available to you. Before you can
+  solve potential performance problems, define what those users or customers
+  expect, and determine what resources you will have to satisfy their
+  expectations.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-sla"/>22.1.1. Service-Level Agreements</h2></div></div></div><p>Service-level agreement (SLA) is a formal name for what directory
+   client applications and the people who run them expect from your service in
+   terms of performance.</p><p>SLAs might cover many aspects of the directory service. Whether or not
+   your SLA is formally defined, you ought to know what is expected, or at least
+   what you provide, in the following four areas.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Directory service <em class="firstterm">response times</em></p><p>Directory service response times range from less than a
+     millisecond on average across a low latency connection on the same
+     network to however long it takes your network to deliver the response.
+     More important than average or best response times is the response time
+     distribution, because applications set timeouts based on worst case
+     scenarios. For example, a response time performance requirement might
+     be defined as, "Directory response times must average less than 10
+     milliseconds for all operations except searches returning more than 10
+     entries, with 99.9% of response times under 40 milliseconds."</p></li><li class="listitem"><p>Directory service <em class="firstterm">throughput</em></p><a id="d0e11086" class="indexterm"/><p>Directory service throughput can range up to many thousands of
+     operations per second. In fact there is no upper limit for read operations
+     such as searches, because only write operations must be replicated. To
+     increase read throughput, simply add additional replicas. More important
+     than average throughput is peak throughput. You might have peak write
+     throughput in the middle of the night when batch jobs update entries in
+     bulk, and peak binds for a special event or first thing Monday morning.
+     For example, a throughput performance requirement might be expressed as,
+     "The directory service must sustain a mix of 5,000 operations per second
+     made up of 70% reads, 25% modifies, 3% adds, and 2% deletes."</p><p>Even better is to mimic the behavior of key operations for
+     performance testing, so that you understand the patterns of operations
+     in the throughput you need to provide.</p></li><li class="listitem"><p>Directory service <em class="firstterm">availability</em></p><p>OpenDJ is designed to let you build directory services that are
+     basically available, including during maintenance and even upgrade of
+     individual servers. Yet, in order to reach very high levels of
+     availability, you must make sure not only that the software is
+     designed for availability, but also that your operations execute in
+     such a way as to preserve availability. Availability requirements
+     can be as lax as best effort, or as stringent as 99.999% or more
+     uptime.</p><p>Replication is the OpenDJ feature that allows you to build a
+     highly available directory service.</p></li><li class="listitem"><p>Directory service administrative support</p><p>Do not forget to make sure you understand and set expectations
+     about how you support your users when they run into trouble. Directory
+     services can perhaps help you turn password management into a self-service
+     visit to a web site, but some users no doubt still need to know what they
+     can expect if they need your help.</p></li></ul></div><p>Writing down the SLA, even if your first version consists of
+   guesses, helps you reduce performance tuning from an open-ended project
+   to a clear set of measurable goals for a manageable project with a definite
+   outcome.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-constraints"/>22.1.2. Available Resources</h2></div></div></div><p>With your SLA in hand, take inventory of the server, networks,
+   storage, people, and other resources at your disposal. Now is the time to
+   estimate whether it is possible to meet the requirements at all.</p><p>If for example you are expected to serve more throughput than the
+   network can transfer, maintain high availability with only one physical
+   machine, store 100 GB of backups on a 50 GB partition, or provide 24/7
+   support all alone, no amount of tweaking available resources is likely to
+   fix the problem.</p><p>When checking that the resources you have at least theoretically
+   suffice to meet your requirements, do not forget that high availability in
+   particular requires at least two of everything to avoid single points
+   of failure. Be sure to list the resources you expect to have, when and how
+   long you expect to have them, and why you need them. Also make note of
+   what is missing and why.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="perf-hardware"/>22.1.2.1. Server Hardware Recommendations</h3></div></div></div><p>Concerning server hardware, OpenDJ runs on systems with Java support,
+    and is therefore quite portable. That said, OpenDJ tends to perform best on
+    single-board, x86 systems due to low memory latency.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="perf-storage"/>22.1.2.2. Storage Recommendations</h3></div></div></div><p>OpenDJ is designed to work with local storage for the database,
+    not for network file systems such as NFS.</p><p>High performance storage is essential if you need to handle high
+    write throughput.</p><p>The Berkeley Java Edition DB works well with traditional disks as
+    long as the database cache size allows the DB to stay fully cached in
+    memory. This is the case because the database transaction log is append
+    only. When the DB is too big to stay cached in memory, however, then
+    cache misses lead to random disk access, slowing OpenDJ performance.</p><p>You might mitigate this effect by using solid-state disks for
+    persistent storage, or for file system cache.</p><p>Regarding database size on disk, if you have sustained write traffic
+    then the database grows to about twice its initial size on disk. This is
+    normal, and due to the way the database manages its logs. The size on disk
+    does not impact the DB cache size requirements.</p></div></div></div></div></body></html>

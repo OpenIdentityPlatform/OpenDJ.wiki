@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. Getting Schema Information</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="get-schema-information"/>7.3. Getting Schema Information</h1></div></div></div><a id="d0e2059" class="indexterm"/><p>The root DSE attribute <code class="literal">subschemaSubentry</code> shows
+  the DN of the entry holding LDAP schema definitions. LDAP schema defines the
+  object classes, attributes types, attribute value syntaxes, matching rules
+  and so on that constrain entries held by the LDAP server.</p><p>The <code class="literal">org.forgerock.opendj.ldap.schema</code> package
+  is devoted to constructing and querying LDAP schemas. The
+  <code class="literal">Schema</code> class for example lets you
+  <code class="literal">readSchemaForEntry()</code> to get the relevant schema from the
+  subschema subentry, and then <code class="literal">validateEntry()</code> to check
+  an entry your application has constructed before sending the entry to the
+  server.</p></div></body></html>

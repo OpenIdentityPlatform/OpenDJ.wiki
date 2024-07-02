@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;9.&nbsp;Managing Data Replication</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-indexing.html" title="Chapter&nbsp;8.&nbsp;Indexing Attribute Values"><link rel="next" href="chap-backup-restore.html" title="Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;9.&nbsp;Managing Data Replication</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-indexing.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-backup-restore.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-replication"></a>Chapter&nbsp;9.&nbsp;Managing Data Replication</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-replication.html#repl-quick-setup">9.1. Replication Quick Setup</a></span></dt><dt><span class="section"><a href="chap-replication.html#about-repl">9.2. About Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#configure-repl">9.3. Configuring Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-change-notification">9.4. Change Notification For Your Applications</a></span></dt></dl></div><p>OpenDJ uses advanced data replication with automated conflict
+ resolution to help ensure your directory services remain available in the
+ event a server crashes or a network goes down, and also as you backup or
+ upgrade your directory service. You can configure data replication as part
+ of OpenDJ installation, and in many cases let replication do its work in
+ the background.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="repl-quick-setup"></a>9.1.&nbsp;Replication Quick Setup</h2></div></div></div><a class="indexterm" name="d0e6482"></a><a class="indexterm" name="d0e6487"></a><p>You can set up replication during installation by choosing to
+  configure replication through the setup wizard.</p><p>In the Topology Options screen for the first server you set up, select
+  This server will be part of a replication topology. If you also choose
+  Configure as Secure, then replication traffic is protected by SSL.</p><div class="mediaobject" align="center"><a name="figure-repla-setup"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/replA-setup.png" align="middle" height="360"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-repla-setup.html" target="longdesc">D</a>]</span></div></div><p>In the Topology Options screen for subsequent servers, also select
+  There is already a server in the topology, providing the Host Name,
+  Administration Connector Port number, Admin User, and Admin Password for
+  the first replica you set up.</p><div class="mediaobject" align="center"><a name="figure-replb-setup"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/replB-setup.png" align="middle" height="360"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-replb-setup.html" target="longdesc">D</a>]</span></div></div><p>You also set up a global administrator account, stored under
+  <code class="literal">cn=admin data</code> across replicas, used to manage replication
+  in the topology.</p><div class="mediaobject" align="center"><a name="figure-replb-global-admin"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/replB-global-admin.png" align="middle" height="360"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-replb-global-admin.html" target="longdesc">D</a>]</span></div></div><p>You further set up what to replicate.</p><div class="mediaobject" align="center"><a name="figure-replb-data-repl"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/replB-data-repl.png" align="middle" height="360"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-replb-data-repl.html" target="longdesc">D</a>]</span></div></div><p>Once replication is set up, it works for all the replicas. You can
+  monitor the replication connection and status through the OpenDJ Control
+  Panel.</p><div class="mediaobject" align="center"><a name="figure-repla-monitor-repl"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/replA-monitor-repl.png" align="middle" height="360"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-repla-monitor-repl.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-repl"></a>9.2.&nbsp;About Replication</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-replication.html#repl-what-it-is">9.2.1. What Replication Is</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-per-suffix">9.2.2. Replication Per Suffix</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-connection-selection">9.2.3. Replication Connection Selection</a></span></dt></dl></div><a class="indexterm" name="d0e6540"></a><p>Before you take replication further than setting up replication
+  in the setup wizard, read this section to learn more about how OpenDJ
+  replication works.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-what-it-is"></a>9.2.1.&nbsp;What Replication Is</h3></div></div></div><p>Replication is the process of copying updates between OpenDJ
+   directory servers such that all servers converge on identical copies of
+   directory data. Replication is designed to let convergence happen over
+   time by default. <a href="#ftn.d0e6552" class="footnote" name="d0e6552"><sup class="footnote">[6]</sup></a> Letting convergence
+   happen over time means that different replicas can be momentarily out of
+   sync, but it also means that if you lose an individual server or even an
+   entire data center, your directory service can keep on running, and then
+   get back in sync when the servers are restarted or the network is
+   repaired.</p><p>Replication is specific to the OpenDJ directory service. Replication
+   uses a specific protocol that replays update operations quickly, storing
+   enough historical information about the updates to resolve most conflicts
+   automatically. For example, if two client applications separately update
+   a user entry to change the phone number, replication can work out which
+   was the latest change, and apply that change across servers. The historical
+   information needed to resolve these issues is periodically purged to avoid
+   growing larger and larger forever. As a directory administrator, you must
+   ensure that you do not purge the historical information more often than you
+   backup your directory data.</p><p>Keep server clocks synchronized for your topology. You can use NTP for
+   example. Keeping server clocks synchronized helps prevent issues with SSL
+   connections and with replication itself. Keeping server clocks synchronized
+   also makes it easier to compare timestamps from multiple servers.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-per-suffix"></a>9.2.2.&nbsp;Replication Per Suffix</h3></div></div></div><p>The primary unit of replication is the suffix, specified by a
+   base DN such as <code class="literal">dc=example,dc=com</code>.<a href="#ftn.d0e6568" class="footnote" name="d0e6568"><sup class="footnote">[7]</sup></a> Replication also depends on the directory schema, defined on
+   <code class="literal">cn=schema</code>, and the <code class="literal">cn=admin data</code>
+   suffix with administrative identities and certificates for protecting
+   communications. Thus that content gets replicated as well.</p><p>The set of OpenDJ servers replicating data for a given suffix is
+   called a replication topology. You can have more than one replication
+   topology. For example, one topology could be devoted to
+   <code class="literal">dc=example,dc=com</code>, and another to
+   <code class="literal">dc=example,dc=org</code>. OpenDJ servers are capable of
+   serving more than one suffix. They are also capable of participating in
+   more than one replication topology.</p><div class="mediaobject" align="center"><a name="figure-replication-topologies-right"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/repl-topologies-right.png" align="middle" height="360" alt="Three replication topologies set up correctly"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-replication-topologies-right.html" target="longdesc">D</a>]</span></div></div><p>Within a replication topology, the suffixes being replicated are
+   identified to the replication servers by their DN. As all the replication
+   servers are fully connected in a topology, a consequence is that it is
+   impossible to have multiple "sub-topologies" within the overall set of
+   servers as illustrated in the following diagram.</p><div class="mediaobject" align="center"><a name="figure-replication-topologies-wrong"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/repl-topologies-wrong.png" align="middle" height="360" alt="Two replication topologies, one of which does not work"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-replication-topologies-wrong.html" target="longdesc">D</a>]</span></div></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-connection-selection"></a>9.2.3.&nbsp;Replication Connection Selection</h3></div></div></div><p>In order to understand what happens when individual servers stop
+   responding due to a network partition or a crash, know that OpenDJ can
+   offer both directory service and also replication service, and the two
+   services are not the same, even if they can run alongside each other in
+   the same OpenDJ server in the same Java Virtual Machine.</p><p>Replication relies on the replication service provided by OpenDJ
+   replication servers, where OpenDJ directory servers publish changes made
+   to their data, and subscribe to changes published by other OpenDJ directory
+   servers. A replication server manages replication data only, handling
+   replication traffic with directory servers and with other replication
+   servers, receiving, sending, and storing only changes to directory data
+   rather than directory data itself. Once a replication server is connected
+   to a replication topology, it maintains connections to all other
+   replication servers in that topology.</p><p>A directory server handles directory data. It responds to requests,
+   stores directory data and historical information. For each replicated
+   suffix, such as <code class="literal">dc=example,dc=com</code>,
+   <code class="literal">cn=schema</code> and <code class="literal">cn=admin data</code>, the
+   directory server publishes changes to a replication server, and subscribes
+   to changes from that replication server. (Directory servers do not publish
+   changes to other directory servers.) A directory server also resolves any
+   conflicts that arise when reconciling changes from other directory servers,
+   using the historical information about changes to resolve the conflicts.
+   (Conflict resolution is the responsibility of the directory server rather
+   than the replication server.)</p><p>Once a directory server is connected to a replication topology for a
+   particular suffix, it connects to one replication server at a time for that
+   suffix. The replication server provides the directory server with a list of
+   all replication servers for that suffix. Given the list of possible
+   replication servers to which it can connect, the directory server can
+   determine which replication server to connect to when starting up, or when
+   the current connection is lost or becomes unresponsive.</p><div class="orderedlist"><p>For each replicated suffix, a directory server prefers to connect to
+    a replication server:</p><ol class="orderedlist" type="1"><li class="listitem"><p>In the same group as the directory server</p></li><li class="listitem"><p>Having the same initial data for the suffix as the directory
+     server</p></li><li class="listitem"><p>If initial data were the same, having all the latest changes from
+     the directory server</p></li><li class="listitem"><p>Running in the same Java Virtual Machine as the directory
+     server</p></li><li class="listitem"><p>Having the most available capacity relative to other eligible
+     replication servers</p><p>Available capacity depends on how many directory servers in the
+     topology are already connected to a replication server, and what
+     proportion of all directory servers in the topology ought to be connected
+     to the replication server.</p><p>To determine what proportion of the total number of directory
+     servers should be connected to a replication server, OpenDJ uses
+     replication server weight. When configuring a replication server, you
+     can assign it a weight (default: 1). The weight property takes an integer
+     that indicates capacity to provide replication service relative to other
+     servers. For example, a weight of 2 would indicate a replication server
+     that can handle twice as many connected servers as a replication server
+     with weight 1.</p><p>The proportion of directory servers in a topology that should be
+     connected to a given replication server is equal to (replication server
+     weight)/(sum of replication server weights). In other words, if there are
+     4 replication servers in a topology each with default weights, the
+     proportion for each replication server is 1/4.</p></li></ol></div><p>Consider a situation where 7 directory servers are connected to
+   replication servers A, B, C, and D for <code class="literal">dc=example,dc=com</code>
+   data. Suppose 2 directory servers each are connected to A, B, and C, and 1
+   directory server is connected to replication server D. Replication server D
+   is therefore the server with the most available capacity relative to other
+   replication servers in the topology. All other criteria being equal,
+   replication server D is the server to connect to when an 8th directory
+   server joins the topology.</p><p>The directory server regularly updates the list of replication servers
+   in case it must reconnect. As available capacity of replication servers for
+   each replication topology can change dynamically, a directory server can
+   potentially reconnect to another replication server to balance the
+   replication load in the topology. For this reason the server can also end
+   up connected to different replication servers for different suffixes.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-repl"></a>9.3.&nbsp;Configuring Replication</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-replication.html#enable-repl">9.3.1. Enabling Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#init-repl">9.3.2. Initializing Replicas</a></span></dt><dt><span class="section"><a href="chap-replication.html#stop-repl">9.3.3. Stopping Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-dedicated-servers">9.3.4. Stand-alone Replication Servers</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-groups">9.3.5. Replication Groups</a></span></dt><dt><span class="section"><a href="chap-replication.html#read-only-repl">9.3.6. Read-Only Replicas</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-assured">9.3.7. Assured Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-subtree">9.3.8. Subtree Replication</a></span></dt><dt><span class="section"><a href="chap-replication.html#repl-fractional">9.3.9. Fractional Replication</a></span></dt></dl></div><a class="indexterm" name="d0e6679"></a><p>This section shows how to configure replication with command-line
+  tools.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="enable-repl"></a>9.3.1.&nbsp;Enabling Replication</h3></div></div></div><p>You can start the replication process by using the
+   <span class="command"><strong>dsreplication enable</strong></span> command.</p><div class="screen"><pre>$ dsreplication
+ enable
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --host1 opendj.example.com
+ --port1 4444
+ --bindDN1 "cn=Directory Manager"
+ --bindPassword1 password
+ --replicationPort1 8989
+ --host2 opendj2.example.com
+ --port2 4444
+ --bindDN2 "cn=Directory Manager"
+ --bindPassword2 password
+ --replicationPort2 8989
+ --trustAll
+ --no-prompt
+
+Establishing connections ..... Done.
+Checking registration information ..... Done.
+Updating remote references on server opendj.example.com:4444 ..... Done.
+Configuring Replication port on server opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj2.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj2.example.com:4444 ..... Done.
+Initializing registration information on server opendj2.example.com:4444 with
+ the contents of server opendj.example.com:4444 ..... Done.
+Initializing schema on server opendj2.example.com:4444 with the contents of
+ server opendj.example.com:4444 ..... Done.
+
+Replication has been successfully enabled.  Note that for replication to
+ work you must initialize the contents of the base DN's that are being
+  replicated (use dsreplication initialize to do so).
+
+See
+/var/.../opends-replication-7958637258600693490.log
+for a detailed log of this operation.</pre></div><p>To enable secure connections for replication use the
+   <code class="option">--secureReplication1</code> and
+   <code class="option">--secureReplication2</code> options, which are equivalent to
+   selecting Configure as Secure in the replication topology options screen of
+   the setup wizard.</p><p>As you see in the command output, replication is set up to function
+   once enabled. You must however initialize replication in order to start
+   the process.</p><div class="tip"><h3 class="title">Tip</h3><p>When scripting the configuration to set up multiple replicas in quick
+    succession, use the same initial replication server each time you run the
+    command. In other words, pass the same <code class="option">--host1</code>,
+    <code class="option">--port1</code>, <code class="option">--bindDN1</code>,
+    <code class="option">--bindPassword1</code>, and <code class="option">--replicationPort1</code>
+    options for each of the other replicas that you set up in your
+    script.</p></div><p>If you need to add another OpenDJ directory server to participate
+   in replication, use the <span class="command"><strong>dsreplication enable</strong></span> with
+   the new server as the second server.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="init-repl"></a>9.3.2.&nbsp;Initializing Replicas</h3></div></div></div><p>You can initialize replication between servers by performing
+   initialization over the network after you have enabled replication, or by
+   importing the same LDIF data on all servers and then enabling replication.
+   You can also add a new server by restoring a backup from an existing replica
+   onto the new server and then enabling replication with an existing
+   replica.</p><div class="itemizedlist"><p>The alternatives are described step-by-step in the following
+    procedures.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a class="xref" href="chap-replication.html#init-repl-online" title="Procedure&nbsp;9.1.&nbsp;To Initialize Replication Over the Network">Procedure&nbsp;9.1, &#8220;To Initialize Replication Over the Network&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-replication.html#init-repl-ldif" title="Procedure&nbsp;9.2.&nbsp;To Initialize All Servers From the Same LDIF">Procedure&nbsp;9.2, &#8220;To Initialize All Servers From the Same LDIF&#8221;</a></p></li><li class="listitem"><p><a class="xref" href="chap-replication.html#init-repl-backup" title="Procedure&nbsp;9.3.&nbsp;To Create a New Replica From Existing Backup">Procedure&nbsp;9.3, &#8220;To Create a New Replica From Existing Backup&#8221;</a></p></li></ul></div><div class="procedure"><a name="init-repl-online"></a><div class="procedure-title">Procedure&nbsp;9.1.&nbsp;To Initialize Replication Over the Network</div><p>Initialization over the network while the server is online works well
+    when you have no initial data, or when your network bandwidth is large
+    compared to the initial amount of data to replicate.</p><ol class="procedure" type="1"><li class="step"><p>Enable replication on all servers.</p><p>See <a class="xref" href="chap-replication.html#enable-repl" title="9.3.1.&nbsp;Enabling Replication">Section&nbsp;9.3.1, &#8220;Enabling Replication&#8221;</a> for instructions.</p></li><li class="step"><p>Start replication with the <span class="command"><strong>dsreplication
+     initialize-all</strong></span> command.</p><div class="screen"><pre>$ dsreplication
+ initialize-all
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --hostname opendj.example.com
+ --port 4444
+ --trustAll
+ --no-prompt
+
+Initializing base DN dc=example,dc=com with the contents from
+ opendj.example.com:4444: 160 entries processed (100 % complete).
+Base DN initialized successfully.
+
+See
+/var/.../opends-replication-5020375834904394170.log
+for a detailed log of this operation.</pre></div></li></ol></div><div class="procedure"><a name="init-repl-ldif"></a><div class="procedure-title">Procedure&nbsp;9.2.&nbsp;To Initialize All Servers From the Same LDIF</div><p>This procedure can be useful when you are starting with a large amount
+    of directory data that is available locally to all directory servers.</p><ol class="procedure" type="1"><li class="step"><p>Import the same LDIF on all servers as described in the procedure,
+     <a href="../../admin-guide/index/chap-import-export.html#import-ldif" class="link"><em class="citetitle">To Import LDIF
+     Data</em></a>.</p><p>Do not yet accept updates to the directory data.
+     <a class="xref" href="chap-replication.html#read-only-repl" title="9.3.6.&nbsp;Read-Only Replicas">Section&nbsp;9.3.6, &#8220;Read-Only Replicas&#8221;</a> shows how to prevent replicas from
+     accepting updates from clients.</p></li><li class="step"><p>Enable replication for all servers.</p><p>See <a class="xref" href="chap-replication.html#enable-repl" title="9.3.1.&nbsp;Enabling Replication">Section&nbsp;9.3.1, &#8220;Enabling Replication&#8221;</a> for instructions.</p></li><li class="step"><p>Allow updates to the directory data by setting
+     <code class="literal">writability-mode:enabled</code> using a command like the
+     one you found in <a class="xref" href="chap-replication.html#read-only-repl" title="9.3.6.&nbsp;Read-Only Replicas">Section&nbsp;9.3.6, &#8220;Read-Only Replicas&#8221;</a>.</p></li></ol></div><div class="procedure"><a name="init-repl-backup"></a><div class="procedure-title">Procedure&nbsp;9.3.&nbsp;To Create a New Replica From Existing Backup</div><p>You can create a new replica from a backup of a server in the existing
+    topology.</p><ol class="procedure" type="1"><li class="step"><p>Install a new server to use as the new replica.</p></li><li class="step"><p>Backup the database on an existing server as described in
+     <a href="../../admin-guide/index/chap-backup-restore.html#backup" class="link"><em class="citetitle">Backing Up Directory
+     Data</em></a>.</p><p>At this point, other servers in the topology can continue to process
+     updates.</p></li><li class="step"><p>Enable replication on the new replica.</p><div class="screen"><pre>$ dsreplication
+ enable
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --host1 opendj.example.com
+ --port1 4444
+ --bindDN1 "cn=Directory Manager"
+ --bindPassword1 password
+ --replicationPort1 8989
+ --host2 opendj3.example.com
+ --port2 4444
+ --bindDN2 "cn=Directory Manager"
+ --bindPassword2 password
+ --replicationPort2 8989
+ --trustAll
+ --no-prompt
+
+Establishing connections ..... Done.
+Checking registration information ..... Done.
+Updating remote references on server opendj.example.com:4444 ..... Done.
+Configuring Replication port on server opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj2.example.com:4444 ..... Done.
+Updating remote references on server opendj2.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj3.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj3.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj2.example.com:4444 ..... Done.
+Initializing registration information on server opendj3.example.com:4444 with
+ the contents of server opendj.example.com:4444 ..... Done.
+
+Replication has been successfully enabled.  Note that for replication to
+ work you must initialize the contents of the base DN's that are being
+ replicated (use dsreplication initialize to do so).
+
+See
+/var/.../opends-replication-1672058070147419978.log
+for a detailed log of this operation.</pre></div><p>Contrary to the message from the command, you do not need to use
+     the <span class="command"><strong>dsreplication initialize</strong></span> command at this
+     point.</p></li><li class="step"><p>On the new server, restore the database from the backup
+     archive as described in the procedure, <a href="../../admin-guide/index/chap-backup-restore.html#restore-replica" class="link"><em class="citetitle">To Restore a
+     Replica</em></a>.</p><p>As long as you restore the database on the new replica before the
+     replication purge delay runs out, updates processed by other servers after
+     you created the backup are replicated to the new server after you restore
+     the data.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="stop-repl"></a>9.3.3.&nbsp;Stopping Replication</h3></div></div></div><a class="indexterm" name="d0e6837"></a><p>How you stop replication depends on whether the change is meant to
+   be temporary or permanent.</p><div class="procedure"><a name="stop-repl-tmp"></a><div class="procedure-title">Procedure&nbsp;9.4.&nbsp;To Stop Replication Temporarily For a Replica</div><p>If you need to stop a server from replicating temporarily, you can
+    do so using <span class="command"><strong>dsconfig</strong></span> command.</p><div class="warning"><h3 class="title">Warning</h3><p>Do not allow modifications on the replica for which replication is
+     disabled, as no record of such changes is kept, and the changes cause
+     replication to diverge.</p></div><ol class="procedure" type="1"><li class="step"><p>Disable the multimaster synchronization provider.</p><div class="screen"><pre>$ dsconfig
+ set-synchronization-provider-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --set enabled:false
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>When you are ready to resume replication, enable the multimaster
+     synchronization provider.</p><div class="screen"><pre>$ dsconfig
+ set-synchronization-provider-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div></li></ol></div><div class="procedure"><a name="stop-repl-permanent"></a><div class="procedure-title">Procedure&nbsp;9.5.&nbsp;To Stop Replication Permanently For a Replica</div><p>If you need to stop a server from replicating permanently, for
+    example in preparation to remove a server, you can do so with the
+    <span class="command"><strong>dsreplication disable</strong></span> command.</p><ol class="procedure" type="1"><li class="step"><p>Stop replication using the <span class="command"><strong>dsreplication disable</strong></span>
+     command.</p><div class="screen"><pre>$ dsreplication
+ disable
+ --disableAll
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --adminPassword password
+ --trustAll
+ --no-prompt
+Establishing connections ..... Done.
+Disabling replication on base DN cn=admin data of server
+ opendj2.example.com:4444 ..... Done.
+Disabling replication on base DN dc=example,dc=com of server
+ opendj2.example.com:4444 ..... Done.
+Disabling replication on base DN cn=schema of server
+ opendj2.example.com:4444 ..... Done.
+Disabling replication port 8989 of server
+ opendj2.example.com:4444 ..... Done.
+Removing registration information ..... Done.
+Removing truststore information ..... Done.
+
+See
+/var/.../opends-replication-125248191132797765.log
+for a detailed log of this operation.</pre></div><p>The <span class="command"><strong>dsreplication disable</strong></span> as shown completely
+     removes the replication configuration information from the server.</p></li><li class="step"><p>If you want to restart replication for the server, you need to run
+     the <span class="command"><strong>dsreplication enable</strong></span> and <span class="command"><strong>dsreplication
+     initialize</strong></span> commands again.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-dedicated-servers"></a>9.3.4.&nbsp;Stand-alone Replication Servers</h3></div></div></div><a class="indexterm" name="d0e6901"></a><p>Replication in OpenDJ is designed to be both easy to implement in
+   environments with a few servers, and also scalable in environments with
+   many servers. You can enable the replication service on each OpenDJ
+   directory server in your deployment, for example, to limit the number
+   of servers you deploy. Yet in a large deployment, you can use stand-alone
+   replication servers &#8212; OpenDJ servers that do nothing but relay
+   replication messages &#8212; to configure (and troubleshoot) the replication
+   service separately from the directory service. You only need a few
+   stand-alone replication servers publishing changes to serve many directory
+   servers subscribed to the changes. Furthermore, replication is designed
+   such that you need only connect a directory server to the nearest
+   replication server for the directory server to replicate with all others
+   in your topology. Yet only the stand-alone replication servers participate
+   in fully-meshed replication.</p><p>All replication servers in a topology are connected to all other
+   replication servers. Directory servers are connected only to one replication
+   server at a time, and their connections should be to replication servers on
+   the same LAN. Therefore the total number of replication connections,
+   Total<sub>conn</sub> is expressed as follows.</p><div class="equation"><a name="d0e6913"></a><div class="equation-title">Equation&nbsp;9.1.&nbsp;</div><div class="equation-contents"><span class="mathphrase">Total<sub>conn</sub> = (N<sub>RS</sub> *
+    N<sub>RS</sub>-1)/2 + N<sub>DS</sub></span></div></div><br class="equation-break"><p>Here, N<sub>RS</sub> is the number of replication servers,
+   and N<sub>DS</sub> is the number of stand-alone directory
+   servers. In other words, if you have only 3 servers, then
+   Total<sub>conn</sub> is 3 with no stand-alone servers.
+   However, if you have two data centers, and need 12 directory servers, then
+   with no stand-alone directory servers Total<sub>conn</sub> is
+   (12 * 11)/2 or 66. Yet, with 4 stand-alone replication servers, and 12
+   stand-alone directory servers, Total<sub>conn</sub> is
+   (4 * 3)/2 + 12, or 18, with only four of those connections needing to go
+   over the WAN. (By running four directory servers that also run replication
+   servers and eight stand-alone directory servers, you reduce the number of
+   replication connections to 14 for 12 replicas.)</p><div class="mediaobject" align="center"><a name="figure-standalone-repl"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/standalone-repl.png" align="middle" height="360" alt="Dedicated servers versus consolidated instances"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-standalone-repl.html" target="longdesc">D</a>]</span></div></div><div class="tip"><h3 class="title">Tip</h3><p>If you set up OpenDJ directory server to replicate by using the
+    Quick Setup wizard, then the wizard activated the replication service for
+    that server. You can turn off the replication service on OpenDJ directory
+    server, and then configure the server to work with a separate, stand-alone
+    replication server instead. Start by using the <span class="command"><strong>dsreplication
+    disable --disableReplicationServer</strong></span> command to turn off the
+    replication service on the server.</p></div><div class="procedure"><a name="repl-setup-dedicated-server"></a><div class="procedure-title">Procedure&nbsp;9.6.&nbsp;To Set Up a Stand-alone Replication Server</div><p>This example sets up a stand-alone replication server to handle
+    the replication traffic between two directory servers that do not
+    handle replication themselves.</p><p>Here the replication server is <code class="literal">rs.example.com</code>. The
+    directory servers are <code class="literal">opendj.example.com</code> and
+    <code class="literal">opendj2.example.com</code>.</p><p>In a real deployment, you would have more replication servers
+    to avoid a single point of failure.</p><ol class="procedure" type="1"><li class="step"><p>Setup the replication server as a directory server that has
+     no database.</p></li><li class="step"><p>Setup the directory servers as stand-alone directory servers.</p></li><li class="step"><p>Enable replication with the appropriate
+     <code class="option">--noReplicationServer</code> and
+     <code class="option">--onlyReplicationServer</code> options.</p><div class="screen"><pre>$ dsreplication
+ enable
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --host1 opendj.example.com
+ --port1 4444
+ --bindDN1 "cn=Directory Manager"
+ --bindPassword1 password
+ --noReplicationServer1
+ --host2 rs.example.com
+ --port2 4444
+ --bindDN2 "cn=Directory Manager"
+ --bindPassword2 password
+ --replicationPort2 8989
+ --onlyReplicationServer2
+ --trustAll
+ --no-prompt
+Establishing connections ..... Done.
+Only one replication server will be defined for the following base DN's:
+dc=example,dc=com
+It is recommended to have at least two replication servers (two changelogs) to
+avoid a single point of failure in the replication topology.
+
+Checking registration information ..... Done.
+Configuring Replication port on server rs.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ rs.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj.example.com:4444 ..... Done.
+Initializing registration information on server rs.example.com:4444 with
+ the contents of server opendj.example.com:4444 ..... Done.
+
+Replication has been successfully enabled.  Note that for replication to work
+ you must initialize the contents of the base DN's that are being
+ replicated (use dsreplication initialize to do so).
+
+See
+/var/.../opends-replication-1720959352638609971.log
+for a detailed log of this operation.
+
+$ dsreplication
+ enable
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --host1 opendj2.example.com
+ --port1 4444
+ --bindDN1 "cn=Directory Manager"
+ --bindPassword1 password
+ --noReplicationServer1
+ --host2 rs.example.com
+ --port2 4444
+ --bindDN2 "cn=Directory Manager"
+ --bindPassword2 password
+ --replicationPort2 8989
+ --onlyReplicationServer2
+ --trustAll
+ --no-prompt
+
+Establishing connections ..... Done.
+Only one replication server will be defined for the following base DN's:
+dc=example,dc=com
+It is recommended to have at least two replication servers (two changelogs) to
+avoid a single point of failure in the replication topology.
+
+Checking registration information ..... Done.
+Updating remote references on server rs.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN dc=example,dc=com on server
+ opendj.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj2.example.com:4444 ..... Done.
+Updating registration configuration on server
+ rs.example.com:4444 ..... Done.
+Updating registration configuration on server
+ opendj.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj2.example.com:4444 ..... Done.
+Updating replication configuration for baseDN cn=schema on server
+ opendj.example.com:4444 ..... Done.
+Initializing registration information on server opendj2.example.com:4444 with
+ the contents of server rs.example.com:4444 ..... Done.
+
+Replication has been successfully enabled.  Note that for replication to work
+ you must initialize the contents of the base DN's that are being
+ replicated (use dsreplication initialize to do so).
+
+See
+/var/folders/.../opends-replication-5893037538856033562.log
+for a detailed log of this operation.</pre></div></li><li class="step"><p>Initialize replication from one of the directory servers.</p><div class="screen"><pre>$ dsreplication
+ initialize-all
+ --adminUID admin
+ --adminPassword password
+ --baseDN dc=example,dc=com
+ --hostname opendj.example.com
+ --port 4444
+ --trustAll
+ --no-prompt
+
+Initializing base DN dc=example,dc=com with the contents from
+ opendj.example.com:4444: 160 entries processed (100 % complete).
+Base DN initialized successfully.
+
+See
+/var/.../opends-replication-7677303986403997574.log
+for a detailed log of this operation.</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-groups"></a>9.3.5.&nbsp;Replication Groups</h3></div></div></div><a class="indexterm" name="d0e7002"></a><p>Replication lets you define groups so that replicas communicate
+   first with replication servers in the group before going to replication
+   servers outside the group. Groups are identified with unique numeric
+   group IDs.</p><p>Replication groups are designed for deployments across multiple data
+   centers, where you aim to focus replication traffic on the LAN rather than
+   the WAN. In multi-data center deployments, group nearby servers
+   together.</p><div class="procedure"><a name="define-repl-groups"></a><div class="procedure-title">Procedure&nbsp;9.7.&nbsp;To Set Up Replication Groups</div><p>For each group, set the appropriate group ID for the topology
+    on both the replication servers and the directory servers.</p><p>The example commands in this procedure set up two replication
+    groups, each with a replication server and a directory server. The
+    directory servers are <code class="literal">opendj.example.com</code> and
+    <code class="literal">opendj2.example.com</code>. The replication servers
+    are <code class="literal">rs.example.com</code> and
+    <code class="literal">rs2.example.com</code>. In a full-scale deployment, you would
+    have multiple servers of each type in each group, such as all the replicas
+    and replication servers in each data center being in the same group.</p><ol class="procedure" type="1"><li class="step"><p>Pick a group ID for each group.</p><p>The default group ID is 1.</p></li><li class="step"><p>Set the group ID for each group by replication domain on the
+     directory servers.</p><div class="screen"><pre>$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set group-id:1
+ --trustAll
+ --no-prompt
+
+$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set group-id:2
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Set the group ID for each group on the replication servers.</p><div class="screen"><pre>$ dsconfig
+ set-replication-server-prop
+ --port 4444
+ --hostname rs.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --set group-id:1
+ --trustAll
+ --no-prompt
+$ dsconfig
+ set-replication-server-prop
+ --port 4444
+ --hostname rs2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --set group-id:2
+ --trustAll
+ --no-prompt</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="read-only-repl"></a>9.3.6.&nbsp;Read-Only Replicas</h3></div></div></div><a class="indexterm" name="d0e7050"></a><p>By default all directory servers in a replication topology are
+   read-write. You can however choose to make replicas take updates only
+   from the replication protocol, and refuse updates from client
+   applications.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set writability-mode:internal-only
+ --trustAll
+ --no-prompt</pre></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-assured"></a>9.3.7.&nbsp;Assured Replication</h3></div></div></div><a class="indexterm" name="d0e7063"></a><p>In standard replication, when a client requests an update operation
+   the directory server performs the update and, if the update is successful,
+   sends information about the update to the replication service, and sends
+   a result code to the client application right away. As a result, the
+   client application can conclude that the update was successful,
+   <span class="emphasis"><em>but only on the replica that handled the update</em></span>.</p><p>Assured replication lets you force the replica performing the initial
+   update to wait for confirmation that the update has been received elsewhere
+   in the topology before sending a result code to the client application.
+   You can configure assured replication either to wait for one or more
+   replication servers to acknowledge having received the update, or to wait
+   for all directory servers to have replayed the update.</p><p>As you might imagine, assured replication is theoretically safer than
+   standard replication, yet it is also slower, potentially waiting for a
+   timeout before failing when the network or other servers are down.</p><div class="procedure"><a name="repl-safe-data"></a><div class="procedure-title">Procedure&nbsp;9.8.&nbsp;To Ensure Updates Reach Replication Servers</div><p>Safe data mode requires the update be sent to
+    <code class="literal">assured-sd-level</code> replication servers before
+    acknowledgement is returned to the client application.</p><ul class="procedure"><li class="step"><p>For each directory server, set safe data mode for the replication
+     domain, and also set the safe data level.</p><div class="screen"><pre>$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set assured-type:safe-data
+ --set assured-sd-level:1
+ --trustAll
+ --no-prompt
+
+$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set assured-type:safe-data
+ --set assured-sd-level:1
+ --trustAll
+ --no-prompt</pre></div></li></ul></div><div class="procedure"><a name="repl-safe-read"></a><div class="procedure-title">Procedure&nbsp;9.9.&nbsp;To Ensure Updates Are Replayed Everywhere</div><p>Safe read mode requires the update be replayed on all directory
+    servers before acknowledgement is returned to the client application.</p><ul class="procedure"><li class="step"><p>For each directory server, set safe read mode for the replication
+     domain.</p><div class="screen"><pre>$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set assured-type:safe-read
+ --trustAll
+ --no-prompt
+
+$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj2.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set assured-type:safe-read
+ --trustAll
+ --no-prompt</pre></div></li></ul></div><p>When working with assured replication, the replication server property
+   <code class="literal">degraded-status-threshold</code> (default: 5000), sets the
+   number of operations allowed to build up in the replication queue before
+   the server is assigned degraded status. When a replication server has
+   degraded status, assured replication ceases to have an effect.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-subtree"></a>9.3.8.&nbsp;Subtree Replication</h3></div></div></div><a class="indexterm" name="d0e7110"></a><p>OpenDJ can perform subtree replication, for example replicating
+   <code class="literal">ou=People,dc=example,dc=com</code>, but not the rest of
+   <code class="literal">dc=example,dc=com</code>, by putting the subtree in a separate
+   backend from the rest of the suffix.</p><p>For example, in this case you might have a <code class="literal">userRoot</code>
+   backend containing everything in <code class="literal">dc=example,dc=com</code>
+   except <code class="literal">ou=People,dc=example,dc=com</code>, and a separate
+   <code class="literal">peopleRoot</code> backend for
+   <code class="literal">ou=People,dc=example,dc=com</code>. Then you replicate
+   <code class="literal">ou=People,dc=example,dc=com</code> in its own topology.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="repl-fractional"></a>9.3.9.&nbsp;Fractional Replication</h3></div></div></div><a class="indexterm" name="d0e7146"></a><p>OpenDJ can perform fractional replication, whereby you specify
+   the attributes to include in or to exclude from the replication
+   process.</p><p>You set fractional replication configuration as
+   <code class="literal">fractional-include</code> or
+   <code class="literal">fractional-exclude</code> properties for a replication
+   domain. When you include attributes, the attributes that are required on
+   the relevant object classes are also included, whether you specify them
+   or not. When you exclude attributes, the excluded attributes must be
+   optional attributes for the relevant object classes. Fractional
+   replicas still respect schema definitions.</p><p>Fractional replication works by filtering objects at the replication
+   server. Initialize replication as you would normally. Of course you cannot
+   create a full replica from a replica with only a subset of the data. If you
+   must prevent data from being replicated across a national boundary, split
+   the replication server handling the updates from the directory servers
+   receiving the updates as described in
+   <a class="xref" href="chap-replication.html#repl-setup-dedicated-server" title="Procedure&nbsp;9.6.&nbsp;To Set Up a Stand-alone Replication Server">Procedure&nbsp;9.6, &#8220;To Set Up a Stand-alone Replication Server&#8221;</a>.</p><p>For example, you might configure an externally facing
+   fractional replica to include only some <code class="literal">inetOrgPerson</code>
+   attributes.</p><div class="screen"><pre>$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --trustAll
+ --no-prompt
+ --set
+ fractional-include:inetorgperson:cn,givenname,mail,mobile,sn,telephonenumber</pre></div><p>As another example, you might exclude a custom attribute called
+   <code class="literal">sessionToken</code> from being replicated.</p><div class="screen"><pre>$ dsconfig
+ set-replication-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name "dc=example,dc=com"
+ --set fractional-exclude:*:sessionToken
+ --trustAll
+ --no-prompt</pre></div><p>This last example only works if you first define a
+   <code class="literal">sessionToken</code> attribute in the directory server
+   schema.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="repl-change-notification"></a>9.4.&nbsp;Change Notification For Your Applications</h2></div></div></div><a class="indexterm" name="d0e7189"></a><a class="indexterm" name="d0e7194"></a><p>Some applications require notification when directory data updates
+  occur. For example, an application might need to sync directory data with
+  another database, or the application might need to kick off other processing
+  when certain updates occur.</p><p>In addition to supporting persistent search operations, OpenDJ
+  provides an external change log mechanism to allow applications to be
+  notified of changes to directory data.</p><div class="procedure"><a name="enable-ecl"></a><div class="procedure-title">Procedure&nbsp;9.10.&nbsp;To Enable the External Change Log</div><p>OpenDJ directory servers without replication cannot expose an
+   external change log. The OpenDJ server that exposes the change log must
+   function both as a directory server, and also as a replication server for
+   the suffix whose changes you want logged.</p><ul class="procedure"><li class="step"><p>Enable replication without using the
+    <code class="option">--noReplicationServer</code> or
+    <code class="option">--onlyReplicationServer</code> options.</p><p>With replication enabled, the changelog data can be accessed under
+    <code class="literal">cn=changelog</code>. For example, the following search shows
+    the publicly visible data available before any changes have been
+    made.</p><div class="screen"><pre>$ ldapsearch --baseDN cn=changelog --port 1389 "(objectclass=*)" \* +
+dn: cn=changelog
+cn: changelog
+objectClass: top
+objectClass: container
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: cn=changelog
+</pre></div></li></ul></div><div class="procedure"><a name="use-ecl"></a><div class="procedure-title">Procedure&nbsp;9.11.&nbsp;To Use the External Change Log</div><p>You read the external change log over LDAP. In addition, when you
+   poll the change log periodically, you can get the list of updates that
+   happened since your last request.</p><p>The external change log mechanism uses an LDAP control with
+   OID <code class="literal">1.3.6.1.4.1.26027.1.5.4</code> to allow the exchange
+   of cookies for the client application to bookmark the last changes seen,
+   and then start reading the next set of changes from where it left off on
+   the previous request.</p><p>This procedure shows the client reading the change log as
+   <code class="literal">cn=Directory Manager</code>. Make sure your client application
+   reads the changes with sufficient access to view all the changes it
+   needs to see.</p><ol class="procedure" type="1"><li class="step"><p>Send an initial search request using the LDAP control with no
+    cookie value.</p><p>Notice the value of the <code class="literal">changeLogCookie</code> attribute
+    for the last of the two changes.</p><div class="screen"><pre>$ ldapsearch
+ --baseDN cn=changelog
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --control "1.3.6.1.4.1.26027.1.5.4:false"
+ "(objectclass=*)"
+ \* +
+dn: cn=changelog
+cn: changelog
+objectClass: top
+objectClass: container
+subschemaSubentry: cn=schema
+hasSubordinates: true
+entryDN: cn=changelog
+
+# Public changelog exchange control(1.3.6.1.4.1.26027.1.5.4):
+ dc=example,dc=com:0000013087cbc28212d100000001;
+dn: replicationCSN=0000013087cbc28212d100000001,dc=example,dc=com,cn=changelog
+targetDN: cn=arsene lupin,ou=special users,dc=example,dc=com
+changeNumber: 0
+changes:: b2JqZWN0Q2xhc3M6IHBlcnNvbgpvYmplY3RDbGFzczogdG9wCmNuOiBBcnNlbmUgTHVwaW
+ 4KdGVsZXBob25lTnVtYmVyOiArMzMgMSAyMyA0NSA2NyA4OQpzbjogTHVwaW4KZW50cnlVVUlEOiA5M
+ GM3MTRmNy00ODZiLTRkNDctOTQwOS1iNDRkMTlkZWEzMWUKY3JlYXRlVGltZXN0YW1wOiAyMDExMDYx
+ MzA2NTg1NVoKY3JlYXRvcnNOYW1lOiBjbj1EaXJlY3RvcnkgTWFuYWdlcixjbj1Sb290IEROcyxjbj1
+ jb25maWcK
+changeType: add
+changeTime: 20110613065855Z
+objectClass: top
+objectClass: changeLogEntry
+targetEntryUUID: 90c714f7-486b-4d47-9409-b44d19dea31e
+replicationCSN: 0000013087cbc28212d100000001
+numSubordinates: 0
+replicaIdentifier: 4817
+changeLogCookie: dc=example,dc=com:0000013087cbc28212d100000001;
+changeInitiatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: replicationCSN=0000013087cbc28212d100000001,dc=example,dc=com,cn=change
+ log
+
+# Public changelog exchange control(1.3.6.1.4.1.26027.1.5.4):
+ dc=example,dc=com:0000013087cbc34a12d100000002;
+dn: replicationCSN=0000013087cbc34a12d100000002,dc=example,dc=com,cn=changelog
+targetDN: cn=horace velmont,ou=special users,dc=example,dc=com
+changeNumber: 0
+changes:: b2JqZWN0Q2xhc3M6IHBlcnNvbgpvYmplY3RDbGFzczogdG9wCmNuOiBIb3JhY2UgVmVsbW
+ 9udAp0ZWxlcGhvbmVOdW1iZXI6ICszMyAxIDEyIDIzIDM0IDQ1CnNuOiBWZWxtb250CmVudHJ5VVVJR
+ DogNmIyMjQ0MGEtNzZkMC00MDMxLTk0YjctMzViMWQ4NmYwNjdlCmNyZWF0ZVRpbWVzdGFtcDogMjAx
+ MTA2MTMwNjU4NTVaCmNyZWF0b3JzTmFtZTogY249RGlyZWN0b3J5IE1hbmFnZXIsY249Um9vdCBETnM
+ sY249Y29uZmlnCg==
+changeType: add
+changeTime: 20110613065855Z
+objectClass: top
+objectClass: changeLogEntry
+targetEntryUUID: 6b22440a-76d0-4031-94b7-35b1d86f067e
+replicationCSN: 0000013087cbc34a12d100000002
+numSubordinates: 0
+replicaIdentifier: 4817
+changeLogCookie: dc=example,dc=com:0000013087cbc34a12d100000002;
+changeInitiatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: replicationCSN=0000013087cbc34a12d100000002,dc=example,dc=com,cn=change
+ log
+</pre></div><p>In this example, two new users were added to another replica
+    before the change log request was made.</p><p>Here the changes are base64 encoded, so you can decode them using
+    the <span class="command"><strong>base64</strong></span> command.</p><div class="screen"><pre>$ base64 decode --encodedData b2JqZW...ZmlnCg==
+objectClass: person
+objectClass: top
+cn: Horace Velmont
+telephoneNumber: +33 1 12 23 34 45
+sn: Velmont
+entryUUID: 6b22440a-76d0-4031-94b7-35b1d86f067e
+createTimestamp: 20110613065855Z
+creatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+    </pre></div></li><li class="step"><p>For the next search, provide the cookie to start reading where
+   you left off last time.</p><p>In this example, a description was added to Babs Jensen's entry.</p><div class="screen"><pre>$ ldapsearch
+ --baseDN cn=changelog
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --control "1.3.6.1.4.1.26027.1.5.4:false:
+ dc=example,dc=com:0000013087cbc34a12d100000002;"
+ "(objectclass=*)"
+ \* +
+dn: cn=changelog
+cn: changelog
+objectClass: top
+objectClass: container
+subschemaSubentry: cn=schema
+hasSubordinates: true
+entryDN: cn=changelog
+
+# Public changelog exchange control(1.3.6.1.4.1.26027.1.5.4):
+ dc=example,dc=com:0000013087d7e27f12d100000003;
+dn: replicationCSN=0000013087d7e27f12d100000003,dc=example,dc=com,cn=changelog
+targetDN: uid=bjensen,ou=people,dc=example,dc=com
+changeNumber: 0
+changes:: YWRkOiBkZXNjcmlwdGlvbgpkZXNjcmlwdGlvbjogQSB0aGlyZCBjaGFuZ2UKLQpyZXBsYW
+ NlOiBtb2RpZmllcnNOYW1lCm1vZGlmaWVyc05hbWU6IGNuPURpcmVjdG9yeSBNYW5hZ2VyLGNuPVJvb
+ 3QgRE5zLGNuPWNvbmZpZwotCnJlcGxhY2U6IG1vZGlmeVRpbWVzdGFtcAptb2RpZnlUaW1lc3RhbXA6
+ IDIwMTEwNjEzMDcxMjEwWgotCg==
+changeType: modify
+changeTime: 20110613071210Z
+objectClass: top
+objectClass: changeLogEntry
+targetEntryUUID: fc252fd9-b982-3ed6-b42a-c76d2546312c
+replicationCSN: 0000013087d7e27f12d100000003
+numSubordinates: 0
+replicaIdentifier: 4817
+changeLogCookie: dc=example,dc=com:0000013087d7e27f12d100000003;
+changeInitiatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: replicationCSN=0000013087d7e27f12d100000003,dc=example,dc=com,cn=change
+ log
+    </pre></div><p>If we base64-decode the changes, we see the following.</p><div class="screen"><pre>$ base64 decode --encodedData YWRkO...gotCg==
+add: description
+description: A third change
+-
+replace: modifiersName
+modifiersName: cn=Directory Manager,cn=Root DNs,cn=config
+-
+replace: modifyTimestamp
+modifyTimestamp: 20110613071210Z
+-
+</pre></div></li><li class="step"><p>If for some reason you lose the cookie, you can start over from
+    the earliest available change by sending a search request with no
+    value for the cookie.</p></li></ol></div><div class="procedure"><a name="ecl-add-attributes"></a><div class="procedure-title">Procedure&nbsp;9.12.&nbsp;To Include Unchanged Attributes in the External Change Log</div><p>As shown above, the changes returned from a search on the external
+   change log include only what was actually changed. If you have applications
+   that need additional attributes published with every change log entry,
+   regardless of whether or not the attribute itself has changed, then specify
+   those using <code class="literal">ecl-include</code> and
+   <code class="literal">ecl-include-for-deletes</code>.</p><ol class="procedure" type="1"><li class="step"><p>Set the attributes to include for all update operations with
+    <code class="literal">ecl-include</code>.</p><div class="screen"><pre>$ dsconfig
+ set-external-changelog-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name dc=example,dc=com
+ --set ecl-include:"@person"
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Set the attributes to include for deletes with
+    <code class="literal">ecl-include-for-deletes</code>.</p><div class="screen"><pre>$ dsconfig
+ set-external-changelog-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name dc=example,dc=com
+ --add ecl-include-for-deletes:"*"
+ --add ecl-include-for-deletes:"+"
+ --trustAll
+ --no-prompt</pre></div></li></ol></div><div class="procedure"><a name="ecl-limit-content"></a><div class="procedure-title">Procedure&nbsp;9.13.&nbsp;To Limit External Change Log Content</div><p>You can limit external change log content by disabling the domain
+   for a base DN. By default, <code class="literal">cn=schema</code> and
+   <code class="literal">cn=admin data</code> are not enabled.</p><ul class="procedure"><li class="step"><p>Prevent OpenDJ from logging changes by disabling the domain.</p><div class="screen"><pre>$ dsconfig
+ set-external-changelog-domain-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --provider-name "Multimaster Synchronization"
+ --domain-name dc=example,dc=com
+ --set enabled:false
+ --trustAll
+ --no-prompt</pre></div></li></ul></div><p><a name="ecl-legacy-format"></a>The external change log can also work for
+  applications that follow the <a class="link" href="http://tools.ietf.org/html/draft-good-ldap-changelog-04" target="_top">Internet-Draft: Definition of an Object Class to Hold LDAP Change
+  Records</a>. Nothing special is required to get the objects specified for
+  this legacy format. Such applications cannot however use the change log
+  cookies that are shared across the replication topology, and therefore
+  can continue to be used after failover to another replica in a multi-master
+  replication environment.</p><a class="indexterm" name="d0e7327"></a></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e6552" class="footnote"><p><a href="#d0e6552" class="para"><sup class="para">[6] </sup></a>Assured replication can require, however,
+   that the convergence happen before the client application is notified that
+   the operation was successful.</p></div><div id="ftn.d0e6568" class="footnote"><p><a href="#d0e6568" class="para"><sup class="para">[7] </sup></a>When
+   you configure partial and fractional replication, however, you can replicate
+   only part of a suffix, or only certain attributes on entries. Also,
+   if you split your suffix across multiple backends, then you need to set up
+   replication separately for each part of suffix in a different backend.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-indexing.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-backup-restore.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;8.&nbsp;Indexing Attribute Values&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data</td></tr></table></div>
+</html>

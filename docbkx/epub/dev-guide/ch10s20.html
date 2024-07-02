@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.20. Subtree Delete Request Control</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="use-subtree-delete-control"/>10.20. Subtree Delete Request Control</h1></div></div></div><a id="d0e3052" class="indexterm"/><a id="d0e3057" class="indexterm"/><p>The subtree delete request control, described in the Internet-Draft
+  <a class="link" href="http://tools.ietf.org/html/draft-armijo-ldap-treedelete" target="_blank"><em class="citetitle">Tree Delete Control</em></a>, lets
+  your application delete an entire branch of entries starting with the entry
+  you target for deletion.</p><pre class="programlisting">
+if (isSupported(SubtreeDeleteRequestControl.OID)) {
+
+    final String dn = "ou=Apps,dc=example,dc=com";
+    final DeleteRequest request =
+            Requests.newDeleteRequest(dn)
+                    .addControl(SubtreeDeleteRequestControl.newControl(true));
+
+    final Result result = connection.delete(request);
+    if (result.isSuccess()) {
+        System.out.println("Successfully deleted " + dn
+                + " and all entries below.");
+    } else {
+        System.out.println("Result: " + result.getDiagnosticMessage());
+    }
+}
+</pre><p>OpenDJ directory server supports the subtree delete control:</p><pre class="programlisting">Successfully deleted ou=Apps,dc=example,dc=com and all entries below.</pre></div></body></html>

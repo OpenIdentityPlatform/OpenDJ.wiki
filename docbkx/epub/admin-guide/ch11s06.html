@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.6. Configuring Password Validation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-pwd-validation"/>11.6. Configuring Password Validation</h1></div></div></div><a id="d0e8047" class="indexterm"/><p>Password validators are responsible for determining whether a proposed
+  password is acceptable for use and can run checks like ensuring the password
+  meets minimum length requirements, that it has an appropriate range of
+  characters, or that it is not in the history. OpenDJ directory server
+  provides a variety of password validators.</p><pre class="screen">$ dsconfig
+ list-password-validators
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+
+
+Password Validator                  : Type                : enabled
+------------------------------------:---------------------:--------
+Attribute Value                     : attribute-value     : true
+Character Set                       : character-set       : true
+Dictionary                          : dictionary          : false
+Length-Based Password Validator     : length-based        : true
+Repeated Characters                 : repeated-characters : true
+Similarity-Based Password Validator : similarity-based    : true
+Unique Characters                   : unique-characters   : true</pre><p>The password policy for a user specifies the set of password validators
+  that should be used whenever that user provides a new password. By default
+  no password validators are configured. You can see an example setting the
+  Default Password Policy to use the Dictionary validator in
+  <a class="xref" href="ch11s02.html#default-pwp" title="Procedure 11.1. To Adjust the Default Password Policy">Procedure 11.1, “To Adjust the Default Password Policy”</a>. The following example shows how to set up
+  a custom password validator and assign it to the default password
+  policy.</p><div class="itemizedlist"><p>The custom password validator ensures passwords meet at least three of
+   the following four criteria. Passwords are composed of:</p><ul class="itemizedlist"><li class="listitem"><p>English lowercase characters (a through z)</p></li><li class="listitem"><p>English uppercase characters (A through Z)</p></li><li class="listitem"><p>Base 10 digits (0 through 9)</p></li><li class="listitem"><p>Non-alphabetic characters (for example, !, $, #, %)</p></li></ul></div><p>Notice how the <code class="literal">character-set</code> values are constructed.
+  The initial <code class="literal">0:</code> means the set is optional, whereas
+  <code class="literal">1:</code> would mean the set is required.</p><pre class="screen">$ dsconfig
+ create-password-validator
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --validator-name "Custom Character Set Password Validator"
+ --set allow-unclassified-characters:true
+ --set enabled:true
+ --set character-set:0:abcdefghijklmnopqrstuvwxyz
+ --set character-set:0:ABCDEFGHIJKLMNOPQRSTUVWXYZ
+ --set character-set:0:0123456789
+ --set character-set:0:!\"#\$%&amp;\'\(\)*+,-./:\;\\&lt;=\&gt;?@[\\]^_\`{\|}~
+ --set min-character-sets:3
+ --type character-set
+ --no-prompt
+
+$ dsconfig
+ set-password-policy-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set password-validator:"Custom Character Set Password Validator"
+ --no-prompt
+
+$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+ --newPassword '!ABcd$%^'</pre><p>In the preceding example, the character set of ASCII punctuation,
+  <code class="literal">!\"#\$%&amp;\'\(\)*+,-./:\;\\&lt;=\&gt;?@[\\]^_\`{\|}~</code>,
+  is hard to read because of all the escape characters. In practice it can
+  be easier to enter sequences like that by using <span class="command"><strong>dsconfig</strong></span>
+  in interactive mode, and letting it do the escaping for you. You can also
+  use the <code class="option">--commandFilePath {path}</code> option to save the result
+  of your interactive session to a file for use in scripts later.</p><p>An attempt to set an invalid password fails as shown in the following
+  example.</p><pre class="screen">$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+ --newPassword hifalutin
+ The LDAP password modify operation failed with result code 19
+Error Message:  The provided new password failed the validation checks defined
+in the server:  The provided password did not contain characters from at least
+3 of the following character sets or ranges: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+'!"#$%&amp;'()*+,-./:;&lt;=\&gt;?@[\]^_`{|}~', '0123456789', 'abcdefghijklmnopqrstuvwxyz'</pre><p>Validation does not affect existing passwords, but only takes effect
+  when the password is updated.</p></div></body></html>

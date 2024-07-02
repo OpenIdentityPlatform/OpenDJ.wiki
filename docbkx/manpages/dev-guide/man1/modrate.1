@@ -1,0 +1,302 @@
+'\" t
+.\"     Title: modrate
+.\"    Author: 
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 07/02/2024
+.\"    Manual: Tools Reference
+.\"    Source: OpenDJ
+.\"  Language: English
+.\"
+.TH "MODRATE" "1" "07/02/2024" "OpenDJ" "Tools Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+modrate \- measure modification throughput and response time
+.SH "SYNOPSIS"
+.HP \w'\fBmodrate\fR\ 'u
+\fBmodrate\fR {options} [[attribute] | [:] | [value\ format\ string]...]
+.SH "DESCRIPTION"
+.PP
+This utility can be used to measure modify throughput and response time of a directory service using user\-defined modifications\&.
+.SH "OPTIONS"
+.PP
+The following options are supported\&.
+.PP
+\fB\-A, \-\-asynchronous\fR
+.RS 4
+Use asynchronous mode and don\*(Aqt wait for results before sending the next request
+.RE
+.PP
+\fB\-b, \-\-baseDN {baseDN}\fR
+.RS 4
+Base DN format string
+.RE
+.PP
+\fB\-c, \-\-numConnections {numConnections}\fR
+.RS 4
+Number of connections
+.sp
+Default value: 1
+.RE
+.PP
+\fB\-e, \-\-percentile {percentile}\fR
+.RS 4
+Calculate max response time for a percentile of operations
+.RE
+.PP
+\fB\-f, \-\-keepConnectionsOpen\fR
+.RS 4
+Keep connections open
+.RE
+.PP
+\fB\-F, \-\-noRebind\fR
+.RS 4
+Keep connections open and don\*(Aqt rebind
+.RE
+.PP
+\fB\-g, \-\-argument {generator function or static string}\fR
+.RS 4
+Argument used to evaluate the Java style format strings in program parameters (Base DN, Search Filter)\&. The set of all arguments provided form the the argument list in order\&. Besides static string arguments, they can be generated per iteration with the following functions:
+.PP
+"inc({filename})"
+.RS 4
+Consecutive, incremental line from file
+.RE
+.PP
+"inc({min},{max})"
+.RS 4
+Consecutive, incremental number
+.RE
+.PP
+"rand({filename})"
+.RS 4
+Random line from file
+.RE
+.PP
+"rand({min},{max})"
+.RS 4
+Random number
+.RE
+.PP
+"randstr({length},\fIcharSet\fR)"
+.RS 4
+Random string of specified length and optionally from characters in the charSet string\&. A range of character can be specified with [start\-end] charSet notation\&. If no charSet is specified, the default charSet of [A\-Z][a\-z][0\-9] will be used\&.
+.RE
+.RE
+.PP
+\fB\-i, \-\-statInterval {statInterval}\fR
+.RS 4
+Display results each specified number of seconds
+.sp
+Default value: 5
+.RE
+.PP
+\fB\-m, \-\-maxIterations {maxIterations}\fR
+.RS 4
+Max iterations, 0 for unlimited
+.sp
+Default value: 0
+.RE
+.PP
+\fB\-M, \-\-targetThroughput {targetThroughput}\fR
+.RS 4
+Target average throughput to achieve
+.sp
+Default value: 0
+.RE
+.PP
+\fB\-S, \-\-scriptFriendly\fR
+.RS 4
+Use script\-friendly mode
+.RE
+.PP
+\fB\-t, \-\-numConcurrentTasks {numConcurrentTasks}\fR
+.RS 4
+Number of concurrent tasks per connection
+.sp
+Default value: 1
+.RE
+.SS "LDAP Connection Options"
+.PP
+\fB\-D, \-\-bindDN {bindDN}\fR
+.RS 4
+DN to use to bind to the server
+.sp
+Default value: cn=Directory Manager
+.RE
+.PP
+\fB\-E, \-\-reportAuthzID\fR
+.RS 4
+Use the authorization identity control
+.RE
+.PP
+\fB\-h, \-\-hostname {host}\fR
+.RS 4
+Directory server hostname or IP address
+.sp
+Default value: localhost\&.localdomain
+.RE
+.PP
+\fB\-j, \-\-bindPasswordFile {bindPasswordFile}\fR
+.RS 4
+Bind password file
+.RE
+.PP
+\fB\-K, \-\-keyStorePath {keyStorePath}\fR
+.RS 4
+Certificate key store path
+.RE
+.PP
+\fB\-N, \-\-certNickname {nickname}\fR
+.RS 4
+Nickname of certificate for SSL client authentication
+.RE
+.PP
+\fB\-o, \-\-saslOption {name=value}\fR
+.RS 4
+SASL bind options
+.RE
+.PP
+\fB\-p, \-\-port {port}\fR
+.RS 4
+Directory server port number
+.sp
+Default value: 389
+.RE
+.PP
+\fB\-P, \-\-trustStorePath {trustStorePath}\fR
+.RS 4
+Certificate trust store path
+.RE
+.PP
+\fB\-q, \-\-useStartTLS\fR
+.RS 4
+Use StartTLS to secure communication with the server
+.RE
+.PP
+\fB\-T, \-\-trustStorePassword {trustStorePassword}\fR
+.RS 4
+Certificate trust store PIN
+.RE
+.PP
+\fB\-u, \-\-keyStorePasswordFile {keyStorePasswordFile}\fR
+.RS 4
+Certificate key store PIN file
+.RE
+.PP
+\fB\-U, \-\-trustStorePasswordFile {path}\fR
+.RS 4
+Certificate trust store PIN file
+.RE
+.PP
+\fB\-\-usePasswordPolicyControl\fR
+.RS 4
+Use the password policy request control
+.RE
+.PP
+\fB\-w, \-\-bindPassword {bindPassword}\fR
+.RS 4
+Password to use to bind to the server
+.RE
+.PP
+\fB\-W, \-\-keyStorePassword {keyStorePassword}\fR
+.RS 4
+Certificate key store PIN
+.RE
+.PP
+\fB\-X, \-\-trustAll\fR
+.RS 4
+Trust all server SSL certificates
+.RE
+.PP
+\fB\-Z, \-\-useSSL\fR
+.RS 4
+Use SSL for secure communication with the server
+.RE
+.SS "Utility Input/Output Options"
+.PP
+\fB\-\-noPropertiesFile\fR
+.RS 4
+No properties file will be used to get default command line argument values
+.RE
+.PP
+\fB\-\-propertiesFilePath {propertiesFilePath}\fR
+.RS 4
+Path to the file containing default property values used for command line arguments
+.RE
+.PP
+\fB\-v, \-\-verbose\fR
+.RS 4
+Use verbose mode
+.RE
+.SS "General Options"
+.PP
+\fB\-V, \-\-version\fR
+.RS 4
+Display version information
+.RE
+.PP
+\fB\-?, \-H, \-\-help\fR
+.RS 4
+Display usage information
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+89
+.RS 4
+An error occurred while parsing the command\-line arguments\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example demonstrates testing directory performance by using the modrate command to write random 16\-character description values to all entries in a sample file\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ grep ^uid: /path/to/Example\&.ldif | sed \-e "s/uid: //" > names\&.txt
+$ modrate \-p 1389 \-D "cn=Directory Manager" \-w password  \-A \-F \-c 4 \-t 4
+ \-b "uid=%s,ou=people,dc=example,dc=com" \-g "rand(names\&.txt)"
+ \-g "randstr(16)" \*(Aqdescription:%2$s\*(Aq
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+     Throughput                            Response Time                  
+   (ops/second)                           (milliseconds)                  
+recent  average  recent  average  99\&.9%  99\&.99%  99\&.999%  err/sec  req/res
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+1085\&.9   1088\&.5  993\&.849  993\&.849  2135\&.220  2510\&.361  2510\&.361  0\&.0  2\&.3
+2086\&.7   1648\&.8  1963\&.980  1683\&.038  3015\&.025  3078\&.628  3215\&.050  0\&.0  1\&.0
+3097\&.3   2092\&.6  1332\&.930  1524\&.278  2940\&.131  3024\&.811  3215\&.050  0\&.0  1\&.0
+3848\&.3   2501\&.4  1045\&.000  1352\&.583  2902\&.235  3015\&.863  3215\&.050  0\&.0  1\&.0
+3641\&.2   2717\&.4  1106\&.157  1290\&.003  2901\&.379  3015\&.597  3215\&.050  0\&.0  1\&.0
+3759\&.4   2883\&.0  1065\&.732  1243\&.534  2900\&.400  3015\&.501  3215\&.050  0\&.0  1\&.0
+^C
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br

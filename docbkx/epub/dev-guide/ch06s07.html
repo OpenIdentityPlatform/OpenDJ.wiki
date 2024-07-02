@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.7. Working With LDAP URLs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="handle-ldap-urls"/>6.7. Working With LDAP URLs</h1></div></div></div><a id="d0e1905" class="indexterm"/><a id="d0e1910" class="indexterm"/><p>LDAP URLs express search requests in URL form. In the directory data
+  you can find them used as <code class="literal">memberURL</code>
+  attribute values for dynamic groups, for example. The following URL from the
+  configuration for the administrative backend lets the directory server build
+  a dynamic group of administrator entries that are children of
+  <code class="literal">cn=Administrators,cn=admin data</code>.</p><pre class="literallayout">ldap:///cn=Administrators,cn=admin data??one?(objectclass=*)</pre><p>The static method <code class="literal">LDAPUrl.valueOf()</code> takes an LDAP
+  URL string and returns an <code class="literal">LDAPUrl</code> object. You can then use
+  the <code class="literal">LDAPUrl.asSearchRequest()</code> method to get the
+  <code class="literal">SearchRequest</code> that you pass to one of the search methods
+  for the connection.</p></div></body></html>

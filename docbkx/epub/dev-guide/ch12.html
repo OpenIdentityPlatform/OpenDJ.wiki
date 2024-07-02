@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 12. Internationalizing Applications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-i18n"/>Chapter 12. Internationalizing Applications</h1></div></div></div><a id="d0e3321" class="indexterm"/><p>When you internationalize your application — adapting your
+ application for use in different languages and regions — how much you
+ do depends on what you must later localize. Directory servers often support
+ localized user data. OpenDJ directory server supports use of the locales
+ provided by your Java installation, and also supports many language subtypes,
+ for example.</p><p>Therefore if your application is not end user facing and the
+ administrators managing your application all use the same language as you do,
+ you might be content to use language subtypes in LDAP filters, as described
+ in the section on <span class="olink"><em class="citetitle">Working With
+ Search Filters</em></span>.</p><p>For end user facing applications where you must return localized
+ messages, and for applications where administrators need localized log
+ messages, you can use the <a class="link" href="http://commons.forgerock.org/i18n-framework/" target="_blank">ForgeRock I18N
+ Framework</a>.</p></div></body></html>

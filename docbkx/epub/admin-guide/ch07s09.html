@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.9. Querying Resource Collections</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="query-rest"/>7.9. Querying Resource Collections</h1></div></div></div><p>To query resource collections, perform an HTTP GET with a
+  <code class="literal">_queryFilter=<em class="replaceable"><code>filter</code></em></code> parameter
+  in your query string.</p><div class="variablelist"><p>For query operations, your <em class="replaceable"><code>filter</code></em>
+   expressions are constructed from the following building blocks.
+   Make sure you URL encode the filter expressions, which are shown here
+   without URL encoding to make them easier to read.</p><p>In these expressions the simplest
+   <em class="replaceable"><code>json-pointer</code></em> is a field of the JSON resource,
+   such as <code class="literal">userName</code> or <code class="literal">id</code>. A
+   <em class="replaceable"><code>json-pointer</code></em> can however point to nested
+   elements as described in the <a class="link" href="http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer" target="_blank">JSON
+   Pointer</a> Internet-Draft.</p><dl class="variablelist"><dt><span class="term">Comparison expressions</span></dt><dd><p>You can build filters using the following comparison expressions.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> eq <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer equals the value, as in the following
+        example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+eq+"bjensen@example.com"&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "_rev" : "00000000315fb731",
+    "schemas" : [ "urn:scim:schemas:core:1.0" ],
+    "manager" : [ {
+      "_id" : "trigden",
+      "displayName" : "Torrey Rigden"
+    } ],
+    "contactInformation" : {
+      "telephoneNumber" : "+1 408 555 1862",
+      "emailAddress" : "bjensen@example.com"
+    },
+    "_id" : "bjensen",
+    "name" : {
+      "familyName" : "Jensen",
+      "givenName" : "Barbara"
+    },
+    "userName" : "bjensen@example.com",
+    "displayName" : "Barbara Jensen"
+  } ],
+  "resultCount" : 1,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> co <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer contains the value, as in the following
+        example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+co+"jensen"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "ajensen@example.com"
+  }, {
+    "userName" : "bjensen@example.com"
+  }, {
+    "userName" : "gjensen@example.com"
+  }, {
+    "userName" : "jjensen@example.com"
+  }, {
+    "userName" : "kjensen@example.com"
+  }, {
+    "userName" : "rjensen@example.com"
+  }, {
+    "userName" : "tjensen@example.com"
+  } ],
+  "resultCount" : 7,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> sw <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer starts with the value, as in the
+        following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+sw+"ab"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> lt <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is less than the value, as in the
+        following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+lt+"ac"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> le <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is less than or equal to the value, as
+        in the following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+le+"ad"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "abarnes@example.com"
+  }, {
+    "userName" : "abergin@example.com"
+  }, {
+    "userName" : "achassin@example.com"
+  } ],
+  "resultCount" : 3,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> gt <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is greater than the value, as in the
+        following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+gt+"tt"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "ttully@example.com"
+  }, {
+    "userName" : "tward@example.com"
+  }, {
+    "userName" : "wlutz@example.com"
+  } ],
+  "resultCount" : 3,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term"><code class="literal"><em class="replaceable"><code>json-pointer</code></em> ge <em class="replaceable"><code>json-value</code></em></code></span></dt><dd><p>Matches when the pointer is greater than or equal to the value,
+        as in the following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName+ge+"tw"&amp;_fields=userName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "userName" : "tward@example.com"
+  }, {
+    "userName" : "wlutz@example.com"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd></dl></div></dd><dt><span class="term">Presence expression</span></dt><dd><p><code class="literal"><em class="replaceable"><code>json-pointer</code></em> pr</code> matches
+     any resource on which the <em class="replaceable"><code>json-pointer</code></em> is
+     present, as in the following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=userName%20pr&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "_rev" : "000000002210a544",
+    "schemas" : [ "urn:scim:schemas:core:1.0" ],
+    "manager" : [ {
+      "_id" : "scarter",
+      "displayName" : "Sam Carter"
+    } ],
+    "contactInformation" : {
+      "telephoneNumber" : "+1 408 555 9445",
+      "emailAddress" : "abarnes@example.com"
+    },
+    "_id" : "abarnes",
+    "name" : {
+      "familyName" : "Barnes",
+      "givenName" : "Anne-Louise"
+    },
+    "userName" : "abarnes@example.com",
+    "displayName" : "Anne-Louise Barnes"
+  },… many entries omitted …
+    "_id" : "newuser",
+    "name" : {
+      "familyName" : "New",
+      "givenName" : "User"
+    },
+    "userName" : "newuser@example.com",
+    "displayName" : "New User",
+    "meta" : {
+      "created" : "2013-03-26T10:52:42Z"
+    }
+  } ],
+  "resultCount" : 152,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term">Literal expressions</span></dt><dd><p><code class="literal">true</code> matches any resource in the collection.</p><p><code class="literal">false</code> matches no resource in the collection.</p><p>In other words you can list all resources in a collection as in the
+     following example.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /groups?_queryFilter=true&amp;_fields=displayName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "displayName" : "Accounting Managers"
+  }, {
+    "displayName" : "Directory Administrators"
+  }, {
+    "displayName" : "HR Managers"
+  }, {
+    "displayName" : "PD Managers"
+  }, {
+    "displayName" : "QA Managers"
+  } ],
+  "resultCount" : 5,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd><dt><span class="term">Complex expressions</span></dt><dd><p>You can combine expressions using boolean operators
+     <code class="literal">and</code>, <code class="literal">or</code>, and <code class="literal">!</code>
+     (not), using parentheses,
+     <code class="literal">(<em class="replaceable"><code>expression</code></em>)</code>, to group
+     expressions. The following example queries resources with last name
+     Jensen and manager name starting with <code class="literal">Bar</code>. Notice that
+     the filters use the JSON pointers <code class="literal">name/familyName</code> and
+     <code class="literal">manager/displayName</code> to identify the fields that are
+     nested inside the <code class="literal">name</code> and <code class="literal">manager</code>
+     objects.</p><pre class="screen">$ curl --user kvaughan:bribery 'http://opendj.example.com:8080
+ /users?_queryFilter=(userName+co+"jensen"+and+manager/displayName+sw+"Sam")
+ &amp;_fields=displayName&amp;_prettyPrint=true'
+{
+  "result" : [ {
+    "displayName" : "Jody Jensen"
+  }, {
+    "displayName" : "Ted Jensen"
+  } ],
+  "resultCount" : 2,
+  "pagedResultsCookie" : null,
+  "remainingPagedResults" : -1
+}</pre></dd></dl></div></div></body></html>

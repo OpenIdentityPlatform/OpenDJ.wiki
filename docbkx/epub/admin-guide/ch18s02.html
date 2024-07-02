@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.2. Collective Attributes</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="collective-attributes"/>18.2. Collective Attributes</h1></div></div></div><a id="d0e9654" class="indexterm"/><p>Collective attributes provide a standard mechanism for defining
+  attributes that appear on all the entries in a subtree potentially filtered
+  by object class. Standard collective attribute type names have the prefix
+  <code class="literal">c-</code>.</p><p>OpenDJ extends collective attributes to make them easier to use.
+  You can define any OpenDJ attribute as collective using the
+  <code class="literal">;collective</code> attribute option. You can use LDAP filters
+  in your subtree specification for fine-grained control over which entries
+  have the collective attributes.</p><p>You can have entries inherit attributes from other entries using
+  collective attributes. You establish the relationship between entries either
+  by specifying another attribute of the entry that specifies the DN of the
+  entry from which to inherit the attributes, or by specifying how to construct
+  the RDN of the entry from which to inherit the attributes.</p><div class="itemizedlist"><p><span class="olink"><em class="citetitle">To Add Privileges
+   For a Group of Administrators</em></span> demonstrates setting
+   administrative privileges in OpenDJ using collective attributes. The
+   following examples demonstrate additional ways to use collective
+   attributes in OpenDJ.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch18s02.html#example-collective-attrs-cos" title="Example 18.1. Class of Service With Collective Attributes">Example 18.1, “Class of Service With Collective Attributes”</a></p></li><li class="listitem"><p><a class="xref" href="ch18s02.html#example-dept-from-manager" title="Example 18.2. Inheriting an Attribute From the Manager's Entry">Example 18.2, “Inheriting an Attribute From the Manager's Entry”</a></p></li><li class="listitem"><p><a class="xref" href="ch18s02.html#example-inherit-from-locality" title="Example 18.3. Inheriting Attributes From the Locality">Example 18.3, “Inheriting Attributes From the Locality”</a></p></li></ul></div><div class="example"><a id="example-collective-attrs-cos"/><p class="title"><strong>Example 18.1. Class of Service With Collective Attributes</strong></p><div class="example-contents"><p>This example defines attributes that specify services available to
+   a user depending on that user's service level.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>The following example depends on the <code class="literal">cos</code> object
+     class, and the <code class="literal">classOfService</code> attribute type defined but
+     commented out in the <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank"><code class="filename">Example.ldif</code></a> file imported as sample data. To try this
+     example for yourself, add the attribute type and object class definitions
+     in comments near the top of the file, and then uncomment the
+     <code class="literal">objectClass: cos</code> and <code class="literal">classOfService</code>
+     attribute lines in <code class="filename">Example.ldif</code> before importing
+     the data into OpenDJ.</p></div><p>This example positions collective attributes that depend on the
+    <code class="literal">classOfService</code> attribute values.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>For entries with <code class="literal">classOfService: bronze</code>,
+      <code class="literal">mailQuota</code> is set to 1 GB, and
+      <code class="literal">diskQuota</code> is set to 10 GB.</p></li><li class="listitem"><p>For entries with <code class="literal">classOfService: silver</code>,
+      <code class="literal">mailQuota</code> is set to 5 GB, and
+      <code class="literal">diskQuota</code> is set to 50 GB.</p></li><li class="listitem"><p>For entries with <code class="literal">classOfService: gold</code>,
+      <code class="literal">mailQuota</code> is set to 10 GB, and
+      <code class="literal">diskQuota</code> is set to 100 GB.</p></li></ul></div><p>You define collective attributes in the user data using a subentry.
+    In other words, collective attributes can be replicated. Collective
+    attributes use attributes defined in the directory schema. First, add the
+    <code class="literal">mailQuote</code> and <code class="literal">diskQuota</code> attributes,
+    and adjust the definition of the <code class="literal">cos</code> object class to
+    allow the two quota attributes.</p><pre class="screen">$ cat quotas.ldif 
+dn: cn=schema
+changetype: modify
+add: attributeTypes
+attributeTypes: ( example-class-of-service-attribute-type NAME 'classOfService
+ ' EQUALITY caseIgnoreMatch ORDERING caseIgnoreOrderingMatch SUBSTR caseIgnore
+ SubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE USAGE user
+ Applications X-ORIGIN 'OpenDJ Documentation Examples' )
+-
+add: attributeTypes
+attributeTypes: ( example-class-of-service-disk-quota NAME 'diskQuota
+ ' EQUALITY caseIgnoreMatch ORDERING caseIgnoreOrderingMatch SUBSTR case
+ IgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 USAGE user
+ Applications X-ORIGIN 'OpenDJ Documentation Examples' )
+-
+add: attributeTypes
+attributeTypes: ( example-class-of-service-mail-quota NAME 'mailQuota
+ ' EQUALITY caseIgnoreMatch ORDERING caseIgnoreOrderingMatch SUBSTR case
+ IgnoreSubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 USAGE user
+ Applications X-ORIGIN 'OpenDJ Documentation Examples' )
+-
+add: objectClasses
+objectClasses: ( example-class-of-service-object-class NAME 'cos' SUP top AUX
+ ILIARY MAY ( classOfService $ diskQuota $ mailQuota ) X-ORIGIN 'OpenDJ Doc
+ umentation Examples' )
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename quotas.ldif
+Processing MODIFY request for cn=schema
+MODIFY operation successful for DN cn=schema</pre><p>Use the following collective attribute definitions to set the quotas
+    depending on class of service.</p><pre class="programlisting"># cos.ldif: quotas by class of service
+dn: cn=Bronze Class of Service,dc=example,dc=com
+objectClass: collectiveAttributeSubentry
+objectClass: extensibleObject
+objectClass: subentry
+objectClass: top
+cn: Bronze Class of Service
+diskQuota;collective: 10 GB
+mailQuota;collective: 1 GB
+subtreeSpecification: { base "ou=People", specificationFilter "(classOfService=
+ bronze)" }
+
+dn: cn=Silver Class of Service,dc=example,dc=com
+objectClass: collectiveAttributeSubentry
+objectClass: extensibleObject
+objectClass: subentry
+objectClass: top
+cn: Silver Class of Service
+diskQuota;collective: 50 GB
+mailQuota;collective: 5 GB
+subtreeSpecification: { base "ou=People", specificationFilter "(classOfService=
+ silver)" }
+
+dn: cn=Gold Class of Service,dc=example,dc=com
+objectClass: collectiveAttributeSubentry
+objectClass: extensibleObject
+objectClass: subentry
+objectClass: top
+cn: Gold Class of Service
+diskQuota;collective: 100 GB
+mailQuota;collective: 10 GB
+subtreeSpecification: { base "ou=People", specificationFilter "(classOfService=
+ gold)" }
+</pre><p>You can add the collective attribute subentries by using the
+    <span class="command"><strong>ldapmodify</strong></span> command.</p><pre class="screen">$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename cos.ldif
+Processing ADD request for cn=Bronze Class of Service,dc=example,dc=com
+ADD operation successful for DN cn=Bronze Class of Service,dc=example,dc=com
+Processing ADD request for cn=Silver Class of Service,dc=example,dc=com
+ADD operation successful for DN cn=Silver Class of Service,dc=example,dc=com
+Processing ADD request for cn=Gold Class of Service,dc=example,dc=com
+ADD operation successful for DN cn=Gold Class of Service,dc=example,dc=com</pre><p>With the collective attributes defined, you can see the results on
+    user entries.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ classOfService mailQuota diskQuota
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mailQuota: 1 GB
+classOfService: bronze
+diskQuota: 10 GB
+
+$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=kvaughan
+ classOfService mailQuota diskQuota
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+mailQuota: 5 GB
+classOfService: silver
+diskQuota: 50 GB
+
+$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=scarter
+ classOfService mailQuota diskQuota
+dn: uid=scarter,ou=People,dc=example,dc=com
+mailQuota: 10 GB
+classOfService: gold
+diskQuota: 100 GB</pre></div></div><div class="example"><a id="example-dept-from-manager"/><p class="title"><strong>Example 18.2. Inheriting an Attribute From the Manager's Entry</strong></p><div class="example-contents"><p>This example demonstrates how to have OpenDJ set an employee's
+   department number using the manager's department number. To try the example,
+   first import <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank"><code class="filename">Example.ldif</code></a> into OpenDJ in
+   order to load the appropriate sample data.</p><p>For this example the relationship between employee entries and manager
+   entries is based on the manager attributes on employee entries. Each
+   <code class="literal">manager</code> attribute on an employee's entry specifies the
+   DN of the manager's entry. OpenDJ retrieves the department number from the
+   manager's entry to populate the attribute on the employee's entry.</p><p>The collective attribute subentry that specifies the relationship
+   looks like this:</p><pre class="programlisting">dn: cn=Inherit Department Number From Manager,dc=example,dc=com
+objectClass: top
+objectClass: subentry
+objectClass: inheritedCollectiveAttributeSubentry
+objectClass: inheritedFromDNCollectiveAttributeSubentry
+cn: Inherit Department Number From Manager
+subtreeSpecification: { base "ou=People" }
+inheritFromDNAttribute: manager
+inheritAttribute: departmentNumber
+
+</pre><p>This entry specifies that users inherit department number from their
+   manager.</p><p>As seen in <code class="filename">Example.ldif</code>, Babs Jensen's manager
+   is Torrey Rigden.</p><pre class="programlisting">dn: uid=bjensen,ou=People,dc=example,dc=com
+manager: uid=trigden, ou=People, dc=example,dc=com</pre><p>Torrey's department number is 3001.</p><pre class="programlisting">dn: uid=trigden,ou=People,dc=example,dc=com
+departmentNumber: 3001</pre><p>Babs inherits her department number from Torrey.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen
+ departmentNumber
+dn: uid=bjensen,ou=People,dc=example,dc=com
+departmentNumber: 3001</pre></div></div><div class="example"><a id="example-inherit-from-locality"/><p class="title"><strong>Example 18.3. Inheriting Attributes From the Locality</strong></p><div class="example-contents"><p>This example demonstrates how to have OpenDJ set a user's language
+   preferences and street address based on locality. To try the example, first
+   import <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank"><code class="filename">Example.ldif</code></a> into OpenDJ in
+   order to load the appropriate sample data.</p><p>For this example the relationship between entries is based on locality.
+   The collective attribute subentry specifies how to construct the RDN of the
+   object holding the attribute values to inherit.</p><pre class="programlisting">dn: cn=Inherit From Locality,dc=example,dc=com
+objectClass: top
+objectClass: subentry
+objectClass: inheritedCollectiveAttributeSubentry
+objectClass: inheritedFromRDNCollectiveAttributeSubentry
+cn: Inherit From Locality
+subtreeSpecification: { base "ou=People" }
+inheritFromBaseRDN: ou=Locations
+inheritFromRDNAttribute: l
+inheritFromRDNType: l
+inheritAttribute: preferredLanguage
+inheritAttribute: street
+collectiveConflictBehavior: real-overrides-virtual
+
+</pre><p>This specifies that the RDN of the entry from which to inherit
+   attributes is like <code class="literal">l=<em class="replaceable"><code>localityName</code></em>,ou=Locations</code>, where <em class="replaceable"><code>localityName</code></em> is the value of the <code class="literal">l</code>
+   (<code class="literal">localityName</code>) attribute on the user's entry.</p><p>In other words, if the user's entry has <code class="literal">l: Bristol</code>,
+   then the RDN of the entry from which to inherit attributes starts with
+   <code class="literal">l=Bristol,ou=Locations</code>. The actual entry looks like
+   this:</p><pre class="programlisting">dn: l=Bristol,ou=Locations,dc=example,dc=com
+objectClass: top
+objectClass: locality
+objectClass: extensibleObject
+l: Bristol
+street: 60 Queen Square
+preferredLanguage: en-gb
+
+</pre><p>The subentry also specifies two attributes to inherit for preferred
+   language and street address.</p><p>The object class <code class="literal">extensibleObject</code> is added to allow
+   the entry to take a preferred language.<a href="#ftn.d0e9874" class="footnote" id="d0e9874"><sup class="footnote">[9]</sup></a></p><p>Notice the last line of the collective attribute subentry:</p><pre class="literallayout">collectiveConflictBehavior: real-overrides-virtual</pre><p>This line says that if a collective attribute clashes with a real
+   attribute, the real value takes precedence over the virtual, collective
+   value. You can also set <code class="literal">collectiveConflictBehavior</code> to
+   <code class="literal">virtual-overrides-real</code> for the opposite precedence, or to
+   <code class="literal">merge-real-and-virtual</code> to keep both sets of values.</p><p>Here, users can set their own language preferences. When users set
+   language preferences manually, the collective attribute subentry is
+   configured to give the user's settings precedence over the locality-based
+   setting, which is only a default guess.</p><p>Sam Carter is located in Bristol. Sam has specified no preferred
+   languages.</p><pre class="programlisting">dn: uid=scarter,ou=People,dc=example,dc=com
+l: Bristol</pre><p>Sam inherits both the street address and also preferred language from
+   the Bristol locality.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=scarter
+ preferredLanguage street
+dn: uid=scarter,ou=People,dc=example,dc=com
+preferredLanguage: en-gb
+street: 60 Queen Square</pre><p>Babs's locality is San Francisco. Babs prefers English, but also knows
+   Korean.</p><pre class="programlisting">dn: uid=bjensen,ou=People,dc=example,dc=com
+preferredLanguage: en, ko;q=0.8
+l: San Francisco</pre><p>Babs inherits the street address from the San Francisco locality, but
+   keeps her language preferences.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen
+ preferredLanguage street
+dn: uid=bjensen,ou=People,dc=example,dc=com
+preferredLanguage: en, ko;q=0.8
+street: 500 3rd Street</pre></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e9874" class="footnote"><p><a href="#d0e9874" class="para"><sup class="para">[9] </sup></a>The object class
+   <code class="literal">extensibleObject</code> means, "Let me add whatever attributes
+   I want." It is usually better practice to add your own auxiliary object class
+   if you need to decorate an entry with more attributes. The shortcut is taken
+   here as the focus of this example is not schema extension, but instead how
+   to use collective attributes.</p></div></div></div></body></html>

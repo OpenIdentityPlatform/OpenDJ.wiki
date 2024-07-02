@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.10. Store Large Attribute Values By Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="storing-large-attributes"/>2.10. Store Large Attribute Values By Reference</h1></div></div></div><a id="d0e661" class="indexterm"/><p>When you use large attribute values such as photos or audio messages,
+  consider storing the objects themselves elsewhere and keeping only a reference
+  to external content on directory entries. In order to serve results quickly
+  with high availability, directory servers both cache content and also
+  replicate it everywhere.</p><p>Textual entries with a bunch of attributes and perhaps a certificate
+  are often no larger than a few KB. Your directory administrator might
+  therefore be disappointed to learn that your popular application stores
+  users' photo and .mp3 collections as attributes of their accounts.</p></div></body></html>

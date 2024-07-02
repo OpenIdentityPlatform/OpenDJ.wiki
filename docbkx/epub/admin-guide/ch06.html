@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Performing LDAP Operations</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-ldap-operations"/>Chapter 6. Performing LDAP Operations</h1></div></div></div><p>OpenDJ comes with a Control Panel browser for managing entries and also
+ command-line tools for performing LDAP operations. This chapter demonstrates
+ how to use the command line tools to script LDAP operations.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="search-ldap"/>6.1. Searching the Directory</h1></div></div></div><a id="d0e3797" class="indexterm"/><p>Searching the directory resembles searching for a phone number in
+  a paper phone book. You can look up a phone number because you know the
+  last name of a subscriber's entry. In other words, you use the value of
+  one attribute of the entry to find entries that have another attribute
+  you want.</p><p>Yet whereas a paper phone book has only one index (alphabetical order
+  by name), the directory has many indexes. For a search you therefore always
+  specify which index to use, by specifying which attribute(s) you are using
+  to lookup entries.</p><p>Your paper phone book might be divided into white pages for residential
+  subscribers, and yellow pages for businesses. If you are looking up an
+  individual's phone number, you limit your search to the white pages.
+  Directory services divide entries in various ways, often to separate
+  organizations, and to separate groups from user entries from printers for
+  example, but potentially in other ways. When searching you therefore also
+  specify where in the directory to search.</p><p>The <span class="command"><strong>ldapsearch</strong></span> command thus takes at minimum a
+  search base DN option and an LDAP filter. The search base DN identifies
+  where in the directory to search for entries that match the filter.
+  For example, if you are looking for printers, you might specify the base
+  DN as <code class="literal">ou=Printers,dc=example,dc=com</code>. Perhaps you are
+  visiting the <code class="literal">GNB00</code> office and are looking for a
+  printer.</p><pre class="screen">$ ldapsearch --baseDN ou=Printers,dc=example,dc=com "(printerLocation=GNB00)"</pre><p>In the example, the LDAP filter indicates to the directory that you
+  want to lookup printer entries where the <code class="literal">printerLocation</code>
+  attribute is equal to <code class="literal">GNB00</code>.</p><p>You also specify the host and port to access directory services,
+  what protocol to use (for example, LDAP/SSL, or StartTLS to protect
+  communication). If the directory service does not allow anonymous access
+  to the data you want to search, you also identify who is performing the
+  search and provide their credentials, such as a password or
+  certificate. Finally, you can specify a list of attributes to return.
+  If you do not specify attributes, then the search returns all user attributes
+  for the entry.</p><div class="itemizedlist"><p>Review the following examples in this section to get a sense of how
+   searches work.</p><ul class="itemizedlist"><li class="listitem"><p><a class="xref" href="ch06.html#simple-filter-search" title="Example 6.1. Search: Simple Filter">Example 6.1, “Search: Simple Filter”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#complex-filter-search" title="Example 6.2. Search: Complex Filter">Example 6.2, “Search: Complex Filter”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#operational-attrs-search" title="Example 6.3. Search: Return Operational Attributes">Example 6.3, “Search: Return Operational Attributes”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#attr-desc-list-search" title="Example 6.4. Search: Return Attributes for an Object Class">Example 6.4, “Search: Return Attributes for an Object Class”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#escape-characters-in-filter" title="Example 6.5. Search: Escaping Search Filter Characters">Example 6.5, “Search: Escaping Search Filter Characters”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#extensible-match-search" title="Example 6.6. Search: List Active Accounts">Example 6.6, “Search: List Active Accounts”</a></p></li><li class="listitem"><p><a class="xref" href="ch06.html#localized-search" title="Example 6.7. Search: Language Subtype">Example 6.7, “Search: Language Subtype”</a></p></li></ul></div><div class="example"><a id="simple-filter-search"/><p class="title"><strong>Example 6.1. Search: Simple Filter</strong></p><div class="example-contents"><p>The following example searches for entries with user IDs
+   (<code class="literal">uid</code>) containing <code class="literal">jensen</code>, returning
+   only DNs and user ID values.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=*jensen*)" uid
+dn: uid=ajensen,ou=People,dc=example,dc=com
+uid: ajensen
+
+dn: uid=bjensen,ou=People,dc=example,dc=com
+uid: bjensen
+
+dn: uid=gjensen,ou=People,dc=example,dc=com
+uid: gjensen
+
+dn: uid=jjensen,ou=People,dc=example,dc=com
+uid: jjensen
+
+dn: uid=kjensen,ou=People,dc=example,dc=com
+uid: kjensen
+
+dn: uid=rjensen,ou=People,dc=example,dc=com
+uid: rjensen
+
+dn: uid=tjensen,ou=People,dc=example,dc=com
+uid: tjensen
+
+
+Result Code:  0 (Success)</pre></div></div><div class="example"><a id="complex-filter-search"/><p class="title"><strong>Example 6.2. Search: Complex Filter</strong></p><div class="example-contents"><p>The following example returns entries with <code class="literal">uid</code>
+   containing <code class="literal">jensen</code> for users located in Santa Clara. The
+   command returns the attributes associated with the <code class="literal">person</code>
+   object class.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --baseDN ou=people,dc=example,dc=com
+ "(&amp;(uid=*jensen*)(l=Santa Clara))"
+ @person
+dn: uid=ajensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Allison Jensen
+telephoneNumber: +1 408 555 7892
+sn: Jensen
+
+dn: uid=gjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Gern Jensen
+telephoneNumber: +1 408 555 3299
+sn: Jensen
+
+dn: uid=kjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Kurt Jensen
+telephoneNumber: +1 408 555 6127
+sn: Jensen
+
+dn: uid=tjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Ted Jensen
+telephoneNumber: +1 408 555 8622
+sn: Jensen
+
+</pre><p>Complex filters can use both "and" syntax,
+   <code class="literal">(&amp;(<em class="replaceable"><code>filtercomp</code></em>)(<em class="replaceable"><code>filtercomp</code></em>))</code>,
+   and "or" syntax,
+   <code class="literal">(|(<em class="replaceable"><code>filtercomp</code></em>)(<em class="replaceable"><code>filtercomp</code></em>))</code>.</p></div></div><div class="example"><a id="operational-attrs-search"/><p class="title"><strong>Example 6.3. Search: Return Operational Attributes</strong></p><div class="example-contents"><p>Use <code class="literal">+</code> in the attribute list after the filter
+   to return all operational attributes. Alternatively, specify operational
+   attributes by name.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen +
+dn: uid=bjensen,ou=People,dc=example,dc=com
+numSubordinates: 0
+structuralObjectClass: inetOrgPerson
+pwdPolicySubentry: cn=Default Password Policy,cn=Password Policies,cn=config
+subschemaSubentry: cn=schema
+hasSubordinates: false
+entryDN: uid=bjensen,ou=people,dc=example,dc=com
+entryUUID: fc252fd9-b982-3ed6-b42a-c76d2546312c</pre></div></div><div class="example"><a id="attr-desc-list-search"/><p class="title"><strong>Example 6.4. Search: Return Attributes for an Object Class</strong></p><div class="example-contents"><p>Use <code class="literal">@<em class="replaceable"><code>objectClass</code></em></code> in the
+   attribute list after the filter to return the attributes associated with
+   a particular object class.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen @person
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Barbara Jensen
+cn: Babs Jensen
+telephoneNumber: +1 408 555 1862
+sn: Jensen</pre></div></div><div class="example"><a id="escape-characters-in-filter"/><p class="title"><strong>Example 6.5. Search: Escaping Search Filter Characters</strong></p><div class="example-contents"><p><a class="link" href="http://tools.ietf.org/html/rfc4515">RFC 4515:
+   Lightweight Directory Access Protocol (LDAP): String Representation
+   of Search Filters</a> mentions a number of characters that you must
+   handle with care when using them in search filters.</p><div class="itemizedlist"><p>For a filter like <code class="literal">(attr=<em class="replaceable"><code>value</code></em>)</code>, the following list indicates characters
+    that you must replace with a backslash ( <code class="literal">\</code> ) followed
+    by two hexadecimal digits when using them as part of the
+    <em class="replaceable"><code>value</code></em> string.</p><ul class="itemizedlist"><li class="listitem"><p>Replace <code class="literal">*</code> with <code class="literal">\2a</code>.</p></li><li class="listitem"><p>Replace <code class="literal">(</code> with <code class="literal">\28</code>.</p></li><li class="listitem"><p>Replace <code class="literal">)</code> with <code class="literal">\29</code>.</p></li><li class="listitem"><p>Replace <code class="literal">\</code> with <code class="literal">\5c</code>.</p></li><li class="listitem"><p>Replace NUL (0x00) with <code class="literal">\00</code>.</p></li></ul></div><p>The following example shows a filter with escaped characters matching
+   an actual value.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com
+ "(description=\28*\5c*\2a\29)" description
+dn: uid=bjensen,ou=People,dc=example,dc=com
+description: (A \great\ description*)</pre></div></div><div class="example"><a id="extensible-match-search"/><p class="title"><strong>Example 6.6. Search: List Active Accounts</strong></p><div class="example-contents"><p>OpenDJ supports extensible matching rules, meaning you can pass in
+   filters specifying a matching rule OID that extends your search beyond what
+   you can do with standard LDAP. One specific matching rule of this type that
+   OpenDJ supports is the generalized time based "later than" and "earlier
+   than" matching rules. See the example, <span class="olink"><em class="citetitle">Configure
+   an Extensible Match Index</em></span>, showing how to build an index
+   for these matching rules.</p><p>You can use these matching rules to list, for example, all users who
+   have authenticated recently.</p><p>First set up an attribute to store a last login timestamp.
+   You can do this by adding a schema file for the attribute.</p><pre class="screen">$ ldapmodify
+ --port 1389
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+dn: cn=schema
+changetype: modify
+add: attributeTypes
+attributeTypes: ( lastLoginTime-oid
+  NAME 'lastLoginTime'
+  DESC 'Last time the user logged in'
+  EQUALITY generalizedTimeMatch
+  ORDERING generalizedTimeOrderingMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.24
+  SINGLE-VALUE
+  NO-USER-MODIFICATION
+  USAGE directoryOperation
+  X-ORIGIN 'OpenDJ example documentation' )
+
+Processing MODIFY request for cn=schema
+MODIFY operation successful for DN cn=schema
+
+</pre><p>Configure the applicable password policy to write the last login
+   timestamp when a user authenticates. The following command configures the
+   default password policy to write the timestamp in generalized time format
+   to the <code class="literal">lastLoginTime</code> operational attribute on the user's
+   entry.</p><pre class="screen">$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set last-login-time-attribute:lastLoginTime
+ --set last-login-time-format:"yyyyMMddHH'Z'"
+ --trustAll
+ --no-prompt</pre><p>Wait a while for users to authenticate again (or test it yourself) so
+   that OpenDJ writes the timestamps. The following search then returns users
+   who have authenticated in the last three months (13 weeks) after you
+   configured OpenDJ to keep the last login timestamps.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(lastLoginTime:1.3.6.1.4.1.26027.1.4.6:=13w)" mail
+dn: uid=bjensen,ou=People,dc=example,dc=com
+mail: bjensen@example.com
+
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+mail: kvaughan@example.com</pre></div></div><div class="example"><a id="localized-search"/><p class="title"><strong>Example 6.7. Search: Language Subtype</strong></p><div class="example-contents"><p>OpenDJ directory server supports many language subtypes. See the
+   chapter on <span class="olink"><em class="citetitle">Localization</em></span> for a list.</p><p>When you perform a search you can request the language subtype by
+   OID or by language subtype string. For example, the following search gets
+   the French version of a common name. The example uses the
+   <span class="command"><strong>base64</strong></span> command provided with OpenDJ directory server to
+   decode the attribute value.</p><pre class="screen">$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ "(givenName:fr:=Fréderique)" cn\;lang-fr
+dn: uid=fdupont,ou=People,dc=example,dc=com
+cn;lang-fr:: RnJlZMOpcmlxdWUgRHVwb250
+
+$ base64 decode -d RnJlZMOpcmlxdWUgRHVwb250
+Fredérique Dupont</pre><div class="itemizedlist"><p>At the end of the OID or language subtype, you further specify the
+    matching rule as follows:</p><ul class="itemizedlist"><li class="listitem"><p>Add <code class="literal">.1</code> for less than</p></li><li class="listitem"><p>Add <code class="literal">.2</code> for less than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.3</code> for equal to (default)</p></li><li class="listitem"><p>Add <code class="literal">.4</code> for greater than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.5</code> for greater than</p></li><li class="listitem"><p>Add <code class="literal">.6</code> for substring</p></li></ul></div></div></div><p>The following table describes the operators you can use in LDAP search
+  filters.</p><div class="table"><a id="filter-operators"/><p class="title"><strong>Table 6.1. LDAP Filter Operators</strong></p><div class="table-contents"><table xml:lang="en" class="table" summary="LDAP Filter Operators" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Operator</th><th>Definition</th><th>Example</th></tr></thead><tbody><tr valign="top"><td valign="top"><code class="literal">=</code></td><td valign="top">
+     <p>Equality comparison, as in <code class="literal">(sn=Jensen)</code>.</p>
+     <p>This can also be used with substring matches. For example, to match
+     last names starting with <code class="literal">Jen</code>, use the filter
+     <code class="literal">(sn=Jen*)</code>. Substrings are more expensive for the
+     directory server to index. Substring searches therefore might not be
+     permitted for many attributes.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn=My App)"</code> matches entries with common name
+     <code class="literal">My App</code>.</p>
+     <p><code class="literal">"(sn=Jen*)"</code> matches entries with surname starting
+     with <code class="literal">Jen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&lt;=</code></td><td valign="top">
+     <p>Less than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn&lt;=App)"</code> matches entries with
+     <code class="literal">commonName</code> up to those starting with App
+     (case-insensitive) in alphabetical order.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&gt;=</code></td><td valign="top">
+     <p>Greater than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(uidNumber&gt;=1151)"</code> matches entries with
+     <code class="literal">uidNumber</code> greater than 1151.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">=*</code></td><td valign="top">
+     <p>Presence comparison. For example, to match all entries having a
+     <code class="literal">userPassword</code>, use the filter
+     <code class="literal">(userPassword=*)</code>.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(member=*)"</code> matches entries with a
+     <code class="literal">member</code> attribute.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">~=</code></td><td valign="top">
+     <p>Approximate comparison, matching attribute values similar to the
+     value you specify.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(sn~=jansen)"</code> matches entries with a surname
+     that sounds similar to <code class="literal">Jansen</code> (Johnson, Jensen, and
+     so forth).</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">[:dn][:<em class="replaceable"><code>oid</code></em>]:=</code></td><td valign="top">
+     <p>Extensible match comparison.</p>
+     <div class="itemizedlist"><p>At the end of the OID or language subtype, you further specify the
+      matching rule as follows:</p><ul class="itemizedlist"><li class="listitem"><p>Add <code class="literal">.1</code> for less than</p></li><li class="listitem"><p>Add <code class="literal">.2</code> for less than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.3</code> for equal to (default)</p></li><li class="listitem"><p>Add <code class="literal">.4</code> for greater than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.5</code> for greater than</p></li><li class="listitem"><p>Add <code class="literal">.6</code> for substring</p></li></ul></div>
+    </td><td valign="top">
+     <p><code class="literal">(uid:dn:=bjensen)</code> matches entries where
+     <code class="literal">uid</code> having the value <code class="literal">bjensen</code> is
+     a component of the entry DN.</p>
+     <p><code class="literal">(lastLoginTime: 1.3.6.1.4.1.26027.1.4.5:=-13w)</code>
+     matches entries with a last login time more recent than 13 weeks.</p>
+     <p>You also use extensible match filters with localized values.
+     Directory servers like OpenDJ support a variety of internationalized
+     locales, each of which has an OID for collation order, such as
+     <code class="literal">1.3.6.1.4.1.42.2.27.9.4.76.1</code> for French. OpenDJ also
+     lets you use the language subtype, such as <code class="literal">fr</code>, instead
+     of the OID.</p>
+     <p><code class="literal">"(cn:dn:=My App)"</code> matches entries who have
+     <code class="literal">My App</code> as the common name and also as the value of a
+     DN component.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">!</code></td><td valign="top">
+     <p>NOT operator, to find entries that do not match the specified filter
+     component.</p>
+     <p>Take care to limit your search when using <code class="literal">!</code> to
+     avoid matching so many entries that the server treats your search as
+     unindexed.</p>
+    </td><td valign="top">
+     <p><code class="literal">'!(objectclass=person)'</code> matches non-person
+     entries.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&amp;</code></td><td valign="top">
+     <p>AND operator, to find entries that match all specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">'(&amp;(l=Cupertino)(!(uid=bjensen)))'</code> matches
+     entries for users in Cupertino other than the user with ID
+     <code class="literal">bjensen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">|</code></td><td valign="top">
+     <p>OR operator, to find entries that match one of the specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">"|(sn=Jensen)(sn=Johnson)"</code> matches entries with
+     surname Jensen or surname Johnson.</p>
+    </td></tr></tbody></table></div></div></div></div></body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;6.&nbsp;Searching &amp; Comparing Directory Data</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="up" href="index.html" title="OpenDJ SDK Developer's Guide"><link rel="prev" href="chap-authenticating.html" title="Chapter&nbsp;5.&nbsp;Authenticating To the Directory"><link rel="next" href="chap-getting-directory-info.html" title="Chapter&nbsp;7.&nbsp;Getting Information About the Directory Service"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;6.&nbsp;Searching &amp; Comparing Directory Data</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-authenticating.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-getting-directory-info.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-reading"></a>Chapter&nbsp;6.&nbsp;Searching &amp; Comparing Directory Data</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-reading.html#about-searching">6.1. About Searching</a></span></dt><dt><span class="section"><a href="chap-reading.html#basedn-and-scope">6.2. Setting Search Base &amp; Scope</a></span></dt><dt><span class="section"><a href="chap-reading.html#about-filters">6.3. Working With Search Filters</a></span></dt><dt><span class="section"><a href="chap-reading.html#send-search-request">6.4. Sending a Search Request</a></span></dt><dt><span class="section"><a href="chap-reading.html#get-search-results">6.5. Getting Search Results</a></span></dt><dt><span class="section"><a href="chap-reading.html#handle-entry-attributes">6.6. Working With Entry Attributes</a></span></dt><dt><span class="section"><a href="chap-reading.html#handle-ldap-urls">6.7. Working With LDAP URLs</a></span></dt><dt><span class="section"><a href="chap-reading.html#sort-search-results">6.8. Sorting Search Results</a></span></dt><dt><span class="section"><a href="chap-reading.html#about-comparisons">6.9. About Comparing</a></span></dt></dl></div><p>Traditionally directories excel at serving read requests. This chapter
+ covers the read (search and compare) capabilities that OpenDJ LDAP Java SDK
+ provides. The data used in examples here is <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">available
+ online</a>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-searching"></a>6.1.&nbsp;About Searching</h2></div></div></div><a class="indexterm" name="d0e1251"></a><div class="itemizedlist"><p>An LDAP search looks up entries based on the following
+   parameters.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>A <em class="firstterm">filter</em> that indicates which attribute values
+    to match</p></li><li class="listitem"><p>A <em class="firstterm">base DN</em> that specifies where in the
+    directory information tree to look for matches</p></li><li class="listitem"><p>A <em class="firstterm">scope</em> that defines how far to go under
+    the base DN</p></li><li class="listitem"><p>A list of attributes to fetch for an entry when a match is
+    found</p></li></ul></div><p>For example, imagine you must write an application where users login
+  using their email address and a password. After the user logs in, your
+  application displays the user's full name so it is obvious who is logged in.
+  Your application is supposed to go to the user directory both for
+  authentication, and also to read user profile information. You are told the
+  user directory stores user profile entries under base DN
+  <code class="literal">ou=People,dc=example,dc=com</code>, that email addresses are
+  stored on the standard <code class="literal">mail</code> attribute, and full names are
+  store on the standard <code class="literal">cn</code> attribute.</p><p>You figure out how to authenticate from the chapter on <a href="../../dev-guide/index/chap-authenticating.html" class="link">authentication</a>,
+  in which you learn you need a bind DN and a password to do simple
+  authentication. But how do you find the bind DN given the email? How do you
+  get the full name?</p><p>The answer to both questions is that you do an LDAP search for the
+  user's entry, which has the DN that you use to bind, and you have the server
+  fetch the <code class="literal">cn</code> attribute in the results. Your search uses
+  the following parameters.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The filter is
+    <code class="literal">(mail=<em class="replaceable"><code>emailAddress</code></em>)</code>, where
+    <em class="replaceable"><code>emailAddress</code></em> is the email address the user
+    provided.</p></li><li class="listitem"><p>The base DN is the one given to you,
+    <code class="literal">ou=People,dc=example,dc=com</code>.</p></li><li class="listitem"><p>For the scope, you figure the user entry is somewhere under the base
+    DN, so you opt to search the whole subtree.</p></li><li class="listitem"><p>The attribute to fetch is <code class="literal">cn</code>.</p></li></ul></div><p>The following code excerpt demonstrates how this might be done in a
+  minimal command-line program.</p><pre class="brush: java;">// Prompt for mail and password.
+Console c = System.console();
+if (c == null) {
+    System.err.println("No console.");
+    System.exit(1);
+}
+
+String mail = c.readLine("Email address: ");
+char[] password = c.readPassword("Password: ");
+
+// Search using mail address, and then bind with the DN and password.
+final LDAPConnectionFactory factory = new LDAPConnectionFactory(host,
+        port);
+Connection connection = null;
+try {
+    connection = factory.getConnection();
+
+    // No explicit bind yet so we remain anonymous for now.
+    SearchResultEntry entry = connection.searchSingleEntry(baseDN,
+            SearchScope.WHOLE_SUBTREE, "(mail=" + mail + ")", "cn");
+    DN bindDN = entry.getName();
+    connection.bind(bindDN.toString(), password);
+
+    String cn = entry.getAttribute("cn").firstValueAsString();
+    System.out.println("Hello, " + cn + "!");
+} catch (final ErrorResultException e) {
+    System.err.println("Failed to bind.");
+    System.exit(e.getResult().getResultCode().intValue());
+    return;
+} finally {
+    if (connection != null) {
+        connection.close();
+    }
+}</pre><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/SearchBind.html" target="_blank">SearchBind.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="basedn-and-scope"></a>6.2.&nbsp;Setting Search Base &amp; Scope</h2></div></div></div><a class="indexterm" name="d0e1342"></a><a class="indexterm" name="d0e1347"></a><p>Directory servers organize entries somewhat like a file system.
+  Directory data is often depicted as an upside-down tree.</p><div class="mediaobject" align="center"><a name="figure-ldap-tree"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/ldap-tree.png" align="middle" height="360" alt="Directory data is often depicted as an upside-down tree."></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-ldap-tree.html" target="longdesc">D</a>]</span></div></div><p>In the figure shown above, entries are represented by the relevant
+  parts of their DNs. The entry with DN <code class="literal">dc=example,dc=com</code>
+  is the base entry for a suffix. Under the base entry, you see two
+  organizational units, one for people, <code class="literal">ou=People</code>, the other
+  for groups, <code class="literal">ou=Groups</code>. The entries for people include
+  those of Babs Jensen, Kirsten Vaughan, and Sam Carter.</p><p>When you are searching for a person's entry somewhere under
+  <code class="literal">dc=example,dc=com</code>, you can start from
+  <code class="literal">dc=example,dc=com</code>, from
+  <code class="literal">ou=People,dc=example,dc=com</code>, or if you have enough
+  information to pinpoint the user entry and only want to look up another
+  attribute value for example, then directly from the entry such as
+  <code class="literal">cn=Babs Jensen,ou=People,dc=example,dc=com</code>. The DN of
+  the entry where you choose to start the search is the base DN for the
+  search.</p><div class="itemizedlist"><p>When searching, you also define the scope. Scope defines what entries
+   the server considers when checking for entries that match your search.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>For <code class="literal">SearchScope.BASE_OBJECT</code> the server considers
+    only the base entry.</p><p>This is the scope you use if you know the full DN of the object
+    that interests you. For example, if your base DN points to Babs Jensen's
+    entry, <code class="literal">cn=Babs Jensen,ou=People,dc=example,dc=com</code>, and
+    you want to read some of Babs's attributes, you would set scope to
+    <code class="literal">SearchScope.BASE_OBJECT</code>.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.SINGLE_LEVEL</code> the server considers
+    all entries directly below the base entry.</p><p>You use this scope if for example you want to discover organizational
+    units under <code class="literal">dc=example,dc=com</code>, or if you want to find
+    people's entries and you know they are immediately under
+    <code class="literal">ou=People,dc=example,dc=com</code>.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.SUBORDINATES</code> the server considers
+    all entries below the base entry.</p><p>This scope can be useful if you know that the base DN for your search
+    is an entry that you do not want to match.</p></li><li class="listitem"><p>For <code class="literal">SearchScope.WHOLE_SUBTREE</code> (default) the server
+    considers the base entry and all entries below.</p></li></ul></div><p>In addition to a base DN and scope, a search request also calls for a
+  search filter.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-filters"></a>6.3.&nbsp;Working With Search Filters</h2></div></div></div><a class="indexterm" name="d0e1437"></a><a class="indexterm" name="d0e1440"></a><p>When you look someone up in the telephone directory, you use the value
+  of one attribute of a person's entry (last name), to recover the person's
+  directory entry, which has other attributes (phone number, address). LDAP
+  works the same way. In LDAP, search requests identify both the scope of the
+  directory entries to consider (for example, all people or all organizations),
+  and also the entries to retrieve based on some attribute value (for example,
+  surname, mail address, phone number, or something else). The way you express
+  the attribute value(s) to match is by using a search filter.</p><p>LDAP search filters define what entries actually match your request.
+  For example, the following simple equality filter says, "Match all entries
+  that have a surname attribute (sn) value equivalent to Jensen."</p><pre class="literallayout">(sn=Jensen)</pre><p>When you pass the directory server this filter as part of your search
+  request, the directory server checks the entries in scope for your search to
+  see whether they match.<a href="#ftn.d0e1453" class="footnote" name="d0e1453"><sup class="footnote">[7]</sup></a> If the directory server finds entries that match,
+  it returns those entries as it finds them.</p><p>The example, <code class="literal">(sn=Jensen)</code>, shows a string
+  representation of the search filter. The OpenDJ LDAP SDK lets you express
+  your filters as strings, or as <code class="literal">Filter</code> objects. In both
+  cases, the SDK translates the strings and objects into the binary
+  representation sent to the server over the network.</p><p>Equality is just one of the types of comparisons available in LDAP
+  filters. Comparison operators include the following.</p><div class="table"><a name="filter-operators"></a><div class="table-title">Table&nbsp;6.1.&nbsp;LDAP Filter Operators</div><div class="table-contents"><table lang="en" class="table" summary="LDAP Filter Operators" width="100%" border="0"><colgroup><col width="14%"><col width="43%"><col width="43%"></colgroup><thead><tr><th>Operator</th><th>Definition</th><th>Example</th></tr></thead><tbody><tr valign="top"><td valign="top"><code class="literal">=</code></td><td valign="top">
+     <p>Equality comparison, as in <code class="literal">(sn=Jensen)</code>.</p>
+     <p>This can also be used with substring matches. For example, to match
+     last names starting with <code class="literal">Jen</code>, use the filter
+     <code class="literal">(sn=Jen*)</code>. Substrings are more expensive for the
+     directory server to index. Substring searches therefore might not be
+     permitted for many attributes.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn=My App)"</code> matches entries with common name
+     <code class="literal">My App</code>.</p>
+     <p><code class="literal">"(sn=Jen*)"</code> matches entries with surname starting
+     with <code class="literal">Jen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&lt;=</code></td><td valign="top">
+     <p>Less than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(cn&lt;=App)"</code> matches entries with
+     <code class="literal">commonName</code> up to those starting with App
+     (case-insensitive) in alphabetical order.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&gt;=</code></td><td valign="top">
+     <p>Greater than or equal to comparison, which works
+     alphanumerically.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(uidNumber&gt;=1151)"</code> matches entries with
+     <code class="literal">uidNumber</code> greater than 1151.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">=*</code></td><td valign="top">
+     <p>Presence comparison. For example, to match all entries having a
+     <code class="literal">userPassword</code>, use the filter
+     <code class="literal">(userPassword=*)</code>.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(member=*)"</code> matches entries with a
+     <code class="literal">member</code> attribute.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">~=</code></td><td valign="top">
+     <p>Approximate comparison, matching attribute values similar to the
+     value you specify.</p>
+    </td><td valign="top">
+     <p><code class="literal">"(sn~=jansen)"</code> matches entries with a surname
+     that sounds similar to <code class="literal">Jansen</code> (Johnson, Jensen, and
+     so forth).</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">[:dn][:<em class="replaceable"><code>oid</code></em>]:=</code></td><td valign="top">
+     <p>Extensible match comparison.</p>
+     <div class="itemizedlist"><p>At the end of the OID or language subtype, you further specify the
+      matching rule as follows:</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Add <code class="literal">.1</code> for less than</p></li><li class="listitem"><p>Add <code class="literal">.2</code> for less than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.3</code> for equal to (default)</p></li><li class="listitem"><p>Add <code class="literal">.4</code> for greater than or equal to</p></li><li class="listitem"><p>Add <code class="literal">.5</code> for greater than</p></li><li class="listitem"><p>Add <code class="literal">.6</code> for substring</p></li></ul></div>
+    </td><td valign="top">
+     <p><code class="literal">(uid:dn:=bjensen)</code> matches entries where
+     <code class="literal">uid</code> having the value <code class="literal">bjensen</code> is
+     a component of the entry DN.</p>
+     <p><code class="literal">(lastLoginTime: 1.3.6.1.4.1.26027.1.4.5:=-13w)</code>
+     matches entries with a last login time more recent than 13 weeks.</p>
+     <p>You also use extensible match filters with localized values.
+     Directory servers like OpenDJ support a variety of internationalized
+     locales, each of which has an OID for collation order, such as
+     <code class="literal">1.3.6.1.4.1.42.2.27.9.4.76.1</code> for French. OpenDJ also
+     lets you use the language subtype, such as <code class="literal">fr</code>, instead
+     of the OID.</p>
+     <p><code class="literal">"(cn:dn:=My App)"</code> matches entries who have
+     <code class="literal">My App</code> as the common name and also as the value of a
+     DN component.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">!</code></td><td valign="top">
+     <p>NOT operator, to find entries that do not match the specified filter
+     component.</p>
+     <p>Take care to limit your search when using <code class="literal">!</code> to
+     avoid matching so many entries that the server treats your search as
+     unindexed.</p>
+    </td><td valign="top">
+     <p><code class="literal">'!(objectclass=person)'</code> matches non-person
+     entries.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">&amp;</code></td><td valign="top">
+     <p>AND operator, to find entries that match all specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">'(&amp;(l=Cupertino)(!(uid=bjensen)))'</code> matches
+     entries for users in Cupertino other than the user with ID
+     <code class="literal">bjensen</code>.</p>
+    </td></tr><tr valign="top"><td valign="top"><code class="literal">|</code></td><td valign="top">
+     <p>OR operator, to find entries that match one of the specified filter
+     components.</p>
+    </td><td valign="top">
+     <p><code class="literal">"|(sn=Jensen)(sn=Johnson)"</code> matches entries with
+     surname Jensen or surname Johnson.</p>
+    </td></tr></tbody></table></div></div><br class="table-break"><p>When taking user input, take care to protect against users providing
+  input that has unintended consequences. OpenDJ SDK offers several Filter
+  methods to help you. First, you can use strongly typed construction methods
+  such as <code class="literal">Filter.equality()</code>.</p><pre class="brush: plain;">String userInput = getUserInput();
+Filter filter = Filter.equality("cn", userInput);
+
+// Invoking filter.toString() with input of "*" results in a filter
+// string "(cn=\2A)".</pre><p>You can also let the SDK escape user input by using a template with
+  <code class="literal">Filter.format()</code> as in the following example.</p><pre class="brush: plain;">String template = "(|(cn=%s)(uid=user.%s))";
+String[] userInput = getUserInput();
+Filter filter = Filter.format(template, userInput[0], userInput[1]);</pre><p>Finally, you can explicitly escape user input with
+  <code class="literal">Filter.escapeAssertionValue()</code>.</p><pre class="brush: plain;">String baseDN = "ou=people,dc=example,dc=com";
+String userInput = getUserInput();
+
+// Filter.escapeAssertionValue() transforms user input of "*" to "\2A".
+SearchRequest request = Requests.newSearchRequest(
+        baseDN, SearchScope.WHOLE_SUBTREE,
+        "(cn=" + Filter.escapeAssertionValue(userInput) + "*)", "cn", "mail");</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="send-search-request"></a>6.4.&nbsp;Sending a Search Request</h2></div></div></div><a class="indexterm" name="d0e1776"></a><a class="indexterm" name="d0e1781"></a><p>As shown in the following excerpt with a synchronous connection, you
+  get a <code class="literal">Connection</code> to the directory server from an
+  <code class="literal">LDAPConnectionFactory</code>.</p><pre class="brush: plain;">final LDAPConnectionFactory factory = new LDAPConnectionFactory(host,
+        port);
+Connection connection = null;
+try {
+    connection = factory.getConnection();
+
+    // Do something with the connection...
+} catch (Exception e) {
+    // Handle exceptions...
+} finally {
+    if (connection != null) {
+        connection.close();
+    }
+}</pre><p>The <code class="literal">Connection</code> gives you <code class="literal">search()</code>
+  methods that either take parameters in the style of the
+  <span class="command"><strong>ldapsearch</strong></span> command, or that take a
+  <code class="literal">SearchRequest</code> object. If you are sure that the search only
+  returns a single entry, you can read the entry with the
+  <code class="literal">searchSingleEntry()</code> methods. If you have the distinguished
+  name, you can use <code class="literal">readEntry()</code> directly.</p><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/Search.html" target="_blank">Search.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="get-search-results"></a>6.5.&nbsp;Getting Search Results</h2></div></div></div><a class="indexterm" name="d0e1826"></a><p>Depending on the method you use to search, you handle results in
+  different ways.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>You can get a <code class="literal">ConnectionEntryReader</code>, and iterate
+    over the reader to access individual search results.</p><pre class="brush: plain;">Connection connection = ...;
+ConnectionEntryReader reader = connection.search("dc=example,dc=com",
+    SearchScope.WHOLE_SUBTREE, "(objectClass=person)");
+try
+{
+  while (reader.hasNext())
+  {
+    if (reader.isEntry())
+    {
+      SearchResultEntry entry = reader.readEntry();
+
+      // Handle entry...
+    }
+    else
+    {
+      SearchResultReference ref = reader.readReference();
+
+      // Handle continuation reference...
+    }
+  }
+}
+catch (IOException e)
+{
+  // Handle exceptions...
+}
+finally
+{
+  reader.close();
+}</pre><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/Search.html" target="_blank">Search.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></li><li class="listitem"><p>You can pass in a collection of <code class="literal">SearchResultEntry</code>s
+    (and optionally a collection of <code class="literal">SearchResultReference</code>s)
+    to which the SDK adds the results. For this to work, you need enough
+    memory to hold everything the search returns.</p></li><li class="listitem"><p>You can pass in a <code class="literal">SearchResultHandler</code> to manage
+    results.</p></li><li class="listitem"><p>With <code class="literal">searchSingleEntry()</code> and
+    <code class="literal">readEntry()</code>, you can get a single
+    <code class="literal">SearchResultEntry</code> with methods to access the entry
+    content.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="handle-entry-attributes"></a>6.6.&nbsp;Working With Entry Attributes</h2></div></div></div><a class="indexterm" name="d0e1881"></a><p>When you get an entry object, chances are you want to handle attribute
+  values as objects. The OpenDJ LDAP SDK provides the
+  <code class="literal">Entry.parseAttribute()</code> method and an
+  <code class="literal">AttributeParser</code> with methods for a variety of attribute
+  value types. You can use these methods to get attribute values as
+  objects.</p><pre class="brush: java;">
+// Use Kirsten Vaughan's credentials and her entry.
+String name = "uid=kvaughan,ou=People,dc=example,dc=com";
+char[] password = "bribery".toCharArray();
+connection.bind(name, password);
+
+// Make sure we have a timestamp to play with.
+updateEntry(connection, name, "description");
+
+// Read Kirsten's entry.
+final SearchResultEntry entry = connection.readEntry(name,
+        "cn", "objectClass", "hasSubordinates", "numSubordinates",
+        "isMemberOf", "modifyTimestamp");
+
+// Get the entry DN and some attribute values as objects.
+DN dn = entry.getName();
+
+Set&lt;String&gt; cn = entry.parseAttribute("cn").asSetOfString("");
+Set&lt;AttributeDescription&gt; objectClasses =
+        entry.parseAttribute("objectClass").asSetOfAttributeDescription();
+boolean hasChildren = entry.parseAttribute("hasSubordinates").asBoolean();
+int numChildren = entry.parseAttribute("numSubordinates").asInteger(0);
+Set&lt;DN&gt; groups = entry
+        .parseAttribute("isMemberOf")
+        .usingSchema(Schema.getDefaultSchema()).asSetOfDN();
+Calendar timestamp = entry
+        .parseAttribute("modifyTimestamp")
+        .asGeneralizedTime().toCalendar();
+
+// Do something with the objects.
+// ...
+</pre><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/ParseAttributes.html" target="_blank">ParseAttributes.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="handle-ldap-urls"></a>6.7.&nbsp;Working With LDAP URLs</h2></div></div></div><a class="indexterm" name="d0e1905"></a><a class="indexterm" name="d0e1910"></a><p>LDAP URLs express search requests in URL form. In the directory data
+  you can find them used as <code class="literal">memberURL</code>
+  attribute values for dynamic groups, for example. The following URL from the
+  configuration for the administrative backend lets the directory server build
+  a dynamic group of administrator entries that are children of
+  <code class="literal">cn=Administrators,cn=admin data</code>.</p><pre class="literallayout">ldap:///cn=Administrators,cn=admin data??one?(objectclass=*)</pre><p>The static method <code class="literal">LDAPUrl.valueOf()</code> takes an LDAP
+  URL string and returns an <code class="literal">LDAPUrl</code> object. You can then use
+  the <code class="literal">LDAPUrl.asSearchRequest()</code> method to get the
+  <code class="literal">SearchRequest</code> that you pass to one of the search methods
+  for the connection.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sort-search-results"></a>6.8.&nbsp;Sorting Search Results</h2></div></div></div><a class="indexterm" name="d0e1940"></a><a class="indexterm" name="d0e1945"></a><p>If you want to sort search results in your client application, then
+  make sure you have enough memory in the JVM to hold the results of the search,
+  and use one of the search methods that lets you pass in a collection of
+  <code class="literal">SearchResultEntry</code>s. After the collection is populated with
+  the results, you can sort them.</p><p>If you are on good terms with your directory administrator, you can
+  perhaps use a server-side sort control. The server-side sort request control
+  asks the server to sort the results before returning them, and so is a
+  memory intensive operation on the directory server. You set up the control
+  using <code class="literal">ServerSideSortRequestControl.newControl()</code>. You get
+  the control into your search by building a search request to pass to the
+  search method, using <code class="literal">SearchRequest.addControl()</code> to attach
+  the control before passing in the request.</p><p>If your application needs to scroll through search results a page at
+  a time, work with your directory administrator to set up the virtual list
+  view indexes that facilitate scrolling through results.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="about-comparisons"></a>6.9.&nbsp;About Comparing</h2></div></div></div><a class="indexterm" name="d0e1966"></a><p>You use the LDAP compare operation to make an assertion about an
+  attribute value on an entry. Unlike the search operation, you must know
+  the distinguished name of the entry in advance to request a compare operation.
+  You also specify the attribute type name and the value to compare to the
+  values stored on the entry.</p><p><code class="literal">Connection</code> has a choice of compare methods,
+  depending on how you set up the operation.</p><p>Check the <code class="literal">ResultCode</code> from
+  <code class="literal">CompareResult.getResultCode()</code> for
+  <code class="literal">ResultCode.COMPARE_TRUE</code> or
+  <code class="literal">ResultCode.COMPARE_FALSE</code>.</p></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e1453" class="footnote"><p><a href="#d0e1453" class="para"><sup class="para">[7] </sup></a>In fact, the directory server probably
+  checks an index first, and might not even accept search requests unless it
+  can use indexes to match your filter rather than checking all entries in
+  scope.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-authenticating.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-getting-directory-info.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;5.&nbsp;Authenticating To the Directory&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;7.&nbsp;Getting Information About the Directory Service</td></tr></table></div>
+</html>

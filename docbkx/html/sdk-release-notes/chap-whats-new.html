@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;2.&nbsp;What's New in OpenDJ LDAP SDK ${sdkDocTargetVersion}</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ LDAP SDK Release Notes"><link rel="up" href="index.html" title="OpenDJ LDAP SDK Release Notes"><link rel="prev" href="chap-get-sdk.html" title="Chapter&nbsp;1.&nbsp;Getting OpenDJ LDAP SDK"><link rel="next" href="chap-before-you-install.html" title="Chapter&nbsp;3.&nbsp;Before You Install OpenDJ LDAP SDK Software"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;2.&nbsp;What's New in OpenDJ LDAP SDK ${sdkDocTargetVersion}</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-get-sdk.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-before-you-install.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-whats-new"></a>Chapter&nbsp;2.&nbsp;What's New in OpenDJ LDAP SDK ${sdkDocTargetVersion}</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-whats-new.html#product-enhancements">2.1. Product Enhancements</a></span></dt><dt><span class="section"><a href="chap-whats-new.html#product-documentation">2.2. OpenDJ LDAP SDK Documentation</a></span></dt></dl></div><p>
+  OpenDJ LDAP SDK ${sdkDocTargetVersion} is a maintenance release
+  that resolves a number of issues.
+  It is recommended that you update to this release
+  to take advantage of important functional fixes.
+  ForgeRock customers can contact support for help and further information.
+ </p><p>
+  Before you use the new release, read these release notes.
+ </p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="product-enhancements"></a>2.1.&nbsp;Product Enhancements</h2></div></div></div><div class="itemizedlist"><p>
+    Compared to the OpenDJ LDAP SDK 2.6.9 release,
+    OpenDJ LDAP SDK ${sdkDocTargetVersion} provides these important enhancements.
+   </p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+     The PersistentSearchChangeType enum now allows the developer
+     to obtain enum values from the int value representation
+     in order to allow switching on values without having to redefine constants
+     (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-2023" target="_blank">OPENDJ-2023</a>).
+    </p></li><li class="listitem"><p>
+     OpenDJ LDAP SDK now provides a <code class="literal">TransactionIdControl</code>
+     to pass a transaction ID for audit logging in LDAP requests
+     (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1926" target="_blank">OPENDJ-1926</a>).
+    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="product-documentation"></a>2.2.&nbsp;OpenDJ LDAP SDK Documentation</h2></div></div></div><p>
+   You can read the following additional product documentation
+   for OpenDJ LDAP SDK 2.6 online at ForgeRock
+   <a class="link" href="${coreDocBase}" target="_blank">BackStage</a>.
+  </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+     <a class="link" href="${coreDocBase}/dev-guide/" target="_blank"><em class="citetitle">OpenDJ 2.6.0 LDAP SDK Developer's Guide</em></a>
+    </p></li><li class="listitem"><p>
+     <a class="link" href="${sdkJavadocBase}" target="_blank"><em class="citetitle">OpenDJ 2.6.0 LDAP SDK API Specification</em></a>
+    </p></li></ul></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-get-sdk.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-before-you-install.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;1.&nbsp;Getting OpenDJ LDAP SDK&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;3.&nbsp;Before You Install OpenDJ LDAP SDK Software</td></tr></table></div>
+</html>

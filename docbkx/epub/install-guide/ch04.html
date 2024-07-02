@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. Upgrading to OpenDJ</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-upgrade"/>Chapter 4. Upgrading to OpenDJ </h1></div></div></div><a id="d0e1030" class="indexterm"/><p>This chapter covers upgrade from OpenDJ 2.4.5 and later versions.</p><p>For upgrades from earlier versions, upgrade first to at least OpenDJ
+ 2.4.5, and then follow the procedures in this chapter. See <a class="link" href="https://wikis.forgerock.org/confluence/display/OPENDJ/OpenDJ+Installation+Guide#OpenDJInstallationGuide-UpgradingOpenDJDirectoryServer" target="_blank">Upgrading OpenDJ Directory Server</a> in the OpenDJ Wiki for details on
+ upgrading to OpenDJ 2.4.5 from earlier versions.</p><div class="procedure"><a id="before-you-upgrade"/><p class="title"><strong>Procedure 4.1. Before You Upgrade</strong></p><ol class="procedure"><li class="step"><p>Prepare to perform the upgrade procedure as the user who owns the
+   OpenDJ server files. </p><p>Make sure you have the credentials to run commands as the user who
+   owns the server.</p></li><li class="step"><div xml:lang="en" class="itemizedlist"><p>Download OpenDJ software from one of the following locations.</p><ul class="itemizedlist"><li class="listitem"><p>The ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Enterprise Downloads</a> page has the latest stable,
+  supported release of OpenDJ and the other products in the ForgeRock identity
+  stack.</p></li><li class="listitem"><p>The <a class="link" href="http://forgerock.org/opendj.html" target="_blank">Nightly Builds</a> page posts links to the latest nightly
+  builds of OpenDJ software. Note that these builds are the working version
+  from the trunk and are not for use in a production environment.</p></li><li class="listitem"><p>The <a class="link" href="http://forgerock.org/opendj-archive.html" target="_blank">Community Archives</a> page includes stable community
+  builds for previous releases of OpenDJ software.</p></li></ul></div></li><li class="step"><p>In order to revert if the upgrade fails, make sure you perform a
+   full backup of your current OpenDJ installation.</p><p>It might be most expedient to back up the file system directory where
+   the current OpenDJ server is installed as part of the upgrade process.</p><p>Alternatively, see <span class="olink"><em class="citetitle">Backing Up &amp; Restoring Data</em></span> for
+   instructions.</p></li></ol></div><div class="procedure"><a id="upgrade-zip"/><p class="title"><strong>Procedure 4.2. To Upgrade an OpenDJ Directory Server</strong></p><p>To upgrade OpenDJ directory server installed from native packages (.deb,
+  .rpm), use the command-line package management tools provided by the system.</p><p>The following steps describe how to upgrade OpenDJ directory server
+  installed from the cross-platform (.zip) delivery.</p><ol class="procedure"><li class="step"><p>Login as the user who owns the current OpenDJ server.</p></li><li class="step"><p>Stop the current OpenDJ server.</p></li><li class="step"><p>If you have not already backed up the current OpenDJ server, make a
+   back up copy of the directory where OpenDJ is installed.</p></li><li class="step"><p>If OpenDJ is currently installed in a directory such as
+   <code class="filename">OpenDJ-2.4.5</code>, you can change the directory name to
+   <code class="filename">opendj</code> to make it easier to unpack subsequent .zip
+   deliveries for future upgrades.</p></li><li class="step"><p>Unpack the new files from the .zip delivery over the current server
+   files.</p><p>If your directory is not named <code class="filename">opendj</code>, then
+   you can first unpack the files, then copy everything in the
+   <code class="filename">opendj</code> over the current server files.</p></li><li class="step"><p>Run the <span class="command"><strong>upgrade</strong></span> command to bring OpenDJ
+   configuration and application data up to date with the new binary and
+   script files that you copied over the current server files.</p><p>By default, the <span class="command"><strong>upgrade</strong></span> command requests
+   confirmation before making important configuration changes. You can use
+   the <code class="option">--no-prompt</code> option to run the command
+   non-interactively, with the <code class="option">--acceptLicense</code> option to
+   accept the license terms non-interactively.</p><p>When using the <code class="option">--no-prompt</code> option, if the
+   <span class="command"><strong>upgrade</strong></span> command cannot complete because it requires
+   confirmation for a potentially very long or critical task, then it exits
+   with an error and a message about how to finish making the changes. You can
+   add the <code class="option">--force</code> option to force a non-interactive upgrade
+   to continue in this case, also performing long running and critical
+   tasks.</p></li><li class="step"><p>When you upgrade from OpenDJ 2.5.0-Xpress1, you must rebuild the
+   <code class="literal">ds-sync-hist</code> ordering index before you restart the
+   server, as indicated in the message from the upgrade tool.</p><pre class="programlisting">  OpenDJ 2.5.0-Xpress1 introduced a regression in the ds-sync-hist ordering
+  index. This index must be rebuilt after the upgrade has completed and before
+  restarting OpenDJ. Do you wish to continue? (yes/no) [no]: yes</pre><p>To rebuild the index, use the <span class="command"><strong>rebuild-index</strong></span>
+   command after upgrade but before starting the server as in the following
+   example.</p><pre class="screen">$ ./opendj/bin/rebuild-index --baseDN dc=example,dc=com --index ds-sync-hist
+... msg=Rebuild of index(es) ds-sync-hist started ...
+... msg=Rebuild complete. Processed XXX entries in YYY seconds...</pre></li><li class="step"><p>Start the upgraded OpenDJ server.</p><p>At this point the upgrade process is complete. See the resulting
+   <code class="filename">upgrade.log</code> file for a full list of operations
+   performed.</p></li></ol></div><div class="example"><a id="upgrade-zip-example"/><p class="title"><strong>Example 4.1. Upgrading From OpenDJ 2.4.5</strong></p><div class="example-contents"><p>The following example upgrades an OpenDJ 2.4.5 directory server
+  installed in <code class="filename">/path/to/OpenDJ-2.4.5</code>, backing up the
+  current server directory in case the upgrade process fails, and changing
+  the directory name to <code class="filename">/path/to/opendj</code> to simplify
+  future upgrades.</p><a id="upgrade-earliest-supported"/><pre xml:lang="en" class="screen">$ cd /path/to
+$ ls
+OpenDJ-2.4.5
+$ ./OpenDJ-2.4.5/bin/stop-ds --quiet
+... msg=The backend userRoot is now taken offline
+... msg=The Directory Server is now stopped
+$ zip -rq OpenDJ-backup.zip OpenDJ-2.4.5
+$ unzip -q ~/Downloads/OpenDJ-2.6.0.zip
+$ cp -r opendj/* OpenDJ-2.4.5/
+$ rm -rf opendj
+$ mv OpenDJ-2.4.5 opendj
+$ ./opendj/upgrade --no-prompt --acceptLicense
+
+&gt;&gt;&gt;&gt; OpenDJ Upgrade Utility
+
+ * OpenDJ will be upgraded from version 2.4.5.7743 to 2.6.0.9086
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+ ...
+
+Please read the License Agreement above.
+You must accept the terms of the agreement before continuing with the
+installation
+Do you accept the License Agreement? yes
+
+&gt;&gt;&gt;&gt; Preparing to upgrade
+
+  OpenDJ 2.5.0 modified the default configuration of the 'isMemberOf' virtual
+  attribute so that it is included with group entries. This was done in order
+  to make it easier for users to determine which groups a 'nested' group
+  belongs to.
+  Do you want to make this configuration change? (yes/no) yes
+
+  The upgrade is ready to proceed. Do you wish to continue? (yes/no) yes
+
+
+&gt;&gt;&gt;&gt; Performing upgrade
+
+  Fixing de-DE collation matching rule OID............................   100%
+  Updating password policy configurations.............................   100%
+  Updating audit log publisher configuration..........................   100%
+  Rename SNMP security config file....................................   100%
+  Adding 'etag' virtual attribute schema..............................   100%
+  Configuring 'etag' virtual attribute................................   100%
+  Configuring 'ds-pwp-password-expiration-time' virtual attribute.....   100%
+  Updating certificate syntax configuration...........................   100%
+  Updating JPEG syntax configuration..................................   100%
+  Updating country string syntax configuration........................   100%
+  Modifying filter in 'isMemberOf' virtual attribute configuration....   100%
+  Updating dictionary password validator configuration................   100%
+  Updating attribute value password validator configuration...........   100%
+  Adding PBKDF2 password storage scheme configuration.................   100%
+  Adding 'http-config.json' configuration file........................   100%
+  Adding HTTP connection handler configuration........................   100%
+  Adding file-based HTTP access logger................................   100%
+  Adding 'emailAddress' attribute.....................................   100%
+  Updating subject attribute to user attribute configuration..........   100%
+  Replacing schema file '02-config.ldif'..............................   100%
+  Archiving concatenated schema.......................................   100%
+
+&gt;&gt;&gt;&gt; OpenDJ was successfully upgraded from version 2.4.5.7743 to 2.6.0.9086
+
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+$ ./opendj/bin/start-ds --quiet
+$ </pre></div></div><div class="procedure"><a id="upgrade-repl"/><p class="title"><strong>Procedure 4.3. To Upgrade Replicated Servers</strong></p><ul class="procedure"><li class="step"><p>Upgrade each server sequentially, as described above.</p></li></ul></div><div class="procedure"><a id="upgrade-dsml"/><p class="title"><strong>Procedure 4.4. To Upgrade OpenDJ DSML Gateway</strong></p><ul class="procedure"><li class="step"><p>Replace the gateway web application with the newer version,
+   as for a fresh installation.</p></li></ul></div></div></body></html>

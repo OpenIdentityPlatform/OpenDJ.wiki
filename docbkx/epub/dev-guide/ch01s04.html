@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.4. Standard LDAPv3 &amp; Extensions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="standard-ldapv3-extensions"/>1.4. Standard LDAPv3 &amp; Extensions</h1></div></div></div><p>LDAP has standardized two mechanisms for extending the kinds of
+  operations that directory servers can perform. One mechanism involves using
+  LDAP controls. The other mechanism involves using LDAP extended
+  operations.</p><a id="d0e459" class="indexterm"/><p>LDAP controls are information added to an LDAP message to further
+  specify how an LDAP operation should be processed. For example, the
+  Server Side Sort Request Control modifies a search to request that the
+  directory server return entries to the client in sorted order. The Subtree
+  Delete Request Control modifies a delete to request that the server
+  also remove child entries of the entry targeted for deletion.</p><a id="d0e466" class="indexterm"/><p>LDAP extended operations are additional LDAP operations not included
+  in the original standard list. For example, the Cancel Extended Operation
+  works like an abandon operation, but finishes with a response from the
+  server after the cancel is complete. The StartTLS Extended Operation allows
+  a client to connect to a server on an unsecure port, but then start
+  Transport Layer Security negotiations to protect communications.</p><p>Both LDAP controls and extended operations are demonstrated later in
+  this guide. OpenDJ directory server supports many LDAP controls and a few
+  LDAP extended operations, controls and extended operations matching those
+  demonstrated in this guide.</p></div></body></html>

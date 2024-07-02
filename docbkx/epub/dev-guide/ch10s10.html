@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.10. Password Expiring Response Control</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="use-password-expiring-control"/>10.10. Password Expiring Response Control</h1></div></div></div><a id="d0e2752" class="indexterm"/><a id="d0e2757" class="indexterm"/><p>The Password Expiring Response Control, described in the Internet-Draft
+  <a class="link" href="http://tools.ietf.org/html/draft-vchu-ldap-pwd-policy" target="_blank"><em class="citetitle">Password Policy for LDAP
+  Directories</em></a>, warns your application during a bind
+  that the password used will soon expire.</p><pre class="programlisting">
+if (isSupported(PasswordExpiringResponseControl.OID)) {
+    final String dn = "uid=bjensen,ou=People,dc=example,dc=com";
+    final char[] pwd = "hifalutin".toCharArray();
+
+    final BindResult result = connection.bind(dn, pwd);
+    try {
+        final PasswordExpiringResponseControl control =
+                result.getControl(PasswordExpiringResponseControl.DECODER,
+                        new DecodeOptions());
+        if (!(control == null) &amp;&amp; control.hasValue()) {
+            System.out.println("Password for " + dn + " expires in "
+                    + control.getSecondsUntilExpiration() + " seconds.");
+        }
+    } catch (final DecodeException de) {
+        // Failed to decode the response control.
+    }
+}
+</pre><p>OpenDJ directory server supports the Password Expiring Response Control.
+  To obtain the following output from the excerpt, you can change the default
+  password policy configuration to set a maximum password age and a warning
+  interval, change Barbara Jensen's password, and wait until you enter the
+  warning interval before password expiration. See the OpenDJ
+  <em class="citetitle">Administration Guide</em> procedure explaining how
+  <span class="olink"><em class="citetitle">To Adjust the Default Password Policy</em></span> for an example
+  of how to adjust the maximum password age. Also set a short
+  <code class="literal">password-expiration-warning-interval</code> value.</p><pre class="programlisting">Password for uid=bjensen,ou=People,dc=example,dc=com
+ expires in 237 seconds.</pre></div></body></html>

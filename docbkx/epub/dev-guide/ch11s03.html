@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.3. Cancel Extended Operation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="use-cancel-extended-operation"/>11.3. Cancel Extended Operation</h1></div></div></div><a id="d0e3217" class="indexterm"/><a id="d0e3222" class="indexterm"/><p>RFC 3909, <a class="link" href="http://tools.ietf.org/html/rfc3909" target="_blank"><em class="citetitle">LDAP Cancel Operation</em></a>, defines
+  an extended operation that lets you cancel an operation in progress and get
+  an indication of the outcome.</p><p>The Cancel extended request uses the request ID of operation you
+  want to cancel, and so therefore works with asynchronous searches and
+  updates. Depending on the delay between your application sending the Cancel
+  request and the directory server receiving the request, the server might have
+  already finished processing the original request before it receives your
+  Cancel request.</p><p>You can add a Cancel extended request for example to stop handling
+  entries returned from a search if the directory server returns more entries
+  than you want.</p><pre class="programlisting">
+private static final CountDownLatch COMPLETION_LATCH = new CountDownLatch(1);
+private static final CountDownLatch CANCEL_LATCH = new CountDownLatch(1);
+private static final LDIFEntryWriter WRITER = new LDIFEntryWriter(System.out);
+
+static int requestID;
+static int entryCount = 0;
+
+// The requestID is obtained from the future result of the asynchronous search.
+// For more context see the example, SearchAsync.java.
+
+private static final class SearchResultHandlerImpl
+        implements SearchResultHandler {
+
+    @Override
+    public synchronized boolean handleEntry(final SearchResultEntry entry) {
+        try {
+            // Cancel the search if it returns too many results.
+            if (entryCount &lt; 10) {
+                WRITER.writeComment("Search result entry: "
+                        + entry.getName().toString());
+                WRITER.writeEntry(entry);
+                ++entryCount;
+            } else {
+                CancelExtendedRequest request =
+                        Requests.newCancelExtendedRequest(requestID);
+                connection.extendedRequestAsync(
+                        request, null, new CancelResultHandlerImpl());
+                return false;
+            }
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
+            resultCode = ResultCode.CLIENT_SIDE_LOCAL_ERROR.intValue();
+            COMPLETION_LATCH.countDown();
+            return false;
+        }
+        return true;
+    }
+    ...
+}
+
+private static final class CancelResultHandlerImpl
+        implements ResultHandler&lt;ExtendedResult&gt; {
+
+    @Override
+    public void handleErrorResult(final ErrorResultException error) {
+        System.err.println("Cancel request failed with result code: "
+                + error.getResult().getResultCode().intValue());
+        CANCEL_LATCH.countDown();
+    }
+
+    @Override
+    public void handleResult(final ExtendedResult result) {
+        System.err.println("Cancel request succeeded");
+        CANCEL_LATCH.countDown();
+    }
+
+}
+</pre><p>OpenDJ directory server supports the cancel operation. If OpenDJ
+  directory server manages to return all entries in
+  <code class="filename">Example.ldif</code> before it receives the Cancel extended
+  request, you can see the Cancel request fail because the request ID refers
+  to the search, which is no longer in progress. Try adding a new base DN using
+  OpenDJ control panel and adding the default 2000 generated entries to ensure
+  more search results. For example if <code class="literal">dc=example,dc=org</code>
+  contains 2000 generated entries, and the <code class="literal">SearchAsync</code>
+  example is run with the arguments <code class="literal">sub objectclass=* cn</code>
+  for scope, filter, and attributes respectively, then the example produces
+  something like the following output:</p><pre class="programlisting">
+Canceled: Processing on this operation was terminated as a result of receiving
+ a cancel request (message ID 3)
+# Search result entry: dc=example,dc=org
+dn: dc=example,dc=org
+
+# Search result entry: ou=People,dc=example,dc=org
+dn: ou=People,dc=example,dc=org
+
+# Search result entry: uid=user.0,ou=People,dc=example,dc=org
+dn: uid=user.0,ou=People,dc=example,dc=org
+cn: Aaccf Amar
+
+...
+
+Cancel request succeeded</pre></div></body></html>

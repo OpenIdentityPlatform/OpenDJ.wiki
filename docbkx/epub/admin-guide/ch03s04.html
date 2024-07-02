@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. Creating a New Database Backend</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="create-database-backend"/>3.4. Creating a New Database Backend</h1></div></div></div><a id="d0e1095" class="indexterm"/><p>OpenDJ stores your data in a <em class="firstterm">backend</em>. OpenDJ
+  stores directory data in backends. Backends are what you backup and restore.
+  By default, OpenDJ stores your data in a backend named
+  <code class="literal">userRoot</code>. You can create new backends using the
+  <span class="command"><strong>dsconfig</strong></span> command. The following example creates a
+  local backend named <code class="literal">testData</code>.</p><pre class="screen">$ dsconfig create-backend --backend-name testData --type local-db
+
+
+&gt;&gt;&gt;&gt; Configuring the "base-dn" property
+
+    Specifies the base DN(s) for the data that the backend handles.
+
+    A single backend may be responsible for one or more base DNs. Note that no
+    two backends may have the same base DN although one backend may have a
+    base DN that is below a base DN provided by another backend (similar to
+    the use of sub-suffixes in the Sun Java System Directory Server). If any
+    of the base DNs is subordinate to a base DN for another backend, then all
+    base DNs for that backend must be subordinate to that same base DN.
+
+    Syntax:  DN
+
+Enter a value for the "base-dn" property: dc=example,dc=org
+
+Enter another value for the "base-dn" property [continue]: 
+
+
+&gt;&gt;&gt;&gt; Configuring the "enabled" property
+
+    Indicates whether the backend is enabled in the server.
+
+    If a backend is not enabled, then its contents are not accessible when
+    processing operations.
+
+Select a value for the "enabled" property:
+
+    1)  true
+    2)  false
+
+    ?)  help
+    q)  quit
+
+Enter choice: 1
+
+
+&gt;&gt;&gt;&gt; Configure the properties of the Local DB Backend
+
+        Property           Value(s)
+        --------------------------------------
+    1)  backend-id         testData
+    2)  base-dn            "dc=example,dc=org"
+    3)  compact-encoding   true
+    4)  db-cache-percent   10
+    5)  db-cache-size      0 b
+    6)  db-directory       db
+    7)  enabled            true
+    8)  index-entry-limit  4000
+    9)  writability-mode   enabled
+
+    ?)  help
+    f)  finish - create the new Local DB Backend
+    q)  quit
+
+Enter choice [f]: 
+
+The Local DB Backend was created successfully</pre><p>Alternatively, you can create a new backend in OpenDJ Control Panel
+  (Directory Data &gt; New Base DN... &gt; Backend &gt; New Backend:
+  <em class="replaceable"><code>backend-name</code></em>).</p></div></body></html>

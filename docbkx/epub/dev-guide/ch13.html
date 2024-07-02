@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 13. Writing a Simple LDAP Proxy</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-simple-proxy"/>Chapter 13. Writing a Simple LDAP Proxy</h1></div></div></div><a id="d0e3341" class="indexterm"/><p>The OpenDJ LDAP SDK <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/Proxy.html" target="_blank">example Proxy</a> demonstrates a simple LDAP proxy that forwards requests
+ to one or more remote directory servers. Although the implementation is
+ intended as an example, it does demonstrate use of the asynchronous API,
+ load balancing, and connection pooling.</p><a id="d0e3351" class="indexterm"/><p>The Proxy example sets up connections pools with load balancing to the
+ directory servers. It passes the connection factories to a
+ <code class="literal">ProxyBackend</code> that handles the requests passed back
+ to the directory servers. It also sets up an LDAP listener to receive incoming
+ connections from clients of the Proxy.</p><p>The <code class="literal">ProxyBackend</code> uses separate connection factories,
+ one for bind operations, the other for other operations. It uses the proxied
+ authorization control to ensure operations are performed using the bind
+ identity for the operation.</p><p>The <code class="literal">ProxyBackend</code>'s function is to handle each client
+ request, encapsulating the result handlers that allow it to deal with each
+ basic operation. It authenticates to the directory server to check incoming
+ credentials, and adds the proxied authorization control to requests other than
+ binds. The <code class="literal">ProxyBackend</code> handles all operations using
+ asynchronous connections and methods.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="connection-pooling"/>13.1. Connection Pooling</h1></div></div></div><a id="d0e3377" class="indexterm"/><p>As shown in the Proxy example, the
+  <code class="literal">Connections.newFixedConnectionPool()</code> returns a connection
+  pool of the maximum size you specify.</p><pre class="programlisting">final List&lt;ConnectionFactory&gt; factories = new LinkedList&lt;~&gt;();
+
+factories.add(Connections.newFixedConnectionPool(Connections
+        .newAuthenticatedConnectionFactory(Connections
+                .newHeartBeatConnectionFactory(new LDAPConnectionFactory(
+                        remoteAddress, remotePort)),
+                        Requests.newSimpleBindRequest(proxyDN,
+                                proxyPassword.toCharArray())),
+                                Integer.MAX_VALUE));</pre><p>Connections are returned to the pool when you <code class="literal">close()</code>
+  them. Notice that <code class="literal">Connections</code> also provides methods to
+  return <code class="literal">ConnectionFactory</code>s with a heart beat check on
+  connections provided by the factory, and connection factories that
+  authenticate connections before returning them.</p><p>Connections in the pool are intended for reuse. The Proxy gets an
+  authenticated connection, which is a connection where the OpenDJ LDAP
+  SDK passes a bind request immediately when getting the connection. The Proxy
+  then uses proxied authorization to handle the identity from the client
+  requesting the operation. As a rule, either handle binds separately and use
+  proxied authorization as in the Proxy example, or else make sure that the
+  first operation on a connection retrieved from the pool is a bind that
+  correctly authenticates the user currently served by the connection.</p><p>When you <code class="literal">close()</code> a connection from the pool, the
+  OpenDJ LDAP SDK does not perform an <code class="literal">unbind()</code>. This is why
+  you must be careful about how you manage authentication on connections from a
+  pool.</p></div></div></body></html>

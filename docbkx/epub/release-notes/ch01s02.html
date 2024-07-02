@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Product Enhancements</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="product-enhancements"/>1.2. Product Enhancements</h1></div></div></div><p>
+    Compared to the OpenDJ ${stableServerVersion} release,
+    OpenDJ ${docTargetVersion} provides these important enhancements.
+   </p><p>
+    OpenDJ ${docTargetVersion} includes no new enhancements
+    beyond those included in OpenDJ 2.6.2.
+   </p><div class="itemizedlist"><p>
+     The following improvement is new in OpenDJ 2.6.2.
+    </p><ul class="itemizedlist"><li class="listitem"><p>
+      OpenDJ server can now bind to a local address
+      when making outgoing connections
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1565" target="_blank">OPENDJ-1565</a>).
+     </p><p>
+      This improvement introduces a new configuration attribute,
+      <code class="literal">source-address</code>,
+      that you can set for Replication Domains, Replication Servers,
+      and LDAP Pass Through Authentication Policies.
+      If the <code class="literal">source-address</code> property is set to an IP address,
+      OpenDJ binds to the address before connecting to the remote server.
+      The address must be one assigned to an existing network interface.
+     </p></li></ul></div><div class="itemizedlist"><p>
+     The following improvements are new in OpenDJ 2.6.1.
+    </p><ul class="itemizedlist"><li class="listitem"><p>
+      OpenDJ directory server ships with updated Commons REST,
+      OpenDJ LDAP SDK, and Berkeley DB Java Edition components
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1323" target="_blank">OPENDJ-1323</a>).
+     </p></li><li class="listitem"><p>
+      OpenDJ directory server now makes it possible
+      to specify password validators in subentry based password policies
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1295" target="_blank">OPENDJ-1295</a>).
+     </p><p>
+      To configure password validators for a subentry password policy,
+      add the auxiliary object class <code class="literal">pwdValidatorPolicy</code>
+      and setting the multi-valued attribute,
+      <code class="literal">ds-cfg-password-validator</code>,
+      to the DNs of the password validator configuration entries.
+     </p></li><li class="listitem"><p>
+      OpenDJ directory server now orders attributes
+      according to search request attribute list order
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1082" target="_blank">OPENDJ-1082</a>).
+     </p></li><li class="listitem"><p>
+      OpenDJ directory server logs information to help you more effectively
+      determine why a directory server replica switches its connection
+      to a different replication server
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1053" target="_blank">OPENDJ-1053</a>).
+     </p></li><li class="listitem"><p>
+      The REST LDAP Gateway now supports LDAPS connections and StartTLS
+      (<a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1033" target="_blank">OPENDJ-1033</a>).
+     </p><p>
+      For information on configuring the gateway to use LDAPS or StartTLS,
+      see the comments in the configuration file,
+      <code class="filename">opendj-rest2ldap-servlet.json</code>.
+      Find the settings to change in the configuration for
+      <code class="literal">"ldapConnectionFactories"</code>.
+     </p></li></ul></div></div></body></html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;11.&nbsp;Configuring Password Policy</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-backup-restore.html" title="Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data"><link rel="next" href="chap-account-lockout.html" title="Chapter&nbsp;12.&nbsp;Implementing Account Lockout &amp; Notification"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;11.&nbsp;Configuring Password Policy</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-backup-restore.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-account-lockout.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-pwd-policy"></a>Chapter&nbsp;11.&nbsp;Configuring Password Policy</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-pwd-policy.html#pwp-overview">11.1. About OpenDJ Password Policies</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#configure-pwp">11.2. Configuring Password Policies</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#assign-pwp">11.3. Assigning Password Policies</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#configure-pwd-generation">11.4. Configuring Password Generation</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#configure-pwd-storage">11.5. Configuring Password Storage</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#configure-pwd-validation">11.6. Configuring Password Validation</a></span></dt></dl></div><a class="indexterm" name="d0e7511"></a><p>If you want to synchronize password policy across your organization
+ and your applications go to the directory for authentication, then the
+ directory can be a good place to enforce your password policy uniformly.
+ Even if you do not depend on the directory for all your password policy,
+ you no doubt still want to consider directory password policy if only to
+ choose the appropriate password storage scheme.</p><p>This chapter covers password policy, including examples of how
+ to configure password policies for common use cases.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="pwp-overview"></a>11.1.&nbsp;About OpenDJ Password Policies</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-pwd-policy.html#pwp-per-server">11.1.1. Server Based Password Policies</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#pwp-replicated">11.1.2. Subentry Based Password Policies</a></span></dt><dt><span class="section"><a href="chap-pwd-policy.html#pwp-application">11.1.3. Which Password Policy Applies</a></span></dt></dl></div><p>OpenDJ password policies govern not only passwords, but also account
+  lockout, and how OpenDJ provides notification about account status.</p><p>OpenDJ supports password policies as part of the server configuration,
+  and also subentry password policies as part of the (replicated) user
+  data.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="pwp-per-server"></a>11.1.1.&nbsp;Server Based Password Policies</h3></div></div></div><p>You manage server based password policies in the OpenDJ configuration
+   by using the <span class="command"><strong>dsconfig</strong></span> command. As they are part of the
+   server configuration, such password policies are not replicated. You must
+   instead apply password policy configuration updates to each replica in your
+   deployment.</p><p>By default, OpenDJ includes two password policy configurations, one
+   default for all users, and another for directory root DN users, such as
+   <code class="literal">cn=Directory Manager</code>. You can see all the default password
+   policy settings using the <span class="command"><strong>dsconfig</strong></span> command as
+   follows.</p><div class="screen"><pre>$ dsconfig
+ get-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --advanced
+Property                                  : Value(s)
+------------------------------------------:--------------------------
+account-status-notification-handler       : -
+allow-expired-password-changes            : false
+allow-multiple-password-values            : false
+allow-pre-encoded-passwords               : false
+allow-user-password-changes               : true
+default-password-storage-scheme           : Salted SHA-1
+deprecated-password-storage-scheme        : -
+expire-passwords-without-warning          : false
+force-change-on-add                       : false
+force-change-on-reset                     : false
+grace-login-count                         : 0
+idle-lockout-interval                     : 0 s
+last-login-time-attribute                 : -
+last-login-time-format                    : -
+lockout-duration                          : 0 s
+lockout-failure-count                     : 0
+lockout-failure-expiration-interval       : 0 s
+max-password-age                          : 0 s
+max-password-reset-age                    : 0 s
+min-password-age                          : 0 s
+password-attribute                        : userpassword
+password-change-requires-current-password : false
+password-expiration-warning-interval      : 5 d
+password-generator                        : Random Password Generator
+password-history-count                    : 0
+password-history-duration                 : 0 s
+password-validator                        : -
+previous-last-login-time-format           : -
+require-change-by-time                    : -
+require-secure-authentication             : false
+require-secure-password-changes           : false
+skip-validation-for-administrators        : false
+state-update-failure-policy               : reactive</pre></div><p>See the <em class="citetitle">OpenDJ Configuration Reference</em> page
+   on <a class="link" href="${configRefBase}password-policy.html" target="_blank"><em class="citetitle">Password Policy</em></a> for detailed descriptions of
+   each property.</p><p>Here you notice that many capabilities are not set by default: no
+   lockout, no password expiration, no multiple passwords, no password validator
+   to check that passwords contain the appropriate mix of characters. This means
+   that if you decide to use the directory to enforce password policy, you
+   must configure at least the default password policy to meet your
+   needs.</p><p>Yet a few basic protections are configured by default. When you import
+   LDIF with <code class="literal">userPassword</code> values, OpenDJ hashes the values
+   before storing them. When a user provides a password value during a bind for
+   example, the server hashes the value provided to compared it with the stored
+   value. Even the directory manager cannot see the plain text value of a user's
+   password.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ userpassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userpassword: {SSHA}QWAtw8ch/9850HNFRRqLNMIQc1YhxCnOoGmk1g==</pre></div><p>In addition, users can change their passwords provided you have
+   granted them access to do so. OpenDJ uses the <code class="literal">userPassword</code>
+   attribute to store passwords by default, rather than the
+   <code class="literal">authPassword</code> attribute, which is designed to store
+   passwords hashed by the client application.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="pwp-replicated"></a>11.1.2.&nbsp;Subentry Based Password Policies</h3></div></div></div><a class="indexterm" name="d0e7573"></a><p>You manage subentry password policies by adding the subentries
+   alongside the user data. Thus OpenDJ can replicate subentry password
+   policies across servers.</p><a class="indexterm" name="d0e7580"></a><p>Subentry password policies support the Internet-Draft <a class="link" href="http://tools.ietf.org/html/draft-behera-ldap-password-policy-09" target="_top">Password Policy for LDAP Directories</a> (version 09). A subentry
+   password policy effectively overrides settings in the default password
+   policy defined in the OpenDJ configuration. Settings not supported or not
+   included in the subentry password policy are thus inherited from the default
+   password policy.</p><p>As a result, the following Internet-Draft password policy attributes
+   override the default password policy when you set them in the
+   subentry.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">pwdAllowUserChange</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">allow-user-password-changes</code></p></li><li class="listitem"><p><code class="literal">pwdMustChange</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">force-change-on-reset</code></p></li><li class="listitem"><p><code class="literal">pwdGraceAuthNLimit</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">grace-login-count</code></p></li><li class="listitem"><p><code class="literal">pwdLockoutDuration</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">lockout-duration</code></p></li><li class="listitem"><p><code class="literal">pwdMaxFailure</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">lockout-failure-count</code></p></li><li class="listitem"><p><code class="literal">pwdFailureCountInterval</code>, corresponding
+    to the OpenDJ password policy property
+    <code class="literal">lockout-failure-expiration-interval</code></p></li><li class="listitem"><p><code class="literal">pwdMaxAge</code>, corresponding to the OpenDJ
+    password policy property
+    <code class="literal">max-password-age</code></p></li><li class="listitem"><p><code class="literal">pwdMinAge</code>, corresponding to the OpenDJ
+    password policy property
+    <code class="literal">min-password-age</code></p></li><li class="listitem"><p><code class="literal">pwdAttribute</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">password-attribute</code></p></li><li class="listitem"><p><code class="literal">pwdSafeModify</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">password-change-requires-current-password</code></p></li><li class="listitem"><p><code class="literal">pwdExpireWarning</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">password-expiration-warning-interval</code></p></li><li class="listitem"><p><code class="literal">pwdInHistory</code>, corresponding to the
+    OpenDJ password policy property
+    <code class="literal">password-history-count</code></p></li></ul></div><p>The following Internet-Draft password policy attributes are not
+   taken into account by OpenDJ.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">pwdCheckQuality</code>, as OpenDJ has password
+     validators. You can set password validators to use in the default
+     password policy.</p></li><li class="listitem"><p><code class="literal">pwdMinLength</code>, as this is handled by the Length
+     Based Password Validator. You can configure this as part of the
+     default password policy.</p></li><li class="listitem"><p><code class="literal">pwdLockout</code>, as OpenDJ can deduce whether
+     lockout is configured based on the values of other lockout-related
+     password policy attributes.</p></li></ul></div><p>Values of the following properties are inherited from the default
+   password policy for Internet-Draft based password policies.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">account-status-notification-handlers</code></p></li><li class="listitem"><p><code class="literal">allow-expired-password-changes</code></p></li><li class="listitem"><p><code class="literal">allow-multiple-password-values</code></p></li><li class="listitem"><p><code class="literal">allow-pre-encoded-passwords</code></p></li><li class="listitem"><p><code class="literal">default-password-storage-schemes</code></p></li><li class="listitem"><p><code class="literal">deprecated-password-storage-schemes</code></p></li><li class="listitem"><p><code class="literal">expire-passwords-without-warning</code></p></li><li class="listitem"><p><code class="literal">force-change-on-add</code></p></li><li class="listitem"><p><code class="literal">idle-lockout-interval</code></p></li><li class="listitem"><p><code class="literal">last-login-time-attribute</code></p></li><li class="listitem"><p><code class="literal">last-login-time-format</code></p></li><li class="listitem"><p><code class="literal">max-password-reset-age</code></p></li><li class="listitem"><p><code class="literal">password-generator</code></p></li><li class="listitem"><p><code class="literal">password-history-duration</code></p></li><li class="listitem"><p><code class="literal">password-validators</code></p></li><li class="listitem"><p><code class="literal">previous-last-login-time-formats</code></p></li><li class="listitem"><p><code class="literal">require-change-by-time</code></p></li><li class="listitem"><p><code class="literal">require-secure-authentication</code></p></li><li class="listitem"><p><code class="literal">require-secure-password-changes</code></p></li><li class="listitem"><p><code class="literal">skip-validation-for-administrators</code></p></li><li class="listitem"><p><code class="literal">state-update-failure-policy</code></p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="pwp-application"></a>11.1.3.&nbsp;Which Password Policy Applies</h3></div></div></div><p>The password policy that applies to a user is identified by the
+   operational attribute, <code class="literal">pwdPolicySubentry</code>.</p><div class="screen"><pre>$ ldapsearch --port 1389 --baseDN dc=example,dc=com uid=bjensen pwdPolicySubentry
+dn: uid=bjensen,ou=People,dc=example,dc=com
+pwdPolicySubentry: cn=Default Password Policy,cn=Password Policies,cn=config</pre></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-pwp"></a>11.2.&nbsp;Configuring Password Policies</h2></div></div></div><p>You configure server based password policies using the
+  <span class="command"><strong>dsconfig</strong></span> command. Notice that server based password
+  policies are part of the server configuration, and therefore not replicated.
+  Alternatively, you can configure a subset of password policy features using
+  subentry based password policies that are stored with the replicated
+  server data. This section covers both server based and subentry based
+  password policies.</p><div class="procedure"><a name="default-pwp"></a><div class="procedure-title">Procedure&nbsp;11.1.&nbsp;To Adjust the Default Password Policy</div><a class="indexterm" name="d0e7804"></a><p>You can reconfigure the default password policy for example to
+   enforce password expiration, check that passwords do not match dictionary
+   words, and prevent password reuse. This default policy is a server based
+   password policy.</p><ol class="procedure" type="1"><li class="step"><p>Enable the appropriate password validator.</p><div class="screen"><pre>$ dsconfig
+ set-password-validator-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --validator-name Dictionary
+ --set enabled:true
+ --set check-substrings:true
+ --set min-substring-length:4
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Apply the changes to the default password policy.</p><div class="screen"><pre>$ dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set max-password-age:90d
+ --set min-password-age:4w
+ --set password-history-count:7
+ --set password-validator:Dictionary
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Check your work.</p><div class="screen"><pre>$ dsconfig
+ get-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+Property                                  : Value(s)
+------------------------------------------:--------------------------
+account-status-notification-handler       : -
+allow-expired-password-changes            : false
+allow-user-password-changes               : true
+default-password-storage-scheme           : Salted SHA-1
+deprecated-password-storage-scheme        : -
+expire-passwords-without-warning          : false
+force-change-on-add                       : false
+force-change-on-reset                     : false
+grace-login-count                         : 0
+idle-lockout-interval                     : 0 s
+last-login-time-attribute                 : -
+last-login-time-format                    : -
+lockout-duration                          : 0 s
+lockout-failure-count                     : 0
+lockout-failure-expiration-interval       : 0 s
+max-password-age                          : 12 w 6 d
+max-password-reset-age                    : 0 s
+min-password-age                          : 4 w
+password-attribute                        : userpassword
+password-change-requires-current-password : false
+password-expiration-warning-interval      : 5 d
+password-generator                        : Random Password Generator
+password-history-count                    : 7
+password-history-duration                 : 0 s
+password-validator                        : Dictionary
+previous-last-login-time-format           : -
+require-change-by-time                    : -
+require-secure-authentication             : false
+require-secure-password-changes           : false</pre></div></li></ol></div><div class="procedure"><a name="create-per-server-pwp"></a><div class="procedure-title">Procedure&nbsp;11.2.&nbsp;To Create a Server Based Password Policy</div><p>You can add a password policy for example for new users who have not
+   yet used their credentials to bind.</p><ol class="procedure" type="1"><li class="step"><p>Create the new password policy.</p><div class="screen"><pre>$ dsconfig
+ create-password-policy
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "New Account Password Policy"
+ --set default-password-storage-scheme:"Salted SHA-1"
+ --set force-change-on-add:true
+ --set password-attribute:userPassword
+ --type password-policy
+ --trustAll
+ --no-prompt</pre></div></li><li class="step"><p>Check your work.</p><div class="screen"><pre>$ dsconfig
+ get-password-policy-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "New Account Password Policy"
+Property                                  : Value(s)
+------------------------------------------:-------------
+account-status-notification-handler       : -
+allow-expired-password-changes            : false
+allow-user-password-changes               : true
+default-password-storage-scheme           : Salted SHA-1
+deprecated-password-storage-scheme        : -
+expire-passwords-without-warning          : false
+force-change-on-add                       : true
+force-change-on-reset                     : false
+grace-login-count                         : 0
+idle-lockout-interval                     : 0 s
+last-login-time-attribute                 : -
+last-login-time-format                    : -
+lockout-duration                          : 0 s
+lockout-failure-count                     : 0
+lockout-failure-expiration-interval       : 0 s
+max-password-age                          : 0 s
+max-password-reset-age                    : 0 s
+min-password-age                          : 0 s
+password-attribute                        : userpassword
+password-change-requires-current-password : false
+password-expiration-warning-interval      : 5 d
+password-generator                        : -
+password-history-count                    : 0
+password-history-duration                 : 0 s
+password-validator                        : -
+previous-last-login-time-format           : -
+require-change-by-time                    : -
+require-secure-authentication             : false
+require-secure-password-changes           : false</pre></div><p>If you use a password policy like this, you might want to change the
+    user's policy again when the new user successfully updates the
+    password.</p></li></ol></div><div class="procedure"><a name="create-repl-pwp"></a><div class="procedure-title">Procedure&nbsp;11.3.&nbsp;To Create a Subentry Based Password Policy</div><p>You can add a subentry to configure a password policy that
+   applies to Directory Administrators.</p><ol class="procedure" type="1"><li class="step"><p>Create the entry that specifies the password policy.</p><div class="screen"><pre>$ cat /path/to/subentry-pwp.ldif 
+dn: cn=Subentry Password Policy,dc=example,dc=com
+objectClass: top
+objectClass: subentry
+objectClass: pwdPolicy
+cn: Subentry Password Policy
+pwdAttribute: userPassword
+pwdLockout: TRUE
+pwdMaxFailure: 3
+pwdFailureCountInterval: 300
+pwdLockoutDuration: 300
+pwdAllowUserChange: TRUE
+pwdSafeModify: TRUE
+subtreeSpecification: {base "ou=people", specificationFilter
+  "(isMemberOf=cn=Directory Administrators,ou=Groups,dc=example,dc=com)" }</pre></div></li><li class="step"><p>Add the policy to the directory.</p><div class="screen"><pre>$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename /path/to/subentry-pwp.ldif 
+Processing ADD request for cn=Subentry Password Policy,dc=example,dc=com
+ADD operation successful for DN cn=Subentry Password Policy,dc=example,dc=com</pre></div></li><li class="step"><p>Check that the policy applies as specified.</p><p>In the example, the policy should apply to a Directory Administrator,
+    while a normal user has the default password policy. Here, Kirsten Vaughan
+    is a member of the Directory Administrators group, and Babs Jensen is not
+    a member.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=kvaughan
+ pwdPolicySubentry
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+pwdPolicySubentry: cn=Subentry Password Policy,dc=example,dc=com
+
+$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=bjensen
+ pwdPolicySubentry
+dn: uid=bjensen,ou=People,dc=example,dc=com
+pwdPolicySubentry: cn=Default Password Policy,cn=Password Policies,cn=config</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="assign-pwp"></a>11.3.&nbsp;Assigning Password Policies</h2></div></div></div><p>You assign subentry based password policies for a subtree of the DIT by
+  adding the policy to an LDAP subentry whose immediate superior is the root of
+  the subtree. In other words you can add the subtree based password policy
+  under <code class="literal">ou=People,dc=example,dc=com</code>, to have it apply to all
+  entries under <code class="literal">ou=People,dc=example,dc=com</code>. You can further
+  use the capabilities of LDAP <a class="link" href="http://tools.ietf.org/html/rfc3672" target="_top">subentries</a> to refine
+  the scope of application.</p><p>You assign server based password policies by using the
+  <code class="literal">ds-pwp-password-policy-dn</code> attribute.</p><div class="procedure"><a name="assign-pwp-to-individual"></a><div class="procedure-title">Procedure&nbsp;11.4.&nbsp;To Assign a Password Policy to a User</div><ol class="procedure" type="1"><li class="step"><p>Prevent users from selecting their own password policy.</p><div class="screen"><pre>$ cat protectpwp.ldif 
+dn: ou=People,dc=example,dc=com
+changetype: modify
+add: aci
+aci: (target ="ldap:///uid=*,ou=People,dc=example,dc=com")(targetattr =
+ "ds-pwp-password-policy-dn")(version 3.0;acl "Cannot choose own pass
+ word policy";deny (write)(userdn = "ldap:///self");)
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --filename protectpwp.ldif
+Processing MODIFY request for ou=People,dc=example,dc=com
+MODIFY operation successful for DN ou=People,dc=example,dc=com</pre></div></li><li class="step"><p>Update the user's <code class="literal">ds-pwp-password-policy-dn</code>
+    attribute.</p><div class="screen"><pre>$ cat newuser.ldif 
+dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+cn: New User
+sn: User
+ou: People
+mail: newuser@example.com
+userPassword: changeme
+ds-pwp-password-policy-dn: cn=New Account Password Policy,cn=Password Policies,
+ cn=config
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename newuser.ldif
+Processing ADD request for uid=newuser,ou=People,dc=example,dc=com
+ADD operation successful for DN uid=newuser,ou=People,dc=example,dc=com</pre></div></li><li class="step"><p>Check your work.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --baseDN dc=example,dc=com
+ uid=newuser
+ pwdPolicySubentry
+dn: uid=newuser,ou=People,dc=example,dc=com
+pwdPolicySubentry: cn=New Account Password Policy,cn=Password Policies,cn=config</pre></div></li></ol></div><div class="procedure"><a name="assign-pwp-to-group"></a><div class="procedure-title">Procedure&nbsp;11.5.&nbsp;To Assign a Password Policy to a Group</div><ol class="procedure" type="1"><li class="step"><p>Create a subentry defining the collective attribute that sets the
+    <code class="literal">ds-pwp-password-policy-dn</code> attribute for group
+    members' entries.</p><div class="screen"><pre>$ cat pwp-coll.ldif
+dn: cn=Password Policy for Dir Admins,dc=example,dc=com
+objectClass: collectiveAttributeSubentry
+objectClass: extensibleObject
+objectClass: subentry
+objectClass: top
+cn: Password Policy for Dir Admins
+ds-pwp-password-policy-dn;collective: cn=Root Password Policy,cn=Pass
+ word Policies,cn=config
+subtreeSpecification: { base "ou=People", specificationFilter "(isMemberOf=
+ cn=Directory Administrators,ou=Groups,dc=example,dc=com)"}
+
+$ ldapmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --defaultAdd
+ --filename pwp-coll.ldif
+Processing ADD request for cn=Password Policy for Dir Admins,dc=example,dc=com
+ADD operation successful for DN cn=Password Policy for Dir
+ Admins,dc=example,dc=com</pre></div></li><li class="step"><p>Check your work.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --baseDN dc=example,dc=com
+ uid=kvaughan
+ pwdPolicySubentry
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+pwdPolicySubentry: cn=Root Password Policy,cn=Password Policies,cn=config</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-pwd-generation"></a>11.4.&nbsp;Configuring Password Generation</h2></div></div></div><a class="indexterm" name="d0e7935"></a><p>Password generators are used by OpenDJ during the LDAP password modify
+  extended operation to construct a new password for the user. In other words,
+  a directory administrator resetting a user's password can have OpenDJ
+  directory server generate the new password.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+The LDAP password modify operation was successful
+Generated Password:  eak77qdi</pre></div><p>The default password policy shown in <a class="xref" href="chap-pwd-policy.html#default-pwp" title="Procedure&nbsp;11.1.&nbsp;To Adjust the Default Password Policy">Procedure&nbsp;11.1, &#8220;To Adjust the Default Password Policy&#8221;</a> uses
+  the Random Password Generator.</p><div class="screen"><pre>$ dsconfig
+ get-password-policy-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --property password-generator
+Property           : Value(s)
+-------------------:--------------------------
+password-generator : Random Password Generator
+$ dsconfig
+ get-password-generator-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --generator-name "Random Password Generator"
+ --property password-generator
+ Property               : Value(s)
+-----------------------:-----------------------------------------------------
+enabled                : true
+password-character-set : alpha:abcdefghijklmnopqrstuvwxyz, numeric:0123456789
+password-format        : "alpha:3,numeric:2,alpha:3"</pre></div><p>Notice that the default configuration for the Random Password Generator
+  defines two <code class="literal">password-character-set</code> values, and then uses
+  those definitions in the <code class="literal">password-format</code> so that generated
+  passwords have eight characters: three from the <code class="literal">alpha</code> set,
+  followed by two from the <code class="literal">numeric</code> set, followed by three
+  from the <code class="literal">alpha</code> set. The
+  <code class="literal">password-character-set</code> name must be ASCII.</p><p>To set the password generator that OpenDJ employs when constructing a
+  new password for a user, set the <code class="literal">password-generator</code>
+  property for the password policy that applies to the user.</p><p>The following example does not change the password policy, but instead
+  changes the Random Password Generator configuration, and then demonstrates a
+  password being generated upon reset.</p><div class="screen"><pre>$ dsconfig
+ set-password-generator-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --generator-name "Random Password Generator"
+ --remove password-character-set:alpha:abcdefghijklmnopqrstuvwxyz
+ --add
+  password-character-set:alpha:ABCDEFGHIJKLMNOPQRSTUVWabcdefghijklmnopqrstuvwxyz
+ --add password-character-set:punct:,./\`!@#\$%^&amp;*:\;[]\"\'\(\)+=-_~\\
+ --set
+  password-format:alpha:3,punct:1,numeric:2,punct:2,numeric:3,alpha:3,punct:2
+ --no-prompt
+$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+The LDAP password modify operation was successful
+Generated Password:  pld^06:)529HTq$'</pre></div><p>If you also set up a password validator in the password policy as
+  shown in <a class="xref" href="chap-pwd-policy.html#default-pwp" title="Procedure&nbsp;11.1.&nbsp;To Adjust the Default Password Policy">Procedure&nbsp;11.1, &#8220;To Adjust the Default Password Policy&#8221;</a> and further described in
+  <a class="xref" href="chap-pwd-policy.html#configure-pwd-validation" title="11.6.&nbsp;Configuring Password Validation">Section&nbsp;11.6, &#8220;Configuring Password Validation&#8221;</a>, make sure the generated
+  passwords are acceptable to the validator.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-pwd-storage"></a>11.5.&nbsp;Configuring Password Storage</h2></div></div></div><a class="indexterm" name="d0e7991"></a><p>Password storage schemes encode new passwords provided by users so that
+  they are stored in an encoded manner. This makes it difficult or impossible
+  for someone to determine the clear-text passwords from the encoded
+  values. Password storage schemes also determine whether a clear-text password
+  provided by a client matches the encoded value stored in the server.</p><p>OpenDJ offers a variety of both reversible and one-way password storage
+  schemes. Some schemes make it easy to recover the clear-text password,
+  whereas others aim to make it computationally hard to do so.</p><div class="screen"><pre>$ dsconfig
+ list-password-storage-schemes
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+
+Password Storage Scheme : Type          : enabled
+------------------------:---------------:--------
+3DES                    : triple-des    : true
+AES                     : aes           : true
+Base64                  : base64        : true
+Blowfish                : blowfish      : true
+Clear                   : clear         : true
+CRYPT                   : crypt         : true
+MD5                     : md5           : true
+PBKDF2                  : pbkdf2        : true
+RC4                     : rc4           : true
+Salted MD5              : salted-md5    : true
+Salted SHA-1            : salted-sha1   : true
+Salted SHA-256          : salted-sha256 : true
+Salted SHA-384          : salted-sha384 : true
+Salted SHA-512          : salted-sha512 : true
+SHA-1                   : sha1          : true</pre></div><p>As shown in <a class="xref" href="chap-pwd-policy.html#default-pwp" title="Procedure&nbsp;11.1.&nbsp;To Adjust the Default Password Policy">Procedure&nbsp;11.1, &#8220;To Adjust the Default Password Policy&#8221;</a>, the default password storage
+  scheme for users in Salted SHA-1. When you add users or import user entries
+  with <code class="literal">userPassword</code> values in clear text, OpenDJ hashes them
+  with the default password storage scheme. Root DN users have a different
+  password policy by default, shown in <a class="xref" href="chap-pwd-policy.html#assign-pwp-to-group" title="Procedure&nbsp;11.5.&nbsp;To Assign a Password Policy to a Group">Procedure&nbsp;11.5, &#8220;To Assign a Password Policy to a Group&#8221;</a>.
+  The Root Password Policy uses Salted SHA-512 by default.</p><p>You change the default password policy storage scheme for users by
+  changing the applicable password policy, as shown in the following
+  example.</p><div class="screen"><pre>$ dsconfig
+ set-password-policy-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set default-password-storage-scheme:pbkdf2
+ --no-prompt</pre></div><p>Notice that the change in default password storage scheme does not
+   cause OpenDJ to update any stored password values. By default, OpenDJ only
+   stores a password with the new storage scheme the next time that the password
+   is changed.</p><p>OpenDJ prefixes passwords with the scheme used to encode them, which
+   means it is straightforward to see which password storage scheme is in use.
+   After the default password storage scheme is changed to PBKDF2, old user
+   passwords remain encoded with Salted SHA-1.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN uid=bjensen,ou=people,dc=example,dc=com
+ --bindPassword hifalutin
+ --baseDN dc=example,dc=com
+ "(uid=bjensen)" userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userPassword: {SSHA}Rc3tkAj1qP5zGiRkwDIWDFxrxpGgO8Fwh3aibg==</pre></div><p>When the password is changed, the new default password storage scheme
+   takes effect, as shown in the following example.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+ --newPassword changeit
+The LDAP password modify operation was successful
+$ ldapsearch
+ --port 1389
+ --bindDN uid=bjensen,ou=people,dc=example,dc=com
+ --bindPassword changeit
+ --baseDN dc=example,dc=com
+ "(uid=bjensen)" userPassword
+dn: uid=bjensen,ou=People,dc=example,dc=com
+userPassword: {PBKDF2}10000:O3V6G7y7n7AefOkRGNKQ5ukrMuO5uf+iEQ9ZLg==</pre></div><p>When you change the password storage scheme for users, realize that
+   the user passwords must change in order for OpenDJ to encode them with
+   the chosen storage scheme. If you are changing the storage scheme because
+   the old scheme was too weak, then you no doubt want users to change their
+   passwords anyway.</p><p>If however the storage scheme change is not related to vulnerability,
+   you can use the <code class="literal">deprecated-password-storage-scheme</code>
+   property of the password policy to have OpenDJ store the password in the new
+   format after successful authentication. This makes it possible to do password
+   migration for active users without forcing users to change their
+   passwords.</p><div class="screen"><pre>$ ldapsearch
+ --port 1389
+ --bindDN uid=kvaughan,ou=people,dc=example,dc=com
+ --bindPassword bribery
+ --baseDN dc=example,dc=com
+ "(uid=kvaughan)" userPassword
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+userPassword: {SSHA}hDgK44F2GhIIZj913b+29Ak7phb9oU3Lz4ogkg==
+
+$ dsconfig
+ set-password-policy-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set deprecated-password-storage-scheme:"Salted SHA-1"
+ --no-prompt
+$ ldapsearch
+ --port 1389
+ --bindDN uid=kvaughan,ou=people,dc=example,dc=com
+ --bindPassword bribery
+ --baseDN dc=example,dc=com
+ "(uid=kvaughan)" userPassword
+dn: uid=kvaughan,ou=People,dc=example,dc=com
+userPassword: {PBKDF2}10000:L4dCYqSsNnf47YZ3a6aC8K2E3DChhHHhpcoUzg==</pre></div><p>Notice that with <code class="literal">deprecated-password-storage-scheme</code>
+   set appropriately, Kirsten Vaughan's password was hashed again after she
+   authenticated successfully.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="configure-pwd-validation"></a>11.6.&nbsp;Configuring Password Validation</h2></div></div></div><a class="indexterm" name="d0e8047"></a><p>Password validators are responsible for determining whether a proposed
+  password is acceptable for use and can run checks like ensuring the password
+  meets minimum length requirements, that it has an appropriate range of
+  characters, or that it is not in the history. OpenDJ directory server
+  provides a variety of password validators.</p><div class="screen"><pre>$ dsconfig
+ list-password-validators
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+
+
+Password Validator                  : Type                : enabled
+------------------------------------:---------------------:--------
+Attribute Value                     : attribute-value     : true
+Character Set                       : character-set       : true
+Dictionary                          : dictionary          : false
+Length-Based Password Validator     : length-based        : true
+Repeated Characters                 : repeated-characters : true
+Similarity-Based Password Validator : similarity-based    : true
+Unique Characters                   : unique-characters   : true</pre></div><p>The password policy for a user specifies the set of password validators
+  that should be used whenever that user provides a new password. By default
+  no password validators are configured. You can see an example setting the
+  Default Password Policy to use the Dictionary validator in
+  <a class="xref" href="chap-pwd-policy.html#default-pwp" title="Procedure&nbsp;11.1.&nbsp;To Adjust the Default Password Policy">Procedure&nbsp;11.1, &#8220;To Adjust the Default Password Policy&#8221;</a>. The following example shows how to set up
+  a custom password validator and assign it to the default password
+  policy.</p><div class="itemizedlist"><p>The custom password validator ensures passwords meet at least three of
+   the following four criteria. Passwords are composed of:</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>English lowercase characters (a through z)</p></li><li class="listitem"><p>English uppercase characters (A through Z)</p></li><li class="listitem"><p>Base 10 digits (0 through 9)</p></li><li class="listitem"><p>Non-alphabetic characters (for example, !, $, #, %)</p></li></ul></div><p>Notice how the <code class="literal">character-set</code> values are constructed.
+  The initial <code class="literal">0:</code> means the set is optional, whereas
+  <code class="literal">1:</code> would mean the set is required.</p><div class="screen"><pre>$ dsconfig
+ create-password-validator
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --validator-name "Custom Character Set Password Validator"
+ --set allow-unclassified-characters:true
+ --set enabled:true
+ --set character-set:0:abcdefghijklmnopqrstuvwxyz
+ --set character-set:0:ABCDEFGHIJKLMNOPQRSTUVWXYZ
+ --set character-set:0:0123456789
+ --set character-set:0:!\"#\$%&amp;\'\(\)*+,-./:\;\\&lt;=\&gt;?@[\\]^_\`{\|}~
+ --set min-character-sets:3
+ --type character-set
+ --no-prompt
+
+$ dsconfig
+ set-password-policy-prop
+ --hostname opendj.example.com
+ --port 4444
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set password-validator:"Custom Character Set Password Validator"
+ --no-prompt
+
+$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+ --newPassword '!ABcd$%^'</pre></div><p>In the preceding example, the character set of ASCII punctuation,
+  <code class="literal">!\"#\$%&amp;\'\(\)*+,-./:\;\\&lt;=\&gt;?@[\\]^_\`{\|}~</code>,
+  is hard to read because of all the escape characters. In practice it can
+  be easier to enter sequences like that by using <span class="command"><strong>dsconfig</strong></span>
+  in interactive mode, and letting it do the escaping for you. You can also
+  use the <code class="option">--commandFilePath {path}</code> option to save the result
+  of your interactive session to a file for use in scripts later.</p><p>An attempt to set an invalid password fails as shown in the following
+  example.</p><div class="screen"><pre>$ ldappasswordmodify
+ --port 1389
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --authzID "u:bjensen"
+ --newPassword hifalutin
+ The LDAP password modify operation failed with result code 19
+Error Message:  The provided new password failed the validation checks defined
+in the server:  The provided password did not contain characters from at least
+3 of the following character sets or ranges: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+'!"#$%&amp;'()*+,-./:;&lt;=\&gt;?@[\]^_`{|}~', '0123456789', 'abcdefghijklmnopqrstuvwxyz'</pre></div><p>Validation does not affect existing passwords, but only takes effect
+  when the password is updated.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-backup-restore.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-account-lockout.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;10.&nbsp;Backing Up &amp; Restoring Data&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;12.&nbsp;Implementing Account Lockout &amp; Notification</td></tr></table></div>
+</html>

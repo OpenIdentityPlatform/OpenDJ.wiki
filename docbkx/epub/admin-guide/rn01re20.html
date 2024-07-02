@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>ldifsearch</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="refentry"><a id="ldifsearch-1"/><div class="titlepage"/><div class="refnamediv"><h2>Name</h2><p>ldifsearch — search LDIF with LDAP filters</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">ldifsearch</code>  {options} [filter] [attribute...]</p></div></div><div class="refsect1"><a id="d0e23648"/><h2>Description</h2><p>This utility can be used to perform search operations against data in
+  an LDIF file.</p></div><div class="refsect1"><a id="d0e23653"/><h2>Options</h2><p>The following options are supported.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-b, --baseDN {baseDN}</code></span></dt><dd><p>The base DN for the search.  Multiple base DNs may be specified by
+     providing the option multiple times.  If no base DN is provided, then the
+     root DSE will be used.</p></dd><dt><span class="term"><code class="option">-f, --filterFile {filterFile}</code></span></dt><dd><p>The path to the file containing the search filter(s) to use.  If
+     this is not provided, then the filter must be provided on the command line
+     after all configuration options.</p></dd><dt><span class="term"><code class="option">-l, --ldifFile {ldifFile}</code></span></dt><dd><p>LDIF file containing the data to search.  Multiple files may be
+     specified by providing the option multiple times. If no files are provided,
+     the data will be read from standard input.</p></dd><dt><span class="term"><code class="option">-o, --outputFile {outputFile}</code></span></dt><dd><p>The path to the output file to which the matching entries should be
+     written.  If this is not provided, then the data will be written to
+     standard output.</p></dd><dt><span class="term"><code class="option">-O, --overwriteExisting</code></span></dt><dd><p>Any existing output file should be overwritten rather than appending
+     to it.</p></dd><dt><span class="term"><code class="option">-s, --searchScope {scope}</code></span></dt><dd><p>The scope for the search.  It must be one of 'base', 'one', 'sub',
+     or 'subordinate'.  If it is not provided, then 'sub' will be used.</p></dd><dt><span class="term"><code class="option">-t, --timeLimit {timeLimit}</code></span></dt><dd><p>Maximum length of time (in seconds) to spend processing.</p><p>Default value: 0</p></dd><dt><span class="term"><code class="option">-T, --dontWrap</code></span></dt><dd><p>Long lines should not be wrapped.</p></dd><dt><span class="term"><code class="option">-V, --version</code></span></dt><dd><p>Display version information.</p></dd><dt><span class="term"><code class="option">-z, --sizeLimit {sizeLimit}</code></span></dt><dd><p>Maximum number of matching entries to return.</p><p>Default value: 0</p></dd><dt><span class="term"><code class="option">-?, -H, --help</code></span></dt><dd><p>Display usage information.</p></dd></dl></div></div><div class="refsect1"><a id="d0e23740"/><h2>Filter</h2><p>The filter argument is a string representation of an LDAP search filter
+  as in <code class="literal">(cn=Babs Jensen)</code>, <code class="literal">(&amp;(objectClass=Person)(|(sn=Jensen)(cn=Babs J*)))</code>, or
+  <code class="literal">(cn:caseExactMatch:=Fred Flintstone)</code>.</p></div><div class="refsect1"><a id="d0e23754"/><h2>Attribute</h2><p>The optional attribute list specifies the attributes to return in the
+  entries found by the search. In addition to identifying attributes by name
+  such as <code class="literal">cn sn mail</code> and so forth, you can use the following
+  notations, too.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">*</code></span></dt><dd><p>Return all user attributes such as <code class="literal">cn</code>,
+     <code class="literal">sn</code>, and <code class="literal">mail</code>.</p></dd><dt><span class="term"><code class="literal">+</code></span></dt><dd><p>Return all operational attributes such as <code class="literal">etag</code>
+     and <code class="literal">pwdPolicySubentry</code>.</p></dd><dt><span class="term"><code class="literal">@<em class="replaceable"><code>objectclass</code></em></code></span></dt><dd><p>Return all attributes of the specified object class, where
+     <em class="replaceable"><code>objectclass</code></em> is one of the object classes
+     on the entries returned by the search.</p></dd></dl></div></div><div class="refsect1"><a id="d0e23804"/><h2>Exit Codes</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term">0</span></dt><dd><p>The command completed successfully.</p></dd><dt><span class="term">&gt; 0</span></dt><dd><p>An error occurred.</p></dd></dl></div></div><div class="refsect1"><a id="d0e23820"/><h2>Examples</h2><p>The following example demonstrates use of the command.</p><pre class="screen">$ ldifsearch -l /path/to/Example.ldif -b dc=example,dc=com uid=bjensen
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+facsimiletelephonenumber: +1 408 555 1992
+givenname: Barbara
+cn: Barbara Jensen
+cn: Babs Jensen
+telephonenumber: +1 408 555 1862
+sn: Jensen
+roomnumber: 0209
+homeDirectory: /home/bjensen
+mail: bjensen@example.com
+l: Cupertino
+ou: Product Development
+ou: People
+uidNumber: 1076
+gidNumber: 1000
+</pre><p>You can also use <code class="literal">@<em class="replaceable"><code>objectclass</code></em></code> notation in the attribute list to return
+  the attributes of a particular object class. The following example shows
+  how to return attributes of the <code class="literal">posixAccount</code> object
+  class.</p><pre class="screen">$ ldifsearch --ldifFile /path/to/Example.ldif
+ --baseDN dc=example,dc=com "(uid=bjensen)" @posixaccount
+dn: uid=bjensen,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+uid: bjensen
+userpassword: hifalutin
+cn: Barbara Jensen
+cn: Babs Jensen
+homeDirectory: /home/bjensen
+uidNumber: 1076
+gidNumber: 1000</pre></div></div></body></html>

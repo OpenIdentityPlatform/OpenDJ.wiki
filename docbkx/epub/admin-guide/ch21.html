@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 21. Monitoring, Logging, &amp; Alerts</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-monitoring"/>Chapter 21. Monitoring, Logging, &amp; Alerts</h1></div></div></div><p>This chapter describes the monitoring capabilities that OpenDJ
+ implements, and shows how to configure them.</p><a id="d0e10295" class="indexterm"/><p>OpenDJ Control Panel provides basic monitoring capabilities under
+ Monitoring &gt; General Information, Monitoring &gt; Connection Handler, and
+ Monitoring &gt; Manage Tasks. This chapter covers the other options for
+ monitoring OpenDJ.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ldap-monitoring"/>21.1. LDAP-Based Monitoring</h1></div></div></div><p>OpenDJ exposes monitoring information over LDAP under the entry
+  <code class="literal">cn=monitor</code>. Many different types of information are
+  exposed. The following example shows monitoring information about the
+  <code class="literal">userRoot</code> backend holding Example.com data.</p><p>Interface stability: <span class="olink">Evolving</span></p><pre class="screen">$ ldapsearch --port 1389 --baseDN cn=monitor "(cn=userRoot backend)"
+dn: cn=userRoot backend,cn=Disk Space Monitor,cn=monitor
+disk-state: normal
+objectClass: top
+objectClass: ds-monitor-entry
+objectClass: extensibleObject
+disk-dir: /path/to/opendj/db/userRoot
+disk-free: 343039315968
+cn: userRoot backend
+
+dn: cn=userRoot Backend,cn=monitor
+objectClass: top
+objectClass: ds-monitor-entry
+objectClass: ds-backend-monitor-entry
+ds-backend-is-private: FALSE
+ds-backend-writability-mode: enabled
+cn: userRoot Backend
+ds-backend-entry-count: 163
+ds-backend-id: userRoot
+ds-base-dn-entry-count: 163 dc=example,dc=com
+ds-backend-base-dn: dc=example,dc=com
+</pre><p>You can set global ACIs on the Access Control Handler if you want
+  to limit read access under <code class="literal">cn=monitor</code>.</p></div></div></body></html>

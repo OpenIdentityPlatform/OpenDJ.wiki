@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;3.&nbsp;Importing &amp; Exporting LDIF Data</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-server-process.html" title="Chapter&nbsp;2.&nbsp;Managing Server Processes"><link rel="next" href="chap-connection-handlers.html" title="Chapter&nbsp;4.&nbsp;Configuring Connection Handlers"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;3.&nbsp;Importing &amp; Exporting LDIF Data</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-server-process.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-connection-handlers.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-import-export"></a>Chapter&nbsp;3.&nbsp;Importing &amp; Exporting LDIF Data</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-import-export.html#generating-ldif">3.1. Generating Test Data</a></span></dt><dt><span class="section"><a href="chap-import-export.html#importing-exporting-ldif">3.2. Importing &amp; Exporting Data</a></span></dt><dt><span class="section"><a href="chap-import-export.html#ldif-tools">3.3. Other Tools For Working With LDIF Data</a></span></dt><dt><span class="section"><a href="chap-import-export.html#create-database-backend">3.4. Creating a New Database Backend</a></span></dt><dt><span class="section"><a href="chap-import-export.html#delete-database-backend">3.5. Deleting a Database Backend</a></span></dt></dl></div><a class="indexterm" name="d0e800"></a><a class="indexterm" name="d0e803"></a><a class="indexterm" name="d0e806"></a><a class="indexterm" name="d0e811"></a><a class="indexterm" name="d0e814"></a><a class="indexterm" name="d0e817"></a><a class="indexterm" name="d0e822"></a><p>LDAP Data Interchange Format provides a mechanism for representing
+ directory data in text format. LDIF data is typically used to initialize
+ directory databases, but also may be used to move data between different
+ directories that cannot replicate directly, or even as an alternative
+ backup format.</p><p>This chapter shows you how to import and export LDIF.
+ This chapter also covers creating test data in LDIF format, and manipulating
+ LDIF data with command-line tools.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="generating-ldif"></a>3.1.&nbsp;Generating Test Data</h2></div></div></div><p>When you install OpenDJ, you have the option of importing sample
+  data generated during the installation. This procedure demonstrates how to
+  generate LDIF using the <span class="command"><strong>make-ldif</strong></span> command.</p><div class="procedure"><a name="generate-ldif"></a><div class="procedure-title">Procedure&nbsp;3.1.&nbsp;To Generate Test LDIF Data</div><a class="indexterm" name="d0e842"></a><p>The <span class="command"><strong>make-ldif</strong></span> command uses templates to provide
+   sample data. Default templates are located in the
+   <code class="filename">OpenDJ/config/MakeLDIF/</code> directory. The
+   <code class="filename">example.template</code> file can be used to create
+   a suffix with entries of the type <code class="literal">inetOrgPerson</code>. You can
+   do the equivalent in OpenDJ Control Panel (Directory Data &gt; New Base
+   DN... &gt; Import Automatically Generated Example Data).</p><ol class="procedure" type="1"><li class="step"><p>Write a file to act as the template for your generated LDIF.</p><p>The resulting test data template depends on what data you expect to
+    encounter in production. Base your work on your knowledge of the production
+    data, and on the sample template, 
+    <code class="filename">OpenDJ/config/MakeLDIF/example.template</code>, and
+    associated data.</p><p>See <a href="../../admin-guide/index/make-ldif-template-5.html" class="link"><em class="citetitle">make-ldif.template</em></a> for reference information about
+    template files.</p></li><li class="step"><p>Create additional data files for the content in your template to be
+    selected randomly from a file, rather than generated by an expression.</p><p>Additional data files are located in the same directory as your
+    template file.</p></li><li class="step"><p>Decide whether you want to generate the same test data each time
+    you run the <span class="command"><strong>make-ldif</strong></span> command with your template.</p><p>If so, provide the same <code class="literal">randomSeed</code> integer each
+    time you run the command.</p></li><li class="step"><p>Before generating a very large LDIF file, make sure you have enough
+    space on disk.</p></li><li class="step"><p>Run the <span class="command"><strong>make-ldif</strong></span> command to generate your
+    LDIF file.</p><div class="screen"><pre>$ make-ldif
+ --randomSeed 0
+ --templateFile /path/to/my.template
+ --ldifFile /path/to/generated.ldif
+Processed 1000 entries
+Processed 2000 entries
+...
+Processed 10000 entries
+LDIF processing complete.  10003 entries written</pre></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="importing-exporting-ldif"></a>3.2.&nbsp;Importing &amp; Exporting Data</h2></div></div></div><p>You can use the OpenDJ Control Panel to import data (Directory
+  Data &gt; Import LDIF...) and to export data (Directory Data &gt; Export
+  LDIF...). The following procedures demonstrate how to use the
+  <span class="command"><strong>import-ldif</strong></span> and <span class="command"><strong>export-ldif</strong></span>
+  commands.</p><div class="procedure"><a name="import-ldif"></a><div class="procedure-title">Procedure&nbsp;3.2.&nbsp;To Import LDIF Data</div><p>The most efficient method of importing LDIF data is to take the
+   OpenDJ server offline. Alternatively, you can schedule a task to import
+   the data while the server is online.</p><ol class="procedure" type="1"><li class="step"><p>If you do not want to use the default <code class="literal">userRoot</code>
+    backend, create a new JE backend for your data.</p><p>See <a class="xref" href="chap-import-export.html#create-database-backend" title="3.4.&nbsp;Creating a New Database Backend">Section&nbsp;3.4, &#8220;Creating a New Database Backend&#8221;</a> for details.</p></li><li class="step"><p>The following example imports <code class="literal">dc=example,dc=org</code>
+    data into the <code class="literal">userRoot</code> backend, overwriting existing
+    data.</p><ul class="stepalternatives">
+     <li class="step"><p>If you want to speed up the process&#8212;for example because you
+      have millions of directory entries to import&#8212;first shut down the
+      server, and then run the <span class="command"><strong>import-ldif</strong></span> command.</p><div class="screen"><pre>$ stop-ds
+$ import-ldif
+ --includeBranch dc=example,dc=org
+ --backendID userRoot
+ --ldifFile /path/to/generated.ldif</pre></div></li>
+     <li class="step"><p>If not, schedule a task to import the data while online.</p><div class="screen"><pre>$ import-ldif
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --includeBranch dc=example,dc=org
+ --backendID userRoot
+ --ldifFile /path/to/generated.ldif
+ --trustAll</pre></div><p>Notice that the task is scheduled through communication over SSL on
+     the administration port, by default <code class="literal">4444</code>. You can
+     schedule the import task to start at a particular time using the
+     <code class="option">--start</code> option.</p><p>The <code class="option">--trustAll</code> option trusts all SSL certificates,
+     such as a default self-signed certificate used for testing.</p></li>
+   </ul></li></ol></div><div class="procedure"><a name="export-ldif"></a><div class="procedure-title">Procedure&nbsp;3.3.&nbsp;To Export LDIF Data</div><ul class="procedure"><li class="step"><p>The following example exports <code class="literal">dc=example,dc=org</code>
+   data from the <code class="literal">userRoot</code> backend.</p><ul class="stepalternatives">
+    <li class="step"><p>If you want to speed up export, first shut down the server, and then
+     export data using the <span class="command"><strong>export-ldif</strong></span> command.</p><div class="screen"><pre>$ stop-ds
+$ export-ldif
+ --includeBranch dc=example,dc=org
+ --backendID userRoot
+ --ldifFile /path/to/backup.ldif</pre></div></li>
+     <li class="step"><p>If not, schedule a task to export the data while online.</p><div class="screen"><pre>$ export-ldif
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --includeBranch dc=example,dc=org
+ --backendID userRoot
+ --ldifFile /path/to/backup.ldif
+ --start 20111221230000
+ --trustAll</pre></div><p>The <code class="option">--start 20111221230000</code> option tells OpenDJ to
+      start the export at 11 PM on December 21, 2012.</p><p>If OpenDJ is stopped at this time, then when you start OpenDJ again,
+      the server attempts to perform the task after starting up.</p></li>
+    </ul></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="ldif-tools"></a>3.3.&nbsp;Other Tools For Working With LDIF Data</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-import-export.html#ldifsearch-example">3.3.1. Searching in LDIF With <span class="command"><strong>ldifsearch</strong></span></a></span></dt><dt><span class="section"><a href="chap-import-export.html#ldifmodify-example">3.3.2. Updating LDIF With <span class="command"><strong>ldifmodify</strong></span></a></span></dt><dt><span class="section"><a href="chap-import-export.html#ldif-diff-example">3.3.3. Comparing LDIF With <span class="command"><strong>ldif-diff</strong></span></a></span></dt></dl></div><a class="indexterm" name="d0e1011"></a><p>This section demonstrates the <span class="command"><strong>ldifsearch</strong></span>,
+  <span class="command"><strong>ldifmodify</strong></span>, and <span class="command"><strong>ldif-diff</strong></span> tools.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="ldifsearch-example"></a>3.3.1.&nbsp;Searching in LDIF With <span class="command"><strong>ldifsearch</strong></span></h3></div></div></div><p>The <span class="command"><strong>ldifsearch</strong></span> command lets you search LDIF files
+   in a similar way to how you search LDAP directories with the
+   <span class="command"><strong>ldapsearch</strong></span> command.</p><div class="screen"><pre>$ ldifsearch
+ --baseDN dc=example,dc=org
+ --ldifFile generated.ldif
+ "(sn=Grenier)"
+ mobile
+dn: uid=user.4630,ou=People,dc=example,dc=org
+mobile: +1 728 983 6669</pre></div><p>The <code class="option">--ldifFile <em class="replaceable"><code>ldif-file</code></em></code>
+   option replaces the <code class="option">--hostname</code> and <code class="option">--port</code>
+   options used to connect to an LDAP directory. Otherwise the command syntax
+   and LDIF output is familiar to <span class="command"><strong>ldapsearch</strong></span> users.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="ldifmodify-example"></a>3.3.2.&nbsp;Updating LDIF With <span class="command"><strong>ldifmodify</strong></span></h3></div></div></div><p>The <span class="command"><strong>ldifmodify</strong></span> command lets you apply changes to
+   LDIF files, generating a new, changed version of the original file.</p><div class="screen"><pre>$ cat changes.ldif 
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+replace: description
+description: This is the new description for Aaccf Amar.
+-
+replace: initials
+initials: AAA
+
+$ ldifmodify
+ --sourceLDIF generated.ldif
+ --changesLDIF changes.ldif
+ --targetLDIF new.ldif</pre></div><p>Notice that the resulting new LDIF file is likely to be about the
+   same size as the source LDIF file.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="ldif-diff-example"></a>3.3.3.&nbsp;Comparing LDIF With <span class="command"><strong>ldif-diff</strong></span></h3></div></div></div><p>The <span class="command"><strong>ldif-diff</strong></span> command reports differences between
+   two LDIF files in LDIF format.</p><div class="screen"><pre>$ ldif-diff --sourceLDIF old.ldif --targetLDIF new.ldif
+dn: uid=user.0,ou=People,dc=example,dc=org
+changetype: modify
+add: initials
+initials: AAA
+-
+delete: initials
+initials: ASA
+-
+add: description
+description: This is the new description for Aaccf Amar.
+-
+delete: description
+description: This is the description for Aaccf Amar.
+
+</pre></div><p>As the <span class="command"><strong>ldif-diff</strong></span> command reads both files into
+   memory, constructing tree maps to perform the comparison, the command
+   is designed to work with small files and fragments. The command can quickly
+   run out of memory when calculating differences between large files.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="create-database-backend"></a>3.4.&nbsp;Creating a New Database Backend</h2></div></div></div><a class="indexterm" name="d0e1095"></a><p>OpenDJ stores your data in a <em class="firstterm">backend</em>. OpenDJ
+  stores directory data in backends. Backends are what you backup and restore.
+  By default, OpenDJ stores your data in a backend named
+  <code class="literal">userRoot</code>. You can create new backends using the
+  <span class="command"><strong>dsconfig</strong></span> command. The following example creates a
+  local backend named <code class="literal">testData</code>.</p><div class="screen"><pre>$ dsconfig create-backend --backend-name testData --type local-db
+
+
+&gt;&gt;&gt;&gt; Configuring the "base-dn" property
+
+    Specifies the base DN(s) for the data that the backend handles.
+
+    A single backend may be responsible for one or more base DNs. Note that no
+    two backends may have the same base DN although one backend may have a
+    base DN that is below a base DN provided by another backend (similar to
+    the use of sub-suffixes in the Sun Java System Directory Server). If any
+    of the base DNs is subordinate to a base DN for another backend, then all
+    base DNs for that backend must be subordinate to that same base DN.
+
+    Syntax:  DN
+
+Enter a value for the "base-dn" property: dc=example,dc=org
+
+Enter another value for the "base-dn" property [continue]: 
+
+
+&gt;&gt;&gt;&gt; Configuring the "enabled" property
+
+    Indicates whether the backend is enabled in the server.
+
+    If a backend is not enabled, then its contents are not accessible when
+    processing operations.
+
+Select a value for the "enabled" property:
+
+    1)  true
+    2)  false
+
+    ?)  help
+    q)  quit
+
+Enter choice: 1
+
+
+&gt;&gt;&gt;&gt; Configure the properties of the Local DB Backend
+
+        Property           Value(s)
+        --------------------------------------
+    1)  backend-id         testData
+    2)  base-dn            "dc=example,dc=org"
+    3)  compact-encoding   true
+    4)  db-cache-percent   10
+    5)  db-cache-size      0 b
+    6)  db-directory       db
+    7)  enabled            true
+    8)  index-entry-limit  4000
+    9)  writability-mode   enabled
+
+    ?)  help
+    f)  finish - create the new Local DB Backend
+    q)  quit
+
+Enter choice [f]: 
+
+The Local DB Backend was created successfully</pre></div><p>Alternatively, you can create a new backend in OpenDJ Control Panel
+  (Directory Data &gt; New Base DN... &gt; Backend &gt; New Backend:
+  <em class="replaceable"><code>backend-name</code></em>).</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="delete-database-backend"></a>3.5.&nbsp;Deleting a Database Backend</h2></div></div></div><a class="indexterm" name="d0e1124"></a><p>You delete a database backend by using the <span class="command"><strong>dsconfig
+  delete-backend</strong></span> command.</p><p>When you delete a database backend by using the <span class="command"><strong>dsconfig
+  delete-backend</strong></span> command, OpenDJ does not actually remove the
+  database files for two reasons. First, a mistake could potentially cause
+  lots of data to be lost. Second, deleting a large database backend could
+  cause severe service degradation due to a sudden increase in I/O load.</p><p>Instead, after you run the <span class="command"><strong>dsconfig delete-backend</strong></span>
+  command you must also manually remove the database backend files.</p><p>If you do run the <span class="command"><strong>dsconfig delete-backend</strong></span> command by
+  mistake and have not yet deleted the actual files, then you can recover from
+  the mistake by creating the backend again, reconfiguring the indexes that
+  were removed, and rebuilding the indexes as described in the section on <a href="../../admin-guide/index/chap-indexing.html#configure-indexes" class="link"><em class="citetitle">Configuring &amp;
+  Rebuilding Indexes</em></a>.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-server-process.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-connection-handlers.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;2.&nbsp;Managing Server Processes&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;4.&nbsp;Configuring Connection Handlers</td></tr></table></div>
+</html>

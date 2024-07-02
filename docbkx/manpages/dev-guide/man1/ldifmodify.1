@@ -1,0 +1,128 @@
+'\" t
+.\"     Title: ldifmodify
+.\"    Author: 
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 07/02/2024
+.\"    Manual: Tools Reference
+.\"    Source: OpenDJ
+.\"  Language: English
+.\"
+.TH "LDIFMODIFY" "1" "07/02/2024" "OpenDJ" "Tools Reference"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+ldifmodify \- apply LDIF changes to LDIF
+.SH "SYNOPSIS"
+.HP \w'\fBldifmodify\fR\ 'u
+\fBldifmodify\fR {options} source [changes]
+.SH "DESCRIPTION"
+.PP
+This utility can be used to apply a set of modify, add, and delete operations against data in an LDIF file\&.
+.SH "OPTIONS"
+.PP
+The following options are supported\&.
+.PP
+\fB\-c, \-\-continueOnError\fR
+.RS 4
+Continue processing even if there are errors
+.RE
+.PP
+\fB\-o, \-\-outputLDIF {file}\fR
+.RS 4
+Write updated entries to {file} instead of stdout
+.sp
+Default value: stdout
+.RE
+.PP
+\fB\-V, \-\-version\fR
+.RS 4
+Display version information\&.
+.RE
+.PP
+\fB\-?, \-H, \-\-help\fR
+.RS 4
+Display usage information\&.
+.RE
+.SH "EXIT CODES"
+.PP
+0
+.RS 4
+The command completed successfully\&.
+.RE
+.PP
+> 0
+.RS 4
+An error occurred\&.
+.RE
+.SH "EXAMPLES"
+.PP
+The following example demonstrates use of the command\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ cat /path/to/newuser\&.ldif
+dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+cn: New User
+sn: User
+ou: People
+mail: newuser@example\&.com
+userPassword: changeme
+
+$ cat /path/to/newdiff\&.ldif
+dn: uid=newuser,ou=People,dc=example,dc=com
+changetype: modify
+add: userPassword
+userPassword: secret12
+\-
+delete: userPassword
+userPassword: changeme
+\-
+add: description
+description: A new description\&.
+
+$ ldifmodify \-o neweruser\&.ldif /path/to/newuser\&.ldif /path/to/newdiff\&.ldif
+$ cat neweruser\&.ldif 
+dn: uid=newuser,ou=People,dc=example,dc=com
+uid: newuser
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+cn: New User
+sn: User
+ou: People
+mail: newuser@example\&.com
+userPassword: secret12
+description: A new description\&.
+.fi
+.if n \{\
+.RE
+.\}
+.SH "COPYRIGHT"
+.br
+Copyright \(co 2011-2012 ForgeRock AS
+.br

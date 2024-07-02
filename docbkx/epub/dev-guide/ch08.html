@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 8. Updating Directory Data</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-writing"/>Chapter 8. Updating Directory Data</h1></div></div></div><p>Modern directory servers like OpenDJ can handle a high load of write
+ requests, replicating changes quickly both on the LAN and over the WAN.</p><p>For a complete example corresponding to the excerpts shown below, see
+ <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/ShortLife.html" target="_blank">ShortLife.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-writes"/>8.1. About Add, Modify, Rename, &amp; Delete</h1></div></div></div><p>The four basic CRUD operations — create, read, update, and delete
+  — correspond to the LDAP operations add, search, modify (or modify DN),
+  and delete.<a href="#ftn.d0e2102" class="footnote" id="d0e2102"><sup class="footnote">[8]</sup></a></p><a id="d0e2105" class="indexterm"/><a id="d0e2108" class="indexterm"/><a id="d0e2111" class="indexterm"/><a id="d0e2114" class="indexterm"/><a id="d0e2117" class="indexterm"/><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>An add request is used to create a new entry in an LDAP directory.
+    The entry must have a unique distinguished name that belongs under a base
+    DN served by the directory. The entry must have a list of attributes that
+    are valid according to the directory schema.</p></li><li class="listitem"><p>Search requests are described in the chapter on <span class="olink"><em class="citetitle">Searching &amp;
+    Comparing Directory Data</em></span>.</p></li><li class="listitem"><p>A modify request is used to add, delete, or replace attribute values
+    on an entry in an LDAP directory. The resulting entry must be valid
+    according to the directory schema.</p><p>A modify DN request is used to rename or move a directory entry.
+    In both cases the distinguished name changes. Renaming involves changing
+    the relative distinguished name, for example from
+    <code class="literal">cn=Bob,ou=People,dc=example,dc=com</code> to
+    <code class="literal">cn=Ted,ou=People,dc=example,dc=com</code>. Moving
+    involves changing the container where the entry is found, for example from
+    <code class="literal">cn=Barbara Jensen,ou=People,dc=Old Company,dc=com</code> to
+    <code class="literal">cn=Barbara Jensen,ou=People,dc=New Company,dc=com</code>.</p><p>Although they are both considered modify DN operations, renaming a
+    leaf entry is generally much simpler than moving a container entry that has
+    child entries. Not all modify DN operations mobilize equivalent resources
+    on the directory server.</p></li><li class="listitem"><p>A delete request is used to remove an entry from an LDAP
+    directory.</p><p>Directory servers can restrict deletes to leaf entries, so that you
+    cannot remove an entry that has other child entries. For example, you have
+    to delete <code class="literal">uid=bjensen,ou=People,dc=example,dc=com</code> and
+    other peer entries before you delete
+    <code class="literal">ou=People,dc=example,dc=com</code> unless you send a subtree
+    delete request control.</p></li></ul></div><p>As a rule, your client application must be authorized to create,
+  update, and delete directory data. Therefore to prepare to change directory
+  data, you first get a connection, and then bind on that connection as a
+  user who is authorized to make the changes you plan to request.</p></div><div class="footnotes"><br/><hr/><div id="ftn.d0e2102" class="footnote"><p><a href="#d0e2102" class="para"><sup class="para">[8] </sup></a>The LDAP bind operation can potentially result in
+  an update. Some directory servers can be configured to write time stamps in
+  order to track successful or failed binds for password policy reasons.</p></div></div></div></body></html>

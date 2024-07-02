@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. OpenDJ Fixes, Limitations, &amp; Known Issues</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-issues"/>Chapter 5. OpenDJ Fixes, Limitations, &amp; Known Issues</h1></div></div></div><p>
+  This chapter covers the status of key issues and limitations
+  for OpenDJ ${docTargetVersion} and OpenDJ SDK ${sdkDocTargetVersion}.
+  For details and information on other issues,
+  see the <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ" target="_blank">OpenDJ issue tracker</a>.
+ </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="fixes"/>5.1. Key Fixes</h1></div></div></div><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>
+    OpenDJ 2.6.0 and later maintenance releases
+    include important improvements to replication.
+    Replication remains fully compatible with earlier versions.
+    However, some operations that work fine with the current OpenDJ release,
+    such as replicating large groups
+    and replicating high volumes of adds and deletes,
+    can cause issues for earlier versions.
+    Make sure you upgrade all servers to this version
+    before allowing clients to take advantage of write operations
+    that could cause trouble for older servers.
+   </p></div><p>The following important bugs were fixed in this release.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-2157" target="_blank">OPENDJ-2157</a>: Backport OPENDJ-2152: ldapsearch ignores ldapsearch.useSSL=true in a tools.properties</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1951" target="_blank">OPENDJ-1951</a>: Backport OPENDJ-1915 DSMLServlet is not thread-safe</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1947" target="_blank">OPENDJ-1947</a>: Backport OPENDJ-1605: Schema is incorrect for ds-base-dn-entry-count attribute used in monitor backend</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1892" target="_blank">OPENDJ-1892</a>: Backport OPENDJ-1842: Using SSL with JMX doesn't work</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1890" target="_blank">OPENDJ-1890</a>: Backport OPENDJ-1882: currentConnections from cn=monitor is not decremented when JMX connections close</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1764" target="_blank">OPENDJ-1764</a>: admin-backend.ldif can end up empty</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1665" target="_blank">OPENDJ-1665</a>: performBackendInitializationProcessing takes a very long time when backup.info contains lots of entries</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1610" target="_blank">OPENDJ-1610</a>: original password is not put into the password history when reset the password without specify the new password</p></li><li class="listitem"><p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENDJ-1375" target="_blank">OPENDJ-1375</a>: Subtree delete control can wait forever for an id2subtree lock</p></li></ul></div></div></div></body></html>

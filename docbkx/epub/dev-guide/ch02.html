@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. Best Practices For LDAP Application Developers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-best-practices"/>Chapter 2. Best Practices For LDAP Application Developers</h1></div></div></div><p>Follow the advice in this chapter to write effective, maintainable,
+ high performance directory client applications.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="authenticate-correctly"/>2.1. Authenticate Correctly</h1></div></div></div><a id="d0e484" class="indexterm"/><a id="d0e487" class="indexterm"/><p>Unless your application performs only read operations, you should
+  authenticate to the directory server. Some directory administrators require
+  authentication even to read directory data.</p><p>Once you authenticate (bind), directory servers like OpenDJ make
+  authorization decisions based on your identity. With servers like OpenDJ
+  that support proxied authorization, once authenticated your application can
+  also request an operation on behalf of another identity, for example the
+  identity of the end user.</p><p>Your application therefore should have an account used to authenticate
+  such as <code class="literal">cn=My Killer App,ou=Apps,dc=example,dc=com</code>. The
+  directory administrator can then authorize appropriate access for your
+  application, and also monitor your application's requests to help you
+  troubleshoot problems if they arise.</p><p>Your application can use simple, password-based authentication. When
+  you opt for password-based authentication, also use Start TLS for example to
+  avoid sending the password as clear text over the network. If you prefer to
+  manage certificates rather than passwords, directory servers like OpenDJ can
+  do client authentication as well.</p></div></div></body></html>

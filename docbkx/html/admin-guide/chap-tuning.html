@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;22.&nbsp;Tuning Servers For Performance</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenDJ Administration Guide"><link rel="up" href="index.html" title="OpenDJ Administration Guide"><link rel="prev" href="chap-monitoring.html" title="Chapter&nbsp;21.&nbsp;Monitoring, Logging, &amp; Alerts"><link rel="next" href="chap-change-certs.html" title="Chapter&nbsp;23.&nbsp;Changing Server Certificates"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;22.&nbsp;Tuning Servers For Performance</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-monitoring.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-change-certs.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-tuning"></a>Chapter&nbsp;22.&nbsp;Tuning Servers For Performance</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-tuning.html#perf-define-starting-points">22.1. Defining Performance Requirements &amp; Constraints</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-testing">22.2. Testing Performance</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-tweaking">22.3. Tweaking OpenDJ Performance</a></span></dt></dl></div><a class="indexterm" name="d0e11054"></a><p>Server tuning refers to the art of adjusting server, JVM, and system
+ configuration to meet the service level performance requirements of directory
+ clients. In the optimal case you achieve service level performance
+ requirements without much tuning at all, perhaps only setting JVM runtime
+ options when installing OpenDJ.</p><p>If you are reading this chapter, however, you are probably not
+ facing an optimal situation. Instead you are looking for trade offs that
+ maximize performance for clients given the constraints of your deployment.
+ This chapter therefore aims to provide suggestions on how to measure and
+ to improve directory service performance for better trade offs.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="perf-define-starting-points"></a>22.1.&nbsp;Defining Performance Requirements &amp; Constraints</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-tuning.html#perf-sla">22.1.1. Service-Level Agreements</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-constraints">22.1.2. Available Resources</a></span></dt></dl></div><p>Your key performance requirement is most likely to satisfy your
+  users or customers with the resources available to you. Before you can
+  solve potential performance problems, define what those users or customers
+  expect, and determine what resources you will have to satisfy their
+  expectations.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-sla"></a>22.1.1.&nbsp;Service-Level Agreements</h3></div></div></div><p>Service-level agreement (SLA) is a formal name for what directory
+   client applications and the people who run them expect from your service in
+   terms of performance.</p><p>SLAs might cover many aspects of the directory service. Whether or not
+   your SLA is formally defined, you ought to know what is expected, or at least
+   what you provide, in the following four areas.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Directory service <em class="firstterm">response times</em></p><p>Directory service response times range from less than a
+     millisecond on average across a low latency connection on the same
+     network to however long it takes your network to deliver the response.
+     More important than average or best response times is the response time
+     distribution, because applications set timeouts based on worst case
+     scenarios. For example, a response time performance requirement might
+     be defined as, "Directory response times must average less than 10
+     milliseconds for all operations except searches returning more than 10
+     entries, with 99.9% of response times under 40 milliseconds."</p></li><li class="listitem"><p>Directory service <em class="firstterm">throughput</em></p><a class="indexterm" name="d0e11086"></a><p>Directory service throughput can range up to many thousands of
+     operations per second. In fact there is no upper limit for read operations
+     such as searches, because only write operations must be replicated. To
+     increase read throughput, simply add additional replicas. More important
+     than average throughput is peak throughput. You might have peak write
+     throughput in the middle of the night when batch jobs update entries in
+     bulk, and peak binds for a special event or first thing Monday morning.
+     For example, a throughput performance requirement might be expressed as,
+     "The directory service must sustain a mix of 5,000 operations per second
+     made up of 70% reads, 25% modifies, 3% adds, and 2% deletes."</p><p>Even better is to mimic the behavior of key operations for
+     performance testing, so that you understand the patterns of operations
+     in the throughput you need to provide.</p></li><li class="listitem"><p>Directory service <em class="firstterm">availability</em></p><p>OpenDJ is designed to let you build directory services that are
+     basically available, including during maintenance and even upgrade of
+     individual servers. Yet, in order to reach very high levels of
+     availability, you must make sure not only that the software is
+     designed for availability, but also that your operations execute in
+     such a way as to preserve availability. Availability requirements
+     can be as lax as best effort, or as stringent as 99.999% or more
+     uptime.</p><p>Replication is the OpenDJ feature that allows you to build a
+     highly available directory service.</p></li><li class="listitem"><p>Directory service administrative support</p><p>Do not forget to make sure you understand and set expectations
+     about how you support your users when they run into trouble. Directory
+     services can perhaps help you turn password management into a self-service
+     visit to a web site, but some users no doubt still need to know what they
+     can expect if they need your help.</p></li></ul></div><p>Writing down the SLA, even if your first version consists of
+   guesses, helps you reduce performance tuning from an open-ended project
+   to a clear set of measurable goals for a manageable project with a definite
+   outcome.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-constraints"></a>22.1.2.&nbsp;Available Resources</h3></div></div></div><p>With your SLA in hand, take inventory of the server, networks,
+   storage, people, and other resources at your disposal. Now is the time to
+   estimate whether it is possible to meet the requirements at all.</p><p>If for example you are expected to serve more throughput than the
+   network can transfer, maintain high availability with only one physical
+   machine, store 100 GB of backups on a 50 GB partition, or provide 24/7
+   support all alone, no amount of tweaking available resources is likely to
+   fix the problem.</p><p>When checking that the resources you have at least theoretically
+   suffice to meet your requirements, do not forget that high availability in
+   particular requires at least two of everything to avoid single points
+   of failure. Be sure to list the resources you expect to have, when and how
+   long you expect to have them, and why you need them. Also make note of
+   what is missing and why.</p><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="perf-hardware"></a>22.1.2.1.&nbsp;Server Hardware Recommendations</h4></div></div></div><p>Concerning server hardware, OpenDJ runs on systems with Java support,
+    and is therefore quite portable. That said, OpenDJ tends to perform best on
+    single-board, x86 systems due to low memory latency.</p></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="perf-storage"></a>22.1.2.2.&nbsp;Storage Recommendations</h4></div></div></div><p>OpenDJ is designed to work with local storage for the database,
+    not for network file systems such as NFS.</p><p>High performance storage is essential if you need to handle high
+    write throughput.</p><p>The Berkeley Java Edition DB works well with traditional disks as
+    long as the database cache size allows the DB to stay fully cached in
+    memory. This is the case because the database transaction log is append
+    only. When the DB is too big to stay cached in memory, however, then
+    cache misses lead to random disk access, slowing OpenDJ performance.</p><p>You might mitigate this effect by using solid-state disks for
+    persistent storage, or for file system cache.</p><p>Regarding database size on disk, if you have sustained write traffic
+    then the database grows to about twice its initial size on disk. This is
+    normal, and due to the way the database manages its logs. The size on disk
+    does not impact the DB cache size requirements.</p></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="perf-testing"></a>22.2.&nbsp;Testing Performance</h2></div></div></div><p>Even if you do not need high availability, you still need two of
+  everything, because your test environment needs to mimic your production
+  environment as closely as possible if you want to avoid nasty
+  surprises.</p><p>In your test environment, you set up OpenDJ as you will later in
+  production, and then conduct experiments to determine how best to meet
+  the requirements defined in the SLA.</p><p>Use <a href="../../admin-guide/index/make-ldif-1.html" class="link">make-ldif</a> to generate
+  sample data that match what you expect to find in production.</p><p>The OpenDJ LDAP Toolkit provides three command-line tools to help
+  with basic performance testing.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The <a href="../../dev-guide/index/authrate-1.html" class="link">authrate</a> command
+    measures bind throughput and response time.</p></li><li class="listitem"><p>The <a href="../../dev-guide/index/modrate-1.html" class="link">modrate</a> command
+    measures modification throughput and response time.</p></li><li class="listitem"><p>The <a href="../../dev-guide/index/searchrate-1.html" class="link">searchrate</a> command
+    measures search throughput and response time.</p></li></ul></div><p>All three commands show you information about the response time
+  distributions, and allow you to perform tests at specific levels of
+  throughput.</p><p>If you need additional precision when evaluating response times, use
+  the global configuration setting <code class="literal">etime-resolution</code> to
+  change elapsed processing time resolution from milliseconds (default) to
+  nanoseconds.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set etime-resolution:nanoseconds
+ --no-prompt</pre></div><p>For more extensive testing, try the <a class="link" href="http://dl.thezonemanager.com/slamd/" target="_blank">SLAMD Distributed Load
+  Generation Engine</a>. SLAMD is built to test more than just directory,
+  but is particularly well suited to test directory service performance, is
+  well documented, and is available under the Sun Public License. SLAMD is
+  designed both to offer an easy to used web-based interface, and also to
+  allow you to customize jobs to match the access patterns you expect from
+  client applications.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="perf-tweaking"></a>22.3.&nbsp;Tweaking OpenDJ Performance</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-tuning.html#perf-java">22.3.1. Java Settings</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-data-storage">22.3.2. Data Storage Settings</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-import">22.3.3. LDIF Import Settings</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-db-cache">22.3.4. Database Cache Settings</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-entry-cache">22.3.5. Entry Cache Settings</a></span></dt><dt><span class="section"><a href="chap-tuning.html#perf-logging">22.3.6. Logging Settings</a></span></dt></dl></div><p>When your tests show that OpenDJ performance is lacking even though
+  you have the right underlying network, hardware, storage, and system
+  resources in place, you can tweak OpenDJ performance in a number of ways.
+  This section mentions the most common tweaks.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-java"></a>22.3.1.&nbsp;Java Settings</h3></div></div></div><p>Default Java settings let you evaluate OpenDJ using limited system
+   resources. If you need high performance for production system, test with
+   the following JVM options. These apply to the Sun/Oracle JVM.</p><div class="tip"><h3 class="title">Tip</h3><p>To apply JVM settings for your server, edit
+    <code class="filename">config/java.properties</code>, and apply the changes with the
+    <span class="command"><strong>dsjavaproperties</strong></span> command.</p></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-server</code></span></dt><dd><p>Use the C2 compiler and optimizer.</p></dd><dt><span class="term"><code class="option">-d64</code></span></dt><dd><p>To use a heap larger than about 3.5 GB on a 64-bit system, use
+      this option.</p></dd><dt><span class="term"><code class="option">-Xms, -Xmx</code></span></dt><dd><p>Set both minimum and maximum heap size to the same value to avoid
+      resizing. Leave space for the entire DB cache and more.</p></dd><dt><span class="term"><code class="option">-Xmn</code></span></dt><dd><p>Set the new generation size between 1-4 GB for high throughput
+      deployments, but leave enough overall JVM heap to avoid overlaps with
+      the space used for DB cache.</p></dd><dt><span class="term"><code class="option">-XX:MaxTenuringThreshold=1</code></span></dt><dd><p>Force OpenDJ to create only objects that have either a short
+      lifetime, or a long lifetime.</p></dd><dt><span class="term"><code class="option">-XX:+UseConcMarkSweepGC</code></span></dt><dd><p>The CMS garbage collector tends to give the best performance
+      characteristics. You might also consider the G1 garbage collector.</p></dd><dt><span class="term"><code class="option">-XX:+PrintGCDetails</code>, </span><span class="term"><code class="option">-XX:+PrintGCTimeStamps</code></span></dt><dd><p>Use these when diagnosing JVM tuning problems. You can turn them
+      off when everything is running smoothly.</p></dd><dt><span class="term"><code class="option">-XX:+UseCompressedOops</code></span></dt><dd><p>Java object pointers normally have the same size as native machine
+      pointers. If you run a small, but 64-bit JVM, then compressed object
+      pointers can save space. Set this option when you have a 64-bit JVM,
+      <code class="option">-Xmx</code> less than 32 GB, and Java SE 6u23 or later.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-data-storage"></a>22.3.2.&nbsp;Data Storage Settings</h3></div></div></div><p>By default, OpenDJ compressing attribute descriptions and object class
+   sets to reduce data size. This is called compact encoding.</p><p>By default, OpenDJ does not however compress entries stored in its
+   backend database. If your entries hold values that compress well &#8212;
+   such as text, and not JPEG photos or MP3 audio &#8212; you can gain space
+   by setting the local DB backend property
+   <code class="literal">entries-compressed</code> to <code class="literal">true</code> before you
+   (re-)import data from LDIF. With <code class="literal">entries-compressed: true</code>
+   OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11284" class="footnote" name="d0e11284"><sup class="footnote">[10]</sup></a></p><div class="screen"><pre>$ dsconfig
+ set-backend-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --set entries-compressed:true
+ --trustAll
+ --no-prompt
+$ import-ldif
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --ldifFile /path/to/Example.ldif
+ --backendID userRoot
+ --includeBranch dc=example,dc=com
+ --start 0
+Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</pre></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-import"></a>22.3.3.&nbsp;LDIF Import Settings</h3></div></div></div><a class="indexterm" name="d0e11293"></a><p>You can tweak OpenDJ to speed up import of large LDIF files.</p><p>By default, the temporary directory used for scratch files is
+   <code class="filename">import-tmp</code> under the directory where you installed
+   OpenDJ. Use <span class="command"><strong>import-ldif</strong></span> with the
+   <code class="option">--tmpdirectory</code> option to set this directory to a
+   <code class="literal">tmpfs</code> file system, such as
+   <code class="filename">/tmp</code>.</p><p>In some cases, you can improve performance by using the
+   <code class="option">--threadCount</code> option with the
+   <span class="command"><strong>import-ldif</strong></span> command to set the thread count larger than
+   the default, which is twice the number of CPUs.</p><p>If you are certain your LDIF contains only valid entries with
+   correct syntax, because the LDIF was exported from OpenDJ with all checks
+   active for example, you can skip schema and DN validation. Use the
+   <code class="option">--skipSchemaValidation</code> and
+   <code class="option">--skipDNValidation</code> options with the
+   <span class="command"><strong>import-ldif</strong></span> command to skip validation.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-db-cache"></a>22.3.4.&nbsp;Database Cache Settings</h3></div></div></div><p>Database cache size is, by default, set as a percentage of the JVM
+   heap, using the backend property <code class="literal">db-cache-percent</code>.
+   Alternatively, you use the backend property
+   <code class="literal">db-cache-size</code> to set the size. If you set up multiple
+   database backends, the total percent of JVM heap used must remain less than
+   100, and must leave space for other uses. Default settings work for servers
+   with one user data backend JVM heaps up to 2 GB. For heaps larger than 2 GB,
+   you can allocate a larger percentage of heap space to DB cache.</p><p>Depending on the size of your database, you have a choice to make
+   about database cache settings.</p><p>By caching the entire database in the JVM heap, you can get more
+   deterministic response times and limit disk I/O. Yet, caching the whole
+   DB can require a very large JVM, which you must pre-load on startup, and
+   which can result in long garbage collections and a difficult-to-manage
+   JVM. Test database pre-load on startup by setting the
+   <code class="literal">preload-time-limit</code> for the backend.</p><div class="screen"><pre>$ dsconfig
+ set-backend-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --backend-name userRoot
+ --set preload-time-limit:30m
+ --trustAll
+ --no-prompt</pre></div><p>Database pre-load is single-threaded, and loads each database one
+   at a time.</p><p>By allowing file system cache to hold the portion of database that
+   does not fit in DB cache, you trade less deterministic and slightly slower
+   response times for not having to pre-load the DB and not having garbage
+   collection pauses with large JVMs. How you configure the file system cache
+   depends on your operating system.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-entry-cache"></a>22.3.5.&nbsp;Entry Cache Settings</h3></div></div></div><p>OpenDJ implements an entry cache. The entry cache is not designed to
+   cache every entry in your database, but is instead useful in cases where you
+   have a few, typically large entries that are regularly used. For example, if
+   you have a few large static groups and applications that regularly check
+   group membership, you could cache your group entries.</p><div class="screen"><pre>$ dsconfig
+ create-entry-cache
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --cache-name "Large Group Entry Cache"
+ --type fifo
+ --set cache-level:1
+ --set include-filter:"(ou=Large Static Groups)"
+ --set max-entries:10
+ --set enabled:true
+ --trustAll
+ --no-prompt</pre></div><p>You can use the global setting, <code class="literal">entry-cache-preload</code>,
+   to force OpenDJ to load the entry cache as part of server startup.</p><div class="screen"><pre>$ dsconfig
+ set-global-configuration-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --set entry-cache-preload:true
+ --no-prompt</pre></div><p>By default, OpenDJ does not pre-load the entry cache.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="perf-logging"></a>22.3.6.&nbsp;Logging Settings</h3></div></div></div><p>Debug logs trace the internal workings of OpenDJ, and therefore
+   generally should be used sparingly, especially in high performance
+   deployments.</p><p>In general leave other logs active for production environments to
+   help troubleshoot any issues that arise.</p><p>For OpenDJ servers handling very high throughput, however, such as
+   100,000 operations per second or more, the access log constitute a
+   performance bottleneck, as each client request results in multiple access log
+   messages. Consider disabling the access log in such cases.</p><div class="screen"><pre>$ dsconfig
+ set-log-publisher-prop
+ --port 4444
+ --hostname opendj.example.com
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --publisher-name "File-Based Access Logger"
+ --set enabled:false
+ --trustAll
+ --no-prompt</pre></div></div></div><div class="footnotes"><br><hr class="footnote-hr"><div id="ftn.d0e11284" class="footnote"><p><a href="#d0e11284" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
+   you change the settings. Instead, to force OpenDJ to compress all entries,
+   import the data from LDIF.</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-monitoring.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-change-certs.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;21.&nbsp;Monitoring, Logging, &amp; Alerts&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;23.&nbsp;Changing Server Certificates</td></tr></table></div>
+</html>

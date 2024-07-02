@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2. Formatting Conventions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="section"><div class="titlepage"><div><div><h1 class="title"><a id="formatting-conventions"/>2. Formatting Conventions</h1></div></div></div><p>
+  Most examples in the documentation are created in GNU/Linux or Mac OS X
+  operating environments.
+
+  If distinctions are necessary between operating environments,
+  examples are labeled with the operating environment name in parentheses.
+
+  To avoid repetition file system directory names are often given
+  only in UNIX format as in <code class="filename">/path/to/server</code>,
+  even if the text applies to <code class="filename">C:\path\to\server</code> as well.
+ </p><p>
+  Absolute path names usually begin with the placeholder
+  <code class="filename">/path/to/</code>.
+
+  This path might translate to <code class="filename">/opt/</code>,
+  <code class="filename">C:\Program Files\</code>, or somewhere else on your system.
+ </p><p>
+  Command line, terminal sessions are formatted as follows:
+ </p><pre class="screen">$ <strong class="userinput"><code>echo $JAVA_HOME</code></strong>
+<code class="computeroutput">/path/to/jdk</code></pre><p>
+  Command output is sometimes formatted for narrower, more readable output
+  even though formatting parameters are not shown in the command.
+  In the following example,
+  the query string parameter <code class="literal">_prettyPrint=true</code> is omitted
+  and some of the output is replaced with an ellipsis (<code class="literal">...</code>):
+ </p><pre class="screen">
+$ <strong class="userinput"><code>curl https://bjensen:hifalutin@opendj.example.com:8443/users/newuser</code></strong>
+<code class="computeroutput">{
+  "_rev" : "000000005b337348",
+  "_id" : "newuser",
+  ...
+}</code>
+ </pre><p>
+  Program listings are formatted as follows:
+ </p><pre class="programlisting">
+class Test {
+    public static void main(String [] args)  {
+        System.out.println("This is a program listing.");
+    }
+}
+ </pre></div></body></html>

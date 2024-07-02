@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Searching &amp; Comparing Directory Data</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-reading"/>Chapter 6. Searching &amp; Comparing Directory Data</h1></div></div></div><p>Traditionally directories excel at serving read requests. This chapter
+ covers the read (search and compare) capabilities that OpenDJ LDAP Java SDK
+ provides. The data used in examples here is <a class="link" href="http://opendj.forgerock.org/Example.ldif" target="_blank">available
+ online</a>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-searching"/>6.1. About Searching</h1></div></div></div><a id="d0e1251" class="indexterm"/><div class="itemizedlist"><p>An LDAP search looks up entries based on the following
+   parameters.</p><ul class="itemizedlist"><li class="listitem"><p>A <em class="firstterm">filter</em> that indicates which attribute values
+    to match</p></li><li class="listitem"><p>A <em class="firstterm">base DN</em> that specifies where in the
+    directory information tree to look for matches</p></li><li class="listitem"><p>A <em class="firstterm">scope</em> that defines how far to go under
+    the base DN</p></li><li class="listitem"><p>A list of attributes to fetch for an entry when a match is
+    found</p></li></ul></div><p>For example, imagine you must write an application where users login
+  using their email address and a password. After the user logs in, your
+  application displays the user's full name so it is obvious who is logged in.
+  Your application is supposed to go to the user directory both for
+  authentication, and also to read user profile information. You are told the
+  user directory stores user profile entries under base DN
+  <code class="literal">ou=People,dc=example,dc=com</code>, that email addresses are
+  stored on the standard <code class="literal">mail</code> attribute, and full names are
+  store on the standard <code class="literal">cn</code> attribute.</p><p>You figure out how to authenticate from the chapter on <span class="olink">authentication</span>,
+  in which you learn you need a bind DN and a password to do simple
+  authentication. But how do you find the bind DN given the email? How do you
+  get the full name?</p><p>The answer to both questions is that you do an LDAP search for the
+  user's entry, which has the DN that you use to bind, and you have the server
+  fetch the <code class="literal">cn</code> attribute in the results. Your search uses
+  the following parameters.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The filter is
+    <code class="literal">(mail=<em class="replaceable"><code>emailAddress</code></em>)</code>, where
+    <em class="replaceable"><code>emailAddress</code></em> is the email address the user
+    provided.</p></li><li class="listitem"><p>The base DN is the one given to you,
+    <code class="literal">ou=People,dc=example,dc=com</code>.</p></li><li class="listitem"><p>For the scope, you figure the user entry is somewhere under the base
+    DN, so you opt to search the whole subtree.</p></li><li class="listitem"><p>The attribute to fetch is <code class="literal">cn</code>.</p></li></ul></div><p>The following code excerpt demonstrates how this might be done in a
+  minimal command-line program.</p><pre class="programlisting">// Prompt for mail and password.
+Console c = System.console();
+if (c == null) {
+    System.err.println("No console.");
+    System.exit(1);
+}
+
+String mail = c.readLine("Email address: ");
+char[] password = c.readPassword("Password: ");
+
+// Search using mail address, and then bind with the DN and password.
+final LDAPConnectionFactory factory = new LDAPConnectionFactory(host,
+        port);
+Connection connection = null;
+try {
+    connection = factory.getConnection();
+
+    // No explicit bind yet so we remain anonymous for now.
+    SearchResultEntry entry = connection.searchSingleEntry(baseDN,
+            SearchScope.WHOLE_SUBTREE, "(mail=" + mail + ")", "cn");
+    DN bindDN = entry.getName();
+    connection.bind(bindDN.toString(), password);
+
+    String cn = entry.getAttribute("cn").firstValueAsString();
+    System.out.println("Hello, " + cn + "!");
+} catch (final ErrorResultException e) {
+    System.err.println("Failed to bind.");
+    System.exit(e.getResult().getResultCode().intValue());
+    return;
+} finally {
+    if (connection != null) {
+        connection.close();
+    }
+}</pre><p>For a complete example in context, see <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/xref/org/forgerock/opendj/examples/SearchBind.html" target="_blank">SearchBind.java</a>, one of the <a class="link" href="http://opendj.forgerock.org/opendj-ldap-sdk-examples/" target="_blank">OpenDJ LDAP SDK examples</a>.</p></div></div></body></html>

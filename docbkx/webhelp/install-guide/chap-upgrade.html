@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>Chapter 4. Upgrading to OpenDJ -  - OpenDJ Installation Guide</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenDJ Installation Guide" />
+      <link rel="up" href="index.html" title="OpenDJ Installation Guide" />
+      <link rel="prev" href="chap-jvm-opts.html" title="Chapter 3. Tuning JVM Options" />
+      <link rel="next" href="chap-uninstall.html" title="Chapter 5. Removing OpenDJ Servers" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="Chapter 4. Upgrading to OpenDJ" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-1311";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenDJ Installation Guide<br />Chapter 4. Upgrading to OpenDJ 
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="chap-jvm-opts.html">Prev</a> 
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-uninstall.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div xml:lang="en" class="chapter">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h1 class="title"><a id="chap-upgrade"></a>Chapter 4. Upgrading to OpenDJ 
+                     </h1>
+                  </div>
+               </div>
+            </div><a id="d0e1030" class="indexterm"></a><p>This chapter covers upgrade from OpenDJ 2.4.5 and later versions.</p>
+            <p>For upgrades from earlier versions, upgrade first to at least OpenDJ
+                2.4.5, and then follow the procedures in this chapter. See <a class="link" href="https://wikis.forgerock.org/confluence/display/OPENDJ/OpenDJ+Installation+Guide#OpenDJInstallationGuide-UpgradingOpenDJDirectoryServer" target="_blank">Upgrading OpenDJ Directory Server</a> in the OpenDJ Wiki for details on
+                upgrading to OpenDJ 2.4.5 from earlier versions.
+            </p>
+            <div class="procedure"><a id="before-you-upgrade"></a><p class="title"><strong>Procedure 4.1. Before You Upgrade</strong></p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Prepare to perform the upgrade procedure as the user who owns the
+                           OpenDJ server files. 
+                     </p>
+                     <p>Make sure you have the credentials to run commands as the user who
+                           owns the server.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <div xml:lang="en" class="itemizedlist">
+                        <p>Download OpenDJ software from one of the following locations.</p>
+                        <ul class="itemizedlist" style="list-style-type: disc; ">
+                           <li class="listitem">
+                              <p>The ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Enterprise Downloads</a> page has the latest stable,
+                                   supported release of OpenDJ and the other products in the ForgeRock identity
+                                   stack.
+                              </p>
+                           </li>
+                           <li class="listitem">
+                              <p>The <a class="link" href="http://forgerock.org/opendj.html" target="_blank">Nightly Builds</a> page posts links to the latest nightly
+                                   builds of OpenDJ software. Note that these builds are the working version
+                                   from the trunk and are not for use in a production environment.
+                              </p>
+                           </li>
+                           <li class="listitem">
+                              <p>The <a class="link" href="http://forgerock.org/opendj-archive.html" target="_blank">Community Archives</a> page includes stable community
+                                   builds for previous releases of OpenDJ software.
+                              </p>
+                           </li>
+                        </ul>
+                     </div>
+                  </li>
+                  <li class="step">
+                     <p>In order to revert if the upgrade fails, make sure you perform a
+                           full backup of your current OpenDJ installation.
+                     </p>
+                     <p>It might be most expedient to back up the file system directory where
+                           the current OpenDJ server is installed as part of the upgrade process.
+                     </p>
+                     <p>Alternatively, see <a href="../admin-guide/chap-backup-restore.html" class="link"><em class="citetitle">Backing Up &amp; Restoring Data</em></a> for
+                           instructions.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="procedure"><a id="upgrade-zip"></a><p class="title"><strong>Procedure 4.2. To Upgrade an OpenDJ Directory Server</strong></p>
+               <p>To upgrade OpenDJ directory server installed from native packages (.deb,
+                    .rpm), use the command-line package management tools provided by the system.
+               </p>
+               <p>The following steps describe how to upgrade OpenDJ directory server
+                    installed from the cross-platform (.zip) delivery.
+               </p>
+               <ol class="procedure" type="1">
+                  <li class="step">
+                     <p>Login as the user who owns the current OpenDJ server.</p>
+                  </li>
+                  <li class="step">
+                     <p>Stop the current OpenDJ server.</p>
+                  </li>
+                  <li class="step">
+                     <p>If you have not already backed up the current OpenDJ server, make a
+                           back up copy of the directory where OpenDJ is installed.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>If OpenDJ is currently installed in a directory such as
+                           <code class="filename">OpenDJ-2.4.5</code>, you can change the directory name to
+                           <code class="filename">opendj</code> to make it easier to unpack subsequent .zip
+                           deliveries for future upgrades.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Unpack the new files from the .zip delivery over the current server
+                           files.
+                     </p>
+                     <p>If your directory is not named <code class="filename">opendj</code>, then
+                           you can first unpack the files, then copy everything in the
+                           <code class="filename">opendj</code> over the current server files.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>Run the <span class="command"><strong>upgrade</strong></span> command to bring OpenDJ
+                           configuration and application data up to date with the new binary and
+                           script files that you copied over the current server files.
+                     </p>
+                     <p>By default, the <span class="command"><strong>upgrade</strong></span> command requests
+                           confirmation before making important configuration changes. You can use
+                           the <code class="option">--no-prompt</code> option to run the command
+                           non-interactively, with the <code class="option">--acceptLicense</code> option to
+                           accept the license terms non-interactively.
+                     </p>
+                     <p>When using the <code class="option">--no-prompt</code> option, if the
+                           <span class="command"><strong>upgrade</strong></span> command cannot complete because it requires
+                           confirmation for a potentially very long or critical task, then it exits
+                           with an error and a message about how to finish making the changes. You can
+                           add the <code class="option">--force</code> option to force a non-interactive upgrade
+                           to continue in this case, also performing long running and critical
+                           tasks.
+                     </p>
+                  </li>
+                  <li class="step">
+                     <p>When you upgrade from OpenDJ 2.5.0-Xpress1, you must rebuild the
+                           <code class="literal">ds-sync-hist</code> ordering index before you restart the
+                           server, as indicated in the message from the upgrade tool.
+                     </p><pre class="programlisting">  OpenDJ 2.5.0-Xpress1 introduced a regression in the ds-sync-hist ordering
+  index. This index must be rebuilt after the upgrade has completed and before
+  restarting OpenDJ. Do you wish to continue? (yes/no) [no]: yes</pre><p>To rebuild the index, use the <span class="command"><strong>rebuild-index</strong></span>
+                           command after upgrade but before starting the server as in the following
+                           example.
+                     </p><pre class="screen">$ ./opendj/bin/rebuild-index --baseDN dc=example,dc=com --index ds-sync-hist
+... msg=Rebuild of index(es) ds-sync-hist started ...
+... msg=Rebuild complete. Processed XXX entries in YYY seconds...</pre></li>
+                  <li class="step">
+                     <p>Start the upgraded OpenDJ server.</p>
+                     <p>At this point the upgrade process is complete. See the resulting
+                           <code class="filename">upgrade.log</code> file for a full list of operations
+                           performed.
+                     </p>
+                  </li>
+               </ol>
+            </div>
+            <div class="example"><a id="upgrade-zip-example"></a><p class="title"><strong>Example 4.1. Upgrading From OpenDJ 2.4.5</strong></p>
+               <div class="example-contents">
+                  <p>The following example upgrades an OpenDJ 2.4.5 directory server
+                       installed in <code class="filename">/path/to/OpenDJ-2.4.5</code>, backing up the
+                       current server directory in case the upgrade process fails, and changing
+                       the directory name to <code class="filename">/path/to/opendj</code> to simplify
+                       future upgrades.
+                  </p><a id="upgrade-earliest-supported"></a><pre xml:lang="en" class="screen">$ cd /path/to
+$ ls
+OpenDJ-2.4.5
+$ ./OpenDJ-2.4.5/bin/stop-ds --quiet
+... msg=The backend userRoot is now taken offline
+... msg=The Directory Server is now stopped
+$ zip -rq OpenDJ-backup.zip OpenDJ-2.4.5
+$ unzip -q ~/Downloads/OpenDJ-2.6.0.zip
+$ cp -r opendj/* OpenDJ-2.4.5/
+$ rm -rf opendj
+$ mv OpenDJ-2.4.5 opendj
+$ ./opendj/upgrade --no-prompt --acceptLicense
+
+&gt;&gt;&gt;&gt; OpenDJ Upgrade Utility
+
+ * OpenDJ will be upgraded from version 2.4.5.7743 to 2.6.0.9086
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+
+READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY. BY DOWNLOADING OR INSTALLING
+THE FORGEROCK SOFTWARE, YOU, ON BEHALF OF YOURSELF AND YOUR COMPANY, AGREE TO
+BE BOUND BY THIS SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO THESE
+TERMS, DO NOT DOWNLOAD OR INSTALL THE FORGEROCK SOFTWARE.
+
+ ...
+
+Please read the License Agreement above.
+You must accept the terms of the agreement before continuing with the
+installation
+Do you accept the License Agreement? yes
+
+&gt;&gt;&gt;&gt; Preparing to upgrade
+
+  OpenDJ 2.5.0 modified the default configuration of the 'isMemberOf' virtual
+  attribute so that it is included with group entries. This was done in order
+  to make it easier for users to determine which groups a 'nested' group
+  belongs to.
+  Do you want to make this configuration change? (yes/no) yes
+
+  The upgrade is ready to proceed. Do you wish to continue? (yes/no) yes
+
+
+&gt;&gt;&gt;&gt; Performing upgrade
+
+  Fixing de-DE collation matching rule OID............................   100%
+  Updating password policy configurations.............................   100%
+  Updating audit log publisher configuration..........................   100%
+  Rename SNMP security config file....................................   100%
+  Adding 'etag' virtual attribute schema..............................   100%
+  Configuring 'etag' virtual attribute................................   100%
+  Configuring 'ds-pwp-password-expiration-time' virtual attribute.....   100%
+  Updating certificate syntax configuration...........................   100%
+  Updating JPEG syntax configuration..................................   100%
+  Updating country string syntax configuration........................   100%
+  Modifying filter in 'isMemberOf' virtual attribute configuration....   100%
+  Updating dictionary password validator configuration................   100%
+  Updating attribute value password validator configuration...........   100%
+  Adding PBKDF2 password storage scheme configuration.................   100%
+  Adding 'http-config.json' configuration file........................   100%
+  Adding HTTP connection handler configuration........................   100%
+  Adding file-based HTTP access logger................................   100%
+  Adding 'emailAddress' attribute.....................................   100%
+  Updating subject attribute to user attribute configuration..........   100%
+  Replacing schema file '02-config.ldif'..............................   100%
+  Archiving concatenated schema.......................................   100%
+
+&gt;&gt;&gt;&gt; OpenDJ was successfully upgraded from version 2.4.5.7743 to 2.6.0.9086
+
+ * See '/path/to/opendj/upgrade.log' for a detailed log of this operation
+$ ./opendj/bin/start-ds --quiet
+$ </pre></div>
+            </div><br class="example-break" /><div class="procedure"><a id="upgrade-repl"></a><p class="title"><strong>Procedure 4.3. To Upgrade Replicated Servers</strong></p>
+               <ul class="procedure">
+                  <li class="step">
+                     <p>Upgrade each server sequentially, as described above.</p>
+                  </li>
+               </ul>
+            </div>
+            <div class="procedure"><a id="upgrade-dsml"></a><p class="title"><strong>Procedure 4.4. To Upgrade OpenDJ DSML Gateway</strong></p>
+               <ul class="procedure">
+                  <li class="step">
+                     <p>Replace the gateway web application with the newer version,
+                           as for a fresh installation.
+                     </p>
+                  </li>
+               </ul>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="preface.html" tabindex="1">Preface</a></span><ul>
+                              <li><span class="file"><a href="pr01s01.html" tabindex="1">1. Who Should Read this Guide</a></span></li>
+                              <li><span class="file"><a href="formatting-conventions.html" tabindex="1">2. Formatting Conventions</a></span></li>
+                              <li><span class="file"><a href="accessing-doc-online.html" tabindex="1">3. Accessing Documentation Online</a></span></li>
+                              <li><span class="file"><a href="joining-the-community.html" tabindex="1">4. Joining the ForgeRock Community</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-install-gui.html" tabindex="1">1. Installing OpenDJ With the QuickSetup Wizard</a></span></li>
+                        <li><span class="file"><a href="chap-install-cli.html" tabindex="1">2. Installing OpenDJ From the Command Line</a></span></li>
+                        <li><span class="file"><a href="chap-jvm-opts.html" tabindex="1">3. Tuning JVM Options</a></span></li>
+                        <li id="webhelp-currentid"><span class="file"><a href="chap-upgrade.html" tabindex="1">4. Upgrading to OpenDJ </a></span></li>
+                        <li><span class="file"><a href="chap-uninstall.html" tabindex="1">5. Removing OpenDJ Servers</a></span></li>
+                        <li><span class="file"><a href="ix01.html" tabindex="1">Index</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

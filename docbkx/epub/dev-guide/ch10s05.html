@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.5. Entry Change Notification Response Controls</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="use-entry-change-notification-control"/>10.5. Entry Change Notification Response Controls</h1></div></div></div><a id="d0e2594" class="indexterm"/><a id="d0e2599" class="indexterm"/><a id="d0e2604" class="indexterm"/><p>When performing a persistent search, your application can retrieve
+  information using this response control about why the directory server
+  returned the entry. See the Internet-Draft on <a class="link" href="http://tools.ietf.org/html/draft-ietf-ldapext-psearch" target="_blank">persistent
+  searches</a> for background information.</p><pre class="programlisting">
+if (isSupported(PersistentSearchRequestControl.OID)) {
+    final SearchRequest request =
+            Requests.newSearchRequest(
+                    "dc=example,dc=com", SearchScope.WHOLE_SUBTREE,
+                    "(objectclass=inetOrgPerson)", "cn")
+                    .addControl(PersistentSearchRequestControl.newControl(
+                            true, true, true, // critical,changesOnly,returnECs
+                            PersistentSearchChangeType.ADD,
+                            PersistentSearchChangeType.DELETE,
+                            PersistentSearchChangeType.MODIFY,
+                            PersistentSearchChangeType.MODIFY_DN));
+
+    final ConnectionEntryReader reader = connection.search(request);
+
+    try {
+        while (reader.hasNext()) {
+            if (!reader.isReference()) {
+                final SearchResultEntry entry = reader.readEntry();
+                System.out.println("Entry changed: "
+                        + entry.getName().toString());
+
+                EntryChangeNotificationResponseControl control =
+                        entry.getControl(
+                                EntryChangeNotificationResponseControl.DECODER,
+                                new DecodeOptions());
+
+                PersistentSearchChangeType type = control.getChangeType();
+                System.out.println("Change type: " + type.toString());
+                if (type.equals(PersistentSearchChangeType.MODIFY_DN)) {
+                    System.out.println("Previous DN: "
+                            + control.getPreviousName().toString());
+                }
+                System.out.println("Change number: "
+                        + control.getChangeNumber());
+                System.out.println(); // Add a blank line.
+           }
+        }
+    } catch (final DecodeException e) {
+        // Failed to decode the response control.
+    } catch (final ErrorResultIOException e) {
+        // Request failed due to an IO problem.
+    } catch (final SearchResultReferenceIOException e) {
+        // Read a reference, rather than an entry.
+    }
+}
+</pre><p>OpenDJ directory server supports persistent searches and the entry
+  change notification response control. When another application renames
+  Anne-Louise Barnes's entry, the sample code picks up information from the
+  entry change notification response control:</p><pre class="programlisting">Entry changed: uid=bdobbs,ou=People,dc=example,dc=com
+Change type: modifyDN
+Previous DN: uid=abarnes,ou=People,dc=example,dc=com
+Change number: -1</pre><p>In this case, <code class="literal">Change number: -1</code> because the server
+  did not set a change number value. OpenDJ directory server does not set the
+  change number value in the response control. If you need to track the order
+  of changes with OpenDJ directory server, read the external change log instead
+  of using the entry change notification response control.</p></div></body></html>
