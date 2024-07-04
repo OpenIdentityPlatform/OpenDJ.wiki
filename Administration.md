@@ -1,3 +1,11 @@
+OpenDJ 3.5 Install Guide https://github.com/OpenIdentityPlatform/OpenDJ/wiki/old/OpenDJ-3.5-Install-Guide.pdf
+
+### [pdf](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/pdf/OpenDJ-Admin-Guide.pdf)
+### [epub](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/epub/OpenDJ-Admin-Guide.epub)
+### [webhelp](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/webhelp/admin-guide.zip) 
+### [html](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/html/admin-guide.zip) 
+### [xhtml](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/xhtml/admin-guide.zip) 
+
 # Contents
 
 Chapter 1. [[Administration-Directory-Concepts]]
