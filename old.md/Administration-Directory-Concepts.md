@@ -197,7 +197,7 @@ LDAP entries are arranged hierarchically in the directory. The hierarchical orga
 
 **_Figure 1.1. Directory Data_**
 
-![OpenDJ Control Panel](images/data-organization.png)
+![OpenDJ Control Panel](../images/data-organization.png)
 
 Barbara Jensen's entry is located under an entry with DN `ou=People,dc=example,dc=com`, an organization unit and parent entry for the people at Example.com. The `ou=People` entry is located under the entry with DN `dc=example,dc=com`, the base entry for Example.com. DC is an acronym for domain component. The directory has other base entries, such as `cn=config`, under which the configuration is accessible through LDAP. A directory can serve multiple organizations, too. You might find `dc=example,dc=com, dc=mycompany,dc=com`, and `o=myOrganization` in the same LDAP directory. Therefore, when you look up entries, you specify the base DN to look under in the same way you need to know whether to look in the New York, Paris, or Tokyo phone book to find a telephone number.[[4]](#111-About-Building-Directory-Services)
 

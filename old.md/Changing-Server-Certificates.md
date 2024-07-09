@@ -8,7 +8,7 @@ This chapter covers how to replace OpenDJ key pairs and public key certificates.
 
 OpenDJ uses keystores (for private keys) and truststores (for public, signed certificates). Up to three sets of keystores are used, as shown in the following illustration.
 
-![OpenDJ Control Panel](images/keystores.png)
+![OpenDJ Control Panel](../images/keystores.png)
 
 OpenDJ uses different sets of public and private keys for different secure connections.
 

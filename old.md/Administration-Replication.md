@@ -56,11 +56,11 @@ The primary unit of replication is the suffix, specified by a base DN such as `d
 
 The set of OpenDJ servers replicating data for a given suffix is called a replication topology. You can have more than one replication topology. For example, one topology could be devoted to `dc=example,dc=com`, and another to `dc=example,dc=org`. OpenDJ servers serve more than one suffix, and participate in more than one replication topology.
 
-![OpenDJ Control Panel](images/repl-topologies-right.png)
+![OpenDJ Control Panel](../images/repl-topologies-right.png)
 
 Within a replication topology, the suffixes being replicated are identified to the replication servers by their DNs. All the replication servers are fully connected in a topology. Consequently it is impossible to have multiple separate, independent topologies for data under the same DN within the overall set of servers. This is illustrated in the following diagram.
 
-![OpenDJ Control Panel](images/repl-topologies-wrong.png)
+![OpenDJ Control Panel](../images/repl-topologies-wrong.png)
 
 ### 8.2.3. Replication Connection Selection
 
@@ -471,7 +471,7 @@ Here, NRS is the number of replication servers, and NDS is the number of standal
 
 **Figure 8.1. Deployment For Multiple Data Centers**
 
-![OpenDJ Control Panel](images/standalone-repl.png)
+![OpenDJ Control Panel](../images/standalone-repl.png)
 
 Dedicated servers versus consolidated instances
 

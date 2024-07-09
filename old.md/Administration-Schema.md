@@ -83,19 +83,19 @@ OpenDJ directory server is designed to permit updating the list of directory sch
 As it is easy to introduce typos into schema definitions, the best way to start defining your own schema is with the OpenDJ Control Panel. Open the control panel > Schema > Manage Schema window to get started creating your custom object classes and attribute types.
 
 ### Figure 14.1. Manage Schema Window
-![OpenDJ Control Panel](images/Manage-Schema.png)
+![OpenDJ Control Panel](../images/Manage-Schema.png)
 
 As object classes reference attribute types, you first create custom attribute types, and then create the object class that references the attribute types.
 
 Create a custom attribute type through the New Attribute window.
 
 ### Figure 14.2. New Attribute Window
-![OpenDJ Control Panel](images/custom-attrtype.png)
+![OpenDJ Control Panel](../images/custom-attrtype.png)
 
 Using the New Object Class window, create an auxiliary object class that allows your new custom attribute type. You set the type to Auxiliary under Extra Options.
 
 ### Figure 14.3. New Object Class Window
-![OpenDJ Control Panel](images/custom-objclass.png)
+![OpenDJ Control Panel](../images/custom-objclass.png)
 When you finish, the schema changes show up by default in the file `config/schema/99-user.ldif`. Notice that the file name starts with a number, 99. This number is larger than the numbers prefixing other schema file names. In fact, OpenDJ reads the schema files in sorted order, reading schema definitions as they occur. If OpenDJ reads a schema definition for an object class before it has read the definitions of the attribute types mentioned in the object class definition, then it displays an error. Therefore, when naming your schema file, make sure the name appears in the sorted list of file names _after_ all the schema files containing definitions that your schema definitions depends on. The default file name for your schema, `99-user.ldif`, ensures that your definitions load only after all of the schema files installed by default.
 
 You can create this file in the lab using the control panel, and then apply the definitions in production by adapting the content for use with the **`ldapmodify`** command, for example:
