@@ -7,7 +7,6 @@
 
 ### Documentation
   * [[How To]]
-     * [[REST Access to OpenDJ Directory Server]]
   * [[Installation Guide]] 
   * [[Administration Guide|Administration]]
   * [[Developers Guide]] 
