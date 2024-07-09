@@ -118,3 +118,28 @@ uid=admin,ou=write-rest,ou=people,dc=example,dc=com
 
 ```
 
+# Test read other users
+
+```shell
+$ curl -u "admin:password"  http://localhost:8080/api/users/user.0?_prettyPrint=true
+{
+  "_id" : "user.0",
+  "_rev" : "00000000595bb0ca",
+  "_schema" : "frapi:opendj:rest2ldap:user:1.0",
+  "_meta" : { },
+  "userName" : "user.0@maildomain.net",
+  "displayName" : [ "Aaccf Amar" ],
+  "name" : {
+    "givenName" : "Aaccf",
+    "familyName" : "Amar"
+  },
+  "description" : "This is the description for Aaccf Amar.",
+  "contactInformation" : {
+    "telephoneNumber" : "+1 685 622 6202",
+    "emailAddress" : "user.0@maildomain.net"
+  }
+
+```
+
+For more info about REST operations see [Performing RESTful Operations](https://doc.openidentityplatform.org/opendj/admin-guide/index.html#chap-rest-operations)
+
