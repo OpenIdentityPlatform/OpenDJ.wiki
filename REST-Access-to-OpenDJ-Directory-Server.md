@@ -8,7 +8,7 @@ OpenJDK Runtime Environment Homebrew (build 22.0.1)
 OpenJDK 64-Bit Server VM Homebrew (build 22.0.1, mixed mode, sharing)
 ```
 
-# Getting last version OpenDJ LDAP Server
+# Get the Latest Version of the OpenDJ LDAP Server
 
 ```shell
 $ cd /tmp
@@ -30,7 +30,7 @@ $ unzip opendj && cd opendj
  inflating: opendj/template/config/wordlist.txt  
 ```
 
-# Setup server with sample data
+# Setup Server With a Sample Data
 
 ```shell
 $ ./setup --sampleData 1000 -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --cli --acceptLicense --no-prompt
@@ -45,7 +45,7 @@ To see basic server configuration status and configuration, you can launch
 
 ```
 
-# Allow REST HTTP Connection Handler
+# Enable the REST HTTP Connection Handler
 
 ```shell
 $ bin/dsconfig set-connection-handler-prop --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword  password --handler-name "HTTP Connection Handler" --set enabled:true --no-prompt --trustAll
@@ -78,13 +78,13 @@ HTTP Endpoint : Type               : enabled
 /api          : rest2ldap-endpoint : true
 ```
 
-# Allow File-Based HTTP Access Logger
+# Enable the File-Based HTTP Access Logger
 
 ```shell
 $ bin/dsconfig set-log-publisher-prop --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword  password --publisher-name "File-Based HTTP Access Logger" --set enabled:true --no-prompt --trustAll
 ```
 
-# Create user user with read/write permissions
+# Create a User With Read/Write Permissions
 
 ```shell
 $ bin/ldapmodify --port 1389 --bindDN "cn=Directory Manager" --bindPassword password
@@ -118,7 +118,7 @@ uid=admin,ou=write-rest,ou=people,dc=example,dc=com
 
 ```
 
-# Test read other users
+# Test Reading Other Users
 
 ```shell
 $ curl -u "admin:password"  http://localhost:8080/api/users/user.0?_prettyPrint=true
@@ -143,5 +143,5 @@ $ curl -u "admin:password"  http://localhost:8080/api/users/user.0?_prettyPrint=
 
 For more info about REST operations see [Performing RESTful Operations](https://doc.openidentityplatform.org/opendj/admin-guide/index.html#chap-rest-operations).
 
-For reconfigure change default file [config/rest2ldap/endpoints/api/example-v1.json](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-server-legacy/resource/config/rest2ldap/endpoints/api/example-v1.json)
+To change the configuration change the default file [config/rest2ldap/endpoints/api/example-v1.json](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-server-legacy/resource/config/rest2ldap/endpoints/api/example-v1.json)
 
