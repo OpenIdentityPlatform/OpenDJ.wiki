@@ -1,3 +1,12 @@
+# Get last version
+```bash
+export VERSION="$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenDJ/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4)" 
+echo "last release: $VERSION"
+curl -L https://github.com/OpenIdentityPlatform/OpenDJ/releases/download/$VERSION/opendj-$VERSION.zip --output opendj.zip
+unzip opendj
+cd opendj
+```
+
 # Setup server 
 ```bash
 #with clean baseDN
