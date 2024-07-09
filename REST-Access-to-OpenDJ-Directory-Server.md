@@ -83,3 +83,38 @@ HTTP Endpoint : Type               : enabled
 ```shell
 $ bin/dsconfig set-log-publisher-prop --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword  password --publisher-name "File-Based HTTP Access Logger" --set enabled:true --no-prompt --trustAll
 ```
+
+# Create user user with read/write permissions
+
+```shell
+$ bin/ldapmodify --port 1389 --bindDN "cn=Directory Manager" --bindPassword password
+
+dn: ou=write-rest,ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: write-rest
+description: REST administrators
+
+Processing ADD request for ou=write-rest,ou=people,dc=example,dc=com
+ADD operation successful for DN ou=write-rest,ou=people,dc=example,dc=com
+
+dn: uid=admin,ou=write-rest,ou=people,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+cn: admin
+uid: admin
+sn: admin
+description: REST admin
+userPassword: password
+
+Processing ADD request for uid=admin,ou=write-rest,ou=people,dc=example,dc=com
+ADD operation successful for DN
+uid=admin,ou=write-rest,ou=people,dc=example,dc=com
+
+
+^C
+
+```
+
