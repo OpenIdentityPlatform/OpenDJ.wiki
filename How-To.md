@@ -1,3 +1,5 @@
+* [[REST Access to OpenDJ Directory Server]]
+
 # Get last version
 ```bash
 export VERSION="$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenDJ/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4)" 
