@@ -143,5 +143,5 @@ $ curl -u "admin:password"  http://localhost:8080/api/users/user.0?_prettyPrint=
 
 For more info about REST operations see [Performing RESTful Operations](https://doc.openidentityplatform.org/opendj/admin-guide/index.html#chap-rest-operations).
 
-To change the configuration change the default file [config/rest2ldap/endpoints/api/example-v1.json](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-server-legacy/resource/config/rest2ldap/endpoints/api/example-v1.json)
+To change the configuration modify the default file [config/rest2ldap/endpoints/api/example-v1.json](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-server-legacy/resource/config/rest2ldap/endpoints/api/example-v1.json)
 
