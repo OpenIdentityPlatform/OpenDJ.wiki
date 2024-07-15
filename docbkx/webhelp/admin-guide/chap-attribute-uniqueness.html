@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="Chapter 15. Implementing Attribute Value Uniqueness" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31746";
+   var treeCookieId = "treeview-31807";
    var language = "en";
    var w = new Object();
    //Localization
@@ -192,7 +192,7 @@
                 stored as an attribute value on your directory entry, you certainly do not
                 want to share that credit card or mobile number with another customer.
                 The same is true for your email address.
-            </p><a id="d0e8809" class="indexterm"></a><p>The difficulty for you as directory administrator lies in
+            </p><a id="d0e8870" class="indexterm"></a><p>The difficulty for you as directory administrator lies in
                 implementing attribute value uniqueness without sacrificing the high
                 availability that comes from using OpenDJ's loosely consistent,
                 multi-master data replication. Indeed OpenDJ's replication model lets
@@ -334,7 +334,7 @@ Additional Information:  A unique attribute conflict was detected for
  uid=ajensen,ou=People,dc=example,dc=com</pre></li>
                </ol>
             </div>
-            <div class="procedure"><a id="unique-attributes-repl"></a><p class="title"><strong>Procedure 15.3. To Ensure Unique Attribute Values With Replication</strong></p><a id="d0e8884" class="indexterm"></a><p>The unique attribute plugin ensures unique attribute values on the
+            <div class="procedure"><a id="unique-attributes-repl"></a><p class="title"><strong>Procedure 15.3. To Ensure Unique Attribute Values With Replication</strong></p><a id="d0e8945" class="indexterm"></a><p>The unique attribute plugin ensures unique attribute values on the
                     directory server where the attribute value is updated. If client applications
                     separately write the same attribute value at the same time on different
                     directory replicas, it is possible that both servers consider the duplicate
@@ -477,6 +477,8 @@ Additional Information:  A unique attribute conflict was detected for
                               <li><span class="file"><a href="patch-rest.html" tabindex="1">7.7. Patching Resources</a></span></li>
                               <li><span class="file"><a href="action-rest.html" tabindex="1">7.8. Using Actions</a></span></li>
                               <li><span class="file"><a href="query-rest.html" tabindex="1">7.9. Querying Resource Collections</a></span></li>
+                              <li><span class="file"><a href="modifyPassword.html" tabindex="1">7.10. Change Your Password</a></span></li>
+                              <li><span class="file"><a href="resetPassword.html" tabindex="1">7.11. Reset a Password</a></span></li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-indexing.html" tabindex="1">8. Indexing Attribute Values</a></span><ul>

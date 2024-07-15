@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="22.3.2. Data Storage Settings" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31746";
+   var treeCookieId = "treeview-31807";
    var language = "en";
    var w = new Object();
    //Localization
@@ -195,7 +195,7 @@
                   by setting the local DB backend property
                   <code class="literal">entries-compressed</code> to <code class="literal">true</code> before you
                   (re-)import data from LDIF. With <code class="literal">entries-compressed: true</code>
-                  OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11284" class="footnote" id="d0e11284"><sup class="footnote">[10]</sup></a></p><pre class="screen">$ dsconfig
+                  OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11345" class="footnote" id="d0e11345"><sup class="footnote">[10]</sup></a></p><pre class="screen">$ dsconfig
  set-backend-prop
  --port 4444
  --hostname opendj.example.com
@@ -215,8 +215,8 @@ $ import-ldif
  --includeBranch dc=example,dc=com
  --start 0
 Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</pre><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e11284" class="footnote">
-                  <p><a href="#d0e11284" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
+               <div id="ftn.d0e11345" class="footnote">
+                  <p><a href="#d0e11345" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
                         you change the settings. Instead, to force OpenDJ to compress all entries,
                         import the data from LDIF.
                   </p>
@@ -324,6 +324,8 @@ Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</
                               <li><span class="file"><a href="patch-rest.html" tabindex="1">7.7. Patching Resources</a></span></li>
                               <li><span class="file"><a href="action-rest.html" tabindex="1">7.8. Using Actions</a></span></li>
                               <li><span class="file"><a href="query-rest.html" tabindex="1">7.9. Querying Resource Collections</a></span></li>
+                              <li><span class="file"><a href="modifyPassword.html" tabindex="1">7.10. Change Your Password</a></span></li>
+                              <li><span class="file"><a href="resetPassword.html" tabindex="1">7.11. Reset a Password</a></span></li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-indexing.html" tabindex="1">8. Indexing Attribute Values</a></span><ul>

@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="ldapdelete" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31746";
+   var treeCookieId = "treeview-31807";
    var language = "en";
    var w = new Object();
    //Localization
@@ -189,12 +189,12 @@
                   </p>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e21814"></a><h2>Description</h2>
+            <div class="refsect1"><a id="d0e21875"></a><h2>Description</h2>
                <p>This utility can be used to perform LDAP delete operations in the
                     directory.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e21819"></a><h2>Options</h2>
+            <div class="refsect1"><a id="d0e21880"></a><h2>Options</h2>
                <p>The following options are supported.</p>
                <div class="variablelist">
                   <dl class="variablelist">
@@ -230,7 +230,7 @@
                      </dd>
                   </dl>
                </div>
-               <div class="refsect2"><a id="d0e21874"></a><h3>LDAP Connection Options</h3>
+               <div class="refsect2"><a id="d0e21935"></a><h3>LDAP Connection Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">-D, --bindDN {bindDN}</code></span></dt>
@@ -316,7 +316,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e22019"></a><h3>Utility Input/Output Options</h3>
+               <div class="refsect2"><a id="d0e22080"></a><h3>Utility Input/Output Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">-i, --encoding {encoding}</code></span></dt>
@@ -342,7 +342,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e22051"></a><h3>General Options</h3>
+               <div class="refsect2"><a id="d0e22112"></a><h3>General Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">--version</code></span></dt>
@@ -357,7 +357,7 @@
                   </div>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e22069"></a><h2>Exit Codes</h2>
+            <div class="refsect1"><a id="d0e22130"></a><h2>Exit Codes</h2>
                <div class="variablelist">
                   <dl class="variablelist">
                      <dt><span class="term">0</span></dt>
@@ -378,7 +378,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e22097"></a><h2>Files</h2>
+            <div class="refsect1"><a id="d0e22158"></a><h2>Files</h2>
                <p>You can use <code class="filename">~/.opendj/tools.properties</code> to set
                     the defaults for bind DN, host name, and port number as in the following
                     example.
@@ -391,7 +391,7 @@ ldapdelete.port=1389
 ldapmodify.port=1389
 ldappasswordmodify.port=1389
 ldapsearch.port=1389</pre></div>
-            <div class="refsect1"><a id="d0e22108"></a><h2>Examples</h2>
+            <div class="refsect1"><a id="d0e22169"></a><h2>Examples</h2>
                <p>The following command deletes a user entry from the directory.</p><pre class="screen">$ ldapdelete -p 1389 -D "cn=Directory Manager" -w password
  uid=bjensen,ou=people,dc=example,dc=com
 Processing DELETE request for uid=bjensen,ou=people,dc=example,dc=com
@@ -503,6 +503,8 @@ DELETE operation successful for DN ou=groups,dc=example,dc=com</pre></div>
                               <li><span class="file"><a href="patch-rest.html" tabindex="1">7.7. Patching Resources</a></span></li>
                               <li><span class="file"><a href="action-rest.html" tabindex="1">7.8. Using Actions</a></span></li>
                               <li><span class="file"><a href="query-rest.html" tabindex="1">7.9. Querying Resource Collections</a></span></li>
+                              <li><span class="file"><a href="modifyPassword.html" tabindex="1">7.10. Change Your Password</a></span></li>
+                              <li><span class="file"><a href="resetPassword.html" tabindex="1">7.11. Reset a Password</a></span></li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-indexing.html" tabindex="1">8. Indexing Attribute Values</a></span><ul>

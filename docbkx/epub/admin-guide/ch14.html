@@ -23,14 +23,14 @@ objectClass: top
 ou: Groups
 
 Processing ADD request for ou=Groups,dc=example,dc=com
-ADD operation successful for DN ou=Groups,dc=example,dc=com</pre></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="static-groups"/>14.1. Creating Static Groups</h1></div></div></div><a id="d0e8535" class="indexterm"/><p>A <em class="firstterm">static group</em> is expressed as an entry
+ADD operation successful for DN ou=Groups,dc=example,dc=com</pre></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="static-groups"/>14.1. Creating Static Groups</h1></div></div></div><a id="d0e8596" class="indexterm"/><p>A <em class="firstterm">static group</em> is expressed as an entry
   that enumerates all the entries that belong to the group. Static group
   entries grow as their membership increases.</p><p>Static group entries can take the standard object class
   <code class="literal">groupOfNames</code> where each <code class="literal">member</code>
   attribute value is a distinguished name of an entry, or
   <code class="literal">groupOfUniqueNames</code> where each
   <code class="literal">uniqueMember</code> attribute value has Name and Optional UID
-  syntax.<a href="#ftn.d0e8559" class="footnote" id="d0e8559"><sup class="footnote">[8]</sup></a> Like other LDAP attributes,
+  syntax.<a href="#ftn.d0e8620" class="footnote" id="d0e8620"><sup class="footnote">[8]</sup></a> Like other LDAP attributes,
   <code class="literal">member</code> and <code class="literal">uniqueMember</code> attributes take
   sets of unique values.</p><p>Static group entries can also have the object class
   <code class="literal">groupOfEntries</code>, which is like
@@ -121,7 +121,7 @@ $ ldapmodify
 Processing MODIFY request for
  cn=Initially Empty Static Group,ou=Groups,dc=example,dc=com
 MODIFY operation successful for DN
- cn=Initially Empty Static Group,ou=Groups,dc=example,dc=com</pre></div><div class="footnotes"><br/><hr/><div id="ftn.d0e8559" class="footnote"><p><a href="#d0e8559" class="para"><sup class="para">[8] </sup></a>Name and Optional UID syntax values are a DN optionally
+ cn=Initially Empty Static Group,ou=Groups,dc=example,dc=com</pre></div><div class="footnotes"><br/><hr/><div id="ftn.d0e8620" class="footnote"><p><a href="#d0e8620" class="para"><sup class="para">[8] </sup></a>Name and Optional UID syntax values are a DN optionally
   followed by <code class="literal">#<em class="replaceable"><code>BitString</code></em></code>. The
   <em class="replaceable"><code>BitString</code></em>, such as <code class="literal">'0101111101'B</code>,
   serves to distinguish the entry from another entry having the same DN, which

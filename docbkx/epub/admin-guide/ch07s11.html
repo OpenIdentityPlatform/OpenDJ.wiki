@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.11. Reset a Password</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="resetPassword"/>7.11. Reset a Password</h1></div></div></div><p>Whenever one user changes another user’s password, DS servers consider it a password reset. Often, password policies specify that users must change their passwords again after a password reset.</p><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>This action requires HTTPS to avoid sending the password over an insecure connection.</p></div><p>Perform an HTTPS POST with the header Content-Type: application/json, _action=resetPassword in the query string, and an empty JSON document ({}) as the POST data.</p><p>The JSON POST DATA must include the following fields:</p><p>The following example demonstrates an administrator changing a user’s password. Before trying this example, make sure the password administrator has been given the password-reset privilege. Otherwise, the password administrator has insufficient access. On success, the HTTP status code is 200 OK, and the response body is a JSON resource with a generatedPassword containing the new password:</p><pre class="screen">$ curl \
+            --request POST \
+            --cacert ca-cert.pem \
+            --user kvaughan:bribery \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            --silent \
+            https://localhost:8443/api/users/bjensen?_action=resetPassword
+
+            {"generatedPassword":"new-password"}
+        </pre><p>As password administrator, provide the new, generated password to the user.</p></div></body></html>

@@ -111,7 +111,7 @@ Owner: CN=opendj.example.com, O=OpenDJ Certificate</pre><div class="itemizedlist
      trust stores for the administration connector.</p><pre class="screen">$ keytool -list -v -keystore config/admin-truststore
  -storepass `cat config/admin-keystore.pin` |grep "^Owner:"</pre></li><li class="listitem"><p>Stop each server, and then fix the remaining admin connector
      certificate as described here in the procedure <span class="olink"><em class="citetitle">To Replace a
-     Server Key Pair</em></span>.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="troubleshoot-compromised-key"/>25.7.2. Handling Compromised Keys</h2></div></div></div><a id="d0e12323" class="indexterm"/><a id="d0e12326" class="indexterm"/><p>As explained in <span class="olink"><em class="citetitle">Changing Server Certificates</em></span>, OpenDJ directory server
+     Server Key Pair</em></span>.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="troubleshoot-compromised-key"/>25.7.2. Handling Compromised Keys</h2></div></div></div><a id="d0e12384" class="indexterm"/><a id="d0e12387" class="indexterm"/><p>As explained in <span class="olink"><em class="citetitle">Changing Server Certificates</em></span>, OpenDJ directory server
    has different keys and key stores for different purposes. The public keys
    used for replication are also used to encrypt shared secret symmetric keys
    for example to encrypt and to sign back ups. This section looks at what to

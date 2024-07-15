@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="14.1. Creating Static Groups" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31746";
+   var treeCookieId = "treeview-31807";
    var language = "en";
    var w = new Object();
    //Localization
@@ -185,7 +185,7 @@
                      </h2>
                   </div>
                </div>
-            </div><a id="d0e8535" class="indexterm"></a><p>A <em class="firstterm">static group</em> is expressed as an entry
+            </div><a id="d0e8596" class="indexterm"></a><p>A <em class="firstterm">static group</em> is expressed as an entry
                  that enumerates all the entries that belong to the group. Static group
                  entries grow as their membership increases.
             </p>
@@ -194,7 +194,7 @@
                  attribute value is a distinguished name of an entry, or
                  <code class="literal">groupOfUniqueNames</code> where each
                  <code class="literal">uniqueMember</code> attribute value has Name and Optional UID
-                 syntax.<a href="#ftn.d0e8559" class="footnote" id="d0e8559"><sup class="footnote">[8]</sup></a> Like other LDAP attributes,
+                 syntax.<a href="#ftn.d0e8620" class="footnote" id="d0e8620"><sup class="footnote">[8]</sup></a> Like other LDAP attributes,
                  <code class="literal">member</code> and <code class="literal">uniqueMember</code> attributes take
                  sets of unique values.
             </p>
@@ -295,8 +295,8 @@ Processing MODIFY request for
  cn=Initially Empty Static Group,ou=Groups,dc=example,dc=com
 MODIFY operation successful for DN
  cn=Initially Empty Static Group,ou=Groups,dc=example,dc=com</pre><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e8559" class="footnote">
-                  <p><a href="#d0e8559" class="para"><sup class="para">[8] </sup></a>Name and Optional UID syntax values are a DN optionally
+               <div id="ftn.d0e8620" class="footnote">
+                  <p><a href="#d0e8620" class="para"><sup class="para">[8] </sup></a>Name and Optional UID syntax values are a DN optionally
                        followed by <code class="literal">#<em class="replaceable"><code>BitString</code></em></code>. The
                        <em class="replaceable"><code>BitString</code></em>, such as <code class="literal">'0101111101'B</code>,
                        serves to distinguish the entry from another entry having the same DN, which
@@ -407,6 +407,8 @@ MODIFY operation successful for DN
                               <li><span class="file"><a href="patch-rest.html" tabindex="1">7.7. Patching Resources</a></span></li>
                               <li><span class="file"><a href="action-rest.html" tabindex="1">7.8. Using Actions</a></span></li>
                               <li><span class="file"><a href="query-rest.html" tabindex="1">7.9. Querying Resource Collections</a></span></li>
+                              <li><span class="file"><a href="modifyPassword.html" tabindex="1">7.10. Change Your Password</a></span></li>
+                              <li><span class="file"><a href="resetPassword.html" tabindex="1">7.11. Reset a Password</a></span></li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-indexing.html" tabindex="1">8. Indexing Attribute Values</a></span><ul>

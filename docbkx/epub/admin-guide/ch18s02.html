@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.2. Collective Attributes</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="collective-attributes"/>18.2. Collective Attributes</h1></div></div></div><a id="d0e9654" class="indexterm"/><p>Collective attributes provide a standard mechanism for defining
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>18.2. Collective Attributes</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="collective-attributes"/>18.2. Collective Attributes</h1></div></div></div><a id="d0e9715" class="indexterm"/><p>Collective attributes provide a standard mechanism for defining
   attributes that appear on all the entries in a subtree potentially filtered
   by object class. Standard collective attribute type names have the prefix
   <code class="literal">c-</code>.</p><p>OpenDJ extends collective attributes to make them easier to use.
@@ -202,7 +202,7 @@ preferredLanguage: en-gb
 
 </pre><p>The subentry also specifies two attributes to inherit for preferred
    language and street address.</p><p>The object class <code class="literal">extensibleObject</code> is added to allow
-   the entry to take a preferred language.<a href="#ftn.d0e9874" class="footnote" id="d0e9874"><sup class="footnote">[9]</sup></a></p><p>Notice the last line of the collective attribute subentry:</p><pre class="literallayout">collectiveConflictBehavior: real-overrides-virtual</pre><p>This line says that if a collective attribute clashes with a real
+   the entry to take a preferred language.<a href="#ftn.d0e9935" class="footnote" id="d0e9935"><sup class="footnote">[9]</sup></a></p><p>Notice the last line of the collective attribute subentry:</p><pre class="literallayout">collectiveConflictBehavior: real-overrides-virtual</pre><p>This line says that if a collective attribute clashes with a real
    attribute, the real value takes precedence over the virtual, collective
    value. You can also set <code class="literal">collectiveConflictBehavior</code> to
    <code class="literal">virtual-overrides-real</code> for the opposite precedence, or to
@@ -224,7 +224,7 @@ l: San Francisco</pre><p>Babs inherits the street address from the San Francisco
  preferredLanguage street
 dn: uid=bjensen,ou=People,dc=example,dc=com
 preferredLanguage: en, ko;q=0.8
-street: 500 3rd Street</pre></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e9874" class="footnote"><p><a href="#d0e9874" class="para"><sup class="para">[9] </sup></a>The object class
+street: 500 3rd Street</pre></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e9935" class="footnote"><p><a href="#d0e9935" class="para"><sup class="para">[9] </sup></a>The object class
    <code class="literal">extensibleObject</code> means, "Let me add whatever attributes
    I want." It is usually better practice to add your own auxiliary object class
    if you need to decorate an entry with more attributes. The shortcut is taken

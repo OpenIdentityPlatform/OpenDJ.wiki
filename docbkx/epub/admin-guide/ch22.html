@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 22. Tuning Servers For Performance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-tuning"/>Chapter 22. Tuning Servers For Performance</h1></div></div></div><a id="d0e11054" class="indexterm"/><p>Server tuning refers to the art of adjusting server, JVM, and system
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 22. Tuning Servers For Performance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-tuning"/>Chapter 22. Tuning Servers For Performance</h1></div></div></div><a id="d0e11115" class="indexterm"/><p>Server tuning refers to the art of adjusting server, JVM, and system
  configuration to meet the service level performance requirements of directory
  clients. In the optimal case you achieve service level performance
  requirements without much tuning at all, perhaps only setting JVM runtime
@@ -25,7 +25,7 @@
      scenarios. For example, a response time performance requirement might
      be defined as, "Directory response times must average less than 10
      milliseconds for all operations except searches returning more than 10
-     entries, with 99.9% of response times under 40 milliseconds."</p></li><li class="listitem"><p>Directory service <em class="firstterm">throughput</em></p><a id="d0e11086" class="indexterm"/><p>Directory service throughput can range up to many thousands of
+     entries, with 99.9% of response times under 40 milliseconds."</p></li><li class="listitem"><p>Directory service <em class="firstterm">throughput</em></p><a id="d0e11147" class="indexterm"/><p>Directory service throughput can range up to many thousands of
      operations per second. In fact there is no upper limit for read operations
      such as searches, because only write operations must be replicated. To
      increase read throughput, simply add additional replicas. More important

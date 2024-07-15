@@ -7,7 +7,7 @@
  binary format, or in LDAP Data Interchange Format. This chapter shows you how
  to backup and to restore OpenDJ data from archives, and explains portability
  of backup archives, as well as backing up server configuration
- information.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="backup"></a>10.1.&nbsp;Backing Up Directory Data</h2></div></div></div><a class="indexterm" name="d0e7341"></a><p>A <code class="filename">bak/</code> directory is provided when you install
+ information.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="backup"></a>10.1.&nbsp;Backing Up Directory Data</h2></div></div></div><a class="indexterm" name="d0e7402"></a><p>A <code class="filename">bak/</code> directory is provided when you install
   OpenDJ, as a location to save binary backups. When you create a backup,
   the <code class="filename">bak/backup.info</code> contains information about the
   archive.</p><p>Archives produced by the <span class="command"><strong>backup</strong></span> command contain
@@ -67,7 +67,7 @@ Backup task 20110613143801866 scheduled to start Jun 13, 2011 2:38:01 PM CEST</p
  --completionNotify diradmin@example.com
  --errorNotify diradmin@example.com
 Recurring Backup task BackupTask-988d6adf-4d65-44bf-8546-6ea74a2480b0
-scheduled successfully</pre></div></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="restore-data"></a>10.2.&nbsp;Restoring Directory Data From Backup</h2></div></div></div><a class="indexterm" name="d0e7431"></a><a class="indexterm" name="d0e7434"></a><p>When you restore data, the procedure to follow depends on whether
+scheduled successfully</pre></div></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="restore-data"></a>10.2.&nbsp;Restoring Directory Data From Backup</h2></div></div></div><a class="indexterm" name="d0e7492"></a><a class="indexterm" name="d0e7495"></a><p>When you restore data, the procedure to follow depends on whether
   the OpenDJ directory server is replicated.</p><div class="procedure"><a name="restore-standalone-server"></a><div class="procedure-title">Procedure&nbsp;10.3.&nbsp;To Restore a Stand-alone Server</div><p>To restore OpenDJ when the server is online, you start a restore task
    by connecting to the administrative port and authenticating as a user with
    the <code class="literal">backend-restore</code> privilege, and also setting a start
@@ -106,7 +106,7 @@ $ start-ds
  --backupID 20110613080032
  --start 0
 Restore task 20110613155052932 scheduled to start Jun 13, 2011 3:50:52 PM CEST</pre></div></li>
-    </ul></li></ul></div><div class="procedure"><a name="restore-replica"></a><div class="procedure-title">Procedure&nbsp;10.4.&nbsp;To Restore a Replica</div><a class="indexterm" name="d0e7483"></a><p>After you restore a replica from backup, replication brings the replica
+    </ul></li></ul></div><div class="procedure"><a name="restore-replica"></a><div class="procedure-title">Procedure&nbsp;10.4.&nbsp;To Restore a Replica</div><a class="indexterm" name="d0e7544"></a><p>After you restore a replica from backup, replication brings the replica
    up to date with changes that happened after you created the backup. In order
    to bring the replica up to date, replication must apply changes that
    happened after the backup was made. Replication uses internal change log

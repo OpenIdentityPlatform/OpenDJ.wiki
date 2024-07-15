@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.2. Restoring Directory Data From Backup</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="restore-data"/>10.2. Restoring Directory Data From Backup</h1></div></div></div><a id="d0e7431" class="indexterm"/><a id="d0e7434" class="indexterm"/><p>When you restore data, the procedure to follow depends on whether
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.2. Restoring Directory Data From Backup</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="restore-data"/>10.2. Restoring Directory Data From Backup</h1></div></div></div><a id="d0e7492" class="indexterm"/><a id="d0e7495" class="indexterm"/><p>When you restore data, the procedure to follow depends on whether
   the OpenDJ directory server is replicated.</p><div class="procedure"><a id="restore-standalone-server"/><p class="title"><strong>Procedure 10.3. To Restore a Stand-alone Server</strong></p><p>To restore OpenDJ when the server is online, you start a restore task
    by connecting to the administrative port and authenticating as a user with
    the <code class="literal">backend-restore</code> privilege, and also setting a start
@@ -40,7 +40,7 @@ $ start-ds
  --backupID 20110613080032
  --start 0
 Restore task 20110613155052932 scheduled to start Jun 13, 2011 3:50:52 PM CEST</pre></li>
-    </ul></li></ul></div><div class="procedure"><a id="restore-replica"/><p class="title"><strong>Procedure 10.4. To Restore a Replica</strong></p><a id="d0e7483" class="indexterm"/><p>After you restore a replica from backup, replication brings the replica
+    </ul></li></ul></div><div class="procedure"><a id="restore-replica"/><p class="title"><strong>Procedure 10.4. To Restore a Replica</strong></p><a id="d0e7544" class="indexterm"/><p>After you restore a replica from backup, replication brings the replica
    up to date with changes that happened after you created the backup. In order
    to bring the replica up to date, replication must apply changes that
    happened after the backup was made. Replication uses internal change log
