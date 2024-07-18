@@ -87,7 +87,8 @@ export OPENDJ_JAVA_ARGS="-server -Ddatastax-java-driver.basic.contact-points.0=l
 ./setup --backendType cas -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --sampleData 5000 --cli --acceptLicense --no-prompt
 ```
 
-* [[How To Run OpenDJ in Kubernetes]]
-* [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
 * [[REST Access to OpenDJ Directory Server]]
 * [[How to Run OpenDJ based Embedded LDAP in Spring Boot Application]]
+* [[How To Run OpenDJ in Kubernetes]]
+* [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
+
