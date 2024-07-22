@@ -88,6 +88,7 @@ export OPENDJ_JAVA_ARGS="-server -Ddatastax-java-driver.basic.contact-points.0=l
 ```
 
 * [[REST Access to OpenDJ Directory Server]]
+* [[How to delegate password reset permissions]]
 * [[How to Run OpenDJ based Embedded LDAP in Spring Boot Application]]
 * [[How To Run OpenDJ in Kubernetes]]
 * [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
