@@ -146,3 +146,5 @@ For more info about REST operations see [Performing RESTful Operations](https://
 To change the configuration modify the default file [config/rest2ldap/endpoints/api/example-v1.json](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-server-legacy/resource/config/rest2ldap/endpoints/api/example-v1.json)
 
 [Set User Password via REST API in OpenDJ](https://github.com/OpenIdentityPlatform/OpenDJ/discussions/355)
+
+[[How to delegate password reset permissions]]
