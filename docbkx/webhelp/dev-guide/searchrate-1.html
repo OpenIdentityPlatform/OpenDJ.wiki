@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="searchrate" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-7367";
+   var treeCookieId = "treeview-7368";
    var language = "en";
    var w = new Object();
    //Localization
@@ -189,12 +189,12 @@
                   </p>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e6325"></a><h2>Description</h2>
+            <div class="refsect1"><a id="d0e6326"></a><h2>Description</h2>
                <p>This utility can be used to measure search throughput and response time
                     of a directory service using user-defined searches.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e6330"></a><h2>Options</h2>
+            <div class="refsect1"><a id="d0e6331"></a><h2>Options</h2>
                <p>The following options are supported.</p>
                <div class="variablelist">
                   <dl class="variablelist">
@@ -297,7 +297,7 @@
                      </dd>
                   </dl>
                </div>
-               <div class="refsect2"><a id="d0e6482"></a><h3>LDAP Connection Options</h3>
+               <div class="refsect2"><a id="d0e6483"></a><h3>LDAP Connection Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">-D, --bindDN {bindDN}</code></span></dt>
@@ -378,7 +378,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e6618"></a><h3>Utility Input/Output Options</h3>
+               <div class="refsect2"><a id="d0e6619"></a><h3>Utility Input/Output Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">--noPropertiesFile</code></span></dt>
@@ -400,7 +400,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e6643"></a><h3>General Options</h3>
+               <div class="refsect2"><a id="d0e6644"></a><h3>General Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">-V, --version</code></span></dt>
@@ -415,7 +415,7 @@
                   </div>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e6661"></a><h2>Exit Codes</h2>
+            <div class="refsect1"><a id="d0e6662"></a><h2>Exit Codes</h2>
                <div class="variablelist">
                   <dl class="variablelist">
                      <dt><span class="term">0</span></dt>
@@ -429,7 +429,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e6677"></a><h2>Examples</h2>
+            <div class="refsect1"><a id="d0e6678"></a><h2>Examples</h2>
                <p>The following example demonstrates measuring search performance.</p><pre class="screen">$ grep ^uid: /path/to/Example.ldif | sed -e "s/uid: //" &gt; names.txt
 $ searchrate -p 1389 -b dc=example,dc=com -A -F -c 4 -t 4
  -g "rand(names.txt)" "(uid=%s)"
