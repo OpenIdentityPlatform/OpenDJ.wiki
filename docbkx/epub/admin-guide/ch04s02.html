@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.2. Preparing For Secure Communications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="setup-server-cert"/>4.2. Preparing For Secure Communications</h1></div></div></div><a id="d0e1202" class="indexterm"/><p>One common way to protect connections between OpenDJ and client
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.2. Preparing For Secure Communications</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="setup-server-cert"/>4.2. Preparing For Secure Communications</h1></div></div></div><a id="d0e1213" class="indexterm"/><p>One common way to protect connections between OpenDJ and client
   applications involves using StartTLS for LDAP or LDAPS to secure
   connections. OpenDJ and client applications use X.509 digital certificates
   to set up secure connections.</p><p>Both OpenDJ and client applications check that certificates are signed
@@ -12,7 +12,7 @@
   server certificate. Other clients might not prompt you. OpenDJ server has no
   one to prompt when a client presents a certificate that cannot be
   trusted, so it must simply refuse to set up the
-  connection.<a href="#ftn.d0e1211" class="footnote" id="d0e1211"><sup class="footnote">[1]</sup></a>
+  connection.<a href="#ftn.d0e1222" class="footnote" id="d0e1222"><sup class="footnote">[1]</sup></a>
   In other words, it is important for both OpenDJ and client applications
   to be able to verify that peer certificates exchanged have been signed by
   a trusted party.</p><p>In practice this means that both OpenDJ and client applications must
@@ -20,7 +20,7 @@
   respective trust stores. Conventionally, certificates are therefore signed by
   a Certificate Authority (CA). A CA is trusted to sign other certificates. The
   Java runtime environment for example comes with a trust store holding
-  certificates from many well-known CAs.<a href="#ftn.d0e1217" class="footnote" id="d0e1217"><sup class="footnote">[2]</sup></a> If your client uses a valid
+  certificates from many well-known CAs.<a href="#ftn.d0e1228" class="footnote" id="d0e1228"><sup class="footnote">[2]</sup></a> If your client uses a valid
   certificate signed by one of these CAs, then OpenDJ can verify the
   certificate without additional configuration, because OpenDJ can find
   the CA certificate in the Java CA certificate trust store. Likewise if
@@ -267,8 +267,8 @@ $ dsconfig
  --trustAll
  --no-prompt</pre><p>At this point, OpenDJ directory server can use your new self-signed
     certificate, for example for StartTLS and LDAPS or HTTPS connection
-    handlers.</p></li></ol></div><div class="footnotes"><br/><hr/><div id="ftn.d0e1211" class="footnote"><p><a href="#d0e1211" class="para"><sup class="para">[1] </sup></a>Unless you use the Blind Trust Manager
-  Provider, which is recommended only for test purposes.</p></div><div id="ftn.d0e1217" class="footnote"><p><a href="#d0e1217" class="para"><sup class="para">[2] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the CA certificates.
+    handlers.</p></li></ol></div><div class="footnotes"><br/><hr/><div id="ftn.d0e1222" class="footnote"><p><a href="#d0e1222" class="para"><sup class="para">[1] </sup></a>Unless you use the Blind Trust Manager
+  Provider, which is recommended only for test purposes.</p></div><div id="ftn.d0e1228" class="footnote"><p><a href="#d0e1228" class="para"><sup class="para">[2] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the CA certificates.
    To read the full list, use the following command.</p><pre class="screen">$ keytool
  -list
  -v

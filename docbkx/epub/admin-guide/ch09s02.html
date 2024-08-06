@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. About Replication</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-repl"/>9.2. About Replication</h1></div></div></div><a id="d0e6601" class="indexterm"/><p>Before you take replication further than setting up replication
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. About Replication</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-repl"/>9.2. About Replication</h1></div></div></div><a id="d0e6612" class="indexterm"/><p>Before you take replication further than setting up replication
   in the setup wizard, read this section to learn more about how OpenDJ
   replication works.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="repl-what-it-is"/>9.2.1. What Replication Is</h2></div></div></div><p>Replication is the process of copying updates between OpenDJ
    directory servers such that all servers converge on identical copies of
    directory data. Replication is designed to let convergence happen over
-   time by default. <a href="#ftn.d0e6613" class="footnote" id="d0e6613"><sup class="footnote">[6]</sup></a> Letting convergence
+   time by default. <a href="#ftn.d0e6624" class="footnote" id="d0e6624"><sup class="footnote">[6]</sup></a> Letting convergence
    happen over time means that different replicas can be momentarily out of
    sync, but it also means that if you lose an individual server or even an
    entire data center, your directory service can keep on running, and then
@@ -24,7 +24,7 @@
    example. Keeping server clocks synchronized helps prevent issues with SSL
    connections and with replication itself. Keeping server clocks synchronized
    also makes it easier to compare timestamps from multiple servers.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="repl-per-suffix"/>9.2.2. Replication Per Suffix</h2></div></div></div><p>The primary unit of replication is the suffix, specified by a
-   base DN such as <code class="literal">dc=example,dc=com</code>.<a href="#ftn.d0e6629" class="footnote" id="d0e6629"><sup class="footnote">[7]</sup></a> Replication also depends on the directory schema, defined on
+   base DN such as <code class="literal">dc=example,dc=com</code>.<a href="#ftn.d0e6640" class="footnote" id="d0e6640"><sup class="footnote">[7]</sup></a> Replication also depends on the directory schema, defined on
    <code class="literal">cn=schema</code>, and the <code class="literal">cn=admin data</code>
    suffix with administrative identities and certificates for protecting
    communications. Thus that content gets replicated as well.</p><p>The set of OpenDJ servers replicating data for a given suffix is
@@ -96,9 +96,9 @@
    each replication topology can change dynamically, a directory server can
    potentially reconnect to another replication server to balance the
    replication load in the topology. For this reason the server can also end
-   up connected to different replication servers for different suffixes.</p></div><div class="footnotes"><br/><hr/><div id="ftn.d0e6613" class="footnote"><p><a href="#d0e6613" class="para"><sup class="para">[6] </sup></a>Assured replication can require, however,
+   up connected to different replication servers for different suffixes.</p></div><div class="footnotes"><br/><hr/><div id="ftn.d0e6624" class="footnote"><p><a href="#d0e6624" class="para"><sup class="para">[6] </sup></a>Assured replication can require, however,
    that the convergence happen before the client application is notified that
-   the operation was successful.</p></div><div id="ftn.d0e6629" class="footnote"><p><a href="#d0e6629" class="para"><sup class="para">[7] </sup></a>When
+   the operation was successful.</p></div><div id="ftn.d0e6640" class="footnote"><p><a href="#d0e6640" class="para"><sup class="para">[7] </sup></a>When
    you configure partial and fractional replication, however, you can replicate
    only part of a suffix, or only certain attributes on entries. Also,
    if you split your suffix across multiple backends, then you need to set up

@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="ldifsearch" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -189,12 +189,12 @@
                   </p>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23729"></a><h2>Description</h2>
+            <div class="refsect1"><a id="d0e23740"></a><h2>Description</h2>
                <p>This utility can be used to perform search operations against data in
                     an LDIF file.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e23734"></a><h2>Options</h2>
+            <div class="refsect1"><a id="d0e23745"></a><h2>Options</h2>
                <p>The following options are supported.</p>
                <div class="variablelist">
                   <dl class="variablelist">
@@ -263,13 +263,13 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23821"></a><h2>Filter</h2>
+            <div class="refsect1"><a id="d0e23832"></a><h2>Filter</h2>
                <p>The filter argument is a string representation of an LDAP search filter
                     as in <code class="literal">(cn=Babs Jensen)</code>, <code class="literal">(&amp;(objectClass=Person)(|(sn=Jensen)(cn=Babs J*)))</code>, or
                     <code class="literal">(cn:caseExactMatch:=Fred Flintstone)</code>.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e23835"></a><h2>Attribute</h2>
+            <div class="refsect1"><a id="d0e23846"></a><h2>Attribute</h2>
                <p>The optional attribute list specifies the attributes to return in the
                     entries found by the search. In addition to identifying attributes by name
                     such as <code class="literal">cn sn mail</code> and so forth, you can use the following
@@ -299,7 +299,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23885"></a><h2>Exit Codes</h2>
+            <div class="refsect1"><a id="d0e23896"></a><h2>Exit Codes</h2>
                <div class="variablelist">
                   <dl class="variablelist">
                      <dt><span class="term">0</span></dt>
@@ -313,7 +313,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23901"></a><h2>Examples</h2>
+            <div class="refsect1"><a id="d0e23912"></a><h2>Examples</h2>
                <p>The following example demonstrates use of the command.</p><pre class="screen">$ ldifsearch -l /path/to/Example.ldif -b dc=example,dc=com uid=bjensen
 dn: uid=bjensen,ou=People,dc=example,dc=com
 objectClass: person

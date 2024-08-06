@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 11. Configuring Password Policy</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-pwd-policy"/>Chapter 11. Configuring Password Policy</h1></div></div></div><a id="d0e7572" class="indexterm"/><p>If you want to synchronize password policy across your organization
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 11. Configuring Password Policy</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-pwd-policy"/>Chapter 11. Configuring Password Policy</h1></div></div></div><a id="d0e7583" class="indexterm"/><p>If you want to synchronize password policy across your organization
  and your applications go to the directory for authentication, then the
  directory can be a good place to enforce your password policy uniformly.
  Even if you do not depend on the directory for all your password policy,
@@ -84,9 +84,9 @@ userpassword: {SSHA}QWAtw8ch/9850HNFRRqLNMIQc1YhxCnOoGmk1g==</pre><p>In addition
    granted them access to do so. OpenDJ uses the <code class="literal">userPassword</code>
    attribute to store passwords by default, rather than the
    <code class="literal">authPassword</code> attribute, which is designed to store
-   passwords hashed by the client application.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="pwp-replicated"/>11.1.2. Subentry Based Password Policies</h2></div></div></div><a id="d0e7634" class="indexterm"/><p>You manage subentry password policies by adding the subentries
+   passwords hashed by the client application.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="pwp-replicated"/>11.1.2. Subentry Based Password Policies</h2></div></div></div><a id="d0e7645" class="indexterm"/><p>You manage subentry password policies by adding the subentries
    alongside the user data. Thus OpenDJ can replicate subentry password
-   policies across servers.</p><a id="d0e7641" class="indexterm"/><p>Subentry password policies support the Internet-Draft <a class="link" href="http://tools.ietf.org/html/draft-behera-ldap-password-policy-09">Password Policy for LDAP Directories</a> (version 09). A subentry
+   policies across servers.</p><a id="d0e7652" class="indexterm"/><p>Subentry password policies support the Internet-Draft <a class="link" href="http://tools.ietf.org/html/draft-behera-ldap-password-policy-09">Password Policy for LDAP Directories</a> (version 09). A subentry
    password policy effectively overrides settings in the default password
    policy defined in the OpenDJ configuration. Settings not supported or not
    included in the subentry password policy are thus inherited from the default

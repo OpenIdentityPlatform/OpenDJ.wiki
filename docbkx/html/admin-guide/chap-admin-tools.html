@@ -12,7 +12,7 @@
  accomplish what you set out to do.</p><p>At a protocol level, administration tools and interfaces connect to
  servers through a different network port than that used to listen for traffic
  from other client applications.</p><p>This chapter takes a quick look at the tools for managing directory
- services.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="control-panel"></a>1.1.&nbsp;Control Panel</h2></div></div></div><a class="indexterm" name="d0e270"></a><p>OpenDJ Control Panel offers a graphical user interface for
+ services.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="control-panel"></a>1.1.&nbsp;Control Panel</h2></div></div></div><a class="indexterm" name="d0e281"></a><p>OpenDJ Control Panel offers a graphical user interface for
   managing both local and remote servers. You choose the server to manage
   when you start the Control Panel. The Control Panel connects to the
   administration server port, making a secure LDAPS connection.</p><div class="itemizedlist"><p>Start OpenDJ Control Panel.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>(UNIX) Run <span class="command"><strong>opendj/bin/control-panel</strong></span>.</p></li><li class="listitem"><p>(Windows) Double-click <code class="filename">opendj\bat\control-panel.bat</code>.</p></li><li class="listitem"><p>(Mac OS X) Double-click <code class="filename">opendj/bin/ControlPanel.app</code>.</p></li></ul></div><p>When you login to OpenDJ Control Panel, you authenticate over LDAP.
@@ -53,7 +53,7 @@
      arriving over the connection handlers, and the current tasks in progress
      as well.</p></dd><dt><span class="term">Runtime Options</span></dt><dd><p>If you did not set appropriate JVM runtime options during the
      installation process, this is the list that allows you to do so through
-     the Control Panel.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cli-overview"></a>1.2.&nbsp;Command-Line Tools</h2></div></div></div><a class="indexterm" name="d0e353"></a><p>All OpenDJ command-line tools take the <code class="option">--help</code> option.</p><p>All commands call Java programs and therefore involve starting a
+     the Control Panel.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="cli-overview"></a>1.2.&nbsp;Command-Line Tools</h2></div></div></div><a class="indexterm" name="d0e364"></a><p>All OpenDJ command-line tools take the <code class="option">--help</code> option.</p><p>All commands call Java programs and therefore involve starting a
   JVM.</p><div class="itemizedlist"><p>Setup, upgrade, and uninstall tools are located in the directory where
    you unpacked OpenDJ, such as <code class="filename">/path/to/opendj</code>. Find the
    additional command-line tools for your platform.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>(UNIX) In <code class="filename">opendj/bin</code>.</p></li><li class="listitem"><p>(Windows) In <code class="filename">opendj\bat</code>.</p></li></ul></div><p>The following list uses the UNIX names for the tools. On Windows

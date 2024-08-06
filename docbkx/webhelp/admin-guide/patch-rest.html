@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="7.7. Patching Resources" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -289,7 +289,7 @@
                  <span class="emphasis"><em>sets</em></span>. In other words, values in the field are unique,
                  and the ordering of an array of values is not meaningful in the context of
                  patch operations. If you reference array values by index, OpenDJ returns
-                 an error.<a href="#ftn.d0e5529" class="footnote" id="d0e5529"><sup class="footnote">[5]</sup></a></p>
+                 an error.<a href="#ftn.d0e5540" class="footnote" id="d0e5540"><sup class="footnote">[5]</sup></a></p>
             <p>Instead use the patch operations as if arrays values were sets. For
                  example, you can include Barbara Jensen in a group by adding her to the set
                  of members.
@@ -413,8 +413,8 @@ $ curl
                  operation.
             </p>
             <div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e5529" class="footnote">
-                  <p><a href="#d0e5529" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
+               <div id="ftn.d0e5540" class="footnote">
+                  <p><a href="#d0e5540" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
                        of the "field" JSON pointer value to add an element to the set, as in
                        <span class="command"><strong>curl --user kvaughan:bribery --request PATCH --header "Content-Type:
                              application/json" --data '[{ "operation" : "add", "field" : "/members/-",

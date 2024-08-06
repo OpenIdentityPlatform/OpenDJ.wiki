@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 8. Indexing Attribute Values</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-indexing"/>Chapter 8. Indexing Attribute Values</h1></div></div></div><a id="d0e5831" class="indexterm"/><p>OpenDJ provides several indexing schemes to speed up searches.</p><p>When a client requests a directory search operation, the client sends
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 8. Indexing Attribute Values</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-indexing"/>Chapter 8. Indexing Attribute Values</h1></div></div></div><a id="d0e5842" class="indexterm"/><p>OpenDJ provides several indexing schemes to speed up searches.</p><p>When a client requests a directory search operation, the client sends
  the server a filter expression such as
  <code class="literal">(&amp;(uid=*jensen*)(l=Stavanger))</code>. The server then uses
  applicable indexes to find entries with attribute values likely to match
@@ -14,18 +14,18 @@
  to the searches that clients need to perform.</p><p>This chapter first describes index types, then demonstrates how to
  index attribute values. This chapter also lists the default indexing
  configuration for OpenDJ directory server.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="indexes-overview"/>8.1. Index Types &amp; What Each Does</h1></div></div></div><p>OpenDJ provides several different index types, each corresponding
-  to a different type of search.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-approximate"/>8.1.1. Approximate Index</h2></div></div></div><a id="d0e5861" class="indexterm"/><p>An approximate index is used to match values that "sound like" those
+  to a different type of search.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-approximate"/>8.1.1. Approximate Index</h2></div></div></div><a id="d0e5872" class="indexterm"/><p>An approximate index is used to match values that "sound like" those
    provided in the filter. An approximate index on <code class="literal">cn</code>
    allows clients to find people even when they misspell names as in the
    following example.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn~=Babs Jansen)" cn
 dn: uid=bjensen,ou=People,dc=example,dc=com
 cn: Barbara Jensen
-cn: Babs Jensen</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-equality"/>8.1.2. Equality Index</h2></div></div></div><a id="d0e5877" class="indexterm"/><p>An equality index is used to match values that correspond exactly
+cn: Babs Jensen</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-equality"/>8.1.2. Equality Index</h2></div></div></div><a id="d0e5888" class="indexterm"/><p>An equality index is used to match values that correspond exactly
    (though generally without case sensitivity) to the value provided in
    the search filter. An equality index requires clients to match values
    without wildcards or misspellings.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(uid=bjensen)" mail
 dn: uid=bjensen,ou=People,dc=example,dc=com
-mail: bjensen@example.com</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-ordering"/>8.1.3. Ordering Index</h2></div></div></div><a id="d0e5890" class="indexterm"/><p>An ordering index is used to match values for a filter that
+mail: bjensen@example.com</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-ordering"/>8.1.3. Ordering Index</h2></div></div></div><a id="d0e5901" class="indexterm"/><p>An ordering index is used to match values for a filter that
    specifies a range. The <code class="literal">ds-sync-hist</code> has an ordering
    index by default because searches on that attribute often seek entries
    with changes more recent than the last time a search was performed.</p><p>The following example shows a search that specifies ranges.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com
@@ -40,13 +40,13 @@ dn: uid=mvaughan,ou=People,dc=example,dc=com
 uid: mvaughan
 
 dn: uid=pchassin,ou=People,dc=example,dc=com
-uid: pchassin</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-presence"/>8.1.4. Presence Index</h2></div></div></div><a id="d0e5908" class="indexterm"/><p>A presence index is used to match the fact that an attribute is
+uid: pchassin</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-presence"/>8.1.4. Presence Index</h2></div></div></div><a id="d0e5919" class="indexterm"/><p>A presence index is used to match the fact that an attribute is
    present on the entry, regardless of the value. The <code class="literal">aci</code>
    attribute is indexed for presence by default to allow quick retrieval
    of entries with ACIs.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(aci=*)" -
 dn: dc=example,dc=com
 
-dn: ou=People,dc=example,dc=com</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-substring"/>8.1.5. Substring Index</h2></div></div></div><a id="d0e5924" class="indexterm"/><p>A substring index is used to match values specified with wildcards
+dn: ou=People,dc=example,dc=com</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-substring"/>8.1.5. Substring Index</h2></div></div></div><a id="d0e5935" class="indexterm"/><p>A substring index is used to match values specified with wildcards
    in the filter. Substring indexes can be expensive to maintain, especially
    for large attribute values.</p><pre class="screen">$ ldapsearch --port 1389 --baseDN dc=example,dc=com "(cn=Barb*)" cn
 dn: uid=bfrancis,ou=People,dc=example,dc=com
@@ -63,12 +63,12 @@ cn: Barbara Jensen
 cn: Babs Jensen
 
 dn: uid=bmaddox,ou=People,dc=example,dc=com
-cn: Barbara Maddox</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-vlv"/>8.1.6. Virtual List View (Browsing) Index</h2></div></div></div><a id="d0e5937" class="indexterm"/><p>A VLV or browsing index are designed to help the server respond to
+cn: Barbara Maddox</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-vlv"/>8.1.6. Virtual List View (Browsing) Index</h2></div></div></div><a id="d0e5948" class="indexterm"/><p>A VLV or browsing index are designed to help the server respond to
    client applications that need virtual list view results, for example to
    browse through a long list in a GUI. They also help the server respond
    to clients that request server-side sorting of the search results.</p><p>VLV indexes correspond to particular searches. Configure your
    VLV indexes using the Control Panel, and copy the command-line
-   equivalent from the Details pane for the operation, if necessary.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-extensible"/>8.1.7. Extensible Matching Rule Index</h2></div></div></div><a id="d0e5949" class="indexterm"/><p>In some cases you need an index for a matching rule other than those
+   equivalent from the Details pane for the operation, if necessary.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="indexes-extensible"/>8.1.7. Extensible Matching Rule Index</h2></div></div></div><a id="d0e5960" class="indexterm"/><p>In some cases you need an index for a matching rule other than those
    described above. For example, OpenDJ supports generalized time based
    matching so applications can search for all times later than, or earlier
    than a specified time.</p></div></div></div></body></html>

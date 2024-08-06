@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="make-ldif.template" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -239,7 +239,7 @@ rdnAttr: <em class="replaceable"><code>attribute</code></em>[+<em class="replace
 
 ...
 </pre></div>
-            <div class="refsect1"><a id="d0e24194"></a><h2>Description</h2>
+            <div class="refsect1"><a id="d0e24205"></a><h2>Description</h2>
                <p>Template files specify how to build LDIF. They allow you to define
                     variables, insert random values from other files, and generally build
                     arbitrarily large LDIF files for testing purposes. You pass template files
@@ -481,7 +481,7 @@ xml: \&lt;id&gt;{uid}\&lt;/id&gt;</pre><p>OpenDJ supports the following tags.</p
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e24590"></a><h2>Examples</h2>
+            <div class="refsect1"><a id="d0e24601"></a><h2>Examples</h2>
                <p>The following example generates 10 organization units, each containing
                     50 entries.
                </p><pre class="programlisting">define suffix=dc=example,dc=com
@@ -528,7 +528,7 @@ st: &lt;file:states&gt;
 postalCode: &lt;random:numeric:5&gt;
 postalAddress: {cn}${street}${l}, {st}  {postalCode}
 description: This is the description for {cn}.</pre></div>
-            <div class="refsect1"><a id="d0e24597"></a><h2>See Also</h2>
+            <div class="refsect1"><a id="d0e24608"></a><h2>See Also</h2>
                <p><a href="../admin-guide/make-ldif-1.html" class="link"><span class="citerefentry"><span class="refentrytitle">make-ldif</span>(1)</span></a>, <code class="filename">/path/to/opendj/config/MakeLDIF/example.template</code></p>
             </div>
          </div><script type="text/javascript" src="common/main.js">

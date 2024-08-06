@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="ldapsearch" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -189,12 +189,12 @@
                   </p>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e22924"></a><h2>Description</h2>
+            <div class="refsect1"><a id="d0e22935"></a><h2>Description</h2>
                <p>This utility can be used to perform LDAP search operations in the
                     directory.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e22929"></a><h2>Options</h2>
+            <div class="refsect1"><a id="d0e22940"></a><h2>Options</h2>
                <p>The following options are supported.</p>
                <div class="variablelist">
                   <dl class="variablelist">
@@ -296,7 +296,7 @@
                      </dd>
                   </dl>
                </div>
-               <div class="refsect2"><a id="d0e23096"></a><h3>LDAP Connection Options</h3>
+               <div class="refsect2"><a id="d0e23107"></a><h3>LDAP Connection Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">--connectTimeout {timeout}</code></span></dt>
@@ -393,7 +393,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e23257"></a><h3>Utility Input/Output Options</h3>
+               <div class="refsect2"><a id="d0e23268"></a><h3>Utility Input/Output Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">-i, --encoding {encoding}</code></span></dt>
@@ -423,7 +423,7 @@
                      </dl>
                   </div>
                </div>
-               <div class="refsect2"><a id="d0e23296"></a><h3>General Options</h3>
+               <div class="refsect2"><a id="d0e23307"></a><h3>General Options</h3>
                   <div class="variablelist">
                      <dl class="variablelist">
                         <dt><span class="term"><code class="option">--version</code></span></dt>
@@ -438,13 +438,13 @@
                   </div>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23314"></a><h2>Filter</h2>
+            <div class="refsect1"><a id="d0e23325"></a><h2>Filter</h2>
                <p>The filter argument is a string representation of an LDAP search filter
                     as in <code class="literal">(cn=Babs Jensen)</code>, <code class="literal">(&amp;(objectClass=Person)(|(sn=Jensen)(cn=Babs J*)))</code>, or
                     <code class="literal">(cn:caseExactMatch:=Fred Flintstone)</code>.
                </p>
             </div>
-            <div class="refsect1"><a id="d0e23328"></a><h2>Attribute</h2>
+            <div class="refsect1"><a id="d0e23339"></a><h2>Attribute</h2>
                <p>The optional attribute list specifies the attributes to return in the
                     entries found by the search. In addition to identifying attributes by name
                     such as <code class="literal">cn sn mail</code> and so forth, you can use the following
@@ -474,7 +474,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23378"></a><h2>Exit Codes</h2>
+            <div class="refsect1"><a id="d0e23389"></a><h2>Exit Codes</h2>
                <div class="variablelist">
                   <dl class="variablelist">
                      <dt><span class="term">0</span></dt>
@@ -495,7 +495,7 @@
                   </dl>
                </div>
             </div>
-            <div class="refsect1"><a id="d0e23406"></a><h2>Files</h2>
+            <div class="refsect1"><a id="d0e23417"></a><h2>Files</h2>
                <p>You can use <code class="filename">~/.opendj/tools.properties</code> to set
                     the defaults for bind DN, host name, and port number as in the following
                     example.
@@ -508,7 +508,7 @@ ldapdelete.port=1389
 ldapmodify.port=1389
 ldappasswordmodify.port=1389
 ldapsearch.port=1389</pre></div>
-            <div class="refsect1"><a id="d0e23417"></a><h2>Examples</h2>
+            <div class="refsect1"><a id="d0e23428"></a><h2>Examples</h2>
                <p>The following example searches for entries with UID containing
                     <code class="literal">jensen</code>, returning only DNs and uid values.
                </p><pre class="screen">$ ldapsearch -p 1389 -b dc=example,dc=com "(uid=*jensen*)" uid

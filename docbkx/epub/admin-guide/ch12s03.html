@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.3. Managing Account Status Notification</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="account-status-notification"/>12.3. Managing Account Status Notification</h1></div></div></div><a id="d0e8258" class="indexterm"/><p>OpenDJ can send mail about account status changes. OpenDJ needs an
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.3. Managing Account Status Notification</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="account-status-notification"/>12.3. Managing Account Status Notification</h1></div></div></div><a id="d0e8269" class="indexterm"/><p>OpenDJ can send mail about account status changes. OpenDJ needs an
   SMTP server to send messages, and needs templates for the mail it sends.
   By default, message templates are in English, under
   <code class="filename">/path/to/opendj/config/messages/</code>.</p><p>OpenDJ generates notifications only when OpenDJ writes to an entry or
@@ -53,7 +53,7 @@
  --policy-name "Default Password Policy"
  --set account-status-notification-handler:"SMTP Handler"
  --trustAll
- --no-prompt</pre></li></ol></div><div class="variablelist"><a id="about-message-templates"/><p class="title"><strong>About Notification Message Templates</strong></p><a id="d0e8323" class="indexterm"/><p>When editing the <code class="filename">config/messages</code> templates
+ --no-prompt</pre></li></ol></div><div class="variablelist"><a id="about-message-templates"/><p class="title"><strong>About Notification Message Templates</strong></p><a id="d0e8334" class="indexterm"/><p>When editing the <code class="filename">config/messages</code> templates
    to suit your purposes, you can use the following tokens to have OpenDJ
    update the message text dynamically.</p><dl class="variablelist"><dt><span class="term"><code class="literal">%%notification-type%%</code></span></dt><dd><p>This token is replaced with the name of the account status
      notification type for the notification.</p></dd><dt><span class="term"><code class="literal">%%notification-message%%</code></span></dt><dd><p>This token is replaced with the message for the account status

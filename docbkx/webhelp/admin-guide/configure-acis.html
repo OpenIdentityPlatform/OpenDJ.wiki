@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="5.4. Configuring Access Control" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -185,7 +185,7 @@
                      </h2>
                   </div>
                </div>
-            </div><a id="d0e3503" class="indexterm"></a><p>Access control instructions are defined in the data, as values for
+            </div><a id="d0e3514" class="indexterm"></a><p>Access control instructions are defined in the data, as values for
                  <code class="literal">aci</code> attributes. They can be imported in LDIF. They can
                  be modified over LDAP. Yet in order to make changes to ACIs users first
                  need the <code class="literal">modify-acl</code> privilege described previously.
@@ -196,7 +196,7 @@
                  can be set using the <span class="command"><strong>dsconfig</strong></span> command. Global ACIs have
                  attribute type <code class="literal">ds-cfg-global-aci</code>. Modify global ACIs from
                  the Access Control Handler menu in <span class="command"><strong>dsconfig</strong></span>.
-            </p><a id="d0e3533" class="indexterm"></a><div class="itemizedlist">
+            </p><a id="d0e3544" class="indexterm"></a><div class="itemizedlist">
                <p>Default global ACIs set up the following access rules.</p>
                <ul class="itemizedlist" style="list-style-type: disc; ">
                   <li class="listitem">
@@ -260,8 +260,8 @@
  allow (read, search, compare)(userdn = "ldap:///anyone");)
  </pre></div>
             </div><br class="example-break" /><div class="example"><a id="access-control-disable-anonymous"></a><p class="title"><strong>Example 5.2. ACI: Disable Anonymous Access</strong></p>
-               <div class="example-contents"><a id="d0e3601" class="indexterm"></a><p>By default OpenDJ denies access unless an access control explicitly
-                        allows access.<a href="#ftn.d0e3608" class="footnote" id="d0e3608"><sup class="footnote">[3]</sup></a> However, OpenDJ also allows anonymous access by
+               <div class="example-contents"><a id="d0e3612" class="indexterm"></a><p>By default OpenDJ denies access unless an access control explicitly
+                        allows access.<a href="#ftn.d0e3619" class="footnote" id="d0e3619"><sup class="footnote">[3]</sup></a> However, OpenDJ also allows anonymous access by
                         default to use some controls, to perform certain extended operations, to
                         view root DSE operational attributes, to view directory schema definitions,
                         to view some other operational attibutes, and to perform compare and search
@@ -367,8 +367,8 @@ aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(version 3
                   </p>
                </div>
             </div><br class="example-break" /><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e3608" class="footnote">
-                  <p><a href="#d0e3608" class="para"><sup class="para">[3] </sup></a>This does not apply to the directory root
+               <div id="ftn.d0e3619" class="footnote">
+                  <p><a href="#d0e3619" class="para"><sup class="para">[3] </sup></a>This does not apply to the directory root
                         user, such as <code class="literal">cn=Directory Manager</code>, who bypasses
                         ACIs.
                   </p>

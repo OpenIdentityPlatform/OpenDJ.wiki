@@ -8,7 +8,7 @@
  chapter also describes what OpenDJ directory server does during startup
  and shutdown, and how it recovers following an abrupt shutdown such as
  happens during a system crash or when you kill the server process using
- system tools.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="start-server"/>2.1. Starting a Server</h1></div></div></div><a id="d0e665" class="indexterm"/><div class="itemizedlist"><p>Use one of the following techniques.</p><ul class="itemizedlist"><li class="listitem"><p>Use the <span class="command"><strong>start-ds</strong></span> command.</p><pre class="screen">$ opendj/bin/start-ds</pre><p>Alternatively, you can specify the --no-detach option to start
+ system tools.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="start-server"/>2.1. Starting a Server</h1></div></div></div><a id="d0e676" class="indexterm"/><div class="itemizedlist"><p>Use one of the following techniques.</p><ul class="itemizedlist"><li class="listitem"><p>Use the <span class="command"><strong>start-ds</strong></span> command.</p><pre class="screen">$ opendj/bin/start-ds</pre><p>Alternatively, you can specify the --no-detach option to start
     the server in the foreground.</p></li><li class="listitem"><p>(UNIX) Create an RC script, and then use the script to start
     the server.</p><p>Unless you run OpenDJ as root, use the --userName
     <em class="replaceable"><code>userName</code></em> option to specify the user

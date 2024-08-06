@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="18.2. Collective Attributes" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31841";
+   var treeCookieId = "treeview-31867";
    var language = "en";
    var w = new Object();
    //Localization
@@ -185,7 +185,7 @@
                      </h2>
                   </div>
                </div>
-            </div><a id="d0e9715" class="indexterm"></a><p>Collective attributes provide a standard mechanism for defining
+            </div><a id="d0e9726" class="indexterm"></a><p>Collective attributes provide a standard mechanism for defining
                  attributes that appear on all the entries in a subtree potentially filtered
                  by object class. Standard collective attribute type names have the prefix
                  <code class="literal">c-</code>.
@@ -469,7 +469,7 @@ preferredLanguage: en-gb
                         language and street address.
                   </p>
                   <p>The object class <code class="literal">extensibleObject</code> is added to allow
-                        the entry to take a preferred language.<a href="#ftn.d0e9935" class="footnote" id="d0e9935"><sup class="footnote">[9]</sup></a></p>
+                        the entry to take a preferred language.<a href="#ftn.d0e9946" class="footnote" id="d0e9946"><sup class="footnote">[9]</sup></a></p>
                   <p>Notice the last line of the collective attribute subentry:</p><pre class="literallayout">collectiveConflictBehavior: real-overrides-virtual</pre><p>This line says that if a collective attribute clashes with a real
                         attribute, the real value takes precedence over the virtual, collective
                         value. You can also set <code class="literal">collectiveConflictBehavior</code> to
@@ -502,8 +502,8 @@ dn: uid=bjensen,ou=People,dc=example,dc=com
 preferredLanguage: en, ko;q=0.8
 street: 500 3rd Street</pre></div>
             </div><br class="example-break" /><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e9935" class="footnote">
-                  <p><a href="#d0e9935" class="para"><sup class="para">[9] </sup></a>The object class
+               <div id="ftn.d0e9946" class="footnote">
+                  <p><a href="#d0e9946" class="para"><sup class="para">[9] </sup></a>The object class
                         <code class="literal">extensibleObject</code> means, "Let me add whatever attributes
                         I want." It is usually better practice to add your own auxiliary object class
                         if you need to decorate an entry with more attributes. The shortcut is taken
