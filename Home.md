@@ -12,5 +12,5 @@
   * [[Developers Guide]] 
   * [[OpenDJ Man pages]] 
 
-### Perfomance test
+### Performance test
   * [[OpenDJ vs OpenLDAP]]
