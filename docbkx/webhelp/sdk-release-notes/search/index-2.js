@@ -1,4 +1,5 @@
 //Auto generated index for searching by xsl-webhelpindexer for DocBook Webhelp.# Kasun Gajasinghe, University of Moratuwa
+w["deleteoldrdn"]="3*1";
 w["depend"]="15*6";
 w["deprec"]="0*3,4*2";
 w["describ"]="3*1";
@@ -65,6 +66,7 @@ w["guid"]="6*3";
 w["have"]="12*1";
 w["help"]="1*1,5*1";
 w["hide"]="3*1";
+w["his"]="5*1";
 w["how"]="7*1";
 w["http"]="15*3";
 w["http:"]="15*6";
@@ -170,5 +172,4 @@ w["opendj-2240"]="13*1";
 w["opendj-271"]="3*1";
 w["opendj-427"]="3*1";
 w["opendj-464"]="3*1";
-w["opendj-514"]="3*1";
 

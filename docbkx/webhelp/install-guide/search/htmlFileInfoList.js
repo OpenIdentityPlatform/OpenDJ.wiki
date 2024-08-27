@@ -47,6 +47,6 @@ fil["17"]= "accessing-doc-online.html@@@3. Accessing Documentation Online@@@nul
 fil["18"]= "figure-quicksetup-jvmopts.html@@@@@@null";
 fil["19"]= "figure-quicksetup-svrconf.html@@@@@@null";
 fil["20"]= "joining-the-community.html@@@4. Joining the Open Identity Platform Community@@@null";
-fil["21"]= "chap-upgrade.html@@@Chapter 4. Upgrading to OpenDJ 4.7.0@@@null";
+fil["21"]= "chap-upgrade.html@@@Chapter 4. Upgrading to OpenDJ 4.7.1-SNAPSHOT@@@null";
 fil["22"]= "chap-install-gui.html@@@Chapter 1. Installing OpenDJ With the QuickSetup Wizard@@@null";
 fil["23"]= "figure-quicksetup-review.html@@@@@@null";

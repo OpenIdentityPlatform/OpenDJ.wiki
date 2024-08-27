@@ -223,7 +223,7 @@
   &lt;dependency&gt;
     &lt;groupId&gt;org.forgerock.opendj&lt;/groupId&gt;
     &lt;artifactId&gt;opendj-ldap-sdk&lt;/artifactId&gt;
-    &lt;version&gt;4.7.0&lt;/version&gt;
+    &lt;version&gt;4.7.1-SNAPSHOT&lt;/version&gt;
   &lt;/dependency&gt;
 &lt;/dependencies&gt;</pre></li>
                </ul>
@@ -236,25 +236,25 @@
                   </li>
                   <li class="step">
                      <p>Unzip the bundle,
-                            <code class="filename">opendj-ldap-toolkit-4.7.0.zip</code>,
+                            <code class="filename">opendj-ldap-toolkit-4.7.1-SNAPSHOT.zip</code>,
                             where you want to install the SDK.
-                     </p><pre class="screen">$ unzip opendj-ldap-toolkit-4.7.0.zip</pre></li>
+                     </p><pre class="screen">$ unzip opendj-ldap-toolkit-4.7.1-SNAPSHOT.zip</pre></li>
                   <li class="step">
                      <p>Add the tools to your PATH.</p><pre class="screen">(UNIX)
-$ export PATH=/path/to/opendj-ldap-toolkit-4.7.0/bin:$PATH</pre><pre class="screen">(Windows)
-C:\&gt;set PATH=\\path\to\opendj-ldap-toolkit-4.7.0\bat:%PATH%</pre></li>
+$ export PATH=/path/to/opendj-ldap-toolkit-4.7.1-SNAPSHOT/bin:$PATH</pre><pre class="screen">(Windows)
+C:\&gt;set PATH=\\path\to\opendj-ldap-toolkit-4.7.1-SNAPSHOT\bat:%PATH%</pre></li>
                   <li class="step">
                      <p> Add the OpenDJ LDAP SDK for the APIs, the I18N core library,
                              and Grizzly I/O framework for the transport to your CLASSPATH, typically found under
-                             <code class="filename">opendj-ldap-toolkit-4.7.0/lib/</code>.
+                             <code class="filename">opendj-ldap-toolkit-4.7.1-SNAPSHOT/lib/</code>.
                      </p><pre class="screen">(UNIX)
 $ export CLASSPATH=/path/to/lib/grizzly-framework-.jar:$CLASSPATH
 $ export CLASSPATH=/path/to/lib/i18n-core-.jar:$CLASSPATH
-$ export CLASSPATH=/path/to/lib/opendj-ldap-sdk-4.7.0.jar:$CLASSPATH
+$ export CLASSPATH=/path/to/lib/opendj-ldap-sdk-4.7.1-SNAPSHOT.jar:$CLASSPATH
      </pre><pre class="screen">(Windows)
 C:\&gt;set CLASSPATH=\\path\to\lib\grizzly-framework-.jar:%CLASSPATH%
 C:\&gt;set CLASSPATH=\\path\to\lib\i18n-core-.jar:%CLASSPATH%
-C:\&gt;set CLASSPATH=\\path\to\lib\opendj-ldap-sdk-4.7.0.jar:%CLASSPATH%</pre></li>
+C:\&gt;set CLASSPATH=\\path\to\lib\opendj-ldap-sdk-4.7.1-SNAPSHOT.jar:%CLASSPATH%</pre></li>
                </ol>
             </div>
             <div class="procedure"><a id="proc-roll-your-own-sdk"></a><p class="title"><strong>Procedure 3.3. To Build Your Own SDK From Source</strong></p><a id="d0e891" class="indexterm"></a><ol class="procedure" type="1">
@@ -292,24 +292,24 @@ $ mvn install
 [INFO] ------------------------------------------------------------------------</pre></li>
                   <li class="step">
                      <p>Unzip the tools and libraries included in the file,
-                            <code class="filename">opendj3/opendj-ldap-toolkit/target/opendj-ldap-toolkit-4.7.0.zip</code>.
+                            <code class="filename">opendj3/opendj-ldap-toolkit/target/opendj-ldap-toolkit-4.7.1-SNAPSHOT.zip</code>.
                      </p>
                   </li>
                   <li class="step">
-                     <p>Add the <code class="filename">opendj-ldap-toolkit-4.7.0/bin</code>
-                            (UNIX) or <code class="filename">opendj-ldap-toolkit-4.7.0\bat</code>
+                     <p>Add the <code class="filename">opendj-ldap-toolkit-4.7.1-SNAPSHOT/bin</code>
+                            (UNIX) or <code class="filename">opendj-ldap-toolkit-4.7.1-SNAPSHOT\bat</code>
                             (Windows) directory to your PATH.
                      </p>
                   </li>
                   <li class="step">
                      <p>Set your CLASSPATH to include the OpenDJ LDAP SDK library,
-                            <code class="filename">opendj-ldap-sdk-4.7.0.jar</code>, 
+                            <code class="filename">opendj-ldap-sdk-4.7.1-SNAPSHOT.jar</code>, 
                             the I18N core library,
                             <code class="filename">i18n-core-.jar</code>, and the
                             Grizzly framework,
                             <code class="filename">grizzly-framework-.jar</code>
                             under
-                            <code class="filename">opendj-ldap-toolkit-4.7.0/lib/</code>.
+                            <code class="filename">opendj-ldap-toolkit-4.7.1-SNAPSHOT/lib/</code>.
                      </p>
                   </li>
                </ol>
