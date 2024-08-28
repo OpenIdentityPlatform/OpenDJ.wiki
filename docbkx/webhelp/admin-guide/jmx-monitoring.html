@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="21.3. JMX-Based Monitoring" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31867";
+   var treeCookieId = "treeview-31884";
    var language = "en";
    var w = new Object();
    //Localization
@@ -192,7 +192,10 @@
                  <span class="command"><strong>dsconfig</strong></span> command to configure the JMX connection
                  handler.
             </p>
-            <p>Interface stability: <a href="../admin-guide/interface-stability.html" class="link">Evolving</a></p><pre class="screen">$ dsconfig
+            <p>Interface stability: <a href="../admin-guide/interface-stability.html" class="link">Evolving</a></p>
+            <p>Configure the server to activate JMX access.
+                  The following example uses the reserved port number, 1689:
+            </p><pre class="screen">$ dsconfig
  set-connection-handler-prop
  --port 4444
  --hostname opendj.example.com
@@ -201,27 +204,54 @@
  --handler-name "JMX Connection Handler"
  --set enabled:true
  --trustAll
- --no-prompt</pre><p>By default, no users have privileges to access the JMX connection. The
-                 following command adds JMX privileges for Directory Manager.
-            </p><pre class="screen">$ dsconfig
- set-root-dn-prop
- --port 4444
- --hostname opendj.example.com
- --bindDN "cn=Directory Manager"
- --bindPassword password
- --add default-root-privilege-name:jmx-notify
- --add default-root-privilege-name:jmx-read
- --add default-root-privilege-name:jmx-write
- --trustAll
- --no-prompt</pre><p>You must also configure security to login remotely. See the section on
-                 <em class="citetitle">Using SSL</em> in <a class="link" href="http://docs.oracle.com/javase/1.5.0/docs/guide/management/agent.html#SSL_enabled" target="_blank"><em class="citetitle">Monitoring and Management Using
-                       JMX</em></a> for hints.
+ --no-prompt</pre><p>Add appropriate privileges to access JMX monitoring information.
+                  By default, no users have privileges to access the JMX connection.
+               
+                  The following commands create a user with JMX privileges, who can authenticate over an insecure connection:
+            </p><pre class="screen">$ bin/dsconfig
+   create-password-policy
+   --policy-name "Allow insecure authentication"
+   --type password-policy
+   --set default-password-storage-scheme:PBKDF2-HMAC-SHA256
+   --set password-attribute:userPassword
+   --trustAll --no-prompt
+   --hostname opendj.example.com
+   --port 4444
+   --bindDN "cn=Directory Manager"
+   --bindPassword password</pre><pre class="screen">$ bin/ldapmodify --port 1389 --bindDN "cn=Directory Manager" --bindPassword password
+   dn: uid=JMX Monitor,dc=example,dc=com
+   objectClass: top
+   objectClass: person
+   objectClass: organizationalPerson
+   objectClass: inetOrgPerson
+   cn: JMX Monitor
+   sn: User
+   uid: JMX Monitor
+   userPassword: password
+   ds-privilege-name: monitor-read
+   ds-privilege-name: jmx-notify
+   ds-privilege-name: jmx-read
+   ds-privilege-name: jmx-write
+   ds-pwp-password-policy-dn: cn=Allow insecure authentication,cn=Password Policies,cn=config
+
+   Processing ADD request for uid=JMX Monitor,dc=example,dc=com
+   ADD operation successful for DN uid=JMX Monitor,dc=example,dc=com
+   ^C
+  </pre><p>Connect remotely.</p><pre class="screen">$ jconsole &amp;</pre><p>
+                  
             </p>
-            <p>Alternatively, you can connect to a local server process by using the
-                 server process identifier.
-            </p><pre class="screen">$ cat ../logs/server.pid
-3363
-$ jvisualvm --openpid 3363 &amp;</pre></div><script type="text/javascript" src="common/main.js">
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">Remote process: <span style="color: red">&lt;term&gt;<code class="literal">service:jmx:rmi:///jndi/rmi://localhost:1689/org.opends.server.protocols.jmx.client-unknown</code>&lt;/term&gt;</span></li>
+                  <li class="listitem">Username: <span style="color: red">&lt;term&gt;<code class="literal">uid=JMX Monitor,dc=example,dc=com</code>&lt;/term&gt;</span></li>
+                  <li class="listitem">Password: <span style="color: red">&lt;term&gt;<code class="literal">password</code>&lt;/term&gt;</span></li>
+                  <li class="listitem">Connect -&gt; Insecure connection</li>
+               </ul>
+            </div>
+            <p>
+                 
+            </p>
+         </div><script type="text/javascript" src="common/main.js">
             <!----></script><script type="text/javascript" src="common/splitterInit.js">
             <!----></script></div>
       <div id="sidebar">

@@ -97,7 +97,8 @@ SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
   <span class="command"><strong>jvisualvm</strong></span>, which are bundled with the Sun/Oracle Java
   platform. JMX is not configured by default. Use the
   <span class="command"><strong>dsconfig</strong></span> command to configure the JMX connection
-  handler.</p><p>Interface stability: <a href="../../admin-guide/index/appendix-interface-stability.html#interface-stability" class="link">Evolving</a></p><div class="screen"><pre>$ dsconfig
+  handler.</p><p>Interface stability: <a href="../../admin-guide/index/appendix-interface-stability.html#interface-stability" class="link">Evolving</a></p><p>Configure the server to activate JMX access.
+   The following example uses the reserved port number, 1689:</p><div class="screen"><pre>$ dsconfig
  set-connection-handler-prop
  --port 4444
  --hostname opendj.example.com
@@ -106,23 +107,41 @@ SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
  --handler-name "JMX Connection Handler"
  --set enabled:true
  --trustAll
- --no-prompt</pre></div><p>By default, no users have privileges to access the JMX connection. The
-  following command adds JMX privileges for Directory Manager.</p><div class="screen"><pre>$ dsconfig
- set-root-dn-prop
- --port 4444
- --hostname opendj.example.com
- --bindDN "cn=Directory Manager"
- --bindPassword password
- --add default-root-privilege-name:jmx-notify
- --add default-root-privilege-name:jmx-read
- --add default-root-privilege-name:jmx-write
- --trustAll
- --no-prompt</pre></div><p>You must also configure security to login remotely. See the section on
-  <em class="citetitle">Using SSL</em> in <a class="link" href="http://docs.oracle.com/javase/1.5.0/docs/guide/management/agent.html#SSL_enabled" target="_blank"><em class="citetitle">Monitoring and Management Using
-  JMX</em></a> for hints.</p><p>Alternatively, you can connect to a local server process by using the
-  server process identifier.</p><div class="screen"><pre>$ cat ../logs/server.pid
-3363
-$ jvisualvm --openpid 3363 &amp;</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="monitoring-status-and-tasks"></a>21.4.&nbsp;Server Operation &amp; Tasks</h2></div></div></div><p>OpenDJ comes with two commands for monitoring server processes and
+ --no-prompt</pre></div><p>Add appropriate privileges to access JMX monitoring information.
+   By default, no users have privileges to access the JMX connection.
+
+   The following commands create a user with JMX privileges, who can authenticate over an insecure connection:</p><div class="screen"><pre>$ bin/dsconfig
+   create-password-policy
+   --policy-name "Allow insecure authentication"
+   --type password-policy
+   --set default-password-storage-scheme:PBKDF2-HMAC-SHA256
+   --set password-attribute:userPassword
+   --trustAll --no-prompt
+   --hostname opendj.example.com
+   --port 4444
+   --bindDN "cn=Directory Manager"
+   --bindPassword password</pre></div><div class="screen"><pre>$ bin/ldapmodify --port 1389 --bindDN "cn=Directory Manager" --bindPassword password
+   dn: uid=JMX Monitor,dc=example,dc=com
+   objectClass: top
+   objectClass: person
+   objectClass: organizationalPerson
+   objectClass: inetOrgPerson
+   cn: JMX Monitor
+   sn: User
+   uid: JMX Monitor
+   userPassword: password
+   ds-privilege-name: monitor-read
+   ds-privilege-name: jmx-notify
+   ds-privilege-name: jmx-read
+   ds-privilege-name: jmx-write
+   ds-pwp-password-policy-dn: cn=Allow insecure authentication,cn=Password Policies,cn=config
+
+   Processing ADD request for uid=JMX Monitor,dc=example,dc=com
+   ADD operation successful for DN uid=JMX Monitor,dc=example,dc=com
+   ^C
+  </pre></div><p>Connect remotely.</p><div class="screen"><pre>$ jconsole &amp;</pre></div><p>
+   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem">Remote process: <span style="color: red">&lt;term&gt;<code class="literal">service:jmx:rmi:///jndi/rmi://localhost:1689/org.opends.server.protocols.jmx.client-unknown</code>&lt;/term&gt;</span></li><li class="listitem">Username: <span style="color: red">&lt;term&gt;<code class="literal">uid=JMX Monitor,dc=example,dc=com</code>&lt;/term&gt;</span></li><li class="listitem">Password: <span style="color: red">&lt;term&gt;<code class="literal">password</code>&lt;/term&gt;</span></li><li class="listitem">Connect -&gt; Insecure connection</li></ul></div><p>
+  </p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="monitoring-status-and-tasks"></a>21.4.&nbsp;Server Operation &amp; Tasks</h2></div></div></div><p>OpenDJ comes with two commands for monitoring server processes and
   tasks. The <span class="command"><strong>status</strong></span> command displays basic information
   about the local server, similar to what is seen in the default window of the
   Control Panel. The <span class="command"><strong>manage-tasks</strong></span> command lets you manage
@@ -166,7 +185,7 @@ Replication: Disabled</pre></div><p>The <span class="command"><strong>manage-tas
 ID                         Type    Status
 --------------------------------------------------------
 example                    Backup  Recurring
-example-20110623030000000  Backup  Waiting on start time</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="logging"></a>21.5.&nbsp;Server Logs</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-monitoring.html#log-rotation">21.5.1. Log Rotation &amp; Retention</a></span></dt><dt><span class="section"><a href="chap-monitoring.html#log-filtering">21.5.2. Log Filtering</a></span></dt></dl></div><a class="indexterm" name="d0e10531"></a><a class="indexterm" name="d0e10534"></a><p>By default OpenDJ stores access and errors logs as well as a
+example-20110623030000000  Backup  Waiting on start time</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="logging"></a>21.5.&nbsp;Server Logs</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-monitoring.html#log-rotation">21.5.1. Log Rotation &amp; Retention</a></span></dt><dt><span class="section"><a href="chap-monitoring.html#log-filtering">21.5.2. Log Filtering</a></span></dt></dl></div><a class="indexterm" name="d0e10548"></a><a class="indexterm" name="d0e10551"></a><p>By default OpenDJ stores access and errors logs as well as a
   server process ID file under the <code class="filename">logs/</code> directory.
   For the replication service, OpenDJ also keeps a replication log there.
   You can also configure a debug log. Furthermore, you can configure policies
@@ -302,7 +321,7 @@ rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
    for creating and deleting log rotation and retention policies, and for
    setting policy properties. You can update which policies apply to a logger
    by using the <span class="command"><strong>dsconfig set-log-publisher-prop</strong></span>
-   command.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="log-filtering"></a>21.5.2.&nbsp;Log Filtering</h3></div></div></div><a class="indexterm" name="d0e10799"></a><p>Each time a client application sends a request to OpenDJ, the server
+   command.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="log-filtering"></a>21.5.2.&nbsp;Log Filtering</h3></div></div></div><a class="indexterm" name="d0e10816"></a><p>Each time a client application sends a request to OpenDJ, the server
    writes to its access log. As shown above, a simple search operation results
    in five messages written to the access log. This volume of logging gives you
    the information to analyze overall access patterns, or to audit access when
@@ -362,7 +381,7 @@ rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
    for example, when evaluating response times. In addition, you can change
    the log message time stamps with <code class="literal">log-record-time-format</code>,
    and specify whether to log LDAP control OIDs for operations by setting
-   <code class="literal">log-control-oids</code> to <code class="literal">true</code>.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="alert-notifications"></a>21.6.&nbsp;Alert Notifications</h2></div></div></div><a class="indexterm" name="d0e10895"></a><p>OpenDJ can send alerts to provide notifications of significant server
+   <code class="literal">log-control-oids</code> to <code class="literal">true</code>.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="alert-notifications"></a>21.6.&nbsp;Alert Notifications</h2></div></div></div><a class="indexterm" name="d0e10912"></a><p>OpenDJ can send alerts to provide notifications of significant server
   events. Yet alert notifications are not enabled by default. You can use
   the <span class="command"><strong>dsconfig</strong></span> command to enable alert notifications.</p><div class="screen"><pre>$ dsconfig
  set-alert-handler-prop

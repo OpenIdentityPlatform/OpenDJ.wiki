@@ -56,7 +56,7 @@ rdnAttr: <em class="replaceable"><code>attribute</code></em>[+<em class="replace
 ...]
 
 ...
-</pre></div><div class="refsect1"><a id="d0e24205"/><h2>Description</h2><p>Template files specify how to build LDIF. They allow you to define
+</pre></div><div class="refsect1"><a id="d0e24222"/><h2>Description</h2><p>Template files specify how to build LDIF. They allow you to define
   variables, insert random values from other files, and generally build
   arbitrarily large LDIF files for testing purposes. You pass template files
   to the <span class="command"><strong>make-ldif</strong></span> command when generating LDIF.</p><p>The Synopsis above shows the layout for a <span class="command"><strong>make-ldif</strong></span>
@@ -148,7 +148,7 @@ xml: \&lt;id&gt;{uid}\&lt;/id&gt;</pre><p>OpenDJ supports the following tags.</p
      and starts over when the parent entry changes from
      <code class="literal">o=Engineering</code> to <code class="literal">o=Marketing</code>.</p></dd><dt><span class="term">&lt;_DN&gt;</span></dt><dd><p>The _DN tag gets replaced by the DN of the current entry with
      underscores in the place of commas.</p></dd><dt><span class="term">&lt;_ParentDN&gt;</span></dt><dd><p>The _ParentDN tag gets replaced by the DN the parent entry with
-     underscores in the place of commas.</p></dd></dl></div></div><div class="refsect1"><a id="d0e24601"/><h2>Examples</h2><p>The following example generates 10 organization units, each containing
+     underscores in the place of commas.</p></dd></dl></div></div><div class="refsect1"><a id="d0e24618"/><h2>Examples</h2><p>The following example generates 10 organization units, each containing
   50 entries.</p><pre class="programlisting">define suffix=dc=example,dc=com
 define maildomain=example.com
 define numusers=50
@@ -192,4 +192,4 @@ l: &lt;file:cities&gt;
 st: &lt;file:states&gt;
 postalCode: &lt;random:numeric:5&gt;
 postalAddress: {cn}${street}${l}, {st}  {postalCode}
-description: This is the description for {cn}.</pre></div><div class="refsect1"><a id="d0e24608"/><h2>See Also</h2><p><span class="olink"><span class="citerefentry"><span class="refentrytitle">make-ldif</span>(1)</span></span>, <code class="filename">/path/to/opendj/config/MakeLDIF/example.template</code></p></div></div></body></html>
+description: This is the description for {cn}.</pre></div><div class="refsect1"><a id="d0e24625"/><h2>See Also</h2><p><span class="olink"><span class="citerefentry"><span class="refentrytitle">make-ldif</span>(1)</span></span>, <code class="filename">/path/to/opendj/config/MakeLDIF/example.template</code></p></div></div></body></html>
