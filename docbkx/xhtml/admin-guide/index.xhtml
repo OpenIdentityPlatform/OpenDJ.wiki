@@ -298,6 +298,7 @@ LDIF processing complete.  10003 entries written</pre></li></ol></div></section>
       have millions of directory entries to import—first shut down the
       server, and then run the <span class="db-command"><strong>import-ldif</strong></span> command.</p><pre class="db-screen">$ stop-ds
 $ import-ldif
+ --offline
  --includeBranch dc=example,dc=org
  --backendID userRoot
  --ldifFile /path/to/generated.ldif</pre></li>
@@ -319,6 +320,7 @@ $ import-ldif
     <li class="db-step"><p>If you want to speed up export, first shut down the server, and then
      export data using the <span class="db-command"><strong>export-ldif</strong></span> command.</p><pre class="db-screen">$ stop-ds
 $ export-ldif
+ --offline
  --includeBranch dc=example,dc=org
  --backendID userRoot
  --ldifFile /path/to/backup.ldif</pre></li>

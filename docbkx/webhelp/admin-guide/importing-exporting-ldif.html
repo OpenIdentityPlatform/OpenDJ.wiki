@@ -218,6 +218,7 @@
                                     server, and then run the <span class="command"><strong>import-ldif</strong></span> command.
                            </p><pre class="screen">$ stop-ds
 $ import-ldif
+ --offline
  --includeBranch dc=example,dc=org
  --backendID userRoot
  --ldifFile /path/to/generated.ldif</pre></li>
@@ -258,6 +259,7 @@ $ import-ldif
                                    export data using the <span class="command"><strong>export-ldif</strong></span> command.
                            </p><pre class="screen">$ stop-ds
 $ export-ldif
+ --offline
  --includeBranch dc=example,dc=org
  --backendID userRoot
  --ldifFile /path/to/backup.ldif</pre></li>
