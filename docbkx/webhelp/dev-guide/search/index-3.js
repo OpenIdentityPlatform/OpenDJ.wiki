@@ -1,4 +1,6 @@
 //Auto generated index for searching by xsl-webhelpindexer for DocBook Webhelp.# Kasun Gajasinghe, University of Moratuwa
+w["parenthes"]="101*1";
+w["parentheses."]="101*1";
 w["pari"]="17*1";
 w["pars"]="3*1,9*1,19*1,28*1,53*1,54*1,72*1";
 w["parseattribut"]="79*6";
@@ -602,10 +604,7 @@ w["sks"]="49*1";
 w["small"]="88*1,99*2";
 w["sn"]="15*11,16*1,17*2,23*1,54*4,72*1,81*4,85*1,96*1,99*2,102*2,109*1,110*8";
 w["sn:"]="15*5,17*2,23*1,54*1,72*1,81*1,85*1,99*2,102*2";
-w["snapshot"]="14*45,23*14,88*1";
-w["snapshot.jar"]="23*1";
-w["snapshot.jar:"]="23*2";
-w["snapshot.zip"]="23*3";
+w["snapshot"]="23*7";
 w["sn~"]="110*1";
 w["softwar"]="39*4,103*1";
 w["software."]="39*1";

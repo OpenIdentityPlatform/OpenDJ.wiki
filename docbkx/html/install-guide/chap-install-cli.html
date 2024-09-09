@@ -17,9 +17,9 @@
   stack.</p></li><li class="listitem"><p>The <a class="link" href="http://forgerock.org/opendj.html" target="_blank">Nightly Builds</a> page posts links to the latest nightly
   builds of OpenDJ software. Note that these builds are the working version
   from the trunk and are not for use in a production environment.</p></li><li class="listitem"><p>The <a class="link" href="http://forgerock.org/opendj-archive.html" target="_blank">Community Archives</a> page includes stable community
-  builds for previous releases of OpenDJ software.</p></li></ul></div><div class="variablelist"><p>The following server software is available.</p><dl class="variablelist"><dt><span class="term">OpenDJ-4.7.1-SNAPSHOT.zip</span></dt><dd><p>Cross-platform OpenDJ directory server installation files</p></dd><dt><span class="term">opendj_4.7.1-SNAPSHOT-1_all.deb</span></dt><dd><p>OpenDJ directory server native package for Debian and related
-      Linux distributions.</p></dd><dt><span class="term">opendj-4.7.1-SNAPSHOT-1.noarch.rpm</span></dt><dd><p>OpenDJ directory server native package for Red Hat and related
-      Linux distributions.</p></dd><dt><span class="term">OpenDJ-4.7.1-SNAPSHOT-DSML.war</span></dt><dd><p>Cross-platform OpenDJ DSML gateway web archive</p></dd><dt><span class="term">opendj-rest2ldap-servlet-4.7.1-SNAPSHOT-servlet.war</span></dt><dd><p>Cross-platform OpenDJ REST LDAP gateway web archive</p></dd></dl></div></li><li class="step"><a name="app-server-needed-for-dsml"></a><a class="indexterm" name="d0e504"></a><p>If you plan to install OpenDJ DSML gateway or OpenDJ REST LDAP gateway,
+  builds for previous releases of OpenDJ software.</p></li></ul></div><div class="variablelist"><p>The following server software is available.</p><dl class="variablelist"><dt><span class="term">OpenDJ-4.8.0.zip</span></dt><dd><p>Cross-platform OpenDJ directory server installation files</p></dd><dt><span class="term">opendj_4.8.0-1_all.deb</span></dt><dd><p>OpenDJ directory server native package for Debian and related
+      Linux distributions.</p></dd><dt><span class="term">opendj-4.8.0-1.noarch.rpm</span></dt><dd><p>OpenDJ directory server native package for Red Hat and related
+      Linux distributions.</p></dd><dt><span class="term">OpenDJ-4.8.0-DSML.war</span></dt><dd><p>Cross-platform OpenDJ DSML gateway web archive</p></dd><dt><span class="term">opendj-rest2ldap-servlet-4.8.0-servlet.war</span></dt><dd><p>Cross-platform OpenDJ REST LDAP gateway web archive</p></dd></dl></div></li><li class="step"><a name="app-server-needed-for-dsml"></a><a class="indexterm" name="d0e504"></a><p>If you plan to install OpenDJ DSML gateway or OpenDJ REST LDAP gateway,
    make sure you have an appropriate application server installed.</p></li><li class="step"><p>If you plan to configure SSL or TLS to secure network
    communications between the server and client applications, get a
    properly signed digital certificate that your client applications
@@ -29,7 +29,7 @@
    or on a PKCS#11 token. To import a signed certificate into a key store,
    you can use the Java <span class="command"><strong>keytool</strong></span> command.</p><p>See <a href="../../admin-guide/index/chap-connection-handlers.html#setup-server-cert" class="link"><em class="citetitle">Preparing For
    Secure Communications</em></a> in the <em class="citetitle">Administration
-   Guide</em> for examples.</p></li></ol></div><div class="procedure"><a name="command-line-install"></a><div class="procedure-title">Procedure&nbsp;2.2.&nbsp;To Install OpenDJ Directory Server</div><a class="indexterm" name="d0e529"></a><ol class="procedure" type="1"><li class="step"><p>Unzip <code class="filename">OpenDJ-4.7.1-SNAPSHOT.zip</code>
+   Guide</em> for examples.</p></li></ol></div><div class="procedure"><a name="command-line-install"></a><div class="procedure-title">Procedure&nbsp;2.2.&nbsp;To Install OpenDJ Directory Server</div><a class="indexterm" name="d0e529"></a><ol class="procedure" type="1"><li class="step"><p>Unzip <code class="filename">OpenDJ-4.8.0.zip</code>
    in the file system directory where you want to install the server.</p><p>Unlike the web-based Quick Setup install, the <span class="command"><strong>setup</strong></span>
    command uses the directory where you unzipped the files as the installation
    directory, and does not ask you where to install OpenDJ. Therefore, if you
@@ -178,7 +178,7 @@ Open Connections:         1
 Host Name:                opendj.example.com
 Administrative Users:     cn=Directory Manager
 Installation Path:        /path/to/opendj
-Version:                  OpenDJ 4.7.1-SNAPSHOT
+Version:                  OpenDJ 4.8.0
 Java Version:             <em><strong>version</strong></em>
 Administration Connector: Port 4444 (LDAPS)
 
@@ -198,12 +198,12 @@ Entries:     160
 Replication: Disabled</pre></div></li></ol></div><div class="note"><h3 class="title">Note</h3><p>You can install OpenDJ in unattended and silent fashion, too. See
   the procedure, <a class="xref" href="chap-install-cli.html#install-properties-file" title="Procedure&nbsp;2.5.&nbsp;To Install OpenDJ Directory Server With a Properties File">Procedure&nbsp;2.5, &#8220;To Install OpenDJ Directory Server With a Properties File&#8221;</a>.</p></div><div class="procedure"><a name="install-deb"></a><div class="procedure-title">Procedure&nbsp;2.3.&nbsp;To Install From the Debian Package</div><a class="indexterm" name="d0e691"></a><p>On Debian and related Linux distributions such as Ubuntu, you can
   install OpenDJ directory server from the Debian package.</p><ol class="procedure" type="1"><li class="step"><p>Before you install OpenDJ, install a Java runtime environment if none
-   is installed yet.</p><div class="screen"><pre>$ sudo apt-get install default-jre</pre></div></li><li class="step"><p>Install the OpenDJ directory server package.</p><div class="screen"><pre>$ sudo dpkg -i opendj_4.7.1-SNAPSHOT-1_all.deb
+   is installed yet.</p><div class="screen"><pre>$ sudo apt-get install default-jre</pre></div></li><li class="step"><p>Install the OpenDJ directory server package.</p><div class="screen"><pre>$ sudo dpkg -i opendj_4.8.0-1_all.deb
 Selecting previously unselected package opendj.
 (Reading database ... 185569 files and directories currently installed.)
-Unpacking opendj (from opendj_4.7.1-SNAPSHOT-1_all.deb) ...
+Unpacking opendj (from opendj_4.8.0-1_all.deb) ...
 
-Setting up opendj (4.7.1-SNAPSHOT) ...
+Setting up opendj (4.8.0) ...
 $</pre></div><p>The .deb installs OpenDJ directory server in the directory
    <code class="filename">/opt/opendj</code>.</p><p>The files are owned by root by default, making it easier to have OpenDJ
    listen on ports 389 and 636.</p></li><li class="step"><p>Configure OpenDJ directory server by using the command
@@ -227,7 +227,7 @@ Open Connections:         1
 Host Name:                ubuntu.example.com
 Administrative Users:     cn=Directory Manager
 Installation Path:        /opt/opendj
-Version:                  OpenDJ 4.7.1-SNAPSHOT
+Version:                  OpenDJ 4.8.0
 Java Version:             <em><strong>version</strong></em>
 Administration Connector: Port 4444 (LDAPS)
 
@@ -251,7 +251,7 @@ Password:
 # </pre></div></li><li class="step"><p>Before you install OpenDJ, install a Java runtime environment if none
    is installed yet.</p><p>You might need to download an .rpm to install the Java runtime
    environment, and then install it using the <span class="command"><strong>rpm</strong></span>
-   command.</p><div class="screen"><pre># rpm -ivh jre-*.rpm</pre></div></li><li class="step"><p>Install the OpenDJ directory server package.</p><div class="screen"><pre># rpm -i opendj-4.7.1-SNAPSHOT-1.noarch.rpm
+   command.</p><div class="screen"><pre># rpm -ivh jre-*.rpm</pre></div></li><li class="step"><p>Install the OpenDJ directory server package.</p><div class="screen"><pre># rpm -i opendj-4.8.0-1.noarch.rpm
 Pre Install - initial install
 Post Install - initial install
 
@@ -278,7 +278,7 @@ Open Connections:         1
 Host Name:                fedora.example.com
 Administrative Users:     cn=Directory Manager
 Installation Path:        /opt/opendj
-Version:                  OpenDJ 4.7.1-SNAPSHOT
+Version:                  OpenDJ 4.8.0
 Java Version:             <em><strong>version</strong></em>
 Administration Connector: Port 4444 (LDAPS)
 
@@ -320,10 +320,10 @@ ldifFile                        =/net/install/dj/Example.ldif
    of the properties files.</p></li><li class="step"><p>Prepare an installation script.</p><div class="screen"><pre>$ cat /net/install/dj/1/setup.sh
 #!/bin/sh
 
-unzip -d /path/to /net/install/dj/OpenDJ-4.7.1-SNAPSHOT.zip &amp;&amp; cd /path/to/opendj
+unzip -d /path/to /net/install/dj/OpenDJ-4.8.0.zip &amp;&amp; cd /path/to/opendj
 ./setup --cli --propertiesFilePath /net/install/dj/1/setup.props \
   --acceptLicense --no-prompt</pre></div></li><li class="step"><p>Run your installation script.</p><div class="screen"><pre>$ /net/install/dj/1/setup.sh
-Archive:  /net/install/dj/OpenDJ-4.7.1-SNAPSHOT.zip
+Archive:  /net/install/dj/OpenDJ-4.8.0.zip
    creating: /path/to/opendj
 ...
   inflating: /path/to/opendj/setup
@@ -354,7 +354,7 @@ To see basic server configuration status and configuration you can launch
   Access to OpenDJ Directory Server</em></a>, for instructions.</p><p>You configure the gateway to access your directory service by editing
   <code class="filename">opendj-rest2ldap-servlet.json</code> where you deploy the
   gateway web application.</p><ol class="procedure" type="1"><li class="step"><p>Deploy
-   <code class="filename">opendj-rest2ldap-servlet-4.7.1-SNAPSHOT-servlet.war</code>
+   <code class="filename">opendj-rest2ldap-servlet-4.8.0-servlet.war</code>
    according to the instructions for your application server.</p></li><li class="step"><p>Edit <code class="filename">opendj-rest2ldap-servlet.json</code> where you
    deployed the gateway web application.</p><p>The default JSON resource for the configuration includes both
    connection and authentication information, and also
@@ -405,7 +405,7 @@ To see basic server configuration status and configuration you can launch
   directory server. You configure the gateway to access your directory service
   by editing the <code class="literal">ldap.host</code> and <code class="literal">ldap.port</code>
   parameters in the <code class="filename">WEB-INF/web.xml</code> configuration
-  file.</p><ol class="procedure" type="1"><li class="step"><p>Deploy <code class="filename">OpenDJ-4.7.1-SNAPSHOT-DSML.war</code>
+  file.</p><ol class="procedure" type="1"><li class="step"><p>Deploy <code class="filename">OpenDJ-4.8.0-DSML.war</code>
    according to the instructions for your application server.</p></li><li class="step"><p>Edit <code class="filename">WEB-INF/web.xml</code> to ensure the values for
    <code class="literal">ldap.host</code> and <code class="literal">ldap.port</code> are
    correct.</p></li><li class="step"><p>Restart the web application container according to the instructions

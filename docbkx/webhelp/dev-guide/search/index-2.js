@@ -1,4 +1,5 @@
 //Auto generated index for searching by xsl-webhelpindexer for DocBook Webhelp.# Kasun Gajasinghe, University of Moratuwa
+w["currentpassword"]="53*3";
 w["currentpasswordfil"]="53*2";
 w["currpwd"]="53*1";
 w["currpwd.txt"]="53*2";
@@ -1169,12 +1170,12 @@ w["open."]="57*1";
 w["opendj"]="0*1,1*3,2*2,3*1,4*2,5*2,6*2,7*2,8*3,9*1,10*52,11*2,12*2,13*2,14*55,15*4,16*1,17*1,18*2,19*1,20*2,21*2,22*1,23*32,24*1,25*2,26*2,27*1,28*2,29*2,30*1,31*3,32*1,33*1,34*1,35*2,36*3,37*7,38*1,39*1,40*1,41*4,42*2,43*3,44*3,45*1,46*2,47*1,48*1,49*1,50*1,51*1,52*1,53*2,54*2,55*2,56*2,57*64,58*2,59*2,60*1,61*1,62*1,63*4,64*1,65*1,66*2,67*1,68*2,69*2,70*2,71*2,72*2,73*2,74*2,75*3,76*2,77*1,78*1,79*3,80*2,81*1,82*3,83*4,84*1,85*3,86*2,87*1,88*3,89*1,90*4,91*1,92*2,93*2,94*2,95*1,96*2,97*1,98*2,99*1,100*3,101*1,102*1,103*54,104*3,105*1,106*1,107*4,108*3,109*2,110*5,111*4,112*2,113*1,114*2,115*2,116*7";
 w["opendj-ldap-sdk"]="23*1";
 w["opendj-ldap-sdk-4"]="23*3";
-w["opendj-ldap-sdk-4.7.1-snapshot.jar"]="23*2";
-w["opendj-ldap-sdk-4.7.1-snapshot.jar:"]="23*1";
+w["opendj-ldap-sdk-4.8.0.jar"]="23*2";
+w["opendj-ldap-sdk-4.8.0.jar:"]="23*1";
 w["opendj-ldap-toolkit"]="23*2";
 w["opendj-ldap-toolkit-4"]="23*9,88*1";
-w["opendj-ldap-toolkit-4.7.1-snapshot"]="23*8,88*1";
-w["opendj-ldap-toolkit-4.7.1-snapshot.zip"]="23*3";
+w["opendj-ldap-toolkit-4.8.0"]="23*8,88*1";
+w["opendj-ldap-toolkit-4.8.0.zip"]="23*3";
 w["opendj-logo"]="85*1";
 w["opendj-logo.jpg"]="85*2";
 w["opendj.forgerock.org"]="75*2";
@@ -1255,6 +1256,4 @@ w["paramet"]="3*1,9*1,19*1,58*1,98*1,101*2";
 w["parameters."]="58*2";
 w["parent"]="17*2,47*1,57*1";
 w["parent."]="47*1";
-w["parenthes"]="101*1";
-w["parentheses."]="101*1";
 
