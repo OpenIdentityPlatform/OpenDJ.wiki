@@ -36,10 +36,9 @@ ds-backend-base-dn: dc=example,dc=com
   Protocol (SNMP), with support for the Management Information Base described
   in <a class="link" href="http://tools.ietf.org/html/rfc2605" target="_top">RFC 2605: Directory
   Server Monitoring MIB</a>.</p><p>OpenDJ SNMP-based monitoring depends on OpenDMK, which you must
-  <a class="link" href="http://opendmk.java.net/download/" target="_blank">download
-  separately</a>. Install the <a class="link" href="http://java.net/projects/opendmk/content/download/opendmk-1.0-b02-bin-dual-01-Oct-2007_19-17-46.jar" target="_blank">Full Binary Bundle</a> by using the graphical installer, which requires
-  that you accept the <a class="link" href="http://java.net/projects/opendmk/content/legal_notices/LICENSE_BINARY.txt" target="_blank">Binary License for Project OpenDMK</a>. OpenDJ directory server that you
-  download from ForgeRock is built with OpenDMK, but due to licensing OpenDMK
+  <a class="link" href="https://github.com/OpenIdentityPlatform/OpenDJ/raw/master/opendj-server-legacy/opendmk/jdmkrt.jar" target="_blank">download
+  separately</a>. OpenDJ directory server that you
+  download from GitHub is built with OpenDMK, but due to licensing OpenDMK
   is not part of OpenDJ. SNMP is therefore not enabled by default.</p><p>To run the OpenDMK installer, use the self-extracting .jar.</p><div class="screen"><pre>$ java -jar ~/Downloads/opendmk-1.0-b02-*.jar</pre></div><p>If you install under <code class="filename">/path/to</code>, then the runtime
   library needed for SNMP is
   <code class="filename">/path/to/OpenDMK-bin/lib/jdmkrt.jar</code>.</p><p>Once you have installed OpenDMK, you can set up a connection handler
@@ -92,7 +91,7 @@ $ dsconfig
   SNMP listen port works.</p><div class="screen"><pre>$ snmpwalk -v 2c -c OpenDJ@OpenDJ localhost:11161
 SNMPv2-SMI::mib-2.66.1.1.1.1 = STRING: "OpenDJ 4.7.1-SNAPSHOT..."
 SNMPv2-SMI::mib-2.66.1.1.2.1 = STRING: "/path/to/opendj"
-...</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="jmx-monitoring"></a>21.3.&nbsp;JMX-Based Monitoring</h2></div></div></div><a class="indexterm" name="d0e10461"></a><p>OpenDJ provides Java Management eXtensions (JMX) based monitoring. A
+...</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="jmx-monitoring"></a>21.3.&nbsp;JMX-Based Monitoring</h2></div></div></div><a class="indexterm" name="d0e10455"></a><p>OpenDJ provides Java Management eXtensions (JMX) based monitoring. A
   number of tools support JMX, including <span class="command"><strong>jconsole</strong></span> and
   <span class="command"><strong>jvisualvm</strong></span>, which are bundled with the Sun/Oracle Java
   platform. JMX is not configured by default. Use the
@@ -185,7 +184,7 @@ Replication: Disabled</pre></div><p>The <span class="command"><strong>manage-tas
 ID                         Type    Status
 --------------------------------------------------------
 example                    Backup  Recurring
-example-20110623030000000  Backup  Waiting on start time</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="logging"></a>21.5.&nbsp;Server Logs</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-monitoring.html#log-rotation">21.5.1. Log Rotation &amp; Retention</a></span></dt><dt><span class="section"><a href="chap-monitoring.html#log-filtering">21.5.2. Log Filtering</a></span></dt></dl></div><a class="indexterm" name="d0e10548"></a><a class="indexterm" name="d0e10551"></a><p>By default OpenDJ stores access and errors logs as well as a
+example-20110623030000000  Backup  Waiting on start time</pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="logging"></a>21.5.&nbsp;Server Logs</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-monitoring.html#log-rotation">21.5.1. Log Rotation &amp; Retention</a></span></dt><dt><span class="section"><a href="chap-monitoring.html#log-filtering">21.5.2. Log Filtering</a></span></dt></dl></div><a class="indexterm" name="d0e10542"></a><a class="indexterm" name="d0e10545"></a><p>By default OpenDJ stores access and errors logs as well as a
   server process ID file under the <code class="filename">logs/</code> directory.
   For the replication service, OpenDJ also keeps a replication log there.
   You can also configure a debug log. Furthermore, you can configure policies
@@ -321,7 +320,7 @@ rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
    for creating and deleting log rotation and retention policies, and for
    setting policy properties. You can update which policies apply to a logger
    by using the <span class="command"><strong>dsconfig set-log-publisher-prop</strong></span>
-   command.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="log-filtering"></a>21.5.2.&nbsp;Log Filtering</h3></div></div></div><a class="indexterm" name="d0e10816"></a><p>Each time a client application sends a request to OpenDJ, the server
+   command.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="log-filtering"></a>21.5.2.&nbsp;Log Filtering</h3></div></div></div><a class="indexterm" name="d0e10810"></a><p>Each time a client application sends a request to OpenDJ, the server
    writes to its access log. As shown above, a simple search operation results
    in five messages written to the access log. This volume of logging gives you
    the information to analyze overall access patterns, or to audit access when
@@ -381,7 +380,7 @@ rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
    for example, when evaluating response times. In addition, you can change
    the log message time stamps with <code class="literal">log-record-time-format</code>,
    and specify whether to log LDAP control OIDs for operations by setting
-   <code class="literal">log-control-oids</code> to <code class="literal">true</code>.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="alert-notifications"></a>21.6.&nbsp;Alert Notifications</h2></div></div></div><a class="indexterm" name="d0e10912"></a><p>OpenDJ can send alerts to provide notifications of significant server
+   <code class="literal">log-control-oids</code> to <code class="literal">true</code>.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="alert-notifications"></a>21.6.&nbsp;Alert Notifications</h2></div></div></div><a class="indexterm" name="d0e10906"></a><p>OpenDJ can send alerts to provide notifications of significant server
   events. Yet alert notifications are not enabled by default. You can use
   the <span class="command"><strong>dsconfig</strong></span> command to enable alert notifications.</p><div class="screen"><pre>$ dsconfig
  set-alert-handler-prop

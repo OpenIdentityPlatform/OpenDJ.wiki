@@ -5,10 +5,9 @@
   Protocol (SNMP), with support for the Management Information Base described
   in <a class="link" href="http://tools.ietf.org/html/rfc2605">RFC 2605: Directory
   Server Monitoring MIB</a>.</p><p>OpenDJ SNMP-based monitoring depends on OpenDMK, which you must
-  <a class="link" href="http://opendmk.java.net/download/" target="_blank">download
-  separately</a>. Install the <a class="link" href="http://java.net/projects/opendmk/content/download/opendmk-1.0-b02-bin-dual-01-Oct-2007_19-17-46.jar" target="_blank">Full Binary Bundle</a> by using the graphical installer, which requires
-  that you accept the <a class="link" href="http://java.net/projects/opendmk/content/legal_notices/LICENSE_BINARY.txt" target="_blank">Binary License for Project OpenDMK</a>. OpenDJ directory server that you
-  download from ForgeRock is built with OpenDMK, but due to licensing OpenDMK
+  <a class="link" href="https://github.com/OpenIdentityPlatform/OpenDJ/raw/master/opendj-server-legacy/opendmk/jdmkrt.jar" target="_blank">download
+  separately</a>. OpenDJ directory server that you
+  download from GitHub is built with OpenDMK, but due to licensing OpenDMK
   is not part of OpenDJ. SNMP is therefore not enabled by default.</p><p>To run the OpenDMK installer, use the self-extracting .jar.</p><pre class="screen">$ java -jar ~/Downloads/opendmk-1.0-b02-*.jar</pre><p>If you install under <code class="filename">/path/to</code>, then the runtime
   library needed for SNMP is
   <code class="filename">/path/to/OpenDMK-bin/lib/jdmkrt.jar</code>.</p><p>Once you have installed OpenDMK, you can set up a connection handler
