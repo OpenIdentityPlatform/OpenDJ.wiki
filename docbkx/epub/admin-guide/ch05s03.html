@@ -70,11 +70,13 @@ The LDAP password modify operation was successful</pre></li></ol></div><div clas
    subentry to specify privileges for the administrator group.</p><p>Collective attributes provide a standard mechanism for defining
    attributes that appear on all the entries in a particular subtree. OpenDJ
    extends collective attributes to give you fine-grained control over the
-   which entries in the subtree are targetted. Also, OpenDJ lets you use
-   virtual attributes, such as <code class="literal">isMemberOf</code> to construct the
-   filter for targetting entries to which the collective attributes apply. This
-   allows you, for example, to define administrative privileges that apply to
-   all users who belong to an administrator group.</p><ol class="procedure"><li class="step"><p>Create an LDAP subentry that specifies the collective attributes.</p><pre class="screen">$ cat collective.ldif 
+   which entries in the subtree are targeted.</p><p>Also, by also extending the RFC 3672 <code class="literal">SpecificationFilter</code>
+   component, users may leverage virtual attributes, such as <code class="literal">isMemberOf</code>,
+   to construct a search filter for targeting entries to which the collective
+   attributes apply. This allows you, for example, to define administrative
+   privileges that apply to all users who belong to an administrator group.</p><p>In addition to this feature, the traditional <code class="literal">Refinement</code>
+   <code class="literal">ASN.1 CHOICE</code> component -- also defined within RFC 3672 -- is
+   supported for use as a <code class="literal">SpecificationFilter</code> statement as well.</p><ol class="procedure"><li class="step"><p>Create an LDAP subentry that specifies the collective attributes.</p><pre class="screen">$ cat collective.ldif 
 dn: cn=Administrator Privileges,dc=example,dc=com
 objectClass: collectiveAttributeSubentry
 objectClass: extensibleObject

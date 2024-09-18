@@ -68,7 +68,7 @@
   <span class="emphasis"><em>sets</em></span>. In other words, values in the field are unique,
   and the ordering of an array of values is not meaningful in the context of
   patch operations. If you reference array values by index, OpenDJ returns
-  an error.<a href="#ftn.d0e5540" class="footnote" id="d0e5540"><sup class="footnote">[5]</sup></a></p><p>Instead use the patch operations as if arrays values were sets. For
+  an error.<a href="#ftn.d0e5581" class="footnote" id="d0e5581"><sup class="footnote">[5]</sup></a></p><p>Instead use the patch operations as if arrays values were sets. For
   example, you can include Barbara Jensen in a group by adding her to the set
   of members.</p><pre class="screen">$ curl
  --user kvaughan:bribery
@@ -186,7 +186,7 @@ $ curl
     "displayName" : "Torrey Rigden"
   } ]
 }</pre><p>The resource revision changes after you successfully perform the patch
-  operation.</p><div class="footnotes"><br/><hr/><div id="ftn.d0e5540" class="footnote"><p><a href="#d0e5540" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
+  operation.</p><div class="footnotes"><br/><hr/><div id="ftn.d0e5581" class="footnote"><p><a href="#d0e5581" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
   of the "field" JSON pointer value to add an element to the set, as in
   <span class="command"><strong>curl --user kvaughan:bribery --request PATCH --header "Content-Type:
   application/json" --data '[{ "operation" : "add", "field" : "/members/-",

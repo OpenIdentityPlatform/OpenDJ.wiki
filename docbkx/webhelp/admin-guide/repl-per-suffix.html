@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="9.2.2. Replication Per Suffix" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31878";
+   var treeCookieId = "treeview-32494";
    var language = "en";
    var w = new Object();
    //Localization
@@ -187,7 +187,7 @@
                </div>
             </div>
             <p>The primary unit of replication is the suffix, specified by a
-                  base DN such as <code class="literal">dc=example,dc=com</code>.<a href="#ftn.d0e6640" class="footnote" id="d0e6640"><sup class="footnote">[7]</sup></a> Replication also depends on the directory schema, defined on
+                  base DN such as <code class="literal">dc=example,dc=com</code>.<a href="#ftn.d0e6681" class="footnote" id="d0e6681"><sup class="footnote">[7]</sup></a> Replication also depends on the directory schema, defined on
                   <code class="literal">cn=schema</code>, and the <code class="literal">cn=admin data</code>
                   suffix with administrative identities and certificates for protecting
                   communications. Thus that content gets replicated as well.
@@ -221,8 +221,8 @@
                <div class="longdesc-link" align="right"><br clear="all" /><span class="longdesc-link">[<a href="figure-replication-topologies-wrong.html" target="longdesc">D</a>]</span></div>
             </div>
             <div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e6640" class="footnote">
-                  <p><a href="#d0e6640" class="para"><sup class="para">[7] </sup></a>When
+               <div id="ftn.d0e6681" class="footnote">
+                  <p><a href="#d0e6681" class="para"><sup class="para">[7] </sup></a>When
                         you configure partial and fractional replication, however, you can replicate
                         only part of a suffix, or only certain attributes on entries. Also,
                         if you split your suffix across multiple backends, then you need to set up
@@ -427,6 +427,16 @@
                               <li><span class="file"><a href="update-schema.html" tabindex="1">16.2. Updating Directory Schema</a></span></li>
                               <li><span class="file"><a href="schema-legacy-support.html" tabindex="1">16.3. Relaxing Schema Checking to Import Legacy Data</a></span></li>
                               <li><span class="file"><a href="standard-schema.html" tabindex="1">16.4. Standard Schema Included With OpenDJ</a></span></li>
+                              <li><span class="file"><a href="nf-dsr-schema.html" tabindex="1">16.5. Working With DIT Structure Rules &amp; Name Forms</a></span><ul>
+                                    <li><span class="file"><a href="nf-schema.html" tabindex="1">16.5.1. Name Forms</a></span></li>
+                                    <li><span class="file"><a href="dsr-schema.html" tabindex="1">16.5.2. DIT Structure Rules</a></span></li>
+                                    <li><span class="file"><a href="dsr-dit-design-schema.html" tabindex="1">16.5.3. DIT Design Under Governance - A Practical Overview</a></span></li>
+                                    <li><span class="file"><a href="dsr-impl-preexist-dit-schema.html" tabindex="1">16.5.4. Considerations Relating To The Implementation Of DIT Structure Rules In
+                                                 An Established DIT</a></span></li>
+                                    <li><span class="file"><a href="dsr-subentries-schema.html" tabindex="1">16.5.5. Considerations For Collective Attribute Subentries</a></span></li>
+                                    <li><span class="file"><a href="aci-vs-dsr-schema.html" tabindex="1">16.5.6. ACIs Vs. DIT Structure Rules</a></span></li>
+                                 </ul>
+                              </li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-referrals.html" tabindex="1">17. Working With Referrals</a></span><ul>

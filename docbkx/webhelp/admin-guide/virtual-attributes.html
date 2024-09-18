@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="18.1. Virtual Attributes" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31878";
+   var treeCookieId = "treeview-32494";
    var language = "en";
    var w = new Object();
    //Localization
@@ -185,7 +185,7 @@
                      </h2>
                   </div>
                </div>
-            </div><a id="d0e9568" class="indexterm"></a><p>OpenDJ defines a number of virtual attributes by default.</p>
+            </div><a id="d0e10184" class="indexterm"></a><p>OpenDJ defines a number of virtual attributes by default.</p>
             <div class="variablelist">
                <dl class="variablelist">
                   <dt><span class="term"><code class="literal">entryDN</code></span></dt>
@@ -281,7 +281,7 @@ objectClass: top
 $ ldapsearch --port 1389 --baseDN dc=example,dc=com dc=example numSubordinates
 dn: dc=example,dc=com
 numSubordinates: 4
-</pre><a id="d0e9708" class="indexterm"></a><p>You can use the existing virtual attribute types to create your
+</pre><a id="d0e10324" class="indexterm"></a><p>You can use the existing virtual attribute types to create your
                  own virtual attributes, and you can also use the
                  <code class="literal">user-defined</code> type to create your own. The virtual
                  attribute is defined by the server configuration, which is not
@@ -503,6 +503,16 @@ description: Served by OpenDJ.Example.com
                               <li><span class="file"><a href="update-schema.html" tabindex="1">16.2. Updating Directory Schema</a></span></li>
                               <li><span class="file"><a href="schema-legacy-support.html" tabindex="1">16.3. Relaxing Schema Checking to Import Legacy Data</a></span></li>
                               <li><span class="file"><a href="standard-schema.html" tabindex="1">16.4. Standard Schema Included With OpenDJ</a></span></li>
+                              <li><span class="file"><a href="nf-dsr-schema.html" tabindex="1">16.5. Working With DIT Structure Rules &amp; Name Forms</a></span><ul>
+                                    <li><span class="file"><a href="nf-schema.html" tabindex="1">16.5.1. Name Forms</a></span></li>
+                                    <li><span class="file"><a href="dsr-schema.html" tabindex="1">16.5.2. DIT Structure Rules</a></span></li>
+                                    <li><span class="file"><a href="dsr-dit-design-schema.html" tabindex="1">16.5.3. DIT Design Under Governance - A Practical Overview</a></span></li>
+                                    <li><span class="file"><a href="dsr-impl-preexist-dit-schema.html" tabindex="1">16.5.4. Considerations Relating To The Implementation Of DIT Structure Rules In
+                                                 An Established DIT</a></span></li>
+                                    <li><span class="file"><a href="dsr-subentries-schema.html" tabindex="1">16.5.5. Considerations For Collective Attribute Subentries</a></span></li>
+                                    <li><span class="file"><a href="aci-vs-dsr-schema.html" tabindex="1">16.5.6. ACIs Vs. DIT Structure Rules</a></span></li>
+                                 </ul>
+                              </li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-referrals.html" tabindex="1">17. Working With Referrals</a></span><ul>

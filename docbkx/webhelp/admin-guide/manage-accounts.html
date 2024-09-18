@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="12.2. Managing Accounts Manually" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31878";
+   var treeCookieId = "treeview-32494";
    var language = "en";
    var w = new Object();
    //Localization
@@ -195,7 +195,7 @@
                  ACI on <code class="literal">ou=People,dc=example,dc=com</code>.
             </p><pre class="literallayout">(target="ldap:///ou=People,dc=example,dc=com") (targetattr ="*||+")(
 version 3.0;acl "Admins can run amok"; allow(all) groupdn =
-"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"></a><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8235" class="indexterm"></a><ul class="procedure">
+"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"></a><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8276" class="indexterm"></a><ul class="procedure">
                   <li class="step">
                      <p>Set the account status to disabled with the
                             <span class="command"><strong>manage-account</strong></span> command.
@@ -210,7 +210,7 @@ version 3.0;acl "Admins can run amok"; allow(all) groupdn =
 Account Is Disabled:  true</pre></li>
                </ul>
             </div>
-            <div class="procedure"><a id="reactivate-account"></a><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8252" class="indexterm"></a><ul class="procedure">
+            <div class="procedure"><a id="reactivate-account"></a><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8293" class="indexterm"></a><ul class="procedure">
                   <li class="step">
                      <p>Clear the disabled status using the <span class="command"><strong>manage-account</strong></span>
                             command.
@@ -421,6 +421,16 @@ Account Is Disabled:  false</pre></li>
                               <li><span class="file"><a href="update-schema.html" tabindex="1">16.2. Updating Directory Schema</a></span></li>
                               <li><span class="file"><a href="schema-legacy-support.html" tabindex="1">16.3. Relaxing Schema Checking to Import Legacy Data</a></span></li>
                               <li><span class="file"><a href="standard-schema.html" tabindex="1">16.4. Standard Schema Included With OpenDJ</a></span></li>
+                              <li><span class="file"><a href="nf-dsr-schema.html" tabindex="1">16.5. Working With DIT Structure Rules &amp; Name Forms</a></span><ul>
+                                    <li><span class="file"><a href="nf-schema.html" tabindex="1">16.5.1. Name Forms</a></span></li>
+                                    <li><span class="file"><a href="dsr-schema.html" tabindex="1">16.5.2. DIT Structure Rules</a></span></li>
+                                    <li><span class="file"><a href="dsr-dit-design-schema.html" tabindex="1">16.5.3. DIT Design Under Governance - A Practical Overview</a></span></li>
+                                    <li><span class="file"><a href="dsr-impl-preexist-dit-schema.html" tabindex="1">16.5.4. Considerations Relating To The Implementation Of DIT Structure Rules In
+                                                 An Established DIT</a></span></li>
+                                    <li><span class="file"><a href="dsr-subentries-schema.html" tabindex="1">16.5.5. Considerations For Collective Attribute Subentries</a></span></li>
+                                    <li><span class="file"><a href="aci-vs-dsr-schema.html" tabindex="1">16.5.6. ACIs Vs. DIT Structure Rules</a></span></li>
+                                 </ul>
+                              </li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-referrals.html" tabindex="1">17. Working With Referrals</a></span><ul>

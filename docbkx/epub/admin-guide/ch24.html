@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 24. Moving Servers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-mv-servers"/>Chapter 24. Moving Servers</h1></div></div></div><a id="d0e11837" class="indexterm"/><p>When you change where OpenDJ is deployed, you must take host names,
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 24. Moving Servers</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-mv-servers"/>Chapter 24. Moving Servers</h1></div></div></div><a id="d0e12453" class="indexterm"/><p>When you change where OpenDJ is deployed, you must take host names,
  port numbers, and certificates into account. The changes can also affect
  your replication configuration. This chapter shows what to do when moving
- a server.</p><a id="d0e11842" class="indexterm"/><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="moving-servers-overview"/>24.1. Overview</h1></div></div></div><p>From time to time you might change server hardware, file system layout,
+ a server.</p><a id="d0e12458" class="indexterm"/><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="moving-servers-overview"/>24.1. Overview</h1></div></div></div><p>From time to time you might change server hardware, file system layout,
   or host names. At those times you move the services running on the system.
   You can move OpenDJ data between servers and operating systems. Most of the
-  configuration is also portable.</p><a id="d0e11852" class="indexterm"/><div class="itemizedlist"><p>Two aspects of the configuration are not portable.</p><ul class="itemizedlist"><li class="listitem"><p>Server certificates contain the host name of the system. Even if you
+  configuration is also portable.</p><a id="d0e12468" class="indexterm"/><div class="itemizedlist"><p>Two aspects of the configuration are not portable.</p><ul class="itemizedlist"><li class="listitem"><p>Server certificates contain the host name of the system. Even if you
     did not set up secure communications when you installed the server, the
     server still has a certificate used for secure communications on the
     administrative port.</p><p>To resolve the issue with server certificates, you can change the

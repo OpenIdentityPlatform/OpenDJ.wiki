@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="7.7. Patching Resources" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-31878";
+   var treeCookieId = "treeview-32494";
    var language = "en";
    var w = new Object();
    //Localization
@@ -289,7 +289,7 @@
                  <span class="emphasis"><em>sets</em></span>. In other words, values in the field are unique,
                  and the ordering of an array of values is not meaningful in the context of
                  patch operations. If you reference array values by index, OpenDJ returns
-                 an error.<a href="#ftn.d0e5540" class="footnote" id="d0e5540"><sup class="footnote">[5]</sup></a></p>
+                 an error.<a href="#ftn.d0e5581" class="footnote" id="d0e5581"><sup class="footnote">[5]</sup></a></p>
             <p>Instead use the patch operations as if arrays values were sets. For
                  example, you can include Barbara Jensen in a group by adding her to the set
                  of members.
@@ -413,8 +413,8 @@ $ curl
                  operation.
             </p>
             <div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e5540" class="footnote">
-                  <p><a href="#d0e5540" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
+               <div id="ftn.d0e5581" class="footnote">
+                  <p><a href="#d0e5581" class="para"><sup class="para">[5] </sup></a>OpenDJ does let you use a hyphen as the last element
                        of the "field" JSON pointer value to add an element to the set, as in
                        <span class="command"><strong>curl --user kvaughan:bribery --request PATCH --header "Content-Type:
                              application/json" --data '[{ "operation" : "add", "field" : "/members/-",
@@ -620,6 +620,16 @@ $ curl
                               <li><span class="file"><a href="update-schema.html" tabindex="1">16.2. Updating Directory Schema</a></span></li>
                               <li><span class="file"><a href="schema-legacy-support.html" tabindex="1">16.3. Relaxing Schema Checking to Import Legacy Data</a></span></li>
                               <li><span class="file"><a href="standard-schema.html" tabindex="1">16.4. Standard Schema Included With OpenDJ</a></span></li>
+                              <li><span class="file"><a href="nf-dsr-schema.html" tabindex="1">16.5. Working With DIT Structure Rules &amp; Name Forms</a></span><ul>
+                                    <li><span class="file"><a href="nf-schema.html" tabindex="1">16.5.1. Name Forms</a></span></li>
+                                    <li><span class="file"><a href="dsr-schema.html" tabindex="1">16.5.2. DIT Structure Rules</a></span></li>
+                                    <li><span class="file"><a href="dsr-dit-design-schema.html" tabindex="1">16.5.3. DIT Design Under Governance - A Practical Overview</a></span></li>
+                                    <li><span class="file"><a href="dsr-impl-preexist-dit-schema.html" tabindex="1">16.5.4. Considerations Relating To The Implementation Of DIT Structure Rules In
+                                                 An Established DIT</a></span></li>
+                                    <li><span class="file"><a href="dsr-subentries-schema.html" tabindex="1">16.5.5. Considerations For Collective Attribute Subentries</a></span></li>
+                                    <li><span class="file"><a href="aci-vs-dsr-schema.html" tabindex="1">16.5.6. ACIs Vs. DIT Structure Rules</a></span></li>
+                                 </ul>
+                              </li>
                            </ul>
                         </li>
                         <li><span class="file"><a href="chap-referrals.html" tabindex="1">17. Working With Referrals</a></span><ul>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>21.5. Server Logs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="logging"/>21.5. Server Logs</h1></div></div></div><a id="d0e10542" class="indexterm"/><a id="d0e10545" class="indexterm"/><p>By default OpenDJ stores access and errors logs as well as a
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>21.5. Server Logs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="logging"/>21.5. Server Logs</h1></div></div></div><a id="d0e11158" class="indexterm"/><a id="d0e11161" class="indexterm"/><p>By default OpenDJ stores access and errors logs as well as a
   server process ID file under the <code class="filename">logs/</code> directory.
   For the replication service, OpenDJ also keeps a replication log there.
   You can also configure a debug log. Furthermore, you can configure policies
@@ -137,7 +137,7 @@ rotation-policy  : 24 Hours Time Limit Rotation Policy, Size Limit Rotation
    for creating and deleting log rotation and retention policies, and for
    setting policy properties. You can update which policies apply to a logger
    by using the <span class="command"><strong>dsconfig set-log-publisher-prop</strong></span>
-   command.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-filtering"/>21.5.2. Log Filtering</h2></div></div></div><a id="d0e10810" class="indexterm"/><p>Each time a client application sends a request to OpenDJ, the server
+   command.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="log-filtering"/>21.5.2. Log Filtering</h2></div></div></div><a id="d0e11426" class="indexterm"/><p>Each time a client application sends a request to OpenDJ, the server
    writes to its access log. As shown above, a simple search operation results
    in five messages written to the access log. This volume of logging gives you
    the information to analyze overall access patterns, or to audit access when

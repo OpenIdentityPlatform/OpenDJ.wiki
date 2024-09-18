@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.4. Configuring Access Control</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-acis"/>5.4. Configuring Access Control</h1></div></div></div><a id="d0e3514" class="indexterm"/><p>Access control instructions are defined in the data, as values for
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.4. Configuring Access Control</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configure-acis"/>5.4. Configuring Access Control</h1></div></div></div><a id="d0e3555" class="indexterm"/><p>Access control instructions are defined in the data, as values for
   <code class="literal">aci</code> attributes. They can be imported in LDIF. They can
   be modified over LDAP. Yet in order to make changes to ACIs users first
   need the <code class="literal">modify-acl</code> privilege described previously.
@@ -9,7 +9,7 @@
   privilege.</p><p>Global ACIs on <code class="literal">cn=Access Control Handler,cn=config</code>
   can be set using the <span class="command"><strong>dsconfig</strong></span> command. Global ACIs have
   attribute type <code class="literal">ds-cfg-global-aci</code>. Modify global ACIs from
-  the Access Control Handler menu in <span class="command"><strong>dsconfig</strong></span>.</p><a id="d0e3544" class="indexterm"/><div class="itemizedlist"><p>Default global ACIs set up the following access rules.</p><ul class="itemizedlist"><li class="listitem"><p>Users can employ LDAP controls and perform extended operations.</p></li><li class="listitem"><p>Anonymous read access is allowed for most user data attributes.</p></li><li class="listitem"><p>Users can read password values on their own entries after binding.
+  the Access Control Handler menu in <span class="command"><strong>dsconfig</strong></span>.</p><a id="d0e3585" class="indexterm"/><div class="itemizedlist"><p>Default global ACIs set up the following access rules.</p><ul class="itemizedlist"><li class="listitem"><p>Users can employ LDAP controls and perform extended operations.</p></li><li class="listitem"><p>Anonymous read access is allowed for most user data attributes.</p></li><li class="listitem"><p>Users can read password values on their own entries after binding.
     (Also by default, password values are hashed.)</p></li><li class="listitem"><p>Anonymous read access is allowed for schema-related operational
     attributes.</p></li><li class="listitem"><p>Anonymous read access is allowed for root DSE attributes describing
     what the server supports.</p></li><li class="listitem"><p>Anonymous read access is allowed for operational attributes related
@@ -30,8 +30,8 @@
    are password attributes.</p><pre class="programlisting">aci: (target ="ldap:///dc=example,dc=com")(targetattr !=
  "authPassword || userPassword")(version 3.0;acl "Anonymous read-search access";
  allow (read, search, compare)(userdn = "ldap:///anyone");)
- </pre></div></div><div class="example"><a id="access-control-disable-anonymous"/><p class="title"><strong>Example 5.2. ACI: Disable Anonymous Access</strong></p><div class="example-contents"><a id="d0e3612" class="indexterm"/><p>By default OpenDJ denies access unless an access control explicitly
-   allows access.<a href="#ftn.d0e3619" class="footnote" id="d0e3619"><sup class="footnote">[3]</sup></a> However, OpenDJ also allows anonymous access by
+ </pre></div></div><div class="example"><a id="access-control-disable-anonymous"/><p class="title"><strong>Example 5.2. ACI: Disable Anonymous Access</strong></p><div class="example-contents"><a id="d0e3653" class="indexterm"/><p>By default OpenDJ denies access unless an access control explicitly
+   allows access.<a href="#ftn.d0e3660" class="footnote" id="d0e3660"><sup class="footnote">[3]</sup></a> However, OpenDJ also allows anonymous access by
    default to use some controls, to perform certain extended operations, to
    view root DSE operational attributes, to view directory schema definitions,
    to view some other operational attibutes, and to perform compare and search
@@ -104,6 +104,6 @@ aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(version 3
  "*")(version 3.0;acl "Use loopback only for LDAP in the clear"; deny (all)(
  ip != "127.0.0.1" and ssf &lt;= "1");)</pre><p>The <code class="literal">ssf</code> is one for example when using SSL but you
    have not configured a cipher, so the packets are checksummed for integrity
-   checking by all content is nevertheless sent in clear text.</p></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e3619" class="footnote"><p><a href="#d0e3619" class="para"><sup class="para">[3] </sup></a>This does not apply to the directory root
+   checking by all content is nevertheless sent in clear text.</p></div></div><div class="footnotes"><br/><hr/><div id="ftn.d0e3660" class="footnote"><p><a href="#d0e3660" class="para"><sup class="para">[3] </sup></a>This does not apply to the directory root
    user, such as <code class="literal">cn=Directory Manager</code>, who bypasses
    ACIs.</p></div></div></div></body></html>

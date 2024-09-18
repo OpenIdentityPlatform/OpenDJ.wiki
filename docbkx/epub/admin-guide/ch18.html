@@ -6,7 +6,7 @@
  OpenDJ also supports standard collective attributes as described in
  <a class="link" href="http://tools.ietf.org/html/rfc3671">RFC 3671</a>,
  allowing entries to share common, read-only attribute values.</p><p>This chapter demonstrates how to define virtual and collective
- attributes, showing common solutions as examples of their use.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="virtual-attributes"/>18.1. Virtual Attributes</h1></div></div></div><a id="d0e9568" class="indexterm"/><p>OpenDJ defines a number of virtual attributes by default.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">entryDN</code></span></dt><dd><p>The value is the DN of the entry.</p></dd><dt><span class="term"><code class="literal">entryUUID</code></span></dt><dd><p>Provides a universally unique identifier for the
+ attributes, showing common solutions as examples of their use.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="virtual-attributes"/>18.1. Virtual Attributes</h1></div></div></div><a id="d0e10184" class="indexterm"/><p>OpenDJ defines a number of virtual attributes by default.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">entryDN</code></span></dt><dd><p>The value is the DN of the entry.</p></dd><dt><span class="term"><code class="literal">entryUUID</code></span></dt><dd><p>Provides a universally unique identifier for the
     entry.</p></dd><dt><span class="term"><code class="literal">etag</code></span></dt><dd><p>Entity tag as defined in <a class="link" href="http://tools.ietf.org/html/rfc2616#section-3.11" target="_blank">RFC 2616</a>, useful for checking whether an entry has changed since
      you last read it from the directory.</p></dd><dt><span class="term"><code class="literal">hasSubordinates</code></span></dt><dd><p>Boolean. Whether the entry has children.</p></dd><dt><span class="term"><code class="literal">numSubordinates</code></span></dt><dd><p>Provides the number of direct child entries.</p></dd><dt><span class="term"><code class="literal">isMemberOf</code></span></dt><dd><p>Identifies groups the entry belongs to.</p><p>By default OpenDJ generates <code class="literal">isMemberOf</code> on user
      entries (entries that have the object class <code class="literal">person</code>), and
@@ -34,7 +34,7 @@ objectClass: top
 $ ldapsearch --port 1389 --baseDN dc=example,dc=com dc=example numSubordinates
 dn: dc=example,dc=com
 numSubordinates: 4
-</pre><a id="d0e9708" class="indexterm"/><p>You can use the existing virtual attribute types to create your
+</pre><a id="d0e10324" class="indexterm"/><p>You can use the existing virtual attribute types to create your
   own virtual attributes, and you can also use the
   <code class="literal">user-defined</code> type to create your own. The virtual
   attribute is defined by the server configuration, which is not
