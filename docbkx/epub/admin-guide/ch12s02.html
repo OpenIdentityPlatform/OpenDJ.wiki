@@ -7,7 +7,7 @@
   has <code class="literal">ds-privilege-name: password-reset</code>, and the following
   ACI on <code class="literal">ou=People,dc=example,dc=com</code>.</p><pre class="literallayout">(target="ldap:///ou=People,dc=example,dc=com") (targetattr ="*||+")(
 version 3.0;acl "Admins can run amok"; allow(all) groupdn =
-"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"/><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8276" class="indexterm"/><ul class="procedure"><li class="step"><p>Set the account status to disabled with the
+"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"/><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8287" class="indexterm"/><ul class="procedure"><li class="step"><p>Set the account status to disabled with the
     <span class="command"><strong>manage-account</strong></span> command.</p><pre class="screen">$ manage-account
  set-account-is-disabled
  --port 4444
@@ -16,7 +16,7 @@ version 3.0;acl "Admins can run amok"; allow(all) groupdn =
  --operationValue true
  --targetDN uid=bjensen,ou=people,dc=example,dc=com
  --trustAll
-Account Is Disabled:  true</pre></li></ul></div><div class="procedure"><a id="reactivate-account"/><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8293" class="indexterm"/><ul class="procedure"><li class="step"><p>Clear the disabled status using the <span class="command"><strong>manage-account</strong></span>
+Account Is Disabled:  true</pre></li></ul></div><div class="procedure"><a id="reactivate-account"/><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8304" class="indexterm"/><ul class="procedure"><li class="step"><p>Clear the disabled status using the <span class="command"><strong>manage-account</strong></span>
     command.</p><pre class="screen">$ manage-account
  clear-account-is-disabled
  --port 4444

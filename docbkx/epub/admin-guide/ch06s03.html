@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Updating the Directory</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="write-ldap"/>6.3. Updating the Directory</h1></div></div></div><a id="d0e4447" class="indexterm"/><a id="d0e4450" class="indexterm"/><p>Authorized users can change directory data using the LDAP add, modify,
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Updating the Directory</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="write-ldap"/>6.3. Updating the Directory</h1></div></div></div><a id="d0e4458" class="indexterm"/><a id="d0e4461" class="indexterm"/><p>Authorized users can change directory data using the LDAP add, modify,
   modify DN, and delete operations.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="add-ldap"/>6.3.1. Adding Entries</h2></div></div></div><p>With the <span class="command"><strong>ldapmodify -a</strong></span> command, authorized users
    can add entire entries from the same sort of LDIF file used to import
    and export data.</p><div class="example"><a id="add-two-users"/><p class="title"><strong>Example 6.9. Add: Two New Users</strong></p><div class="example-contents"><pre class="screen">$ cat new-users.ldif 
@@ -133,7 +133,7 @@ description: Employee of the Month
 telephoneNumber: +47 2108 1746
 roomNumber: 1389
 l: Grenoble
-ETag: 00000000e882c35e</pre></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="filter-adds-modifies"/>6.3.3. Filtering Add &amp; Modify Operations</h2></div></div></div><a id="d0e4550" class="indexterm"/><p>Some client applications send updates including attributes with names
+ETag: 00000000e882c35e</pre></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="filter-adds-modifies"/>6.3.3. Filtering Add &amp; Modify Operations</h2></div></div></div><a id="d0e4561" class="indexterm"/><p>Some client applications send updates including attributes with names
    that differ from the attribute names defined in OpenDJ. Other client
    applications might try to update attributes they should not update, such
    as the operational attributes <code class="literal">creatorsName</code>,

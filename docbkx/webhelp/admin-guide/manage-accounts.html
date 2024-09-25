@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="12.2. Managing Accounts Manually" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-32494";
+   var treeCookieId = "treeview-32505";
    var language = "en";
    var w = new Object();
    //Localization
@@ -195,7 +195,7 @@
                  ACI on <code class="literal">ou=People,dc=example,dc=com</code>.
             </p><pre class="literallayout">(target="ldap:///ou=People,dc=example,dc=com") (targetattr ="*||+")(
 version 3.0;acl "Admins can run amok"; allow(all) groupdn =
-"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"></a><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8276" class="indexterm"></a><ul class="procedure">
+"ldap:///cn=Directory Administrators,ou=Groups,dc=example,dc=com";)</pre><div class="procedure"><a id="disable-account"></a><p class="title"><strong>Procedure 12.1. To Disable an Account</strong></p><a id="d0e8287" class="indexterm"></a><ul class="procedure">
                   <li class="step">
                      <p>Set the account status to disabled with the
                             <span class="command"><strong>manage-account</strong></span> command.
@@ -210,7 +210,7 @@ version 3.0;acl "Admins can run amok"; allow(all) groupdn =
 Account Is Disabled:  true</pre></li>
                </ul>
             </div>
-            <div class="procedure"><a id="reactivate-account"></a><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8293" class="indexterm"></a><ul class="procedure">
+            <div class="procedure"><a id="reactivate-account"></a><p class="title"><strong>Procedure 12.2. To Activate a Disabled Account</strong></p><a id="d0e8304" class="indexterm"></a><ul class="procedure">
                   <li class="step">
                      <p>Clear the disabled status using the <span class="command"><strong>manage-account</strong></span>
                             command.

@@ -18,7 +18,7 @@
       <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
       <meta xmlns="" name="Section-title" content="6.8. Authenticating Using a Certificate" /><script xmlns="" type="text/javascript">
    //The id for tree cookie
-   var treeCookieId = "treeview-32494";
+   var treeCookieId = "treeview-32505";
    var language = "en";
    var w = new Object();
    //Localization
@@ -185,7 +185,7 @@
                      </h2>
                   </div>
                </div>
-            </div><a id="d0e4978" class="indexterm"></a><a id="d0e4981" class="indexterm"></a><a id="d0e4984" class="indexterm"></a><p>One alternative to simple binds with user name/password combinations
+            </div><a id="d0e4989" class="indexterm"></a><a id="d0e4992" class="indexterm"></a><a id="d0e4995" class="indexterm"></a><p>One alternative to simple binds with user name/password combinations
                  consists in storing a digital certificate on the user entry, and then using
                  the certificate as credentials during the bind. You can use this mechanism for
                  example to let applications bind without using passwords.
@@ -390,7 +390,7 @@ Trust this certificate? [no]:  yes
 Certificate was added to keystore</pre></li>
                   <li class="step">
                      <p>When using a certificate signed by a CA whose certificate is not
-                            delivered with the Java runtime environment<a href="#ftn.d0e5079" class="footnote" id="d0e5079"><sup class="footnote">[4]</sup></a>, import the CA certificate either
+                            delivered with the Java runtime environment<a href="#ftn.d0e5090" class="footnote" id="d0e5090"><sup class="footnote">[4]</sup></a>, import the CA certificate either
                              into the Java runtime environment trust store, or into the OpenDJ trust
                              store as shown in the following example.
                      </p><pre class="screen">$ keytool
@@ -688,8 +688,8 @@ $ ldapsearch
 dn: cn=My App,ou=Apps,dc=example,dc=com
 userPassword: {SSHA}vy/vTthOQoV/wH3MciTOBKKR4OX+0dSN/a09Ew==</pre></div>
             </div><br class="example-break" /><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" />
-               <div id="ftn.d0e5079" class="footnote">
-                  <p><a href="#d0e5079" class="para"><sup class="para">[4] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the
+               <div id="ftn.d0e5090" class="footnote">
+                  <p><a href="#d0e5090" class="para"><sup class="para">[4] </sup></a><code class="filename">$JAVA_HOME/jre/lib/security/cacerts</code> holds the
                           certificates for many CAs. To get the full list, use the following
                           command.
                   </p><pre class="screen">$ keytool

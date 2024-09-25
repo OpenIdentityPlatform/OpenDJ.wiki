@@ -384,19 +384,23 @@ The LDAP password modify operation was successful</pre></div></li></ol></div></d
    <span class="command"><strong>dsconfig set-access-control-handler-prop</strong></span> command.</p><p>First, remove the <code class="literal">global-aci</code> attribute value that
    allows anonymous read access. Do not wrap the lines in the following
    example if you use it as the basis for your script.</p><div class="screen"><pre>$ dsconfig \
- set-access-control-handler-prop \
- --remove global-aci:\(targetattr!=\"userPassword\|\|authPassword\|\|changes\|\
-\|changeNumber\|\|changeType\|\|changeTime\|\|targetDN\|\|newRDN\|\
-\|newSuperior\|\|deleteOldRDN\|\|targetEntryUUID\|\|changeInitiatorsName\|\
-\|changeLogCookie\|\|includedAttributes\"\)\(version\ 3.0\;\ acl\ \"Anonymous\
-\ read\ access\"\;\ allow\ \(read,search,compare\)\
-\ userdn=\"ldap:///anyone\"\;\)\
- --hostname opendj.example.com \
- --port 4444 \
- --bindDN cn=Directory\ Manager \
- --bindPassword password \
- --trustAll \
- --no-prompt</pre></div><p>If the <code class="literal">global-aci</code> does not match the ACI exactly
+set-access-control-handler-prop \
+--remove=global-aci:'(targetattr!="userPassword||authPassword||changes||
+changeNumber||changeType||changeTime||targetDN||newRDN||
+newSuperior||deleteOldRDN||targetEntryUUID||changeInitiatorsName||
+changeLogCookie||includedAttributes")(version 3.0; acl "Anonymous
+ read access"; allow (read,search,compare) userdn="ldap:///anyone";)' \
+--hostname=opendj.example.com \
+--port=4444 \
+--bindDN=cn=Directory\ Manager \
+--bindPassword=password \
+--trustAll \
+--no-prompt</pre></div><div class="note"><h3 class="title">Note</h3>The above command sequence utilizes single quote encapsulation
+   of the "<code class="literal">global-aci</code>" value. This is simply to avoid
+   the need for extensive character escapes.  If the quotes are removed,
+   the user will need to manually escape certain characters, such as pipe
+   (<code class="literal">|</code>) or exclamation points (<code class="literal">!</code>) to
+   avoid shell errors.</div><p>If the <code class="literal">global-aci</code> does not match the ACI exactly
    then the command fails to remove the value. An alternative approach is to
    use the <span class="command"><strong>dsconfig</strong></span> command interactively, adding the
    <code class="option">--commandFilePath</code> option. You can then use the command
@@ -440,7 +444,7 @@ aci: (target ="ldap:///ou=Self Service,ou=Groups,dc=example,dc=com")(version 3
  "*")(version 3.0;acl "Use loopback only for LDAP in the clear"; deny (all)(
  ip != "127.0.0.1" and ssf &lt;= "1");)</pre><p>The <code class="literal">ssf</code> is one for example when using SSL but you
    have not configured a cipher, so the packets are checksummed for integrity
-   checking by all content is nevertheless sent in clear text.</p></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="get-effective-rights"></a>5.5.&nbsp;Viewing Effective Rights</h2></div></div></div><a class="indexterm" name="d0e3777"></a><a class="indexterm" name="d0e3782"></a><p>Once you set up a number of ACIs, you might find it difficult to
+   checking by all content is nevertheless sent in clear text.</p></div></div><br class="example-break"></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="get-effective-rights"></a>5.5.&nbsp;Viewing Effective Rights</h2></div></div></div><a class="indexterm" name="d0e3788"></a><a class="indexterm" name="d0e3793"></a><p>Once you set up a number of ACIs, you might find it difficult to
   understand by inspection what rights a user actually has to a given entry.
   The Get Effective Rights control can help.</p><div class="note"><h3 class="title">Note</h3><p>The control OID, <code class="literal">1.3.6.1.4.1.42.2.27.9.5.2</code>, is
    not allowed by the default global ACIs.</p></div><p>In this example, Babs Jensen is the owner of a small group of people

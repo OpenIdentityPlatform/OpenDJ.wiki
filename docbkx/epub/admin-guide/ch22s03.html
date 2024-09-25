@@ -25,7 +25,7 @@
    by setting the local DB backend property
    <code class="literal">entries-compressed</code> to <code class="literal">true</code> before you
    (re-)import data from LDIF. With <code class="literal">entries-compressed: true</code>
-   OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11983" class="footnote" id="d0e11983"><sup class="footnote">[10]</sup></a></p><pre class="screen">$ dsconfig
+   OpenDJ compresses entries before writing them to the database.<a href="#ftn.d0e11994" class="footnote" id="d0e11994"><sup class="footnote">[10]</sup></a></p><pre class="screen">$ dsconfig
  set-backend-prop
  --port 4444
  --hostname opendj.example.com
@@ -44,7 +44,7 @@ $ import-ldif
  --backendID userRoot
  --includeBranch dc=example,dc=com
  --start 0
-Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-import"/>22.3.3. LDIF Import Settings</h2></div></div></div><a id="d0e11992" class="indexterm"/><p>You can tweak OpenDJ to speed up import of large LDIF files.</p><p>By default, the temporary directory used for scratch files is
+Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="perf-import"/>22.3.3. LDIF Import Settings</h2></div></div></div><a id="d0e12003" class="indexterm"/><p>You can tweak OpenDJ to speed up import of large LDIF files.</p><p>By default, the temporary directory used for scratch files is
    <code class="filename">import-tmp</code> under the directory where you installed
    OpenDJ. Use <span class="command"><strong>import-ldif</strong></span> with the
    <code class="option">--tmpdirectory</code> option to set this directory to a
@@ -124,6 +124,6 @@ Import task 20120917100628767 scheduled to start Sep 17, 2012 10:06:28 AM CEST</
  --publisher-name "File-Based Access Logger"
  --set enabled:false
  --trustAll
- --no-prompt</pre></div><div class="footnotes"><br/><hr/><div id="ftn.d0e11983" class="footnote"><p><a href="#d0e11983" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
+ --no-prompt</pre></div><div class="footnotes"><br/><hr/><div id="ftn.d0e11994" class="footnote"><p><a href="#d0e11994" class="para"><sup class="para">[10] </sup></a>OpenDJ does not proactively rewrite all entries in the database after
    you change the settings. Instead, to force OpenDJ to compress all entries,
    import the data from LDIF.</p></div></div></div></body></html>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.2. Updating Directory Schema</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="update-schema"/>16.2. Updating Directory Schema</h1></div></div></div><a id="d0e9174" class="indexterm"/><p>OpenDJ directory server is designed to permit updating the list of
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.2. Updating Directory Schema</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="update-schema"/>16.2. Updating Directory Schema</h1></div></div></div><a id="d0e9185" class="indexterm"/><p>OpenDJ directory server is designed to permit updating the list of
   directory schema definitions while the server is running. As a result you can
   add support for new applications that require new attributes or new kinds
   of entries without interrupting the directory service. OpenDJ also replicates
@@ -66,13 +66,13 @@ dn: uid=bjensen,ou=People,dc=example,dc=com
 myCustomAttribute: Testing 1, 2, 3...
 </pre><p>In addition to supporting the standard schema definitions that are
   described in <a class="link" href="http://tools.ietf.org/html/rfc4512#section-4.1">RFC 4512, section 4.1</a>, OpenDJ also supports the following extensions
-  that you can use when adding your own definitions.</p><div class="variablelist"><a id="general-schema-definition-extensions"/><p class="title"><strong>Extensions for All Schema Definitions</strong></p><a id="d0e9230" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-ORIGIN</code></span></dt><dd><p>Used to specify the origin of a schema element. Examples include
+  that you can use when adding your own definitions.</p><div class="variablelist"><a id="general-schema-definition-extensions"/><p class="title"><strong>Extensions for All Schema Definitions</strong></p><a id="d0e9241" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-ORIGIN</code></span></dt><dd><p>Used to specify the origin of a schema element. Examples include
      <code class="literal">X-ORIGIN 'RFC 4519'</code>, <code class="literal">X-ORIGIN
      'draft-ietf-ldup-subentry'</code>, and <code class="literal">X-ORIGIN
      'OpenDJ Directory Server'</code>.</p></dd><dt><span class="term"><code class="literal">X-SCHEMA-FILE</code></span></dt><dd><p>Used to specify the relative path to the schema file containing the
      schema element such as <code class="literal">X-SCHEMA-FILE '00-core.ldif'</code>.
      Schema definitions are located by default in
-     <code class="filename">/path/to/opendj/config/schema/*.ldif</code> files.</p></dd></dl></div><div class="variablelist"><a id="attr-syntax-schema-definition-extensions"/><p class="title"><strong>Extensions for Attribute Syntax Descriptions</strong></p><a id="d0e9267" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-ENUM</code></span></dt><dd><p>Used to define a syntax that is an enumeration of values. The
+     <code class="filename">/path/to/opendj/config/schema/*.ldif</code> files.</p></dd></dl></div><div class="variablelist"><a id="attr-syntax-schema-definition-extensions"/><p class="title"><strong>Extensions for Attribute Syntax Descriptions</strong></p><a id="d0e9278" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-ENUM</code></span></dt><dd><p>Used to define a syntax that is an enumeration of values. The
      following attribute syntax description defines a syntax allowing four
      possible attribute values for example.</p><pre class="programlisting">ldapSyntaxes: ( security-label-syntax-oid DESC 'Security Label'
  X-ENUM ( 'top-secret' 'secret' 'confidential' 'unclassified' ) )</pre></dd><dt><span class="term"><code class="literal">X-PATTERN</code></span></dt><dd><p>Used to define a syntax based on a regular expression pattern, where
@@ -83,6 +83,6 @@ myCustomAttribute: Testing 1, 2, 3...
      OpenDJ does not implement. The following example substitutes Directory
      String syntax, which has OID 1.3.6.1.4.1.1466.115.121.1.15, for a syntax
      that OpenDJ does not implement.</p><pre class="programlisting">ldapSyntaxes: ( non-implemented-syntax-oid DESC 'Not Implemented in OpenDJ'
- X-SUBST '1.3.6.1.4.1.1466.115.121.1.15' )</pre></dd></dl></div><div class="variablelist"><a id="attr-type-schema-definition-extensions"/><p class="title"><strong>Extension for Attribute Type Descriptions</strong></p><a id="d0e9309" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-APPROX</code></span></dt><dd><p><code class="literal">X-APPROX</code> is used to specify the approximate
+ X-SUBST '1.3.6.1.4.1.1466.115.121.1.15' )</pre></dd></dl></div><div class="variablelist"><a id="attr-type-schema-definition-extensions"/><p class="title"><strong>Extension for Attribute Type Descriptions</strong></p><a id="d0e9320" class="indexterm"/><dl class="variablelist"><dt><span class="term"><code class="literal">X-APPROX</code></span></dt><dd><p><code class="literal">X-APPROX</code> is used to specify the approximate
      matching rule to use for a given attribute type when not using the default,
      which is the <a class="link" href="http://aspell.net/metaphone/" target="_blank">double metaphone approximate match</a>.</p></dd></dl></div></div></body></html>
