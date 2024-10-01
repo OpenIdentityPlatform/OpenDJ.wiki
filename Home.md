@@ -10,7 +10,7 @@
   * [[Installation Guide]] 
   * [[Administration Guide|Administration]]
   * [[Developers Guide]] 
-  * [[OpenDJ Man pages]] 
+  * [[OpenDJ Reference]] 
 
 ### Performance test
   * [[OpenDJ vs OpenLDAP]]
