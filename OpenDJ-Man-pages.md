@@ -1,1 +1,0 @@
-OpenDJ Man Pages https://doc.openidentityplatform.org/opendj/man-pages ([pdf](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/asciidoc/pdf/Reference.pdf ))
