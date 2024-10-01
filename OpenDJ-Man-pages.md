@@ -1,2 +1,1 @@
-OpenDJ Man Pages https://doc.openidentityplatform.org/opendj/man-pages
-> [webhelp](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/webhelp/man-pages.zip), [html](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/html/man-pages.zip), [xhtml](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/xhtml/man-pages.zip), [epub](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/epub/OpenDJ-Man-Pages.epub), [pdf](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/docbkx/pdf/OpenDJ-Man-Pages.pdf)
+OpenDJ Man Pages https://doc.openidentityplatform.org/opendj/man-pages ([pdf](https://github.com/OpenIdentityPlatform/OpenDJ/wiki/asciidoc/pdf/Reference.pdf ))
