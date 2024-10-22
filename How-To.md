@@ -72,19 +72,25 @@ bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --
 
 # Use Self Signed Certificate 
 Create the store with the following command. You'll be asked to enter a password for the .pfx file.
-```
+```bash
 openssl pkcs12 -export -out opendj.pfx -inkey private.key -in server.crt -certfile cachain.crt
 ```
 Then when you run the container just set this environment variable with the pfx path and the password.
-```
+```bash
 OPENDJ_SSL_OPTIONS="--usePkcs12keyStore /data/opendj.pfx --keyStorePassword PASSWORD"
 ```
 
 # Store LDAP catalog data in CASSANDRA noSQL cluster 
-```
+```bash
 export OPENDJ_JAVA_ARGS="-server -Dkeyspace=ldap_opendj -Ddatastax-java-driver.basic.contact-points.0=localhost:9042 -Ddatastax-java-driver.basic.load-balancing-policy.local-datacenter=datacenter1"
 
 ./setup --backendType cas -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --sampleData 5000 --cli --acceptLicense --no-prompt
+```
+
+# Debug instance
+```bash
+export OPENDJ_JAVA_ARGS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=9000"
+bin/start-ds
 ```
 
 * [[REST Access to OpenDJ Directory Server]]
