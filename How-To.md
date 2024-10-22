@@ -19,7 +19,7 @@ cd opendj
 # Clean and reinstall server 
 ```bash
 bin/stop-ds 
-rm -rf config/ db/ changelogDb/ logs/
+rm -rf {config,db,changelogDb,logs}
 ./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --addBaseEntry --cli --acceptLicense --no-prompt 
 ```
 
