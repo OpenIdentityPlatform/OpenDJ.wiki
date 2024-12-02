@@ -98,4 +98,4 @@ bin/start-ds
 * [[How to Run OpenDJ based Embedded LDAP in Spring Boot Application]]
 * [[How To Run OpenDJ in Kubernetes]]
 * [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
-* [[TIP: How to Presist OpenDJ Docker Container Data Between Restarts]]
+* [[TIP: How to Persist OpenDJ Docker Container Data Between Restarts]]
