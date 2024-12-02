@@ -1,4 +1,4 @@
-If you want persist the OpenDJ configuration data, you need to specify a volume that maps /opt/opendj/data container directory to a local directory. Example with docker-compose.yaml
+If you want persist the OpenDJ configuration data, you need to specify a volume that maps `/opt/opendj/data` container directory to a local directory. Example with docker-compose.yaml
 
 ```yaml
 services:
