@@ -88,7 +88,13 @@ export OPENDJ_JAVA_ARGS="-server -Dkeyspace=ldap_opendj -Ddatastax-java-driver.b
 ./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --cli --acceptLicense --no-prompt
 
 #create backend with keyspace: ldap_example_com
-bin/dsconfig create-backend --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --backend-name=userRoot --type cas --set db-directory:ldap_example_com --set base-dn:dc=example,dc=com --set enabled:true --no-prompt --trustAll
+bin/dsconfig create-backend \
+   --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password \
+   --backend-name=userRoot \
+   --type cas --set db-directory:ldap_example_com \
+   --set base-dn:dc=example,dc=com \
+   --set enabled:true \
+   --no-prompt --trustAll
 ```
 
 # Debug instance
