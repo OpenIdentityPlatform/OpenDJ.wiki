@@ -97,6 +97,21 @@ bin/dsconfig create-backend \
    --no-prompt --trustAll
 ```
 
+# Store LDAP catalog data in JDBC databse
+```bash
+#setup without backend
+./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --cli --acceptLicense --no-prompt
+
+#create backend jdbc:postgresql://localhost:5432/database_name?user=postgres&password=password
+bin/dsconfig create-backend \
+   --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password \
+   --backend-name=userRoot \
+   --type jdbc --set db-directory:jdbc:postgresql://localhost:5432/database_name?user=postgres\&password=password  \
+   --set base-dn:dc=example,dc=com \
+   --set enabled:true \
+   --no-prompt --trustAll
+```
+
 # Debug instance
 ```bash
 export OPENDJ_JAVA_ARGS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=9000"
