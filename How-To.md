@@ -124,3 +124,4 @@ bin/start-ds
 * [[How To Run OpenDJ in Kubernetes]]
 * [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
 * [[TIP: How to Persist OpenDJ Docker Container Data Between Restarts]]
+* [[Using a Relational Database as an LDAP Backend]]
