@@ -118,6 +118,7 @@ export OPENDJ_JAVA_ARGS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,a
 bin/start-ds
 ```
 
+* [[How to generate test LDIF data and import to LDAP server OpenDJ]]
 * [[REST Access to OpenDJ Directory Server]]
 * [[How to delegate password reset permissions]]
 * [[How to Run OpenDJ based Embedded LDAP in Spring Boot Application]]
