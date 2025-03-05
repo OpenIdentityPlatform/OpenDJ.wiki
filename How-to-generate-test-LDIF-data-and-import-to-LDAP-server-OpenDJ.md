@@ -16,8 +16,6 @@ Archive:  opendj.zip
    creating: opendj/
    creating: opendj/QuickSetup.app/
 
-$ export OPENDJ_JAVA_ARGS="-server -Xmx2g"
-
 $ cd opendj
 
 $ bin/makeldif -o test.ldif -c numusers=10000000  template/config/MakeLDIF/example.template
