@@ -4,7 +4,3 @@
 * [OpenIG: Identity Gateway](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md)
 * [OpenICF: Identity Connector Framework](https://github.com/OpenIdentityPlatform/OpenICF/blob/master/README.md)
 * [OpenIDM: Identity Management](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md)
-
-<nobr>📄[Documentation](https://doc.openidentityplatform.org/)</nobr>
-<nobr>💪[Approved Vendor](https://github.com/OpenIdentityPlatform/.github/wiki/Approved-Vendor-List)</nobr>
-<nobr>💡[Ideas](https://github.com/orgs/OpenIdentityPlatform/discussions/5)</nobr>
