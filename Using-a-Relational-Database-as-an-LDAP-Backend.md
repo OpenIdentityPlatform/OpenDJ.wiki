@@ -67,7 +67,7 @@ Address:Port : Protocol               : State
 
 As you can see from the output of the command, the LDAP database has not yet been created.
 
-# Настройка OpenDJ
+# OpenDJ Setup
 
 Create OpenDJ backend using PostgreSQL database
 
