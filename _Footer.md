@@ -14,3 +14,5 @@ OpenDJ is an [LDAPv3](http://tools.ietf.org/html/rfc4510) compliant directory se
 for the Java platform, providing a high performance, highly available, and secure store for the identities managed 
 by your organization. Its easy installation process, combined with the power of the Java platform makes OpenDJ
 the simplest, fastest directory to deploy and manage.
+
+[![Sponsors](https://opencollective.com/OpenDJ/sponsors.svg?width=891)](https://opencollective.com/OpenDJ)
