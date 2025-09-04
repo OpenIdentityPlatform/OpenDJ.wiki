@@ -4,6 +4,3 @@
 * [OpenIG: Identity Gateway](https://github.com/OpenIdentityPlatform/OpenIG/blob/master/README.md)
 * [OpenICF: Identity Connector Framework](https://github.com/OpenIdentityPlatform/OpenICF/blob/master/README.md)
 * [OpenIDM: Identity Management](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md)
-
-
-[![Sponsors](https://opencollective.com/OpenDJ/sponsors.svg?width=891)](https://opencollective.com/OpenDJ)
