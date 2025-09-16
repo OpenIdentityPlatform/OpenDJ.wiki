@@ -126,3 +126,4 @@ bin/start-ds
 * [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
 * [[TIP: How to Persist OpenDJ Docker Container Data Between Restarts]]
 * [[Using a Relational Database as an LDAP Backend]]
+* [How to use OpenDJ with JIRA](https://support.atlassian.com/jira/kb/how-to-use-opendj-with-jira/)
