@@ -60,7 +60,15 @@ keyStorePasswordFile            =/tmp/opendj.keystore.pin
 ...
 ```
 
-## 4. Run OpenDJ setup
+## 5. Prepare OpenDJ system properties
+
+Add `org.openidentityplatform.opendj.fips.enabled` to the `OPENDJ_JAVA_ARGS` environment variable:
+```bash
+export OPENDJ_JAVA_ARGS="... -Dorg.openidentityplatform.opendj.fips.enabled=true"
+```
+
+
+## 6. Run OpenDJ setup
 ```bash
 /opt/opendj/setup --no-prompt --cli --propertiesFilePath /opt/opendj/opendj-setup.properties.bcfks --acceptLicense --doNotStart
 ```
