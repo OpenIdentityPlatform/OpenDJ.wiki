@@ -1,4 +1,13 @@
 ## 1. Prepare server with DISA STIG profile (RHEL 8.5>)
+For example https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/security_hardening/index#assembly_installing-the-system-in-fips-mode_security-hardening
+
+Or set OpenDJ system properties for non-strict FIPS mode
+
+Add `org.openidentityplatform.opendj.fips.enabled` to the `OPENDJ_JAVA_ARGS` environment variable:
+```bash
+export OPENDJ_JAVA_ARGS="... -Dorg.openidentityplatform.opendj.fips.register=true"
+```
+
 
 ## 2. Generate BCFKS FIPS compatible keystore
 ```bash
@@ -60,12 +69,6 @@ keyStorePasswordFile            =/tmp/opendj.keystore.pin
 ...
 ```
 
-## 5. Prepare OpenDJ system properties
-
-Add `org.openidentityplatform.opendj.fips.enabled` to the `OPENDJ_JAVA_ARGS` environment variable:
-```bash
-export OPENDJ_JAVA_ARGS="... -Dorg.openidentityplatform.opendj.fips.enabled=true"
-```
 
 
 ## 6. Run OpenDJ setup
