@@ -1,6 +1,7 @@
 ## 🔬 Benchmark: OpenLDAP vs OpenDJ
 
-* [Online benchmark run](https://github.com/OpenIdentityPlatform/OpenDJ/actions/runs/28785164583)
+Reference links:
+* [The latest benchmark run](https://github.com/OpenIdentityPlatform/OpenDJ/actions/runs/28785164583)
 * [Online benchmark history](https://github.com/OpenIdentityPlatform/OpenDJ/actions/workflows/benchmark.yml)
 * [GitHub Actions workflow definition](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/.github/workflows/benchmark.yml)
 * [JMeter load profile & data](https://github.com/OpenIdentityPlatform/OpenDJ/tree/master/.github/benchmark)
