@@ -9,8 +9,6 @@ Reference links:
 > [!NOTE]
 > you need to be signed in to GitHub
 
-## 🔬 Benchmark: OpenLDAP vs OpenDJ
-
 ### Versions
 
 | Server | Version | Image |
