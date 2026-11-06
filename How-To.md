@@ -1,129 +1,97 @@
-# Get last version
-```bash
-export VERSION="$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenDJ/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4)" 
-echo "last release: $VERSION"
-curl -L https://github.com/OpenIdentityPlatform/OpenDJ/releases/download/$VERSION/opendj-$VERSION.zip --output opendj.zip
-unzip opendj
-cd opendj
-```
+<!--
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
 
-# Setup server 
-```bash
-#with clean baseDN
-./setup --addBaseEntry -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --cli --acceptLicense --no-prompt 
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
 
-#with sample data 
-./setup --sampleData 100000 -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --cli --acceptLicense --no-prompt 
-```
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
 
-# Clean and reinstall server 
-```bash
-bin/stop-ds 
-rm -rf {config,db,changelogDb,logs}
-./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --baseDN dc=example,dc=com --addBaseEntry --cli --acceptLicense --no-prompt 
-```
+Portions Copyright 2026 3A Systems, LLC.
+-->
 
-# Check server status 
-```bash
-bin/status --bindDN "cn=Directory Manager" --bindPassword password
-```
+# How-To Guides
 
-# Backup and restore
-```bash
-bin/backup --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --backUpAll --backupDirectory bak --start 0 && tail -f logs/errors
-bin/restore --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --backupDirectory bak/userRoot/ --start 0 && tail -f logs/errors
-```
+The maintained guides are now part of the [OpenDJ documentation](https://doc.openidentityplatform.org/opendj/how-to/).
 
-# Initialize replication between two servers
-```bash
-bin/dsreplication enable --host1 localhost --port1 4444 --bindDN1 "cn=Directory Manager" --bindPassword1 password --replicationPort1 2389 --host2 localhost --port2 4445 --bindDN2 "cn=Directory Manager" --bindPassword2 password --replicationPort2 2390 --adminUID admin --adminPassword password --baseDN dc=example,dc=com -X -n
-bin/dsreplication initialize --baseDN dc=example,dc=com --adminUID admin --adminPassword password --hostSource localhost --portSource 4444 --hostDestination localhost --portDestination 4445 -X -n
-```
+* [Find a procedure](https://doc.openidentityplatform.org/opendj/how-to/tasks) — installation, status, backup, replication, indexes, TLS and Docker persistence.
+* [How To Run OpenDJ in Kubernetes](https://doc.openidentityplatform.org/opendj/how-to/kubernetes)
+* [How to Setup OpenDJ with BCFKS FIPS Key Store Type support](https://doc.openidentityplatform.org/opendj/how-to/bcfks)
+* [Using a Relational Database as an LDAP Backend](https://doc.openidentityplatform.org/opendj/how-to/jdbc-backend)
+* [How to Run OpenDJ based Embedded LDAP in Spring Boot Application](https://doc.openidentityplatform.org/opendj/how-to/embedded-ldap)
+* [REST Access to OpenDJ Directory Server](https://doc.openidentityplatform.org/opendj/how-to/rest-access)
+* [How to delegate password reset permissions](https://doc.openidentityplatform.org/opendj/how-to/delegate-password-reset)
+* [How to generate test LDIF data and import to LDAP server OpenDJ](https://doc.openidentityplatform.org/opendj/how-to/generate-test-data)
+* [TIP: How to Persist OpenDJ Docker Container Data Between Restarts](https://doc.openidentityplatform.org/opendj/install-guide/chap-install#install-docker)
+* [Cassandra backend](https://doc.openidentityplatform.org/opendj/how-to/cassandra-backend)
+* [Debug a local instance](https://doc.openidentityplatform.org/opendj/how-to/debug-instance)
 
-# Disable replication on server
-```bash
-bin/dsreplication disable --disableAll --port 4444 --hostname localhost --bindDN "cn=Directory Manager" --adminPassword password --trustAll --no-prompt
-```
+Please submit documentation changes to the [OpenDJ repository](https://github.com/OpenIdentityPlatform/OpenDJ/tree/master/opendj-doc-generated-ref/src/main/asciidoc).
 
-# List all indexes
-```bash
-bin/backendstat show-index-status --backendID userRoot --baseDN dc=example,dc=com
-```
+## Former recipe locations
 
-# Rebuild Degraded Indexes ONLINE
-```bash
-bin/rebuild-index --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password --baseDN dc=example,dc=com --rebuildDegraded --trustAll
-```
+The headings below retain links into the former collection.
 
-# List the available protocols and cipher suites, read the supportedTLSProtocols and supportedTLSCiphers 
-```bash
-bin/ldapsearch --hostname localhost --port 1636 --useSSL --trustAll --baseDN "" --searchScope base "(objectclass=*)" supportedTLSCiphers supportedTLSProtocols
-```
+## Get last version
 
-# Allow only TLSv1.2 ssl-protocol
-```bash
-#LDAPS / LDAP / HTTP Connection Handlers
-bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password set-connection-handler-prop --handler-name "LDAPS Connection Handler" --add ssl-protocol:TLSv1.2 --trustAll --no-prompt
-#Administration Connector
-bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password set-administration-connector-prop --add ssl-protocol:TLSv1.2 --trustAll --no-prompt
-#Crypto Manager
-bin/dsconfig --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password set-crypto-manager-prop --add ssl-protocol:TLSv1.2 --trustAll --no-prompt
-```
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/install-guide/chap-install#command-line-install).
 
-# Use Self Signed Certificate 
-Create the store with the following command. You'll be asked to enter a password for the .pfx file.
-```bash
-openssl pkcs12 -export -out opendj.pfx -inkey private.key -in server.crt -certfile cachain.crt
-```
-Then when you run the container just set this environment variable with the pfx path and the password.
-```bash
-OPENDJ_SSL_OPTIONS="--usePkcs12keyStore /data/opendj.pfx --keyStorePassword PASSWORD"
-```
+## Setup server
 
-# Store LDAP catalog data in CASSANDRA noSQL cluster 
-```bash
-export OPENDJ_JAVA_ARGS="-server -Ddatastax-java-driver.basic.contact-points.0=localhost:9042 -Ddatastax-java-driver.basic.load-balancing-policy.local-datacenter=datacenter1"
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/install-guide/chap-install#command-line-install).
 
-#setup without backend
-./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --cli --acceptLicense --no-prompt
+## Clean and reinstall server
 
-#create backend with keyspace: ldap_example_com
-bin/dsconfig create-backend \
-   --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password \
-   --backend-name=userRoot \
-   --type cas --set db-directory:ldap_example_com \
-   --set base-dn:dc=example,dc=com \
-   --set enabled:true \
-   --no-prompt --trustAll
-```
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/install-guide/chap-uninstall).
 
-# Store LDAP catalog data in JDBC databse
-```bash
-#setup without backend
-./setup -h localhost -p 1389 --ldapsPort 1636 --adminConnectorPort 4444 --enableStartTLS --generateSelfSignedCertificate --rootUserDN "cn=Directory Manager" --rootUserPassword password --cli --acceptLicense --no-prompt
+## Check server status
 
-#create backend jdbc:postgresql://localhost:5432/database_name?user=postgres&password=password
-bin/dsconfig create-backend \
-   --hostname localhost --port 4444 --bindDN "cn=Directory Manager" --bindPassword password \
-   --backend-name=userRoot \
-   --type jdbc --set db-directory:jdbc:postgresql://localhost:5432/database_name?user=postgres\&password=password  \
-   --set base-dn:dc=example,dc=com \
-   --set enabled:true \
-   --no-prompt --trustAll
-```
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-monitoring#monitoring-status-and-tasks).
 
-# Debug instance
-```bash
-export OPENDJ_JAVA_ARGS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=9000"
-bin/start-ds
-```
+## Backup and restore
 
-* [[How to generate test LDIF data and import to LDAP server OpenDJ]]
-* [[REST Access to OpenDJ Directory Server]]
-* [[How to delegate password reset permissions]]
-* [[How to Run OpenDJ based Embedded LDAP in Spring Boot Application]]
-* [[How To Run OpenDJ in Kubernetes]]
-* [[How to Setup OpenDJ with BCFKS FIPS Key Store Type support]]
-* [[TIP: How to Persist OpenDJ Docker Container Data Between Restarts]]
-* [[Using a Relational Database as an LDAP Backend]]
-* [How to use OpenDJ with JIRA](https://support.atlassian.com/jira/kb/how-to-use-opendj-with-jira/)
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-backup-restore).
+
+## Initialize replication between two servers
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-replication).
+
+## Disable replication on server
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-replication#stop-repl-permanent).
+
+## List all indexes
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-indexing).
+
+## Rebuild Degraded Indexes ONLINE
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-indexing#rebuild-degraded-indexes-example).
+
+## List the available protocols and cipher suites, read the supportedTLSProtocols and supportedTLSCiphers
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-connection-handlers#tls-protocols-cipher-suites).
+
+## Allow only TLSv1.2 ssl-protocol
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-connection-handlers#tls-protocols-cipher-suites).
+
+## Use Self Signed Certificate
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/admin-guide/chap-connection-handlers#setup-server-cert). For the Docker image, pass a PKCS#12 file with `OPENDJ_SSL_OPTIONS`; see [the Docker image README](https://github.com/OpenIdentityPlatform/OpenDJ/blob/master/opendj-packages/opendj-docker/README.md).
+
+## Store LDAP catalog data in CASSANDRA noSQL cluster
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/how-to/cassandra-backend).
+
+## Store LDAP catalog data in JDBC databse
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/how-to/jdbc-backend).
+
+## Debug instance
+
+See [the maintained procedure](https://doc.openidentityplatform.org/opendj/how-to/debug-instance).

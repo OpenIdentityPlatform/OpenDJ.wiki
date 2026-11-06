@@ -1,23 +1,19 @@
-If you want persist the OpenDJ configuration data, you need to specify a volume that maps `/opt/opendj/data` container directory to a local directory. Example with `docker-compose.yaml`
+<!--
+The contents of this file are subject to the terms of the Common Development and
+Distribution License (the License). You may not use this file except in compliance with the
+License.
 
-```yaml
-services:
-  opendj:
-    image: openidentityplatform/opendj:latest
-    ports:
-      - 1389:1389 
-      - 1636:1636 
-      - 4444:4444
-    volumes:
-      - ./opendj-data:/opt/opendj/data
-```
+You can obtain a copy of the License at legal/CDDLv1.0.txt. See the License for the
+specific language governing permission and limitations under the License.
 
-With `docker run` command:
+When distributing Covered Software, include this CDDL Header Notice in each file and include
+the License file at legal/CDDLv1.0.txt. If applicable, add the following below the CDDL
+Header, with the fields enclosed by brackets [] replaced by your own identifying
+information: "Portions copyright [year] [name of copyright owner]".
 
-```
-docker run -h ldap-01.domain.com \
-    -p 1389:1389 -p 1636:1636 -p 4444:4444 \
-    --name ldap-01 \
-    -v ./opendj-data:/opt/opendj/data \
-    openidentityplatform/opendj
-```
+Portions Copyright 2026 3A Systems, LLC.
+-->
+
+This guide has moved to [the OpenDJ documentation](https://doc.openidentityplatform.org/opendj/install-guide/chap-install#install-docker).
+
+Please submit documentation changes to the [OpenDJ repository](https://github.com/OpenIdentityPlatform/OpenDJ/tree/master/opendj-doc-generated-ref/src/main/asciidoc).
